@@ -913,6 +913,7 @@ ${items}
        opens the single board we linked them and never comes near the limit; a signed-in account is
        exempt, and so is anything with an API key, which is how the outreach engine calls in. */
     const BOARDS_POR_HORA = 5;
+    const BOARDS_ANON_POR_HORA = 12; // freno global, ver abajo
     let _toomany = false;
     if (!_isBot && wantScore && _redis && domKey) {
       try {
@@ -932,6 +933,31 @@ ${items}
           if (vistos === 1) await _redis.expire(kv, 3600);
           const n = await _redis.scard(kv);
           _toomany = n > BOARDS_POR_HORA;
+        }
+        /* Freno global (Costos, 30 nov 2026; aprobado por Marina el 27 nov como "recorte 1"). El tope
+           por IP no ve a quien cambia de IP en cada pedido: el 26 nov `web` pidio puntaje fresco para
+           189 empresas distintas (250 pedidos, 6,34 USD) contra 6 empresas en un dia normal (25 nov),
+           y en 14 dias `web` fue el 58% del gasto de AdRoast. Asi que ademas se cuentan los boards
+           DISTINTOS que piden puntaje fresco sin cuenta ni clave en la hora (UTC, en punto), de todos
+           los visitantes juntos. Pasado el tope, un board NUEVO de esa hora cae en el mismo camino gratis
+           que los bots: abre con todo lo ya pagado y no compra puntajes. Un board que ya entro en la
+           hora sigue puntuando normal, asi que el que esta mirando uno no ve cortarse la carga a mitad.
+           No es tope de gasto: nada se bloquea, y cuentas, claves (el motor) y admin no cuentan. */
+        if (!_toomany && !logueado && !conClave) {
+          const hora = new Date().toISOString().slice(0, 13);
+          const kg = 'board:anon:hora:' + hora;
+          const ya = await _redis.sismember(kg, domKey);
+          if (!ya) {
+            if ((await _redis.scard(kg)) >= BOARDS_ANON_POR_HORA) {
+              _toomany = true;
+              const kf = 'board:anon:frenados:' + hora.slice(0, 10);
+              await _redis.hincrby(kf, hora.slice(11, 13), 1);
+              await _redis.expire(kf, 60 * 60 * 24 * 30);
+            } else {
+              await _redis.sadd(kg, domKey);
+              await _redis.expire(kg, 2 * 3600);
+            }
+          }
         }
       } catch (e) { _toomany = false; } // medir nunca niega el board
     }
