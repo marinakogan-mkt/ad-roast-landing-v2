@@ -2093,6 +2093,21 @@
       // blows Vercel's 60s limit). If the response says creatives are still `pending`, re-call ads-fetch
       // (the list is cached now, so no pull) to score the next batch and update the board, until done.
       // Guarded by loadSeqRef so it stops the moment the user opens a different company.
+      // Navegador real (Turnstile invisible de Cloudflare): el servidor solo compra puntajes frescos para
+      // un visitante sin cuenta si este navegador paso el chequeo. Cuando hace falta, la respuesta trae
+      // fresh.human con la sitekey; aca se saca el token sin mostrar nada y se vuelve a pedir. Si
+      // Cloudflare no carga o falla, devuelve '' y el board se queda con lo ya puntuado: nunca se rompe.
+      const humanToken = (siteKey) => new Promise((resolve) => {
+        let done = false, el = null, wid = null;
+        const fin = (t) => { if (done) return; done = true; try { if (wid != null && window.turnstile) window.turnstile.remove(wid); } catch (e) {} try { el && el.remove(); } catch (e) {} resolve(t || ''); };
+        setTimeout(() => fin(''), 15000);
+        const go = () => { try { el = document.createElement('div'); el.style.cssText = 'position:fixed;left:-9999px;top:0;'; document.body.appendChild(el); wid = window.turnstile.render(el, { sitekey: siteKey, callback: (t) => fin(t), 'error-callback': () => fin(''), 'expired-callback': () => fin(''), appearance: 'interaction-only' }); } catch (e) { fin(''); } };
+        if (window.turnstile) return go();
+        let sc = document.getElementById('cf-turnstile-js');
+        if (!sc) { sc = document.createElement('script'); sc.id = 'cf-turnstile-js'; sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true; document.head.appendChild(sc); }
+        sc.addEventListener('load', () => (window.turnstile ? go() : fin('')));
+        sc.addEventListener('error', () => fin(''));
+      });
       const scoreRemaining = async (co, icpText, siteRaw, mySeq, pending) => {
         let tries = 0;
         while (pending > 0 && tries < 12 && loadSeqRef.current === mySeq) {
@@ -2168,7 +2183,16 @@
               }
             }).catch(() => {});
           }
-          const res = await fullP;
+          let res = await fullP;
+          // Sin token de navegador real el servidor sirvio lo ya pagado: sacar el token y pedir de nuevo
+          // (la lista ya esta guardada, asi que esta segunda vuelta no vuelve a bajar nada).
+          if (!silent && res && res.fresh && res.fresh.human && mySeq === loadSeqRef.current) {
+            const tk = await humanToken(res.fresh.human);
+            if (tk && mySeq === loadSeqRef.current) {
+              const r2 = await fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null, human: tk }) }).then(r => r.json()).catch(() => null);
+              if (r2 && r2.ok) res = r2;
+            }
+          }
           fullDone = true;
           if (mySeq !== loadSeqRef.current) return; // the user moved on to another company
           if (!res || !res.ok || !(res.ads && res.ads.length)) {
