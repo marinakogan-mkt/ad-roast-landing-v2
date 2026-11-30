@@ -924,7 +924,9 @@ ${items}
        exempt, and so is anything with an API key, which is how the outreach engine calls in. */
     const BOARDS_POR_HORA = 5;
     const BOARDS_ANON_POR_HORA = 12; // freno global para lo que no parece persona, ver abajo
-    let _toomany = false;
+    let _toomany = false, _needHuman = false;
+    const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET_KEY || '';
+    const TURNSTILE_SITE = process.env.TURNSTILE_SITE_KEY || '';
     if (!_isBot && wantScore && _redis && domKey) {
       try {
         const h = req.headers || {};
@@ -981,7 +983,38 @@ ${items}
             }
           }
         }
+        /* Navegador real (Turnstile invisible de Cloudflare, Costos 30 nov 2026). En la ultima semana
+           casi todas las aperturas de /b/ vinieron de centros de datos (Ashburn, Council Bluffs,
+           Boydton...) con UA de Chrome falso, y el 26 nov hubo 250 pedidos de puntaje con 7 beacons:
+           ni el porton por UA ni los topes de arriba los ven. Antes de COMPRAR puntajes para alguien
+           sin cuenta ni clave, el board tiene que mandar un token de Turnstile que se valida aca. Sin
+           token valido sirve lo ya pagado (el camino de bots) y avisa `fresh.human` con la sitekey para
+           que el navegador saque el token y vuelva a pedir. Un token vale una vez, asi que al validarlo
+           la IP queda marcada como humana una hora y las vueltas del puntaje progresivo no lo piden de
+           nuevo. Falla cerrado para el gasto: si Cloudflare no contesta, se sirve lo cacheado. Apagado
+           mientras falten TURNSTILE_SECRET_KEY y TURNSTILE_SITE_KEY en Vercel. */
+        if (!_toomany && !logueado && !conClave && TURNSTILE_SECRET && TURNSTILE_SITE) {
+          _needHuman = true; // hasta probar lo contrario: si algo tropieza aca, no se compra nada
+          const kh = 'board:humano:' + Buffer.from(ip || 'sin-ip').toString('base64url').slice(0, 24);
+          if (ip && (await _redis.get(kh))) _needHuman = false;
+          else {
+            let humano = false;
+            const tok = typeof body.human === 'string' ? body.human.slice(0, 2048) : '';
+            if (tok) {
+              try {
+                const fd = new URLSearchParams({ secret: TURNSTILE_SECRET, response: tok });
+                if (ip) fd.set('remoteip', ip);
+                const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
+                const vr = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: fd, signal: ctl.signal }).then(r => r.json()).finally(() => clearTimeout(t));
+                humano = !!(vr && vr.success);
+              } catch (e) { humano = false; }
+            }
+            if (humano) { _needHuman = false; if (ip) await _redis.set(kh, 1, { ex: 3600 }); }
+            else _toomany = true;
+          }
+        }
       } catch (e) { _toomany = false; } // medir nunca niega el board
+      if (_needHuman) _toomany = true; // el chequeo de humano falla cerrado aunque Redis tropiece despues
     }
     if ((_isBot || _toomany) && !adminRescore && !prescoreAdmin && wantScore) {
       if (cachedCopy) {
@@ -999,9 +1032,9 @@ ${items}
         // never opens onto "No ads on this platform" next to a count of 2 (onit.security/google, QA 26 nov).
         const _botCnt = (k) => _botAds.filter(a => String(a.plat || '').toLowerCase() === k).length;
         const _botTot = { linkedin: _botCnt('linkedin'), google: _botCnt('google'), meta: _botCnt('meta') };
-        return res.status(200).json({ ...cachedCopy, totals: _botTot, sources: { ...(cachedCopy.sources || {}), ..._botTot }, ads: _botAds, fresh: { checked: Date.now(), checkedAt: cachedCopy._checkedAt || null, stale: cacheAge >= FRESH_MS, listCached: true, count: _botAds.length, scoredNew: 0, reused: 0, pending: 0, bot: true } });
+        return res.status(200).json({ ...cachedCopy, totals: _botTot, sources: { ...(cachedCopy.sources || {}), ..._botTot }, ads: _botAds, fresh: { checked: Date.now(), checkedAt: cachedCopy._checkedAt || null, stale: cacheAge >= FRESH_MS, listCached: true, count: _botAds.length, scoredNew: 0, reused: 0, pending: 0, bot: true, ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
       }
-      return res.status(200).json({ ok: true, ads: [], sources: {}, notes: {}, fresh: { checked: Date.now(), checkedAt: null, stale: true, listCached: false, count: 0, scoredNew: 0, reused: 0, pending: 0, bot: true } });
+      return res.status(200).json({ ok: true, ads: [], sources: {}, notes: {}, fresh: { checked: Date.now(), checkedAt: null, stale: true, listCached: false, count: 0, scoredNew: 0, reused: 0, pending: 0, bot: true, ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
     }
 
     // LinkedIn-only retry: Google and the ICP are already done, so "Retry LinkedIn" should re-pull ONLY
