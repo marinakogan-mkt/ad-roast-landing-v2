@@ -307,6 +307,29 @@ export default async function handler(req, res) {
       return res.status(200).json({ count: out.length, visits: out.slice(0, limit) });
     }
 
+    // Embudo (api/_funnel.js): ultimos 30 dias, un dato por dia y evento, mas el total y el paso a paso.
+    const FUN = [['board_open', 'Board opened'], ['cta_click', 'Clicked 15-min CTA'], ['calendly_open', 'Calendly opened'], ['calendly_booked', 'Call booked'], ['signup', 'Signed up'], ['checkout_start', 'Checkout opened'], ['checkout_paid', 'Paid']];
+    let funDays = [];
+    try {
+      const days = Array.from({ length: 30 }, (_, i) => new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
+      const pl = redis.pipeline();
+      days.forEach(d => pl.hgetall('funnel:day:' + d));
+      const got = await pl.exec();
+      funDays = days.map((d, i) => ({ d, c: got[i] || {} }));
+    } catch (e) {}
+    const funTot = {};
+    for (const { c } of funDays) for (const [k] of FUN) funTot[k] = (funTot[k] || 0) + Number(c[k] || 0);
+    const pct = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '-');
+    const funTiles = FUN.map(([k, label], i) => {
+      const prev = i ? funTot[FUN[i - 1][0]] : 0;
+      return `<div style="background:#fff;border:1px solid #e6ebf2;border-radius:14px;padding:12px 14px;min-width:120px;flex:1"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b">${esc(label)}</div><div style="font-size:24px;font-weight:800;color:#0f1b2d;margin-top:2px">${funTot[k] || 0}</div><div style="font-size:11.5px;color:#64748b">${i ? 'vs previous step: ' + pct(funTot[k] || 0, prev) : 'last 30 days'}</div></div>`;
+    }).join('');
+    const funRows = funDays.filter(({ c }) => FUN.some(([k]) => Number(c[k] || 0) > 0)).map(({ d, c }) => `<tr><td style="white-space:nowrap;color:#64748b">${esc(d)}</td>${FUN.map(([k]) => `<td>${Number(c[k] || 0) || ''}</td>`).join('')}</tr>`).join('');
+    const funnelHtml = `<h2 style="font-size:17px;margin:4px 0 4px">Funnel</h2><div class="sub">Board opened to paid, last 30 days (UTC). Bots and your own browsing excluded. Counting started when this shipped.</div>
+  <div class="tiles">${funTiles}</div>
+  <table style="margin-bottom:24px"><thead><tr><th>Day</th>${FUN.map(([, l]) => `<th>${esc(l)}</th>`).join('')}</tr></thead><tbody>${funRows || `<tr><td colspan="${FUN.length + 1}" style="color:#94a3b8;padding:16px">No funnel events yet.</td></tr>`}</tbody></table>
+  <h2 style="font-size:17px;margin:4px 0 10px">Visits</h2>`;
+
     const byEntry = {}, bySource = {}, byCompany = {};
     for (const v of items) {
       byEntry[v.entry || 'other'] = (byEntry[v.entry || 'other'] || 0) + 1;
@@ -355,6 +378,7 @@ export default async function handler(req, res) {
   .e-board{background:#dcfce7;color:#15803d}.e-report{background:#e0f2fe;color:#0369a1}.e-home{background:#f1f5f9;color:#475569}.e-other{background:#fef3c7;color:#92400e}
 </style></head><body><div class="wrap">
   <h1>AdRoast visits</h1><div class="sub">First-party. Last ${items.length} visits (capped at 10k), your own excluded. Newest first.</div>
+  ${funnelHtml}
   <div class="tiles">${tile('Total', items.length)}${tile('Homepage', byEntry.home || 0)}${tile('Board links', byEntry.board || 0)}${tile('Roast links', byEntry.report || 0)}</div>
   <div class="cols">${chipList('Top sources', topN(bySource, 8))}${chipList('Top company links', topN(byCompany, 8))}</div>
   <input id="q" placeholder="Filter (company, source, referrer, email, geo)..." oninput="filt()">

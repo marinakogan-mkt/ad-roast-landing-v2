@@ -1,4 +1,5 @@
 import { Redis } from '@upstash/redis';
+import { funnelEv } from './_funnel.js';
 import { grantPlan, downgradeToFree, forceRenew, settleAllAccounts } from './_tokens.js';
 const kv = new Redis({ url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN });
 
@@ -25,6 +26,7 @@ async function grantSessionOnce(session) {
   if (!claimed) return false;
   try {
     await grantPlan(kv, email, plan);
+    await funnelEv(kv, 'checkout_paid', { email });
     return true;
   } catch (e) {
     try { await kv.del(key); } catch (e2) {}

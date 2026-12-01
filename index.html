@@ -1211,6 +1211,16 @@
        Calendly inline (pre-filled with their email) and watch for the booking. */
     const bookingBus = { open: () => {} };
     const openBooking = (prefillLinkedin) => bookingBus.open(prefillLinkedin);
+    // Embudo propio (api/_funnel.js): los pasos que solo ve el navegador. Silencioso y sin esperar.
+    const funnelPing = (ev) => {
+      try {
+        let vid = ''; try { vid = localStorage.getItem('ar_vid') || ''; } catch (e) {}
+        const m = (window.location.pathname || '').match(/^\/(?:b|board)\/([^\/?#]+)/);
+        const body = JSON.stringify({ action: 'funnel', ev, vid, slug: m ? decodeURIComponent(m[1]) : (window.location.pathname || '/'), wd: !!navigator.webdriver });
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/icp', new Blob([body], { type: 'application/json' }));
+        else fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+      } catch (e) {}
+    };
 
     // Shared input checks (module scope so BookingFlow can use them too). These mirror
     // the server gate in /api/lead so junk (abc@gmail.com, linkedin.com/in/yourname) is
@@ -1310,6 +1320,7 @@
         const e = (em || '').trim(), l = (li || '').trim();
         recordBookingIntent({ email: e, linkedin: l });
         notifyBookingLead({ email: e, linkedin: l, booked: false });
+        funnelPing('calendly_open');
         setPhase('calendly');
         loadCalendly(e);
       };
@@ -1338,6 +1349,7 @@
           if (typeof e.origin === 'string' && e.origin.indexOf('calendly.com') === -1) return;
           if (e.data && e.data.event === 'calendly.event_scheduled') {
             setBooked(true);
+            funnelPing('calendly_booked');
             markBooked(email.trim());
             notifyBookingLead({ email: email.trim(), linkedin: linkedin.trim(), booked: true });
           }
@@ -1812,6 +1824,9 @@
       const [landingResolving, setLandingResolving] = useState(false); // reading the landing off the ad server-side
       const [landingAuto, setLandingAuto] = useState(false);  // the current landingInput was read from the ad, not typed
       const [acct, setAcct] = useState({ loaded: false, signedIn: false }); // roast credits for the pop-up
+      // Visitante sin cuenta: el CTA principal del board es la llamada de 15 min (Calendly via el
+      // formulario de reserva, que avisa a Marina), no el registro. Auditoria 30 nov, punto 39a.
+      const bookFix = () => { funnelPing('cta_click'); openBooking(); };
       // True during the initial background pull of real ads, so the overview shows a clean loading
       // state instead of the static sample (whose LinkedIn tiles aren't the real creatives yet).
       const [bootLoading, setBootLoading] = useState(true);
@@ -2479,9 +2494,19 @@
                 <div className="text-gray-800 truncate" style={{ fontSize: 13.5, fontWeight: 600, marginTop: 3 }}>{active.head || active.title || active.body || (active.dom ? active.dom + ' display ad' : 'Untitled ad')}</div>
                 <div className="text-gray-500 truncate" style={{ fontSize: 12.5, marginTop: 1 }}>{active.verdict || active.body || ''}</div>
               </div>
-              <button onClick={() => setSel(active)} className="hidden sm:inline-flex items-center flex-none font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 12.5, padding: '9px 13px', background: '#0a66c2', whiteSpace: 'nowrap' }}>Roast this ad →</button>
+              {acct.signedIn
+                ? <button onClick={() => setSel(active)} className="hidden sm:inline-flex items-center flex-none font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 12.5, padding: '9px 13px', background: '#0a66c2', whiteSpace: 'nowrap' }}>Roast this ad →</button>
+                : <div className="hidden sm:flex flex-col items-end flex-none" style={{ gap: 4 }}>
+                    <button onClick={bookFix} className="inline-flex items-center font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 12.5, padding: '9px 13px', background: '#0a66c2', whiteSpace: 'nowrap' }}>15 min: I'll show you the 2 ads I'd fix →</button>
+                    <button onClick={() => setSel(active)} className="bg-transparent border-none cursor-pointer p-0 font-semibold" style={{ fontSize: 11.5, color: '#0a66c2' }}>or roast this ad yourself</button>
+                  </div>}
              </div>
-             <button onClick={() => setSel(active)} className="sm:hidden w-full font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 13, padding: '10px 13px', background: '#0a66c2', marginTop: 10 }}>Roast this ad →</button>
+             {acct.signedIn
+               ? <button onClick={() => setSel(active)} className="sm:hidden w-full font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 13, padding: '10px 13px', background: '#0a66c2', marginTop: 10 }}>Roast this ad →</button>
+               : <div className="sm:hidden" style={{ marginTop: 10 }}>
+                   <button onClick={bookFix} className="w-full font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 13, padding: '10px 13px', background: '#0a66c2' }}>15 min: I'll show you the 2 ads I'd fix →</button>
+                   <button onClick={() => setSel(active)} className="w-full bg-transparent border-none cursor-pointer font-semibold" style={{ fontSize: 12, color: '#0a66c2', padding: '8px 0 0' }}>or roast this ad yourself</button>
+                 </div>}
             </div>
             {/* The track: clean dots ordered worst -> best (rank-based, no tiny creatives, those
                 read as weird thumbnails). The real creative shows only in the preview above on hover. */}
@@ -5363,7 +5388,7 @@
 
       /* Internal admin roasts list (/?roasts=1). */
       if (view === 'roasts-list') return <RoastsListView />;
-      if (view === 'ad-library') return (<React.Fragment><AdLibraryView onUnlock={() => setShowUnlockModal(true)} onSignup={() => setShowSignupGate(true)} />{boardUnlockEl}{boardGateEl}</React.Fragment>);
+      if (view === 'ad-library') return (<React.Fragment><BookingFlow calendlyUrl={CALENDLY_URL} /><AdLibraryView onUnlock={() => setShowUnlockModal(true)} onSignup={() => setShowSignupGate(true)} />{boardUnlockEl}{boardGateEl}</React.Fragment>);
 
       /* ICP gate: the roast stopped because we couldn't read the site well enough to detect the
          buyer. Rather than score the ad against a guess (which would falsely rank a good-fit brand
