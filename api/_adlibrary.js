@@ -1424,6 +1424,11 @@ const META_HIT_TTL = 24 * 60 * 60;        // positive run cache: a pull that fou
 const META_EMPTY_TTL = 7 * 24 * 60 * 60;  // empty run cache: a week, so a non-advertiser costs at most one run a week
 const META_DAY_CAP = 100; // runs per day across all accounts, at most ~$0.84
 const META_IMG_TTL = 30 * 24 * 60 * 60;   // our stored copy of a creative: 30 days (dead ads fall off via the 30-day window)
+/* Pero solo cuando la copia vive en Vercel Blob (en Redis queda un puntero de ~120 bytes). Si los bytes
+   van a Upstash, 7 dias: meta:img lleno el plan gratis el 27 nov (136 de 250 MB) y se borraron 882 a
+   mano. Un ad que sigue en vivo renueva sus 7 dias en cada bajada de Meta; uno apagado se cae solo en
+   una semana. Auditoria 30 nov, punto 40 (Marina: "40 ok"). */
+const META_IMG_TTL_REDIS = 7 * 24 * 60 * 60;
 const META_LIVE_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; // drop a Meta ad last delivered >30 days ago, same window as Google
 
 // A creative's image lives on Facebook's CDN behind a signed URL that dies ~4 days after the pull. We
@@ -1485,7 +1490,7 @@ export async function storeMetaImgCopy(redis, key, b) {
   const st = await _storeCopy(b);
   const url = await _blobPut(key, st);
   const val = url ? { ct: st.media_type, blob: url } : { ct: st.media_type, data: st.data };
-  await redis.set(key, JSON.stringify(val), { ex: META_IMG_TTL, nx: true });
+  await redis.set(key, JSON.stringify(val), { ex: url ? META_IMG_TTL : META_IMG_TTL_REDIS, nx: true });
 }
 async function persistMetaImgs(redis, ads) {
   if (!redis || !Array.isArray(ads) || !ads.length) return;
@@ -1496,7 +1501,9 @@ async function persistMetaImgs(redis, ads) {
       // The ad is still live (it came back in this pull): keep the copy we already have for another
       // META_IMG_TTL instead of letting it lapse 30 days after it was first stored, and skip the
       // re-download. Only a creative we have no copy of is fetched and stored.
-      try { if (await redis.expire(key, META_IMG_TTL)) return; } catch (e) {}
+      // Renueva con el plazo corto: sirve igual para un puntero de Blob (se vuelve a renovar en la proxima
+      // bajada) y nunca estira a 30 dias unos bytes que estan en Upstash.
+      try { if (await redis.expire(key, META_IMG_TTL_REDIS)) return; } catch (e) {}
       const b = await _fetchImgB64(a.img);
       if (b && b.data) {
         const st = await _storeCopy(b);
@@ -1506,7 +1513,7 @@ async function persistMetaImgs(redis, ads) {
         // fails, the bytes go to Redis as before.
         const url = await _blobPut(key, st);
         const val = url ? { ct: st.media_type, blob: url } : { ct: st.media_type, data: st.data };
-        await redis.set(key, JSON.stringify(val), { ex: META_IMG_TTL, nx: true });
+        await redis.set(key, JSON.stringify(val), { ex: url ? META_IMG_TTL : META_IMG_TTL_REDIS, nx: true });
       }
     } catch (e) {}
   }));
