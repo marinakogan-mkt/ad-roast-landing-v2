@@ -1193,7 +1193,11 @@ ${items}
     // of the Anthropic bill in the 30 days to 5 Nov), and Meta went live on 1 Nov, the same day the
     // daily top-ups started. One scored Meta ad is what the /b/<domain>/meta card and the outreach
     // cover need; the rest ride along greyed like any other extras, same as before.
-    const META_SCORE_CAP = 1;
+    /* 2 dic 2026, Marina: "x ahora igual que linkedin y google" (con 1 solo ad el numero de Meta es
+       falso). Meta entra con sus dos filas, igual que las otras: hasta CAP_POR_PLAT puntuados, los ya
+       pagos primero y los repetidos (mismo texto o plantilla) una sola vez. Va aparte del tope de 18
+       de Google + LinkedIn, asi que no les quita lugar. META_SCORE_CAP queda como techo. */
+    const META_SCORE_CAP = 6;
     /* Point the cap at creatives we have ALREADY paid to score.
        The cap is a slice over `pull.ads`, and that list's order is NOT stable between pulls: when the
        list is re-pulled the "first SCORE_CAP" is a DIFFERENT set, so a board that was fully scored two
@@ -1375,8 +1379,10 @@ ${items}
     let _toRank, _extras;
     if (_recorte) {
       const [_dentro, _fuera] = _dosFilas(_notMetaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), SCORE_CAP);
-      _toRank = [..._dentro, ..._meta.slice(0, META_SCORE_CAP)];
-      _extras = [..._fuera, ..._meta.slice(META_SCORE_CAP)];
+      const _mCap = Math.min(CAP_POR_PLAT, META_SCORE_CAP);
+      const [_mDentro, _mFuera] = _dosFilas(preferScored(_meta), _mCap, _mCap);
+      _toRank = [..._dentro, ..._mDentro];
+      _extras = [..._fuera, ..._mFuera];
       /* Lo que el recorte hace de verdad, contado en el momento, para no tener que inferirlo de una
          semana de facturacion: `dentro` entra al board, `compra` es lo que este pedido paga de nuevo
          y `cap_18` es lo que habria pagado el cap de 18. La diferencia, por los ~0,0078 USD por
@@ -1403,8 +1409,10 @@ ${items}
       // Mismo arreglo del 28 nov: el slice de 18 sobre una lista con los pagos primero dejaba a
       // LinkedIn afuera cuando Google ya tenia 18 pagos. Cada plataforma entra con sus dos filas.
       const [_dentro, _fuera] = _dosFilas(_notMetaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), SCORE_CAP, true);
-      _toRank = [..._dentro, ..._meta.slice(0, META_SCORE_CAP)];
-      _extras = [..._fuera, ..._meta.slice(META_SCORE_CAP)];
+      const _mCap = Math.min(CAP_POR_PLAT, META_SCORE_CAP);
+      const [_mDentro, _mFuera] = _dosFilas(preferScored(_meta), _mCap, _mCap);
+      _toRank = [..._dentro, ..._mDentro];
+      _extras = [..._fuera, ..._mFuera];
     }
     if (prescoreAdmin) {
       const prep = await prescorePrepare(_toRank, body.icp, _redis);
