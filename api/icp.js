@@ -30,7 +30,7 @@ const MODEL = process.env.ANTHROPIC_ICP_MODEL || 'claude-sonnet-4-6';
 import { withUsage, setUsageBoard } from './_usage.js';
 import { Redis } from '@upstash/redis';
 import crypto from 'crypto';
-import { fetchAdsViaJina, fetchAllAds, fetchGoogleAds, fetchLinkedInAds, fetchMetaAds, metaHasFootprint, metaImgKey, storeMetaImgCopy, dedupeBoardAds, META_ON, scoreAdsCached, prescorePrepare, prescoreCommit, dropJunkCreatives, isJunkCreative, ownedByAdvertiser, ownedPerPlatform, icpIsUnknown, collapseTemplateGroups, logClaudeUsage, modelParams, scoreKeyFn } from './_adlibrary.js';
+import { fetchAdsViaJina, fetchAllAds, fetchGoogleAds, fetchLinkedInAds, fetchMetaAds, metaHasFootprint, metaImgKey, storeMetaImgCopy, storeImgObject, imgStoreReady, shrinkImg, dedupeBoardAds, META_ON, scoreAdsCached, prescorePrepare, prescoreCommit, dropJunkCreatives, isJunkCreative, ownedByAdvertiser, ownedPerPlatform, icpIsUnknown, collapseTemplateGroups, logClaudeUsage, modelParams, scoreKeyFn } from './_adlibrary.js';
 import { logoCandidates, normDomain } from './_logo.js';
 import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
 import { peekAccount } from './_tokens.js';
@@ -108,6 +108,11 @@ try {
 // If you ever shorten this, shorten ADSCORE_TTL with it or the leak comes back.
 const ICP_CACHE_TTL = 60 * 60 * 24 * 180;
 
+// A stored image address we may redirect to: our Vercel Blob store or our R2 bucket's public address.
+function _storedImgUrlOk(u) {
+  const r2 = String(process.env.R2_PUBLIC_URL || '').replace(/\/+$/, '');
+  return /^https:\/\/[a-z0-9.-]+\.public\.blob\.vercel-storage\.com\//i.test(u) || (!!r2 && /^https:\/\//.test(r2) && u.startsWith(r2 + '/'));
+}
 const ICP_LOTE_KEY = 'icplote:job:';
 
 /* The tail of an ICP detection, shared by the live call and the Batch API commit (icp-commit) so both
@@ -525,7 +530,7 @@ ${items}
         try {
           const s = await _redis.get(fbKey);
           const o = s ? (typeof s === 'string' ? JSON.parse(s) : s) : null;
-          if (o && o.blob && /^https:\/\/[a-z0-9.-]+\.public\.blob\.vercel-storage\.com\//i.test(o.blob)) {
+          if (o && o.blob && _storedImgUrlOk(o.blob)) {
             res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
             res.redirect(302, o.blob);
             return true;
@@ -540,6 +545,20 @@ ${items}
         return false;
       };
       if (await serveStored()) return;
+      /* Google and LinkedIn creatives (Marina, 2 dic 2026, adroast-1202-vercel-1): the same treatment as Meta.
+         Shrunk to the board size (640px WebP, ~65% lighter) and, when an image store is set up (R2, or Vercel
+         Blob), kept there and handed out by redirect, so the bytes stop passing through this function. Their
+         links don't expire, so the stored copy lives 30 days and Redis keeps only the pointer. */
+      const otherKey = fbKey ? null : 'img:' + crypto.createHash('sha256').update(u.toString()).digest('hex').slice(0, 32);
+      if (otherKey && _redis && imgStoreReady()) {
+        try {
+          const ptr = await _redis.get(otherKey);
+          if (ptr && typeof ptr === 'string' && _storedImgUrlOk(ptr)) {
+            res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
+            return res.redirect(302, ptr);
+          }
+        } catch (e) {}
+      }
       const controller = new AbortController();
       const t = setTimeout(() => controller.abort(), 9000);
       let upstream;
@@ -557,6 +576,22 @@ ${items}
       // the link still works. `nx` so a live full-res fetch never clobbers the copy already stored.
       if (fbKey && _redis && buf.length && buf.length < 2_000_000) {
         try { await storeMetaImgCopy(_redis, fbKey, { media_type: ct, data: buf.toString('base64') }); } catch (e) {}
+      }
+      if (otherKey && buf.length) {
+        try {
+          const st = await shrinkImg({ media_type: ct, data: buf.toString('base64') });
+          if (_redis && imgStoreReady()) {
+            const url = await storeImgObject('ad-img/' + otherKey.slice(4) + '.' + (st.media_type === 'image/webp' ? 'webp' : 'jpg'), st);
+            if (url) {
+              try { await _redis.set(otherKey, url, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
+              res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
+              return res.redirect(302, url);
+            }
+          }
+          res.setHeader('Content-Type', st.media_type);
+          res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, immutable');
+          return res.status(200).send(Buffer.from(st.data, 'base64'));
+        } catch (e) { /* fall through to the original bytes */ }
       }
       res.setHeader('Content-Type', ct);
       res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, immutable');
