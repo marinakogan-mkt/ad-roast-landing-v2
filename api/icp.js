@@ -35,6 +35,7 @@ import { logoCandidates, normDomain } from './_logo.js';
 import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
 import { peekAccount } from './_tokens.js';
 import { isAdminKey } from './_adminkey.js';
+import { r2CountRead, r2Usage, r2Clean } from './_r2.js';
 import { pingNewBoard } from './_indexnow.js';
 import { renderShot } from './_shot.js';
 
@@ -531,6 +532,7 @@ ${items}
           const s = await _redis.get(fbKey);
           const o = s ? (typeof s === 'string' ? JSON.parse(s) : s) : null;
           if (o && o.blob && _storedImgUrlOk(o.blob)) {
+            r2CountRead(_redis, o.blob);
             res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
             res.redirect(302, o.blob);
             return true;
@@ -554,6 +556,7 @@ ${items}
         try {
           const ptr = await _redis.get(otherKey);
           if (ptr && typeof ptr === 'string' && _storedImgUrlOk(ptr)) {
+            r2CountRead(_redis, ptr);
             res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
             return res.redirect(302, ptr);
           }
@@ -581,9 +584,10 @@ ${items}
         try {
           const st = await shrinkImg({ media_type: ct, data: buf.toString('base64') });
           if (_redis && imgStoreReady()) {
-            const url = await storeImgObject('ad-img/' + otherKey.slice(4) + '.' + (st.media_type === 'image/webp' ? 'webp' : 'jpg'), st);
+            const url = await storeImgObject('ad-img/' + otherKey.slice(4) + '.' + (st.media_type === 'image/webp' ? 'webp' : 'jpg'), st, _redis);
             if (url) {
               try { await _redis.set(otherKey, url, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
+              r2CountRead(_redis, url);
               res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
               return res.redirect(302, url);
             }
@@ -915,6 +919,18 @@ ${items}
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json({ landingUrl: null, source: null });
     }
+  }
+
+  /* R2 brake (Marina, 2 dic 2026; see api/_r2.js), admin API key only. r2-uso: usage against the free tier
+     (contar:true lists the bucket and fixes the stored total, the weekly review). r2-limpiar: frees space
+     down to 30%, modo 'huerfanas' (objects no board points to) or 'viejas' (oldest first). */
+  if (body.action === 'r2-uso' || body.action === 'r2-limpiar') {
+    if (!(await isAdminKey(req, _redis))) return res.status(403).json({ ok: false, error: 'admin only' });
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      if (body.action === 'r2-uso') return res.status(200).json({ ok: true, ...(await r2Usage(_redis, { contar: !!body.contar })) });
+      return res.status(200).json(await r2Clean(_redis, { modo: body.modo === 'viejas' ? 'viejas' : 'huerfanas', token: body.token || null, hasta: body.hasta }));
+    } catch (e) { return res.status(200).json({ ok: false, reason: String(e.message).slice(0, 120) }); }
   }
 
   /* Batch API ICP, step 2 (admin API key only): the text the batch answered for an icpLote job goes through

@@ -24,6 +24,7 @@ import crypto from 'node:crypto';
 import { recordUsage } from './_usage.js';
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
 import zlib from 'node:zlib';
+import { r2Ready, r2Put, r2Path } from './_r2.js';
 
 // ANTHROPIC_SCORE_MODEL overrides the board scorer ALONE, which is what makes a model comparison
 // safe to run in production: ANTHROPIC_ICP_MODEL (kept as a fallback for existing deploys) also
@@ -1474,43 +1475,15 @@ async function _storeCopy(b) {
    Redis only as the last resort for a pointer-less copy. Redis keeps a ~120-byte pointer either way, so
    images can never fill Upstash again (27 nov 2026). R2 needs R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY,
    R2_BUCKET and R2_PUBLIC_URL (the bucket's public address); the account id is CF_ACCOUNT_ID. */
-function _r2Ready() {
-  const e = process.env;
-  return !!(e.CF_ACCOUNT_ID && e.R2_ACCESS_KEY_ID && e.R2_SECRET_ACCESS_KEY && e.R2_BUCKET && e.R2_PUBLIC_URL);
-}
-async function _r2Put(path, buf, contentType) {
-  if (!_r2Ready()) return null;
-  try {
-    const e = process.env;
-    const host = e.CF_ACCOUNT_ID + '.r2.cloudflarestorage.com';
-    const uri = '/' + e.R2_BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/');
-    const now = new Date();
-    const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
-    const day = amzDate.slice(0, 8);
-    const payloadHash = crypto.createHash('sha256').update(buf).digest('hex');
-    const cacheCtl = 'public, max-age=2592000, immutable';
-    const hdrs = { 'cache-control': cacheCtl, 'content-type': contentType, host, 'x-amz-content-sha256': payloadHash, 'x-amz-date': amzDate };
-    const names = Object.keys(hdrs).sort();
-    const canon = ['PUT', uri, '', names.map(n => n + ':' + hdrs[n]).join('\n') + '\n', names.join(';'), payloadHash].join('\n');
-    const scope = day + '/auto/s3/aws4_request';
-    const toSign = ['AWS4-HMAC-SHA256', amzDate, scope, crypto.createHash('sha256').update(canon).digest('hex')].join('\n');
-    const hmac = (k, d) => crypto.createHmac('sha256', k).update(d).digest();
-    const kSig = hmac(hmac(hmac(hmac('AWS4' + e.R2_SECRET_ACCESS_KEY, day), 'auto'), 's3'), 'aws4_request');
-    const sig = crypto.createHmac('sha256', kSig).update(toSign).digest('hex');
-    const r = await fetch('https://' + host + uri, { method: 'PUT', body: buf, headers: {
-      'Cache-Control': cacheCtl, 'Content-Type': contentType, 'x-amz-content-sha256': payloadHash, 'x-amz-date': amzDate,
-      Authorization: 'AWS4-HMAC-SHA256 Credential=' + e.R2_ACCESS_KEY_ID + '/' + scope + ', SignedHeaders=' + names.join(';') + ', Signature=' + sig,
-    } });
-    if (!r.ok) { console.error('[img] r2 put', r.status); return null; }
-    return String(e.R2_PUBLIC_URL).replace(/\/+$/, '') + '/' + path;
-  } catch (err) { console.error('[img] r2 put failed:', String(err && err.message || err).slice(0, 120)); return null; }
-}
 // A stored image's public address: R2 first, Blob second, null when neither is set up.
-export async function storeImgObject(path, st) {
+// The path gets a month prefix so the R2 brake (api/_r2.js) can walk objects oldest first; pass redis so
+// the brake's counters see the write.
+export async function storeImgObject(path, st, redis = null) {
   const buf = Buffer.from(st.data, 'base64');
-  return (await _r2Put(path, buf, st.media_type)) || (await _blobPut(path, st));
+  const full = r2Path(path);
+  return (await r2Put(full, buf, st.media_type, redis)) || (await _blobPut(full, st));
 }
-export function imgStoreReady() { return _r2Ready() || !!process.env.BLOB_READ_WRITE_TOKEN; }
+export function imgStoreReady() { return r2Ready() || !!process.env.BLOB_READ_WRITE_TOKEN; }
 // Shrinks any creative to the board size (640px WebP), the same treatment the Meta copies get.
 export async function shrinkImg(b) { return _storeCopy(b); }
 
@@ -1534,7 +1507,7 @@ const _metaPath = (key, st) => 'meta-img/' + key.slice('meta:img:'.length) + '.'
 export async function storeMetaImgCopy(redis, key, b) {
   if (!redis || !key || !b || !b.data) return;
   const st = await _storeCopy(b);
-  const url = await storeImgObject(_metaPath(key, st), st);
+  const url = await storeImgObject(_metaPath(key, st), st, redis);
   const val = url ? { ct: st.media_type, blob: url } : { ct: st.media_type, data: st.data };
   await redis.set(key, JSON.stringify(val), { ex: url ? META_IMG_TTL : META_IMG_TTL_REDIS, nx: true });
 }
@@ -1557,7 +1530,7 @@ async function persistMetaImgs(redis, ads) {
         // only a ~120-byte pointer, so images can never fill the database again (27 nov 2026 they took
         // 136 of 250 MB and every write, login included, failed). Without a store, or if the Blob write
         // fails, the bytes go to Redis as before.
-        const url = await storeImgObject(_metaPath(key, st), st);
+        const url = await storeImgObject(_metaPath(key, st), st, redis);
         const val = url ? { ct: st.media_type, blob: url } : { ct: st.media_type, data: st.data };
         await redis.set(key, JSON.stringify(val), { ex: url ? META_IMG_TTL : META_IMG_TTL_REDIS, nx: true });
       }
