@@ -1,6 +1,7 @@
 import { Redis } from '@upstash/redis';
 import { storeNewsletterOptIn as _storeNews, NEWS_OPTIN_KEY, NEWS_OPTIN_PENDING, NEWS_ASK_KEY, NEWS_CONSENT, NEWS_CONSENT_REPORT, NEWS_CONSENT_CARD } from './_newsletter.js';
-import { readSessionCookie } from './auth/_allowlist.js';
+import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
+const LEAD_ADMIN = new Set(((PORTAL_ROLES.find(r => r.mode === 'master') || {}).emails || []).map(e => String(e).toLowerCase()));
 
 // Notion database: AdRoast V2 Internal
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
@@ -69,7 +70,8 @@ async function isAdminKeyLead(req) {
   if (!key || !/^ak_[A-Za-z0-9_]+$/.test(String(key)) || !redis) return false;
   try {
     const em = await redis.get(`roast:apikey:${key}`);
-    return !!(em && String(em).toLowerCase() === 'marina.kogan@brandswithpurpose.us');
+    // Cualquiera de los mails admin (los dos de Marina), igual que /visits y el funnel.
+    return !!(em && LEAD_ADMIN.has(String(em).toLowerCase()));
   } catch (e) { return false; }
 }
 
