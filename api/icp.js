@@ -683,6 +683,16 @@ ${items}
         // the Claude app's built-in browser, and anything the page saw as navigator.webdriver.
         // They stay free to CRAWL the site (GEO needs them); they just don't count as visits.
         if (NOT_HUMAN_UA.test(String(h['user-agent'] || '')) || body.wd === true) { res.setHeader('Cache-Control', 'no-store'); return res.status(204).end(); }
+        /* Marca de persona para el freno global de boards (Marina, 2 dic 2026: "si, pero para bots").
+           Este aviso lo manda el navegador al cargar la pagina, antes de pedir los ads, y ya paso los
+           filtros de arriba (no es crawler declarado, no es navegador automatizado). Un script que
+           llama directo a la API para puntuar boards nunca lo manda. Dura 30 minutos por IP. */
+        if (body.entry === 'board') {
+          try {
+            const ipv = String(h['x-real-ip'] || h['x-forwarded-for'] || '').split(',')[0].trim();
+            if (ipv) await _redis.set('board:persona:' + Buffer.from(ipv).toString('base64url').slice(0, 24), 1, { ex: 1800 });
+          } catch (e) {}
+        }
         const u = (body.utm && typeof body.utm === 'object') ? body.utm : {};
         const rec = {
           ts: Date.now(),
@@ -913,7 +923,7 @@ ${items}
        opens the single board we linked them and never comes near the limit; a signed-in account is
        exempt, and so is anything with an API key, which is how the outreach engine calls in. */
     const BOARDS_POR_HORA = 5;
-    const BOARDS_ANON_POR_HORA = 12; // freno global, ver abajo
+    const BOARDS_ANON_POR_HORA = 12; // freno global para lo que no parece persona, ver abajo
     let _toomany = false;
     if (!_isBot && wantScore && _redis && domKey) {
       try {
@@ -943,7 +953,19 @@ ${items}
            que los bots: abre con todo lo ya pagado y no compra puntajes. Un board que ya entro en la
            hora sigue puntuando normal, asi que el que esta mirando uno no ve cortarse la carga a mitad.
            No es tope de gasto: nada se bloquea, y cuentas, claves (el motor) y admin no cuentan. */
-        if (!_toomany && !logueado && !conClave) {
+        /* 2 dic 2026, Marina: el freno global es "para bots", no para personas. Persona = este mismo
+           navegador mando el aviso de visita de un board en los ultimos 30 minutos (ver
+           'board:persona:' en action 'visit') Y el pedido trae los encabezados que pone un navegador
+           real en un fetch de la propia pagina (sec-fetch-site same-origin). A una persona solo la
+           sigue limitando el tope por IP de arriba (5 boards distintos por hora), que alguien mirando
+           el board que le mandaron nunca toca. El freno global queda para lo demas: scripts contra la
+           API, navegadores automatizados, barridos que cambian de IP. Cuentas, claves (el motor,
+           renovar_geo) y admin siguen exentos como antes. */
+        let _persona = false;
+        if (!_toomany && !logueado && !conClave && ip && String(h['sec-fetch-site'] || '') === 'same-origin') {
+          try { _persona = !!(await _redis.get('board:persona:' + Buffer.from(ip).toString('base64url').slice(0, 24))); } catch (e) {}
+        }
+        if (!_toomany && !logueado && !conClave && !_persona) {
           const hora = new Date().toISOString().slice(0, 13);
           const kg = 'board:anon:hora:' + hora;
           const ya = await _redis.sismember(kg, domKey);
