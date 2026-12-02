@@ -439,8 +439,10 @@ export async function boardOgHandler(req, res) {
        cada pasada de cada bot (Google, ahrefs, petalbot, exa, LinkedIn, Meta) vuelve a pedirlas
        todas: 182 MB por pasada. El ciclo de Vercel cerro el 19 nov en 10,01 de 10 GB de Fast
        Origin Transfer, o sea pasado. Una pagina de board es la cascara de la app con sus meta
-       tags: no cambia cada hora, y stale-while-revalidate la refresca sola por detras. */
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
+       tags: no cambia cada hora, y stale-while-revalidate la refresca sola por detras.
+       2 dic 2026 (Marina, adroast-1202-vercel-3): 7 dias en vez de 1. La pagina publica es la version para
+       buscadores; el board interactivo sigue pidiendo sus ads en vivo. */
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=604800, stale-while-revalidate=604800');
     res.status(200).send(html);
   } catch (e) {
     // Never break the board: serve the plain shell on any error. Si el pedido venia de un crawler
@@ -535,7 +537,7 @@ export async function servicesOgHandler(req, res) {
     }
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=604800, stale-while-revalidate=604800');
     res.status(200).send(html);
   } catch (e) {
     // Igual que en el board: si es un crawler no hay cascara cargada, y un 302 al home desde
