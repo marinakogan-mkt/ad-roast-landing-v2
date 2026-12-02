@@ -1,3 +1,4 @@
+import { funnelEv } from './_funnel.js';
 /**
  * Onboarding + lifecycle emails for roast accounts. Underscore-prefixed so
  * Vercel treats it as a shared module, not a serverless function (12-function
@@ -92,8 +93,10 @@ export async function onNewSignup(redis, rawEmail) {
   } catch (e) {
     return;                             // Redis down: skip rather than risk a dupe
   }
+  await funnelEv(redis, 'signup', { email });
   const routedToLoops = await loopsSignup(email);
   if (!routedToLoops) await emailjsSend(email, WELCOME_SUBJECT, WELCOME_MESSAGE);
+  return true; // cuenta nueva de verdad (lo usa Google para la tarjeta del newsletter)
 }
 
 /* ---- Credits renewed (monthly cycle / lifetime monthly grant) ------------- */

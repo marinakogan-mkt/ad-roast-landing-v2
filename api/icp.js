@@ -33,6 +33,7 @@ import crypto from 'crypto';
 import { fetchAdsViaJina, fetchAllAds, fetchGoogleAds, fetchLinkedInAds, fetchMetaAds, metaHasFootprint, metaImgKey, storeMetaImgCopy, storeImgObject, imgStoreReady, shrinkImg, dedupeBoardAds, META_ON, scoreAdsCached, prescorePrepare, prescoreCommit, dropJunkCreatives, isJunkCreative, ownedByAdvertiser, ownedPerPlatform, icpIsUnknown, collapseTemplateGroups, logClaudeUsage, modelParams, scoreKeyFn } from './_adlibrary.js';
 import { logoCandidates, normDomain } from './_logo.js';
 import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
+import { funnelEv, FUNNEL_CLIENT_EVENTS } from './_funnel.js';
 import { peekAccount } from './_tokens.js';
 import { isAdminKey } from './_adminkey.js';
 import { r2CountRead, r2Usage, r2Clean } from './_r2.js';
@@ -774,6 +775,27 @@ ${items}
     return res.status(204).end();
   }
 
+  /* Embudo (api/_funnel.js): los tres eventos que solo ve el navegador (click al CTA del board,
+     Calendly abierto, llamada agendada). Mismo filtro que el beacon de visitas: ni Marina, ni el
+     navegador marcado ar_notrack, ni bots. Lo demas del embudo lo cuenta el servidor. */
+  if (body.action === 'funnel') {
+    try {
+      const h = req.headers || {};
+      const ev = String(body.ev || '');
+      const _noTrack = /(?:^|;\s*)ar_notrack=1(?:;|$)/.test(String(h.cookie || ''));
+      if (_redis && FUNNEL_CLIENT_EVENTS.indexOf(ev) !== -1 && !_noTrack && !NOT_HUMAN_UA.test(String(h['user-agent'] || '')) && body.wd !== true) {
+        let email = '';
+        try {
+          const tok = readSessionCookie(req);
+          if (tok) { const s = await _redis.get('auth:session:' + tok); const sess = s ? (typeof s === 'string' ? JSON.parse(s) : s) : null; email = (sess && sess.email) || ''; }
+        } catch (e) {}
+        await funnelEv(_redis, ev, { slug: typeof body.slug === 'string' ? body.slug : '', vid: typeof body.vid === 'string' ? body.vid : '', email });
+      }
+    } catch (e) {}
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(204).end();
+  }
+
   if (body.action === 'visit') {
     try {
       if (_redis) {
@@ -828,6 +850,7 @@ ${items}
           email,
         };
         await _redis.lpush('visits:log', JSON.stringify(rec));
+        if (rec.entry === 'board') await funnelEv(_redis, 'board_open', { slug: rec.slug, vid: rec.vid, email });
         await _redis.ltrim('visits:log', 0, 9999); // keep the last ~10k visits
       }
     } catch (e) {}

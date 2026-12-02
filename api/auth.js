@@ -24,6 +24,7 @@ import {
 } from './auth/_allowlist.js';
 import { peekAccount } from './_tokens.js';
 import { onNewSignup } from './_welcome.js';
+import { NEWS_OPTIN_KEY, NEWS_ASK_KEY } from './_newsletter.js';
 import { fetchLinkedInAds } from './_adlibrary.js';
 import { handleProtectedResource, handleAuthServerMetadata, handleRegister, handleAuthorize, handleToken, safeNext } from './_oauth.js';
 
@@ -556,7 +557,11 @@ async function handleVerify(req, res) {
       await redis.ltrim(`auth:log:${magicData.email}`, 0, 49);
       /* Onboarding for brand-new roast accounts (once ever, fail-open). Only on
          the real click, not the prefetch grace path. Routes to Loops when set. */
-      if (isRoast) await onNewSignup(redis, magicData.email);
+      /* Cuenta nueva por mail: igual que por Google, se deja una marca para que el sitio pregunte UNA vez
+         por el newsletter con la tarjeta (Marina, 2 dic, "Solo la tarjeta": nada de casillas en formularios). */
+      if (isRoast && (await onNewSignup(redis, magicData.email)) && !fromGrace) {
+        try { if (!(await redis.get(NEWS_OPTIN_KEY + magicData.email))) await redis.set(NEWS_ASK_KEY + magicData.email, 1, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
+      }
     }
   } catch (e) {
     return res.redirect(302, isRoast ? '/?signin=error' : '/?auth=error#portal');

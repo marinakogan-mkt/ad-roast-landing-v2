@@ -1223,6 +1223,16 @@
        Calendly inline (pre-filled with their email) and watch for the booking. */
     const bookingBus = { open: () => {} };
     const openBooking = (prefillLinkedin) => bookingBus.open(prefillLinkedin);
+    // Embudo propio (api/_funnel.js): los pasos que solo ve el navegador. Silencioso y sin esperar.
+    const funnelPing = (ev) => {
+      try {
+        let vid = ''; try { vid = localStorage.getItem('ar_vid') || ''; } catch (e) {}
+        const m = (window.location.pathname || '').match(/^\/(?:b|board)\/([^\/?#]+)/);
+        const body = JSON.stringify({ action: 'funnel', ev, vid, slug: m ? decodeURIComponent(m[1]) : (window.location.pathname || '/'), wd: !!navigator.webdriver });
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/icp', new Blob([body], { type: 'application/json' }));
+        else fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+      } catch (e) {}
+    };
 
     // Shared input checks (module scope so BookingFlow can use them too). These mirror
     // the server gate in /api/lead so junk (abc@gmail.com, linkedin.com/in/yourname) is
@@ -1286,6 +1296,44 @@
       } catch (e) { console.error('booking notify error:', e); }
     };
 
+    /* Newsletter (Marina, 2 dic 2026, bandeja adroast-1201-4: "Solo la tarjeta"): ninguna casilla en
+       los formularios, que sumaban friccion antes de reservar o registrarse. Quien crea una cuenta (mail o
+       Google) ve UNA vez esta tarjeta; si dice que si, el servidor guarda su si con la frase exacta y una
+       tarea nocturna en la Mac de Marina lo suma a Message Drift en Substack. */
+    /* El servidor deja una marca al crear la cuenta; la tarjeta pregunta una vez y cualquier respuesta
+       borra la marca. Sin marca no se muestra nunca. */
+    function NewsAskCard() {
+      const [show, setShow] = useState(false);
+      const [done, setDone] = useState('');
+      useEffect(() => {
+        let alive = true;
+        fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ action: 'newsletter-ask' }) })
+          .then(r => r.json()).then(d => { if (alive && d && d.ask) setShow(true); }).catch(() => {});
+        return () => { alive = false; };
+      }, []);
+      const answer = (yes) => {
+        setDone(yes ? 'yes' : 'no');
+        fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ action: 'newsletter-ask-answer', yes: !!yes }) }).catch(() => {});
+        if (yes) setTimeout(() => setShow(false), 1800); else setShow(false);
+      };
+      if (!show) return null;
+      return (
+        <div className="fixed z-[150] bottom-4 right-4 left-4 sm:left-auto sm:w-96 bg-white border border-gray-200 rounded-2xl shadow-2xl p-5">
+          {done === 'yes' ? (
+            <p className="text-sm text-gray-700">Done. Message Drift will land in your inbox once a week.</p>
+          ) : (<>
+            <div className="text-xs font-bold uppercase tracking-wide" style={{ color: '#0a66c2' }}>The newsletter</div>
+            <p className="text-sm font-semibold text-gray-900 mt-1">Want Message Drift, Marina's weekly newsletter on B2B ads?</p>
+            <p className="text-xs text-gray-500 mt-1">One real B2B ad a week: where the message breaks, and the fix. Free, unsubscribe anytime.</p>
+            <div className="flex gap-2 mt-4">
+              <button onClick={() => answer(true)} className="flex-1 py-2 rounded-full text-sm font-semibold border-none cursor-pointer" style={{ background: '#0a66c2', color: '#fff' }}>Yes, send it</button>
+              <button onClick={() => answer(false)} className="flex-1 py-2 rounded-full text-sm font-semibold border border-gray-300 bg-white text-gray-600 cursor-pointer">No thanks</button>
+            </div>
+          </>)}
+        </div>
+      );
+    }
+
     function BookingFlow({ calendlyUrl }) {
       const [open, setOpen] = useState(false);
       const [email, setEmail] = useState('');
@@ -1322,6 +1370,7 @@
         const e = (em || '').trim(), l = (li || '').trim();
         recordBookingIntent({ email: e, linkedin: l });
         notifyBookingLead({ email: e, linkedin: l, booked: false });
+        funnelPing('calendly_open');
         setPhase('calendly');
         loadCalendly(e);
       };
@@ -1350,6 +1399,7 @@
           if (typeof e.origin === 'string' && e.origin.indexOf('calendly.com') === -1) return;
           if (e.data && e.data.event === 'calendly.event_scheduled') {
             setBooked(true);
+            funnelPing('calendly_booked');
             markBooked(email.trim());
             notifyBookingLead({ email: email.trim(), linkedin: linkedin.trim(), booked: true });
           }
@@ -1824,6 +1874,9 @@
       const [landingResolving, setLandingResolving] = useState(false); // reading the landing off the ad server-side
       const [landingAuto, setLandingAuto] = useState(false);  // the current landingInput was read from the ad, not typed
       const [acct, setAcct] = useState({ loaded: false, signedIn: false }); // roast credits for the pop-up
+      // Visitante sin cuenta: el CTA principal del board es la llamada de 15 min (Calendly via el
+      // formulario de reserva, que avisa a Marina), no el registro. Auditoria 30 nov, punto 39a.
+      const bookFix = () => { funnelPing('cta_click'); openBooking(); };
       // True during the initial background pull of real ads, so the overview shows a clean loading
       // state instead of the static sample (whose LinkedIn tiles aren't the real creatives yet).
       const [bootLoading, setBootLoading] = useState(true);
@@ -2533,9 +2586,19 @@
                 <div className="text-gray-800 truncate" style={{ fontSize: 13.5, fontWeight: 600, marginTop: 3 }}>{active.head || active.title || active.body || (active.dom ? active.dom + ' display ad' : 'Untitled ad')}</div>
                 <div className="text-gray-500 truncate" style={{ fontSize: 12.5, marginTop: 1 }}>{active.verdict || active.body || ''}</div>
               </div>
-              <button onClick={() => setSel(active)} className="hidden sm:inline-flex items-center flex-none font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 12.5, padding: '9px 13px', background: '#0a66c2', whiteSpace: 'nowrap' }}>Roast this ad →</button>
+              {acct.signedIn
+                ? <button onClick={() => setSel(active)} className="hidden sm:inline-flex items-center flex-none font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 12.5, padding: '9px 13px', background: '#0a66c2', whiteSpace: 'nowrap' }}>Roast this ad →</button>
+                : <div className="hidden sm:flex flex-col items-end flex-none" style={{ gap: 4 }}>
+                    <button onClick={bookFix} className="inline-flex items-center font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 12.5, padding: '9px 13px', background: '#0a66c2', whiteSpace: 'nowrap' }}>15 min: I'll show you the 2 ads I'd fix →</button>
+                    <button onClick={() => setSel(active)} className="bg-transparent border-none cursor-pointer p-0 font-semibold" style={{ fontSize: 11.5, color: '#0a66c2' }}>or roast this ad yourself</button>
+                  </div>}
              </div>
-             <button onClick={() => setSel(active)} className="sm:hidden w-full font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 13, padding: '10px 13px', background: '#0a66c2', marginTop: 10 }}>Roast this ad →</button>
+             {acct.signedIn
+               ? <button onClick={() => setSel(active)} className="sm:hidden w-full font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 13, padding: '10px 13px', background: '#0a66c2', marginTop: 10 }}>Roast this ad →</button>
+               : <div className="sm:hidden" style={{ marginTop: 10 }}>
+                   <button onClick={bookFix} className="w-full font-bold text-white rounded-lg hover:opacity-90 transition-opacity" style={{ fontSize: 13, padding: '10px 13px', background: '#0a66c2' }}>15 min: I'll show you the 2 ads I'd fix →</button>
+                   <button onClick={() => setSel(active)} className="w-full bg-transparent border-none cursor-pointer font-semibold" style={{ fontSize: 12, color: '#0a66c2', padding: '8px 0 0' }}>or roast this ad yourself</button>
+                 </div>}
             </div>
             {/* The track: clean dots ordered worst -> best (rank-based, no tiny creatives, those
                 read as weird thumbnails). The real creative shows only in the preview above on hover. */}
@@ -5415,9 +5478,10 @@
         </div>
       );
 
+      const newsAskEl = (roastSession && roastSession.email) ? <NewsAskCard /> : null;
       /* Internal admin roasts list (/?roasts=1). */
       if (view === 'roasts-list') return <RoastsListView />;
-      if (view === 'ad-library') return (<React.Fragment><AdLibraryView onUnlock={() => setShowUnlockModal(true)} onSignup={() => setShowSignupGate(true)} />{boardUnlockEl}{boardGateEl}</React.Fragment>);
+      if (view === 'ad-library') return (<React.Fragment><BookingFlow calendlyUrl={CALENDLY_URL} />{newsAskEl}<AdLibraryView onUnlock={() => setShowUnlockModal(true)} onSignup={() => setShowSignupGate(true)} />{boardUnlockEl}{boardGateEl}</React.Fragment>);
 
       /* ICP gate: the roast stopped because we couldn't read the site well enough to detect the
          buyer. Rather than score the ad against a guess (which would falsely rank a good-fit brand
@@ -5582,6 +5646,7 @@
         <div className="min-h-screen flex flex-col bg-white" >
 
           <BookingFlow calendlyUrl={CALENDLY_URL} />
+          {newsAskEl}
 
           {/* Safety net: after jumping from the roast to the roadmap/service section, keep a
               one-tap way back to the report so it's never stranded (browser Back also works). */}
