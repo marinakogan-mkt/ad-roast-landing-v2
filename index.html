@@ -2204,6 +2204,16 @@
             }).catch(() => {});
           }
           let res = await fullP;
+          // Lote de la noche (adroast-1202-vercel-2): el servidor no vio todavia el aviso de visita de este
+          // navegador (puede llegar unos milisegundos despues del pedido) y mando el board a la cola. Una
+          // persona real lo manda siempre: esperar un poco y pedir una vez mas, ya como persona.
+          if (!silent && res && res.fresh && res.fresh.lote && mySeq === loadSeqRef.current) {
+            await new Promise(r => setTimeout(r, 2500));
+            if (mySeq === loadSeqRef.current) {
+              const r3 = await fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) }).then(r => r.json()).catch(() => null);
+              if (r3 && r3.ok) res = r3;
+            }
+          }
           // Sin token de navegador real el servidor sirvio lo ya pagado: sacar el token y pedir de nuevo
           // (la lista ya esta guardada, asi que esta segunda vuelta no vuelve a bajar nada).
           if (!silent && res && res.fresh && res.fresh.human && mySeq === loadSeqRef.current) {

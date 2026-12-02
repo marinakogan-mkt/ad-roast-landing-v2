@@ -115,6 +115,9 @@ function _storedImgUrlOk(u) {
   return /^https:\/\/[a-z0-9.-]+\.public\.blob\.vercel-storage\.com\//i.test(u) || (!!r2 && /^https:\/\//.test(r2) && u.startsWith(r2 + '/'));
 }
 const ICP_LOTE_KEY = 'icplote:job:';
+// Boards de la web que abrio algo que no parece persona: los puntua el motor de noche por lote (adroast-1202-vercel-2).
+const LOTE_WEB_KEY = 'board:lote:web';
+const LOTE_WEB_MAX = 300;
 
 /* The tail of an ICP detection, shared by the live call and the Batch API commit (icp-commit) so both
    parse, clean and cache an answer the same way: what the batch writes is what the live call would
@@ -786,7 +789,16 @@ ${items}
         // time the admin opens /visits, so even logged-out browsing from that browser is excluded).
         const _selfAdmin = !!email && ADMIN_EMAILS.has(String(email).toLowerCase());
         const _noTrack = /(?:^|;\s*)ar_notrack=1(?:;|$)/.test(String((req.headers || {}).cookie || ''));
-        if (_selfAdmin || _noTrack) { res.setHeader('Cache-Control', 'no-store'); return res.status(204).end(); }
+        const _marcarPersona = async () => {
+          try {
+            const ipv = String(h['x-real-ip'] || h['x-forwarded-for'] || '').split(',')[0].trim();
+            if (ipv) await _redis.set('board:persona:' + Buffer.from(ipv).toString('base64url').slice(0, 24), 1, { ex: 1800 });
+          } catch (e) {}
+        };
+        if (_selfAdmin || _noTrack) {
+          if (!(NOT_HUMAN_UA.test(String(h['user-agent'] || '')) || body.wd === true)) await _marcarPersona();
+          res.setHeader('Cache-Control', 'no-store'); return res.status(204).end();
+        }
         // Not a person: declared crawlers (Ahrefs, GPTBot...), headless automation (Playwright),
         // the Claude app's built-in browser, and anything the page saw as navigator.webdriver.
         // They stay free to CRAWL the site (GEO needs them); they just don't count as visits.
@@ -795,12 +807,10 @@ ${items}
            Este aviso lo manda el navegador al cargar la pagina, antes de pedir los ads, y ya paso los
            filtros de arriba (no es crawler declarado, no es navegador automatizado). Un script que
            llama directo a la API para puntuar boards nunca lo manda. Dura 30 minutos por IP. */
-        if (body.entry === 'board') {
-          try {
-            const ipv = String(h['x-real-ip'] || h['x-forwarded-for'] || '').split(',')[0].trim();
-            if (ipv) await _redis.set('board:persona:' + Buffer.from(ipv).toString('base64url').slice(0, 24), 1, { ex: 1800 });
-          } catch (e) {}
-        }
+        /* 2 dic 2026 (adroast-1202-vercel-2): vale para cualquier pagina, no solo /b/. Desde ahora lo que no
+           parece persona se puntua en el lote de la noche, y quien arma su board desde la home tiene que
+           seguir viendolo completo al instante. */
+        await _marcarPersona();
         const u = (body.utm && typeof body.utm === 'object') ? body.utm : {};
         const rec = {
           ts: Date.now(),
@@ -919,6 +929,21 @@ ${items}
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json({ landingUrl: null, source: null });
     }
+  }
+
+  /* Cola del lote de la noche para boards de la web (adroast-1202-vercel-2), admin API key only. Devuelve
+     los boards en cola; con `borrar` saca los que el motor ya puntuo. */
+  if (body.action === 'boards-lote-cola') {
+    if (!(await isAdminKey(req, _redis))) return res.status(403).json({ ok: false, error: 'admin only' });
+    res.setHeader('Cache-Control', 'no-store');
+    if (!_redis) return res.status(200).json({ ok: false, reason: 'no_redis' });
+    try {
+      const borrar = Array.isArray(body.borrar) ? body.borrar.map(String).slice(0, 500) : [];
+      if (borrar.length) await _redis.hdel(LOTE_WEB_KEY, ...borrar);
+      const h = (await _redis.hgetall(LOTE_WEB_KEY)) || {};
+      const cola = Object.entries(h).map(([k, v]) => { let o = v; try { o = typeof v === 'string' ? JSON.parse(v) : v; } catch (e) {} return { key: k, ...(o || {}) }; });
+      return res.status(200).json({ ok: true, borrados: borrar.length, cola });
+    } catch (e) { return res.status(200).json({ ok: false, reason: String(e.message).slice(0, 120) }); }
   }
 
   /* R2 brake (Marina, 2 dic 2026; see api/_r2.js), admin API key only. r2-uso: usage against the free tier
@@ -1064,7 +1089,7 @@ ${items}
        exempt, and so is anything with an API key, which is how the outreach engine calls in. */
     const BOARDS_POR_HORA = 5;
     const BOARDS_ANON_POR_HORA = 12; // freno global para lo que no parece persona, ver abajo
-    let _toomany = false, _needHuman = false;
+    let _toomany = false, _needHuman = false, _aLote = false;
     const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET_KEY || '';
     const TURNSTILE_SITE = process.env.TURNSTILE_SITE_KEY || '';
     if (!_isBot && wantScore && _redis && domKey) {
@@ -1122,6 +1147,19 @@ ${items}
               await _redis.expire(kg, 2 * 3600);
             }
           }
+          /* Lote de la noche (Marina, 2 dic 2026, adroast-1202-vercel-2: "si, tambien los de la web... solo si
+             son bots"). Lo que no parece persona ya no compra puntajes en vivo: ve lo ya pagado y su board
+             entra en la cola que el motor puntua de noche por la Batch API, a mitad de precio. Solo entra lo
+             que antes se puntuaba en vivo (dentro del freno de la hora), asi que el volumen no sube: baja el
+             precio. Una persona real (aviso de visita de su navegador) sigue al instante, como siempre. */
+          if (!_toomany && body.domain && body.company) {
+            _toomany = true; _aLote = true;
+            try {
+              if ((await _redis.hlen(LOTE_WEB_KEY)) < LOTE_WEB_MAX) {
+                await _redis.hsetnx(LOTE_WEB_KEY, domKey, JSON.stringify({ domain: String(body.domain).slice(0, 120), company: String(body.company).slice(0, 120), ts: Date.now() }));
+              }
+            } catch (e) {}
+          }
         }
         /* Navegador real (Turnstile invisible de Cloudflare, Costos 30 nov 2026). En la ultima semana
            casi todas las aperturas de /b/ vinieron de centros de datos (Ashburn, Council Bluffs,
@@ -1172,9 +1210,9 @@ ${items}
         // never opens onto "No ads on this platform" next to a count of 2 (onit.security/google, QA 26 nov).
         const _botCnt = (k) => _botAds.filter(a => String(a.plat || '').toLowerCase() === k).length;
         const _botTot = { linkedin: _botCnt('linkedin'), google: _botCnt('google'), meta: _botCnt('meta') };
-        return res.status(200).json({ ...cachedCopy, totals: _botTot, sources: { ...(cachedCopy.sources || {}), ..._botTot }, ads: _botAds, fresh: { checked: Date.now(), checkedAt: cachedCopy._checkedAt || null, stale: cacheAge >= FRESH_MS, listCached: true, count: _botAds.length, scoredNew: 0, reused: 0, pending: 0, bot: true, ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
+        return res.status(200).json({ ...cachedCopy, totals: _botTot, sources: { ...(cachedCopy.sources || {}), ..._botTot }, ads: _botAds, fresh: { checked: Date.now(), checkedAt: cachedCopy._checkedAt || null, stale: cacheAge >= FRESH_MS, listCached: true, count: _botAds.length, scoredNew: 0, reused: 0, pending: 0, bot: true, ...(_aLote ? { lote: true } : {}), ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
       }
-      return res.status(200).json({ ok: true, ads: [], sources: {}, notes: {}, fresh: { checked: Date.now(), checkedAt: null, stale: true, listCached: false, count: 0, scoredNew: 0, reused: 0, pending: 0, bot: true, ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
+      return res.status(200).json({ ok: true, ads: [], sources: {}, notes: {}, fresh: { checked: Date.now(), checkedAt: null, stale: true, listCached: false, count: 0, scoredNew: 0, reused: 0, pending: 0, bot: true, ...(_aLote ? { lote: true } : {}), ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
     }
 
     // LinkedIn-only retry: Google and the ICP are already done, so "Retry LinkedIn" should re-pull ONLY
