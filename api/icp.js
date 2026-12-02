@@ -108,6 +108,64 @@ try {
 // If you ever shorten this, shorten ADSCORE_TTL with it or the leak comes back.
 const ICP_CACHE_TTL = 60 * 60 * 24 * 180;
 
+const ICP_LOTE_KEY = 'icplote:job:';
+
+/* The tail of an ICP detection, shared by the live call and the Batch API commit (icp-commit) so both
+   parse, clean and cache an answer the same way: what the batch writes is what the live call would
+   have written for the same model text. Returns { status, json } for the caller to send. */
+async function finishIcp(text, { brand, domain, url, metaPage, refresh, icpCacheKey, redis }) {
+  const jsonMatch = text.match(/\{[\s\S]*\}/);
+  if (!jsonMatch) {
+    return { status: 500, json: { error: 'Could not parse ICP response' } };
+  }
+  const icp = JSON.parse(jsonMatch[0]);
+
+  /* Deterministic safety net (belt to the prompt's suspenders): if the model named a
+     CDN / host / security / anti-bot vendor as the advertiser, and the page we fetched
+     ISN'T that vendor's own site, it latched onto infrastructure (the Semgrep -> Cloudflare
+     bug). Blank the company/website so the user fills them in, and never fabricate a brand. */
+  const INFRA_VENDORS = ['cloudflare', 'akamai', 'fastly', 'imperva', 'incapsula', 'perimeterx', 'datadome', 'sucuri', 'distil', 'vercel', 'netlify', 'heroku', 'cloudfront', 'amazon web services', 'google cloud', 'microsoft azure'];
+  const compLc = (icp.company || '').toLowerCase();
+  const siteLc = (icp.website || '').toLowerCase();
+  const inputIsVendor = INFRA_VENDORS.some(v => domain.includes(v.replace(/\s+/g, '')));
+  const namedVendor = INFRA_VENDORS.some(v => compLc.includes(v) || siteLc.includes(v.replace(/\s+/g, '')));
+  const poisoned = namedVendor && !inputIsVendor;
+  if (poisoned) { icp.company = ''; icp.website = ''; }
+
+  // An unreadable site (parked domain, empty page) must not pass for a buyer: blank it so the
+  // board asks for the real site instead of scoring ads against "Cannot be determined".
+  const icpUnknown = icpIsUnknown(icp.icp_text);
+  if (icpUnknown) { icp.icp_text = ''; icp.company = ''; icp.icp_unknown = true; }
+
+  // The Facebook page read off their own site, so the board can tell "running Meta ads", "not
+  // currently running" and "no Meta presence on their site" apart, and pull by that page on demand.
+  const result = { brand, domain, url, ...icp, metaPage: metaPage || null };
+
+  /* Cache a confident, clean inference. Also cache on an explicit refresh so the
+     "Re-detect" button OVERWRITES a previously poisoned entry (e.g. the cached
+     Cloudflare result) with the cleaned one, clearing it for good. Never cache the
+     raw poisoned inference itself. */
+  if (redis && !poisoned && !icpUnknown && (refresh || icp.company)) {
+    try { await redis.set(icpCacheKey, JSON.stringify(result), { ex: ICP_CACHE_TTL }); } catch (e) {}
+  }
+  // GEO phase 2: a domain-keyed positioning record so /b/<domain> can render a crawlable
+  // page even for a company with NO readable live ads. The ICP cache is keyed by URL hash,
+  // which _board-og cannot reconstruct, so we persist a separate domain-keyed copy and add
+  // the company to the sitemap set.
+  if (redis && !poisoned && icp.company) {
+    try {
+      const gk = String(domain || '').toLowerCase().replace(/[^a-z0-9.]/g, '');
+      if (gk) {
+        // Carry the Facebook page read off the site: lets the ads-fetch handler run the free Meta
+        // pre-filter on a server render (crawler, og-image) that has no client to send metaPage.
+        await redis.set('geo:icp:' + gk, JSON.stringify({ company: icp.company, website: icp.website || url, icp_text: icp.icp_text || '', summary: icp.summary || '', tags: Array.isArray(icp.tags) ? icp.tags.slice(0, 8) : [], metaPage: metaPage || null }), { ex: ICP_CACHE_TTL });
+        if ((await redis.sadd('geo:companies', gk)) === 1) await pingNewBoard(redis, gk);
+      }
+    } catch (e) {}
+  }
+  return { status: 200, json: result };
+}
+
 function normalizeUrl(input) {
   let raw = (input || '').trim();
   if (!raw) throw new Error('No URL provided.');
@@ -811,6 +869,26 @@ ${items}
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json({ landingUrl: null, source: null });
     }
+  }
+
+  /* Batch API ICP, step 2 (admin API key only): the text the batch answered for an icpLote job goes through
+     finishIcp, the live path's own parser, cleaner and cache write. No model call happens here. If somebody
+     opened the board meanwhile and the live detection already cached an ICP, that one stays. */
+  if (body.action === 'icp-commit') {
+    if (!(await isAdminKey(req, _redis))) return res.status(403).json({ ok: false, error: 'admin only' });
+    const jobId = String(body.jobId || '');
+    if (!_redis || !/^[0-9a-f]{16}$/.test(jobId)) return res.status(200).json({ ok: false, reason: 'bad_job' });
+    let job = null;
+    try { const raw = await _redis.get(ICP_LOTE_KEY + jobId); job = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : null; } catch (e) {}
+    if (!job) return res.status(200).json({ ok: false, reason: 'job_expired_or_done' });
+    if (typeof body.texto !== 'string') return res.status(200).json({ ok: false, reason: 'no_text' });
+    if (body.usage) logClaudeUsage('icp-lote', MODEL, { usage: body.usage });
+    try { await _redis.del(ICP_LOTE_KEY + jobId); } catch (e) { /* expires in 48h */ }
+    try { if (await _redis.get(job.icpCacheKey)) return res.status(200).json({ ok: true, alreadyThere: true }); } catch (e) {}
+    try {
+      const fin = await finishIcp(body.texto, { ...job, refresh: false, redis: _redis });
+      return res.status(200).json({ ok: fin.status === 200, written: !!(fin.status === 200 && fin.json.company && !fin.json.icp_unknown), icp: fin.json });
+    } catch (e) { return res.status(200).json({ ok: false, reason: 'parse: ' + String(e.message).slice(0, 80) }); }
   }
 
   /* Batch API pre-scoring, step 2 (admin API key only; see prescorePrepare in _adlibrary.js). The outreach
@@ -1615,6 +1693,9 @@ ${items}
     return res.status(400).json({ error: e.message });
   }
 
+  const icpLote = body.icpLote === 'prepare';
+  if (body.icpLote && !(icpLote && _redis && await isAdminKey(req, _redis))) return res.status(403).json({ ok: false, error: 'icpLote needs icpLote:"prepare" and an admin API key' });
+
   // Reuse a previously inferred ICP for this exact page (skip the Haiku call entirely)
   // unless the caller explicitly asked to refresh it. Keyed by the FULL url, not the
   // host, so different ad-library links on the same platform never collide.
@@ -1685,6 +1766,34 @@ Meta description: ${site.desc}
 Homepage text:
 ${site.body || '(the page content could not be read: it was empty, JS-rendered, or a bot-check page. Do NOT guess a specific advertiser or a well-known brand. Return empty company and website, and a generic B2B ICP the user can correct.)'}`;
 
+  const icpParams = {
+    model: MODEL,
+    max_tokens: 1200,
+    // Determinism matters more here than anywhere: the board scores every ad AGAINST this
+    // ICP, and the ICP text's hash is part of every score cache key, so a drifting ICP both
+    // drifts the scores (the same unchanged Semgrep ad swung 5 -> 7 between loads purely
+    // because the re-detected buyer came back slightly different) and invalidates the cache,
+    // re-billing a whole board. On Sonnet 4.6 that pin is temperature 0; a 5.x model rejects
+    // temperature with a 400, so modelParams turns its default adaptive thinking off instead.
+    ...modelParams(MODEL),
+    // No cache_control: systemPrompt is static but ~850 tokens, under Sonnet 4.6's 1024-token
+    // cacheable minimum, so a marker would not cache. ICP results are already cached 60 days per URL.
+    system: systemPrompt,
+    messages: [{ role: 'user', content: userPrompt }],
+  };
+
+  /* Batch API ICP, step 1 (admin API key only; the outreach engine's discovery run, costos-1202-5): the same
+     site read and the same request body the live call below would send, handed back instead of sent. The engine
+     runs it through the Batch API at half price and posts the text to icp-commit, which finishes it with
+     finishIcp exactly like the live path. Anything the batch does not resolve stays a cache miss and the
+     engine's normal call detects it live, so this can only save money. */
+  if (icpLote) {
+    const jobId = crypto.randomBytes(8).toString('hex');
+    try { await _redis.set(ICP_LOTE_KEY + jobId, JSON.stringify({ brand, domain, url, metaPage: (site && site.metaPage) || null, icpCacheKey }), { ex: 60 * 60 * 48 }); }
+    catch (e) { return res.status(200).json({ ok: false, reason: 'redis' }); }
+    return res.status(200).json({ ok: true, jobId, request: { custom_id: jobId, params: icpParams } });
+  }
+
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -1693,21 +1802,7 @@ ${site.body || '(the page content could not be read: it was empty, JS-rendered, 
         'x-api-key': process.env.ANTHROPIC_API_KEY,
         'anthropic-version': '2023-06-01',
       },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: 1200,
-        // Determinism matters more here than anywhere: the board scores every ad AGAINST this
-        // ICP, and the ICP text's hash is part of every score cache key, so a drifting ICP both
-        // drifts the scores (the same unchanged Semgrep ad swung 5 -> 7 between loads purely
-        // because the re-detected buyer came back slightly different) and invalidates the cache,
-        // re-billing a whole board. On Sonnet 4.6 that pin is temperature 0; a 5.x model rejects
-        // temperature with a 400, so modelParams turns its default adaptive thinking off instead.
-        ...modelParams(MODEL),
-        // No cache_control: systemPrompt is static but ~850 tokens, under Sonnet 4.6's 1024-token
-        // cacheable minimum, so a marker would not cache. ICP results are already cached 60 days per URL.
-        system: systemPrompt,
-        messages: [{ role: 'user', content: userPrompt }],
-      }),
+      body: JSON.stringify(icpParams),
     });
 
     const data = await response.json();
@@ -1716,57 +1811,8 @@ ${site.body || '(the page content could not be read: it was empty, JS-rendered, 
       return res.status(500).json({ error: data.error.message || 'API error' });
     }
 
-    const text = data.content?.[0]?.text || '';
-    const jsonMatch = text.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) {
-      return res.status(500).json({ error: 'Could not parse ICP response' });
-    }
-    const icp = JSON.parse(jsonMatch[0]);
-
-    /* Deterministic safety net (belt to the prompt's suspenders): if the model named a
-       CDN / host / security / anti-bot vendor as the advertiser, and the page we fetched
-       ISN'T that vendor's own site, it latched onto infrastructure (the Semgrep -> Cloudflare
-       bug). Blank the company/website so the user fills them in, and never fabricate a brand. */
-    const INFRA_VENDORS = ['cloudflare', 'akamai', 'fastly', 'imperva', 'incapsula', 'perimeterx', 'datadome', 'sucuri', 'distil', 'vercel', 'netlify', 'heroku', 'cloudfront', 'amazon web services', 'google cloud', 'microsoft azure'];
-    const compLc = (icp.company || '').toLowerCase();
-    const siteLc = (icp.website || '').toLowerCase();
-    const inputIsVendor = INFRA_VENDORS.some(v => domain.includes(v.replace(/\s+/g, '')));
-    const namedVendor = INFRA_VENDORS.some(v => compLc.includes(v) || siteLc.includes(v.replace(/\s+/g, '')));
-    const poisoned = namedVendor && !inputIsVendor;
-    if (poisoned) { icp.company = ''; icp.website = ''; }
-
-    // An unreadable site (parked domain, empty page) must not pass for a buyer: blank it so the
-    // board asks for the real site instead of scoring ads against "Cannot be determined".
-    const icpUnknown = icpIsUnknown(icp.icp_text);
-    if (icpUnknown) { icp.icp_text = ''; icp.company = ''; icp.icp_unknown = true; }
-
-    // The Facebook page read off their own site, so the board can tell "running Meta ads", "not
-    // currently running" and "no Meta presence on their site" apart, and pull by that page on demand.
-    const result = { brand, domain, url, ...icp, metaPage: (site && site.metaPage) || null };
-
-    /* Cache a confident, clean inference. Also cache on an explicit refresh so the
-       "Re-detect" button OVERWRITES a previously poisoned entry (e.g. the cached
-       Cloudflare result) with the cleaned one, clearing it for good. Never cache the
-       raw poisoned inference itself. */
-    if (_redis && !poisoned && !icpUnknown && (body.refresh || icp.company)) {
-      try { await _redis.set(icpCacheKey, JSON.stringify(result), { ex: ICP_CACHE_TTL }); } catch (e) {}
-    }
-    // GEO phase 2: a domain-keyed positioning record so /b/<domain> can render a crawlable
-    // page even for a company with NO readable live ads. The ICP cache is keyed by URL hash,
-    // which _board-og cannot reconstruct, so we persist a separate domain-keyed copy and add
-    // the company to the sitemap set.
-    if (_redis && !poisoned && icp.company) {
-      try {
-        const gk = String(domain || '').toLowerCase().replace(/[^a-z0-9.]/g, '');
-        if (gk) {
-          // Carry the Facebook page read off the site: lets the ads-fetch handler run the free Meta
-          // pre-filter on a server render (crawler, og-image) that has no client to send metaPage.
-          await _redis.set('geo:icp:' + gk, JSON.stringify({ company: icp.company, website: icp.website || url, icp_text: icp.icp_text || '', summary: icp.summary || '', tags: Array.isArray(icp.tags) ? icp.tags.slice(0, 8) : [], metaPage: (site && site.metaPage) || null }), { ex: ICP_CACHE_TTL });
-          if ((await _redis.sadd('geo:companies', gk)) === 1) await pingNewBoard(_redis, gk);
-        }
-      } catch (e) {}
-    }
-    return res.status(200).json(result);
+    const fin = await finishIcp(data.content?.[0]?.text || '', { brand, domain, url, metaPage: (site && site.metaPage) || null, refresh: !!body.refresh, icpCacheKey, redis: _redis });
+    return res.status(fin.status).json(fin.json);
   } catch (error) {
     return res.status(500).json({ error: 'Server error: ' + error.message });
   }
