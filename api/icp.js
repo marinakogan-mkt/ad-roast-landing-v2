@@ -693,11 +693,22 @@ ${items}
     }
   }
 
-  if (req.method !== 'POST') {
+  /* A finished board by GET (Marina, 2 dic 2026, adroast-1202-vercel2 opcion 2): the SAME ads-fetch handler,
+     with the body read from the query string, so Vercel's CDN can keep a complete anonymous board for an hour
+     and the next visitor gets it without running this function. Only the main ads-fetch return marks it
+     cacheable, and only when nothing was bought, nothing is pending and nobody is signed in (see _cdnOk). */
+  const _getBoard = req.method === 'GET' && !!req.query && req.query.action === 'ads-fetch';
+  if (req.method !== 'POST' && !_getBoard) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  let body = req.body;
+  let body = _getBoard ? {
+    action: 'ads-fetch',
+    domain: String(req.query.domain || '').slice(0, 200),
+    company: String(req.query.company || '').slice(0, 200),
+    icp: String(req.query.icp || '').slice(0, 4000),
+    metaPage: (() => { try { return req.query.metaPage ? JSON.parse(String(req.query.metaPage)) : null; } catch (e) { return null; } })(),
+  } : req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = {}; } }
   if (!body || typeof body !== 'object') body = {};
 
@@ -1673,6 +1684,9 @@ ${items}
       }
       return out;
     };
+    const _cdnOk = _getBoard && !refresh && !_cacheOnly && scAds.length > 0 && !sc.scoredNew && !sc.pending && !sc.scoreError && !stale
+      && !readSessionCookie(req) && !(await conClaveDeCuenta(req, _redis));
+    res.setHeader('Cache-Control', _cdnOk ? 'public, max-age=0, s-maxage=3600' : 'no-store');
     return res.status(200).json({
       ...pull,
       totals: _fix(pull.totals),

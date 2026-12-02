@@ -187,6 +187,18 @@
 <body>
   <div id="root"></div>
   <script type="text/babel">
+    /* One session check per page load (Marina, 2 dic 2026, adroast-1202-vercel2 opcion 4): the page used to
+       ask /api/auth?action=me up to 5 times as it loaded, one per component. Calls within 5 s share the
+       same answer; `fresh` (after a login or a purchase) always asks again. */
+    let __meP = null, __meAt = 0;
+    function authMe(fresh) {
+      if (fresh || !__meP || Date.now() - __meAt > 5000) {
+        __meAt = Date.now();
+        __meP = fetch('/api/auth?action=me', { credentials: 'same-origin' });
+        __meP.catch(() => { __meP = null; });
+      }
+      return __meP.then(r => r.clone());
+    }
     const { useState, useEffect } = React;
 
     const Icon = ({ name, className = "w-5 h-5", style = {} }) => {
@@ -2167,7 +2179,13 @@
           // and nothing is slower than before. The Google list pull is free (no tokens) and its scores
           // reuse the per-creative cache, so this costs effectively nothing on a warm board.
           let fullDone = false, renderedFast = false;
-          const fullP = fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) }).then(r => r.json()).catch(() => ({}));
+          // Anonymous, not a refresh: ask by GET so Vercel's CDN can hand back a finished board without running
+          // the server (adroast-1202-vercel2). Signed-in visitors keep the POST: their board can differ.
+          const _anonBoard = !opts.refresh && (() => { try { return !localStorage.getItem('adroast_session'); } catch (e) { return false; } })();
+          const fullP = (_anonBoard
+            ? fetch('/api/icp?' + new URLSearchParams({ action: 'ads-fetch', company: coName || '', domain: co.domain || '', icp: icpText, metaPage: co.metaPage ? JSON.stringify(co.metaPage) : '' }).toString(), { credentials: 'same-origin' })
+            : fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) })
+          ).then(r => r.json()).catch(() => ({}));
           if (!silent && !opts.refresh && !opts.only) {
             // Send the icp so Google comes back SCORED (server caps it at 6 so this stays a few seconds):
             // painting a scored partial matches the board's normal cold UX and avoids a misleading
@@ -2272,7 +2290,7 @@
 
       // Load the roast account so the confirm pop-up can show real remaining credits.
       useEffect(() => {
-        fetch('/api/auth?action=me', { credentials: 'same-origin' })
+        authMe()
           .then(r => r.ok ? r.json() : null)
           .then(d => {
             if (d && d.session && d.session.mode === 'roast') setAcct({ loaded: true, signedIn: true, email: d.session.email || '', plan: d.plan || 'free', tokens: (typeof d.tokens === 'number' ? d.tokens : 0) });
@@ -3513,7 +3531,7 @@
          variant (email + Partner Portal, no free-roast dashboard), per Marina. */
       const [portalAcct, setPortalAcct] = useState(null);
       useEffect(() => {
-        fetch('/api/auth?action=me', { credentials: 'same-origin' })
+        authMe()
           .then(r => r.ok ? r.json() : null)
           .then(d => { if (d && d.session && d.session.mode && d.session.mode !== 'roast' && d.session.email) setPortalAcct({ email: d.session.email, mode: d.session.mode }); })
           .catch(() => {});
@@ -3701,7 +3719,7 @@
           setAdPoster(payload.adImageUrl || '');
           setLandingInput(payload.landingUrl || '');
           setGateAd({ img: a.img || null, plat: a.plat || '', score: (typeof a.score === 'number' ? a.score : null), head: a.head || '' });
-          fetch('/api/auth?action=me', { credentials: 'same-origin' })
+          authMe()
             .then(r => r.ok ? r.json() : null)
             .then(d => {
               const signedIn = d && d.session && d.session.mode === 'roast';
@@ -3734,7 +3752,7 @@
           setView('loading-report');
           /* Auto-detect portal session in parallel - gives signed-in viewers
              the full report without needing &portal=1 (mirrors the audit flow). */
-          fetch('/api/auth?action=me', { credentials: 'same-origin' })
+          authMe()
             .then(r => r.ok ? r.json() : null)
             .then(d => { if (d && d.session && d.session.mode !== 'roast') setIsPortalView(true); })
             .catch(() => { /* not signed in - keep public flow */ });
@@ -3815,7 +3833,7 @@
           try { pendingCheckout = localStorage.getItem('adroast_pending_checkout'); } catch (e) {}
           if (pendingCheckout) {
             try { localStorage.removeItem('adroast_pending_checkout'); } catch (e) {}
-            fetch('/api/auth?action=me', { credentials: 'same-origin' })
+            authMe(true)
               .then(r => r.ok ? r.json() : null)
               .then(d => {
                 if (d && d.session && d.session.email) {
@@ -3828,7 +3846,7 @@
               .catch(() => { setView('ad-library'); });
             return;
           }
-          fetch('/api/auth?action=me', { credentials: 'same-origin' })
+          authMe()
             .then(r => r.ok ? r.json() : null)
             .then(d => {
               if (d && d.session && d.session.mode === 'roast') {
@@ -3882,7 +3900,7 @@
             }
           } catch(e) {}
 
-          const refreshAccount = () => fetch('/api/auth?action=me', { credentials: 'same-origin' })
+          const refreshAccount = () => authMe(true)
             .then(r => r.ok ? r.json() : null)
             .then(d => { if (d && d.session && d.session.mode === 'roast') setRoastSession({ email: d.session.email, plan: d.plan || 'free', tokens: (typeof d.tokens === 'number' ? d.tokens : 0) }); })
             .catch(() => {});
@@ -3936,7 +3954,7 @@
              a portal session. If yes, we treat the viewer as a portal user
              (no paywall blur) regardless of whether &portal=1 is in the URL.
              Auth check is fire-and-forget; the report fetch isn't blocked on it. */
-          fetch('/api/auth?action=me', { credentials: 'same-origin' })
+          authMe()
             .then(r => r.ok ? r.json() : null)
             .then(d => { if (d && d.session && d.session.mode !== 'roast') setIsPortalView(true); })
             .catch(() => { /* not signed in - keep public flow */ });
@@ -4002,7 +4020,7 @@
          used to skip it, leaving the whole app looking signed-out). Confirms/updates the optimistic
          localStorage session; a transient failure keeps the cached one rather than signing you out. */
       useEffect(() => {
-        fetch('/api/auth?action=me', { credentials: 'same-origin' })
+        authMe()
           .then(async r => ({ status: r.status, d: await r.json().catch(() => null) }))
           .then(({ status, d }) => {
             if (d && d.session && d.session.mode === 'roast') {
@@ -10401,7 +10419,7 @@
                 }
                 (async () => {
                     try {
-                        const meRes = await fetch('/api/auth?action=me');
+                        const meRes = await authMe(true);
                         const d = meRes.ok ? await meRes.json() : null;
                         if (d && d.success && d.session) {
                             /* Load ONLY the portal data this user is allowed to see. The
