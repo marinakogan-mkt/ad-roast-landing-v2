@@ -2185,7 +2185,9 @@
           const fullP = (_anonBoard
             ? fetch('/api/icp?' + new URLSearchParams({ action: 'ads-fetch', company: coName || '', domain: co.domain || '', icp: icpText, metaPage: co.metaPage ? JSON.stringify(co.metaPage) : '' }).toString(), { credentials: 'same-origin' })
             : fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) })
-          ).then(r => r.json()).catch(() => ({}));
+          ).then(r => r.json()).catch(() => ({}))
+            // A GET that did not come back with a board (an old server, a network blip) asks the usual way.
+            .then(d => (_anonBoard && !(d && d.ok)) ? fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) }).then(r => r.json()).catch(() => ({})) : d);
           if (!silent && !opts.refresh && !opts.only) {
             // Send the icp so Google comes back SCORED (server caps it at 6 so this stays a few seconds):
             // painting a scored partial matches the board's normal cold UX and avoids a misleading
