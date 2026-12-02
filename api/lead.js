@@ -1,4 +1,6 @@
 import { Redis } from '@upstash/redis';
+import { storeNewsletterOptIn as _storeNews, NEWS_OPTIN_KEY, NEWS_OPTIN_PENDING, NEWS_ASK_KEY, NEWS_CONSENT, NEWS_CONSENT_REPORT, NEWS_CONSENT_CARD } from './_newsletter.js';
+import { readSessionCookie } from './auth/_allowlist.js';
 
 // Notion database: AdRoast V2 Internal
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
@@ -44,18 +46,18 @@ async function sendEmailJS(template_id, template_params) {
    adds those addresses to Substack from Marina's own session.
    Substack has no server-to-server subscribe: POST /api/v1/free answers 403 from a
    datacenter IP, which is why this is a queue and not a direct call. */
-const NEWS_OPTIN_KEY = 'news:optin:';        // per-email record
-const NEWS_OPTIN_PENDING = 'news:optin:pending';
-const NEWS_CONSENT_TEXT = 'Also send me the weekly teardown: one real B2B ad and the landing page it sends to.';
-
-async function storeNewsletterOptIn(email, source) {
-  if (!redis || !email) return false;
+// Claves, frases y guardado viven en _newsletter.js (compartido con auth.js).
+async function storeNewsletterOptIn(email, source, consent) {
+  return _storeNews(redis, email, source, consent || (source === 'roast-report' ? NEWS_CONSENT_REPORT : NEWS_CONSENT));
+}
+async function sessionEmail(req) {
   try {
-    const rec = { email, ts: Date.now(), source: source || 'roast-report', consent: NEWS_CONSENT_TEXT };
-    await redis.set(NEWS_OPTIN_KEY + email, rec);   // no TTL: it is the proof of consent
-    await redis.sadd(NEWS_OPTIN_PENDING, email);
-    return true;
-  } catch (e) { console.error('[Lead API] newsletter opt-in store error:', e.message); return false; }
+    const tok = readSessionCookie(req);
+    if (!tok || !redis) return '';
+    const raw = await redis.get('auth:session:' + tok);
+    const sess = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : null;
+    return String((sess && sess.email) || '').toLowerCase();
+  } catch (e) { return ''; }
 }
 
 /* Admin-only read of the pending opt-ins, same key mechanism as /api/roast-view
@@ -138,6 +140,21 @@ export default async function handler(req, res) {
   // ---- Booking-flow lead capture (Redis) — handled before the Notion report path ----
   const action = req.method === 'GET' ? (req.query && req.query.action) : (req.body && req.body.action);
 
+  // ---- Tarjeta unica de newsletter para cuentas nuevas de Google ----
+  if (action === 'newsletter-ask' || action === 'newsletter-ask-answer') {
+    res.setHeader('Cache-Control', 'no-store');
+    const em = await sessionEmail(req);
+    if (!em || !redis) return res.status(200).json({ ask: false });
+    try {
+      const pend = await redis.get(NEWS_ASK_KEY + em);
+      if (action === 'newsletter-ask') return res.status(200).json({ ask: !!pend });
+      if (!pend) return res.status(200).json({ ok: true });
+      await redis.del(NEWS_ASK_KEY + em);
+      if (req.body && req.body.yes === true) await storeNewsletterOptIn(em, 'google-card', NEWS_CONSENT_CARD);
+      return res.status(200).json({ ok: true });
+    } catch (e) { return res.status(200).json({ ask: false }); }
+  }
+
   // ---- Newsletter opt-ins: queue for the Substack import ----
   if (action === 'newsletter-optins') {
     if (!(await isAdminKeyLead(req))) return res.status(401).json({ error: 'unauthorized' });
@@ -177,6 +194,8 @@ export default async function handler(req, res) {
         const rec = { email, linkedin, ts: Date.now(), booked: false, followedUp: false };
         await redis.set(key, rec, { ex: RECORD_TTL });
         await redis.sadd(BI_PENDING, email);
+        // Casilla del newsletter en la reserva (sin marcar por defecto).
+        if (req.body && req.body.subscribeNewsletter === true) await storeNewsletterOptIn(email, 'booking');
       } else {
         const rec = (await redis.get(key)) || { email, linkedin: '', ts: Date.now(), followedUp: false };
         rec.booked = true;

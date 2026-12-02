@@ -14,6 +14,7 @@
 import { Redis } from '@upstash/redis';
 import { findRoleByEmail, buildSessionCookie, SESSION_TTL_SECONDS } from '../_allowlist.js';
 import { onNewSignup } from '../../_welcome.js';
+import { NEWS_OPTIN_KEY, NEWS_ASK_KEY } from '../../_newsletter.js';
 import { safeNext } from '../../_oauth.js';
 
 const redis = new Redis({
@@ -143,7 +144,11 @@ export default async function handler(req, res) {
       await redis.ltrim(`auth:log:${email}`, 0, 49);
       /* Onboarding for brand-new roast accounts (once ever, fail-open). Routes
          to Loops when configured, else a single EmailJS welcome. */
-      await onNewSignup(redis, email);
+      /* Cuenta nueva por Google: no hubo formulario donde poner la casilla del newsletter, asi que
+         se deja una marca para que el sitio pregunte una sola vez (NewsAskCard en index.html). */
+      if (await onNewSignup(redis, email)) {
+        try { if (!(await redis.get(NEWS_OPTIN_KEY + email))) await redis.set(NEWS_ASK_KEY + email, 1, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
+      }
     } catch (e) {
       console.error('[auth/google/callback] roast session store error:', e.message);
       return res.redirect(302, '/?auth=error');

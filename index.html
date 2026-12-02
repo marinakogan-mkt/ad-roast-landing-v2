@@ -1284,6 +1284,54 @@
       } catch (e) { console.error('booking notify error:', e); }
     };
 
+    /* Casilla del newsletter (Marina, 1-2 dic 2026, auditoria punto 34): siempre SIN marcar, el
+       newsletter necesita su propio si. Si la marcan, el servidor guarda el mail con esta frase exacta
+       y una tarea nocturna en la Mac de Marina lo suma a Message Drift en Substack. */
+    const NEWS_OPTIN_LABEL = "Send me Message Drift, Marina's weekly newsletter on B2B ads.";
+    function NewsOptIn({ checked, onChange, className }) {
+      return (
+        <label className={'flex items-start gap-2 cursor-pointer select-none ' + (className || '')}>
+          <input type="checkbox" checked={!!checked} onChange={e => onChange(e.target.checked)} className="mt-0.5 w-4 h-4 accent-blue-600 cursor-pointer" />
+          <span className="text-xs text-gray-600 leading-snug text-left">{NEWS_OPTIN_LABEL}</span>
+        </label>
+      );
+    }
+
+    /* Tarjeta unica para quien se registro con Google, donde no hay formulario para la casilla. El
+       servidor deja una marca al crear la cuenta por Google; la tarjeta pregunta una vez y cualquier
+       respuesta borra la marca. Sin marca no se muestra nunca. */
+    function NewsAskCard() {
+      const [show, setShow] = useState(false);
+      const [done, setDone] = useState('');
+      useEffect(() => {
+        let alive = true;
+        fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ action: 'newsletter-ask' }) })
+          .then(r => r.json()).then(d => { if (alive && d && d.ask) setShow(true); }).catch(() => {});
+        return () => { alive = false; };
+      }, []);
+      const answer = (yes) => {
+        setDone(yes ? 'yes' : 'no');
+        fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ action: 'newsletter-ask-answer', yes: !!yes }) }).catch(() => {});
+        if (yes) setTimeout(() => setShow(false), 1800); else setShow(false);
+      };
+      if (!show) return null;
+      return (
+        <div className="fixed z-[150] bottom-4 right-4 left-4 sm:left-auto sm:w-96 bg-white border border-gray-200 rounded-2xl shadow-2xl p-5">
+          {done === 'yes' ? (
+            <p className="text-sm text-gray-700">Done. Message Drift will land in your inbox once a week.</p>
+          ) : (<>
+            <div className="text-xs font-bold uppercase tracking-wide" style={{ color: '#0a66c2' }}>The newsletter</div>
+            <p className="text-sm font-semibold text-gray-900 mt-1">Want Message Drift, Marina's weekly newsletter on B2B ads?</p>
+            <p className="text-xs text-gray-500 mt-1">One real B2B ad a week: where the message breaks, and the fix. Free, unsubscribe anytime.</p>
+            <div className="flex gap-2 mt-4">
+              <button onClick={() => answer(true)} className="flex-1 py-2 rounded-full text-sm font-semibold border-none cursor-pointer" style={{ background: '#0a66c2', color: '#fff' }}>Yes, send it</button>
+              <button onClick={() => answer(false)} className="flex-1 py-2 rounded-full text-sm font-semibold border border-gray-300 bg-white text-gray-600 cursor-pointer">No thanks</button>
+            </div>
+          </>)}
+        </div>
+      );
+    }
+
     function BookingFlow({ calendlyUrl }) {
       const [open, setOpen] = useState(false);
       const [email, setEmail] = useState('');
@@ -1291,6 +1339,7 @@
       const [liLocked, setLiLocked] = useState(false); // true when LinkedIn came prefilled (results-page team review)
       const [phase, setPhase] = useState('form'); // 'form' | 'calendly'
       const [booked, setBooked] = useState(false);
+      const [news, setNews] = useState(false); // newsletter, siempre sin marcar
       const emailRef = React.useRef(null);
 
       const loadCalendly = (em) => {
@@ -1318,7 +1367,7 @@
       // explicitly (state may not have flushed yet).
       const goCalendly = (em, li) => {
         const e = (em || '').trim(), l = (li || '').trim();
-        recordBookingIntent({ email: e, linkedin: l });
+        recordBookingIntent({ email: e, linkedin: l, subscribeNewsletter: !!news });
         notifyBookingLead({ email: e, linkedin: l, booked: false });
         funnelPing('calendly_open');
         setPhase('calendly');
@@ -1392,6 +1441,7 @@
                     <p className="text-gray-400 text-xs mt-1.5">So we can see who you serve before the call.</p>
                   </>)}
                   {liLocked && <p className="text-green-600 text-xs mt-2 flex items-center gap-1"><Icon name="check" className="w-3 h-3" /> LinkedIn already on file</p>}
+                  <NewsOptIn checked={news} onChange={setNews} className="mt-4" />
                   <button onClick={submit} disabled={!canSubmit} className="w-full mt-5 py-3 rounded-xl font-semibold text-sm transition-all border-none cursor-pointer"
                     style={canSubmit ? { background: '#0a66c2', color: '#fff' } : { background: '#e5e7eb', color: '#9ca3af', cursor: 'not-allowed' }}>Pick a time →</button>
                 </div>
@@ -3454,6 +3504,7 @@
       const [gateAd, setGateAd] = useState(null); // when the roast came from the board, the chosen ad's {img, plat, score, head} - so the sign-up gate shows the real creative + buyer-fit number + verdict, exactly like the "Roast this ad?" card. null for the manual paste flow (falls back to the copy/ICP preview).
       const [signupEmail, setSignupEmail] = useState('');
       const [signup, setSignup] = useState({ loading: false, sent: false, err: null });
+      const [signupNews, setSignupNews] = useState(false); // newsletter en el registro con mail, siempre sin marcar
       /* Friendly message when a magic sign-in link fails (expired / already used). */
       const [signinMsg, setSigninMsg] = useState('');
       /* Interactive bits on the #services page: the "sound familiar" checklist and
@@ -5367,12 +5418,13 @@
                 </a>
                 <div className="flex items-center gap-3 my-4"><div className="flex-1 h-px bg-gray-200" /><span className="text-xs text-gray-400">or</span><div className="flex-1 h-px bg-gray-200" /></div>
                 <input type="email" placeholder="you@company.com" value={signupEmail} onChange={(e) => { setSignupEmail(e.target.value); setSignup(s => ({ ...s, err: null })); }} className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mb-2" />
+                <NewsOptIn checked={signupNews} onChange={setSignupNews} className="mb-3" />
                 {signup.err && <p className="text-red-500 text-xs mb-2">{signup.err}</p>}
                 <button onClick={async () => {
                   if (!signupEmail || !signupEmail.includes('@')) { setSignup(s => ({ ...s, err: 'Enter a valid email' })); return; }
                   setSignup({ loading: true, sent: false, err: null });
                   try {
-                    const res = await fetch('/api/auth?action=roast-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: signupEmail }) });
+                    const res = await fetch('/api/auth?action=roast-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: signupEmail, news: !!signupNews }) });
                     const data = await res.json().catch(() => ({}));
                     if (res.ok && data.success) setSignup({ loading: false, sent: true, err: null });
                     else setSignup({ loading: false, sent: false, err: data.error || 'Could not send the link. Try Google instead.' });
@@ -5386,9 +5438,10 @@
         </div>
       );
 
+      const newsAskEl = (roastSession && roastSession.email) ? <NewsAskCard /> : null;
       /* Internal admin roasts list (/?roasts=1). */
       if (view === 'roasts-list') return <RoastsListView />;
-      if (view === 'ad-library') return (<React.Fragment><BookingFlow calendlyUrl={CALENDLY_URL} /><AdLibraryView onUnlock={() => setShowUnlockModal(true)} onSignup={() => setShowSignupGate(true)} />{boardUnlockEl}{boardGateEl}</React.Fragment>);
+      if (view === 'ad-library') return (<React.Fragment><BookingFlow calendlyUrl={CALENDLY_URL} />{newsAskEl}<AdLibraryView onUnlock={() => setShowUnlockModal(true)} onSignup={() => setShowSignupGate(true)} />{boardUnlockEl}{boardGateEl}</React.Fragment>);
 
       /* ICP gate: the roast stopped because we couldn't read the site well enough to detect the
          buyer. Rather than score the ad against a guess (which would falsely rank a good-fit brand
@@ -5529,12 +5582,13 @@
                 </a>
                 <div className="flex items-center gap-3 my-4"><div className="flex-1 h-px bg-gray-200" /><span className="text-xs text-gray-400">or</span><div className="flex-1 h-px bg-gray-200" /></div>
                 <input type="email" placeholder="you@company.com" value={signupEmail} onChange={(e) => { setSignupEmail(e.target.value); setSignup(s => ({ ...s, err: null })); }} className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mb-2" />
+                <NewsOptIn checked={signupNews} onChange={setSignupNews} className="mb-3" />
                 {signup.err && <p className="text-red-500 text-xs mb-2">{signup.err}</p>}
                 <button onClick={async () => {
                   if (!signupEmail || !signupEmail.includes('@')) { setSignup(s => ({ ...s, err: 'Enter a valid email' })); return; }
                   setSignup({ loading: true, sent: false, err: null });
                   try {
-                    const res = await fetch('/api/auth?action=roast-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: signupEmail }) });
+                    const res = await fetch('/api/auth?action=roast-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: signupEmail, news: !!signupNews }) });
                     const data = await res.json().catch(() => ({}));
                     if (res.ok && data.success) setSignup({ loading: false, sent: true, err: null });
                     else setSignup({ loading: false, sent: false, err: data.error || 'Could not send the link. Try Google instead.' });
@@ -5553,6 +5607,7 @@
         <div className="min-h-screen flex flex-col bg-white" >
 
           <BookingFlow calendlyUrl={CALENDLY_URL} />
+          {newsAskEl}
 
           {/* Safety net: after jumping from the roast to the roadmap/service section, keep a
               one-tap way back to the report so it's never stranded (browser Back also works). */}
@@ -6966,12 +7021,13 @@
                       </a>
                       <div className="flex items-center gap-3 my-4"><div className="flex-1 h-px bg-gray-200" /><span className="text-xs text-gray-400">or</span><div className="flex-1 h-px bg-gray-200" /></div>
                       <input type="email" placeholder="you@company.com" value={signupEmail} onChange={(e) => { setSignupEmail(e.target.value); setSignup(s => ({ ...s, err: null })); }} className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 mb-2" />
+                      <NewsOptIn checked={signupNews} onChange={setSignupNews} className="mb-3" />
                       {signup.err && <p className="text-red-500 text-xs mb-2">{signup.err}</p>}
                       <button onClick={async () => {
                         if (!signupEmail || !signupEmail.includes('@')) { setSignup(s => ({ ...s, err: 'Enter a valid email' })); return; }
                         setSignup({ loading: true, sent: false, err: null });
                         try {
-                          const res = await fetch('/api/auth?action=roast-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: signupEmail }) });
+                          const res = await fetch('/api/auth?action=roast-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: signupEmail, news: !!signupNews }) });
                           const data = await res.json().catch(() => ({}));
                           if (res.ok && data.success) setSignup({ loading: false, sent: true, err: null });
                           else setSignup({ loading: false, sent: false, err: data.error || 'Could not send the link. Try Google instead.' });

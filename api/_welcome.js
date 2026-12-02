@@ -96,6 +96,7 @@ export async function onNewSignup(redis, rawEmail) {
   await funnelEv(redis, 'signup', { email });
   const routedToLoops = await loopsSignup(email);
   if (!routedToLoops) await emailjsSend(email, WELCOME_SUBJECT, WELCOME_MESSAGE);
+  return true; // cuenta nueva de verdad (lo usa Google para la tarjeta del newsletter)
 }
 
 /* ---- Credits renewed (monthly cycle / lifetime monthly grant) ------------- */

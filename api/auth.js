@@ -24,6 +24,7 @@ import {
 } from './auth/_allowlist.js';
 import { peekAccount } from './_tokens.js';
 import { onNewSignup } from './_welcome.js';
+import { storeNewsletterOptIn, NEWS_CONSENT } from './_newsletter.js';
 import { fetchLinkedInAds } from './_adlibrary.js';
 import { handleProtectedResource, handleAuthServerMetadata, handleRegister, handleAuthorize, handleToken, safeNext } from './_oauth.js';
 
@@ -557,6 +558,8 @@ async function handleVerify(req, res) {
       /* Onboarding for brand-new roast accounts (once ever, fail-open). Only on
          the real click, not the prefetch grace path. Routes to Loops when set. */
       if (isRoast) await onNewSignup(redis, magicData.email);
+      // Marco la casilla del newsletter al pedir el link: se guarda recien ahora, con el mail ya verificado.
+      if (isRoast && magicData.news === true && !fromGrace) await storeNewsletterOptIn(redis, magicData.email, 'signup-magic', NEWS_CONSENT);
     }
   } catch (e) {
     return res.redirect(302, isRoast ? '/?signin=error' : '/?auth=error#portal');
@@ -622,7 +625,7 @@ async function handleRoastLink(req, res) {
   const token = randomToken(24);
   try {
     const next = safeNext(body.next);
-    await redis.set(`auth:magic:${token}`, JSON.stringify({ email, mode: 'roast', createdAt: Date.now(), ...(next ? { next } : {}) }), { ex: 15 * 60 });
+    await redis.set(`auth:magic:${token}`, JSON.stringify({ email, mode: 'roast', createdAt: Date.now(), ...(next ? { next } : {}), ...(body.news === true ? { news: true } : {}) }), { ex: 15 * 60 });
   } catch (e) {
     return res.status(500).json({ error: 'Could not generate a sign-in link. Please try again.' });
   }
