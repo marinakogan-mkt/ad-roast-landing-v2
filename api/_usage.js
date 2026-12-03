@@ -64,8 +64,44 @@ async function originOf(req) {
 /* Wrap a Vercel handler so every Claude call inside it knows the request it belongs to. */
 export function withUsage(handler) {
   return function (req, res) {
+    medirCpu(req, res);
     return als.run({ req, origin: null }, () => handler(req, res));
   };
+}
+
+/* Processing log (Marina, 3 dic 2026, adroast-1203-v4): which kind of request spends the Fluid Active CPU,
+   since Vercel Hobby shows only the last hour and only per route. 1 request in 10 is measured with
+   process.cpuUsage() from start to response and added to `cpu:day:YYYY-MM-DD`, field
+   `<route>|<kind>|<bot|persona>|ms` and `|n`, kept 14 days (~1 pipeline per 10 requests). Approximate:
+   Fluid runs requests side by side in one process, so a request may be charged a bit of its neighbours'
+   CPU; over a day the shares are still right. Read with the admin action cpu-uso of /api/icp. */
+const CPU_MUESTRA = 10;
+function medirCpu(req, res) {
+  try {
+    if (Math.random() * CPU_MUESTRA >= 1 || !res || typeof res.on !== 'function') return;
+    const c0 = process.cpuUsage();
+    res.on('finish', () => {
+      try {
+        const d = process.cpuUsage(c0);
+        const ms = Math.round((d.user + d.system) / 1000);
+        const u = new URL(req.url || '/', 'http://x');
+        const seg = u.pathname.split('/').filter(Boolean);
+        const ruta = tag(seg[0] === 'api' ? seg[1] : (seg[0] || 'raiz'));
+        const q = u.searchParams;
+        const body = (req.body && typeof req.body === 'object') ? req.body : {};
+        const clase = tag(['og', 'shot', 'logo', 'img', 'sitemap', 'hub', 'mcp', 'services'].find(k => q.has(k))
+          || (q.get('action') ? 'a-' + q.get('action') : '') || (body.action ? 'a-' + body.action : '') || String(req.method || '').toLowerCase());
+        const quien = NOT_HUMAN_UA.test(String((req.headers || {})['user-agent'] || '')) ? 'bot' : 'persona';
+        const r = redis();
+        if (!r) return;
+        const k = 'cpu:day:' + new Date().toISOString().slice(0, 10);
+        const f = `${ruta}|${clase}|${quien}|`;
+        const pl = r.pipeline();
+        pl.hincrby(k, f + 'ms', ms); pl.hincrby(k, f + 'n', 1); pl.expire(k, 60 * 60 * 24 * 14);
+        keepAlive(pl.exec().catch(() => {}));
+      } catch (e) { /* nunca rompe el pedido */ }
+    });
+  } catch (e) { /* nunca rompe el pedido */ }
 }
 
 function keepAlive(p) {

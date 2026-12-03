@@ -15,6 +15,7 @@
    - r2Usage with `contar` lists the whole bucket and resets the stored-bytes counter to the real total
      (the weekly review). */
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 
 export const R2_FREE = { bytes: 10 * 1024 ** 3, w: 1_000_000, r: 10_000_000 };
 export const R2_ACT_PCT = 50;    // the brake acts at half of any free limit
@@ -25,6 +26,7 @@ const kFreno = (m) => 'r2:freno:' + m; // 'w' once writes passed half the month'
 const READ_SAMPLE = 20;
 
 const month = () => new Date().toISOString().slice(0, 7);
+const viejoMes = () => { const d = new Date(); d.setUTCMonth(d.getUTCMonth() - 4); return d.toISOString().slice(0, 7); };
 export function r2Ready() {
   const e = process.env;
   return !!(e.CF_ACCOUNT_ID && e.R2_ACCESS_KEY_ID && e.R2_SECRET_ACCESS_KEY && e.R2_BUCKET && e.R2_PUBLIC_URL);
@@ -86,6 +88,17 @@ export async function r2Put(path, buf, contentType, redis) {
     } catch (e) {}
   }
   return r2PublicUrl(path);
+}
+
+/* Landing screenshots (Marina, 3 dic 2026, adroast-1203-v4): the bytes go to R2 and Redis keeps only the address,
+   so shot:v2:<url> and shot:report:<id> stop holding 100-300 KB of base64 each in Upstash. Named by content, so
+   the url cache and every report pinned to the same render share one object. */
+export async function r2PutShot(buf, ct, redis) {
+  if (!buf || !buf.length) return null;
+  const type = String(ct || 'image/jpeg');
+  const ext = /png/i.test(type) ? 'png' : /webp/i.test(type) ? 'webp' : 'jpg';
+  const h = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 32);
+  return r2Put(r2Path('shot/' + h + '.' + ext), buf, type, redis);
 }
 
 // Called on every redirect to an R2 address; counts 1 in READ_SAMPLE as READ_SAMPLE reads.
@@ -183,6 +196,9 @@ export async function r2Clean(redis, { modo = 'huerfanas', token = null, hasta =
     const borrar = [], punteros = [];
     for (let i = 0; i < pg.items.length && bytes - borrar.reduce((s, x) => s + x.size, 0) > target; i++) {
       const it = pg.items[i], p = ptrs[i];
+      // Screenshots (a report's frozen landing, kept 90 days) and backups have no single pointer: they are only
+      // cleared once their month is more than 4 months old.
+      if (/(^|\/)(shot|respaldo)\//.test(it.key) && !(/^\d{4}-\d{2}\//.test(it.key) && it.key.slice(0, 7) < viejoMes())) continue;
       const usado = p && pointsHere(vals[i], r2PublicUrl(it.key));
       if (modo === 'huerfanas' && usado) continue;
       borrar.push(it);
@@ -200,4 +216,59 @@ export async function r2Clean(redis, { modo = 'huerfanas', token = null, hasta =
   }
   try { const p = redis.pipeline(); p.hincrby(kOps(month()), 'w', pages + Math.ceil(borrados / 1000)); await p.exec(); } catch (e) {}
   return { ok: true, modo, borrados, liberados, bytes, pct: Math.round(1000 * bytes / R2_FREE.bytes) / 10, listo: bytes <= target, token: bytes > target ? token : null, fin: !token };
+}
+
+/* Nightly backup of the data that cannot be rebuilt (Marina, adroast-1201-6 and adroast-1203-v4): accounts,
+   credits, API keys, reports, companies, OAuth clients, newsletter opt-ins and booked-call leads. Images,
+   screenshots, caches and sessions are left out: they are big and come back by themselves. Written to
+   R2 as respaldo/<YYYY-MM-DD>.json.gz, keeping the last 7. Values are read in batches by one Lua script
+   per 100 keys, so a night costs a few hundred Upstash commands, not one per key. */
+export const RESPALDO_PREFIJOS = ['roast:acct:', 'roast:accounts', 'roast:apikey:', 'roast:apikeyfor:', 'roast:report:',
+  'roast:index', 'roast:companies:', 'roast:cos:', 'roast:aliases:', 'roast:granted:', 'roast:welcomed:',
+  'oauth:client:', 'news:optin', 'bi:'];
+const LEER_LOTE = `local out = {}
+for i, k in ipairs(KEYS) do
+  local t = redis.call('TYPE', k)['ok']
+  local v
+  if t == 'string' then v = redis.call('GET', k)
+  elseif t == 'hash' then v = redis.call('HGETALL', k)
+  elseif t == 'set' then v = redis.call('SMEMBERS', k)
+  elseif t == 'list' then v = redis.call('LRANGE', k, 0, -1)
+  elseif t == 'zset' then v = redis.call('ZRANGE', k, 0, -1, 'WITHSCORES')
+  else v = false end
+  out[i] = {t, v, redis.call('PTTL', k)}
+end
+return out`;
+
+export async function r2Backup(redis, { t0 = Date.now() } = {}) {
+  if (!r2Ready() || !redis) return { ok: false, reason: 'r2_not_ready' };
+  const data = {}; let n = 0, comandos = 0, incompleto = false;
+  for (const pre of RESPALDO_PREFIJOS) {
+    let cursor = '0';
+    do {
+      if (Date.now() - t0 > 40000) { incompleto = true; break; }
+      const [next, keys] = await redis.scan(cursor, { match: pre + '*', count: 1000 }); comandos++;
+      cursor = String(next);
+      for (let i = 0; i < keys.length; i += 100) {
+        const lote = keys.slice(i, i + 100);
+        const vals = await redis.eval(LEER_LOTE, lote, []); comandos++;
+        lote.forEach((k, j) => { const x = vals && vals[j]; if (x && x[1] !== false && x[1] != null) { data[k] = { t: x[0], v: x[1], ttl: Number(x[2]) }; n++; } });
+      }
+    } while (cursor !== '0');
+    if (incompleto) break;
+  }
+  const dia = new Date().toISOString().slice(0, 10);
+  const body = zlib.gzipSync(Buffer.from(JSON.stringify({ dia, n, incompleto, prefijos: RESPALDO_PREFIJOS, data })));
+  const path = 'respaldo/' + dia + '.json.gz';
+  const r = await r2Req('PUT', path, { body, headers: { 'content-type': 'application/gzip' } });
+  if (!r.ok) return { ok: false, reason: 'put ' + r.status, n };
+  // Keep the last 7 copies.
+  let borradas = 0;
+  try {
+    const pg = await r2List(null, 'respaldo/');
+    const viejas = pg.items.map(x => x.key).sort().slice(0, -7);
+    if (viejas.length) borradas = await r2DeleteMany(viejas);
+  } catch (e) {}
+  try { const p = redis.pipeline(); p.hincrby(kOps(month()), 'w', 2 + borradas); await p.exec(); } catch (e) {}
+  return { ok: true, path, n, bytes: body.length, incompleto, comandos, borradas };
 }

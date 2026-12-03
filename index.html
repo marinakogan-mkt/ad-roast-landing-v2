@@ -1922,7 +1922,10 @@
       const normImg = (u) => String(u || '').split('?')[0].toLowerCase();
       const roastedIdFor = (ad) => (ad && ad.img && roastedMap[normImg(ad.img)]) || null;
       const [coScores, setCoScores] = useState({}); // normalized company name -> avg roasted ad score (for the "needs help" sort)
+      /* Only for a signed-in account (Marina, 3 dic 2026, adroast-1203-v4): an anonymous visitor has no roasts, and
+         asking anyway was one of the three /api/auth calls (all 401) every board load made. */
       useEffect(() => {
+        if (!acct.signedIn) return;
         fetch('/api/auth?action=my-roasts', { credentials: 'same-origin' })
           .then(r => r.ok ? r.json() : null)
           .then(d => {
@@ -1937,7 +1940,7 @@
             setCoScores(avg);
           })
           .catch(() => {});
-      }, []);
+      }, [acct.signedIn]);
       const [sortMode, setSortMode] = useState(() => { try { const s = localStorage.getItem('adroast_sidebar_sort'); return (s === 'gravity' || s === 'alpha' || s === 'recent') ? s : 'recent'; } catch (e) { return 'recent'; } }); // 'recent' | 'gravity' | 'alpha'; persisted so the chosen order sticks across visits
       React.useEffect(() => { try { localStorage.setItem('adroast_sidebar_sort', sortMode); } catch (e) {} }, [sortMode]);
       const [sortMenuOpen, setSortMenuOpen] = useState(false);
@@ -2031,12 +2034,13 @@
          companies"). The library endpoint is paid-gated server-side, so free callers get an empty list. */
       const railLibrary = !!(acct.signedIn && acct.plan && acct.plan !== 'free');
       useEffect(() => {
+        if (!acct.signedIn) { setRailCos([]); return; } // anonymous: no roster to ask for (adroast-1203-v4)
         const action = railLibrary ? 'library-companies' : 'my-companies';
         fetch('/api/auth?action=' + action, { credentials: 'same-origin' })
           .then(r => r.ok ? r.json() : null)
           .then(d => setRailCos((d && d.companies) || []))
           .catch(() => setRailCos([]));
-      }, [railLibrary]);
+      }, [railLibrary, acct.signedIn]);
       const [icpOverride, setIcpOverride] = useState(null); // user-edited ICP (null = use detected)
       const [icpEditing, setIcpEditing] = useState(false);
       const [icpExpanded, setIcpExpanded] = useState(false); // Buyer pill: false = one-line truncated, true = full ICP paragraph

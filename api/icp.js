@@ -36,7 +36,7 @@ import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
 import { funnelEv, FUNNEL_CLIENT_EVENTS } from './_funnel.js';
 import { peekAccount } from './_tokens.js';
 import { isAdminKey } from './_adminkey.js';
-import { r2CountRead, r2Usage, r2Clean } from './_r2.js';
+import { r2CountRead, r2Usage, r2Clean, r2PutShot, r2Ready, r2Backup } from './_r2.js';
 import { pingNewBoard } from './_indexnow.js';
 import { renderShot } from './_shot.js';
 
@@ -632,15 +632,39 @@ ${items}
       res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, immutable');
       return res.status(200).send(buf);
     };
-    const pin = async (buf) => {
-      try { if (pinKey && _redis && buf.length && buf.length < 800000) await _redis.set(pinKey, buf.toString('base64'), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+    /* Since 3 dic 2026 (adroast-1203-v4) both keys hold the R2 address of the image instead of its base64 bytes
+       when R2 is set up; older entries still hold base64 and are served as before until they expire. */
+    const sendStored = (val) => {
+      if (/^https:\/\//.test(val) && _storedImgUrlOk(val)) {
+        r2CountRead(_redis, val);
+        res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
+        res.redirect(302, val);
+        return true;
+      }
+      if (/^https?:/.test(val)) return false;
+      sendImg(Buffer.from(val, 'base64'), 'image/jpeg');
+      return true;
+    };
+    // The value to keep in Redis for these bytes: their R2 address, or the base64 when R2 is not available.
+    const storeVal = async (buf, ct) => {
+      if (!buf || !buf.length || buf.length >= 800000) return null;
+      if (r2Ready()) { const u = await r2PutShot(buf, ct || 'image/jpeg', _redis); if (u) return u; }
+      return buf.toString('base64');
+    };
+    const pin = async (val) => {
+      try { if (pinKey && _redis && val) await _redis.set(pinKey, val, { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
     };
     // A frozen per-report copy wins over the url cache and the live render, and is served even if the
     // key is now unset (the pin is a stored image, independent of the current key).
     try {
       if (pinKey && _redis) {
-        const pinned = await _redis.get(pinKey);
-        if (pinned && typeof pinned === 'string') return sendImg(Buffer.from(pinned, 'base64'), 'image/jpeg');
+        let pinned = await _redis.get(pinKey);
+        // An older pin still holding base64 moves to R2 the first time its report is opened again.
+        if (pinned && typeof pinned === 'string' && !/^https?:/.test(pinned) && r2Ready()) {
+          const moved = await storeVal(Buffer.from(pinned, 'base64'), 'image/jpeg');
+          if (moved && /^https:/.test(moved)) { pinned = moved; try { await _redis.set(pinKey, moved, { keepTtl: true }); } catch (e) {} }
+        }
+        if (pinned && typeof pinned === 'string' && sendStored(pinned)) return;
       }
     } catch (e) { /* miss -> render/cache */ }
     // v2: v1 may hold a bot-wall page (Cloudflare "Performing security verification") rendered as if it
@@ -655,9 +679,14 @@ ${items}
       if (_redis) {
         const hit = await _redis.get(cacheKey);
         if (hit && typeof hit === 'string') {
-          const buf = Buffer.from(hit, 'base64');
-          await pin(buf); // first view of this report freezes the current render to its id
-          return sendImg(buf, 'image/jpeg');
+          // first view of this report freezes the current render to its id (an R2 address is shared, not copied)
+          let val = hit;
+          if (!/^https:/.test(hit) && r2Ready()) {
+            const moved = await storeVal(Buffer.from(hit, 'base64'), 'image/jpeg');
+            if (moved && /^https:/.test(moved)) { val = moved; try { await _redis.set(cacheKey, moved, { keepTtl: true }); } catch (e) {} }
+          }
+          await pin(val);
+          if (sendStored(val)) return;
         }
       }
     } catch (e) { /* miss -> render */ }
@@ -670,8 +699,9 @@ ${items}
       return sendBlocked();
     }
     if (r.buf) {
-      try { if (_redis && r.buf.length < 800000) await _redis.set(cacheKey, r.buf.toString('base64'), { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
-      await pin(r.buf); // freeze this fresh render to the report id too
+      const val = await storeVal(r.buf, r.ct);
+      try { if (_redis && val) await _redis.set(cacheKey, val, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
+      await pin(val); // freeze this fresh render to the report id too
       return sendImg(r.buf, r.ct);
     }
     if (r.redirect) {
@@ -978,6 +1008,38 @@ ${items}
     try {
       if (body.action === 'r2-uso') return res.status(200).json({ ok: true, ...(await r2Usage(_redis, { contar: !!body.contar })) });
       return res.status(200).json(await r2Clean(_redis, { modo: body.modo === 'viejas' ? 'viejas' : 'huerfanas', token: body.token || null, hasta: body.hasta }));
+    } catch (e) { return res.status(200).json({ ok: false, reason: String(e.message).slice(0, 120) }); }
+  }
+
+  /* Almacen (Marina, 3 dic 2026, adroast-1203-v4), admin API key only, called by the daily job on Marina's Mac.
+     redis-uso: Upstash's memory against the free 250 MB (the job warns at 80%). respaldo: nightly copy of the
+     data that cannot be rebuilt to R2 (api/_r2.js r2Backup). cpu-uso: the sampled processing log per kind of
+     request (api/_usage.js), last `dias` days. */
+  if (body.action === 'redis-uso' || body.action === 'respaldo' || body.action === 'cpu-uso') {
+    if (!(await isAdminKey(req, _redis))) return res.status(403).json({ ok: false, error: 'admin only' });
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      if (body.action === 'respaldo') return res.status(200).json(await r2Backup(_redis));
+      if (body.action === 'cpu-uso') {
+        const dias = Math.max(1, Math.min(14, Number(body.dias) || 3));
+        const out = {};
+        for (let i = 0; i < dias; i++) {
+          const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+          try { out[d] = (await _redis.hgetall('cpu:day:' + d)) || {}; } catch (e) { out[d] = {}; }
+        }
+        return res.status(200).json({ ok: true, muestra: 10, dias: out });
+      }
+      const LIM = 250 * 1024 * 1024;
+      const url = String(process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/+$/, '');
+      let info = '';
+      try {
+        const r = await fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.UPSTASH_REDIS_REST_TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify(['INFO']) });
+        const j = await r.json(); info = String((j && j.result) || '');
+      } catch (e) {}
+      const num = (k) => { const m = info.match(new RegExp('^' + k + ':(\\d+)', 'm')); return m ? Number(m[1]) : null; };
+      const bytes = num('used_memory');
+      let keys = null; try { keys = await _redis.dbsize(); } catch (e) {}
+      return res.status(200).json({ ok: true, bytes, limite: LIM, pct: bytes != null ? Math.round(1000 * bytes / LIM) / 10 : null, keys, leido: !!info });
     } catch (e) { return res.status(200).json({ ok: false, reason: String(e.message).slice(0, 120) }); }
   }
 

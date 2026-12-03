@@ -9,6 +9,7 @@ import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPr
 import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
+import { r2PutShot, r2Ready } from './_r2.js';
 
 const _redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
@@ -1255,6 +1256,8 @@ Return the JSON object defined in the output contract. All fields required.`;
               const _lu = (landingUrl || '').trim();
               if (_lu && /^https?:\/\//i.test(_lu)) {
                 const urlCacheKey = 'shot:v2:' + _lu; // challenge-guarded cache shared with icp.js's shot renderer
+                // shotB64 holds what goes in Redis: the image's R2 address (since 3 dic 2026, adroast-1203-v4) or,
+                // without R2, its base64. A url-cache hit already holds one of the two and is reused as is.
                 let shotB64 = null;
                 try { const hit = await _redis.get(urlCacheKey); if (hit && typeof hit === 'string') shotB64 = hit; } catch (e) {}
                 // Only kick off a FRESH render when there's budget left (video roasts can already be
@@ -1265,7 +1268,7 @@ Return the JSON object defined in the output contract. All fields required.`;
                 if (!shotB64 && _left > 12000) {
                   const r = await renderShot(_lu, { deadlineMs: Math.min(25000, _left - 2000), allowThumio: false, redis: _redis });
                   if (r.buf && r.buf.length < 800000) {
-                    shotB64 = r.buf.toString('base64');
+                    shotB64 = (r2Ready() && await r2PutShot(r.buf, r.ct || 'image/jpeg', _redis)) || r.buf.toString('base64');
                     try { await _redis.set(urlCacheKey, shotB64, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
                   }
                 }
