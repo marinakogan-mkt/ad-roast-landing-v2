@@ -1037,9 +1037,17 @@ ${items}
         const j = await r.json(); info = String((j && j.result) || '');
       } catch (e) {}
       const num = (k) => { const m = info.match(new RegExp('^' + k + ':(\\d+)', 'm')); return m ? Number(m[1]) : null; };
-      const bytes = num('used_memory');
       let keys = null; try { keys = await _redis.dbsize(); } catch (e) {}
-      return res.status(200).json({ ok: true, bytes, limite: LIM, pct: bytes != null ? Math.round(1000 * bytes / LIM) / 10 : null, keys, leido: !!info });
+      /* INFO used_memory on Upstash does not match the data size its console bills (5 MB against ~175 MB on
+         3 dic 2026), so the size is estimated: MEMORY USAGE of 400 random keys, scaled to the key count.
+         Rough (a few very big keys move it), good enough to warn at 80%. One script call. */
+      let bytes = null, muestra = 0;
+      try {
+        const est = await _redis.eval("local t, n = 0, 0 for i = 1, tonumber(ARGV[1]) do local k = redis.call('RANDOMKEY') if k then t = t + (redis.call('MEMORY', 'USAGE', k) or 0) n = n + 1 end end return {t, n}", [], ['400']);
+        muestra = Number(est && est[1]) || 0;
+        if (muestra && keys) bytes = Math.round(Number(est[0]) / muestra * keys);
+      } catch (e) {}
+      return res.status(200).json({ ok: true, bytes, limite: LIM, pct: bytes != null ? Math.round(1000 * bytes / LIM) / 10 : null, keys, muestra, infoUsedMemory: num('used_memory') });
     } catch (e) { return res.status(200).json({ ok: false, reason: String(e.message).slice(0, 120) }); }
   }
 
