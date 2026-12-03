@@ -2868,8 +2868,8 @@
                 spectrum card next to the platform logos. */}
             <div className="flex items-center gap-3 flex-wrap mb-5">
               <BrandLogo domain={CO.domain} name={CO.name} initial={CO.initial} color={CO.color} size={44} radius={12} />
-              <div className="flex-none">
-                <h1 className="font-bold text-gray-900" style={{ fontSize: 22, letterSpacing: '-0.01em' }}>{CO.name}</h1>
+              <div className="flex-1 min-w-0">
+                <h1 className="font-bold text-gray-900" style={{ fontSize: 22, letterSpacing: '-0.01em', overflowWrap: 'anywhere' }}>{CO.name}</h1>
                 <div className="text-gray-400" style={{ fontSize: 12.5, fontFamily: 'monospace' }}>{CO.domain}</div>
               </div>
             </div>
