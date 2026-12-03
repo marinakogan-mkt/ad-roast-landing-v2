@@ -1174,6 +1174,22 @@ ${items}
     // (QA 27 nov: augury/sectigo LinkedIn 502s). Treat such a list as due for a re-pull, but at most once
     // a day so a library that keeps handing back old links can't make every open re-pull.
     const _imgExpired = (a) => { const m = /[?&]e=(\d{9,10})(?:&|$)/.exec(String((a && a.img) || '')); return !!m && Number(m[1]) < 2147483647 && Number(m[1]) * 1000 < Date.now(); };
+    /* Sectigo, 3 dic 2026 (QA: 24 image 502s on /b/sectigo.com/linkedin): a visitor the cached path serves (bot,
+       revisor, over the hourly limit) never triggers the re-pull above, so the board kept handing out signed
+       LinkedIn links past their expiry and every one became a failed image request. If the link is dead and
+       no stored copy was kept while it still worked (the 'img:' pointer the image proxy writes), drop the image
+       and keep the copy: the card shows the ad as text instead of an empty frame or a broken request. */
+    const _sinImgVencida = async (ads) => {
+      try {
+        const dead = (ads || []).filter(a => (a.plat || '') === 'LinkedIn' && _imgExpired(a));
+        if (!dead.length || !_redis) return ads;
+        const keys = dead.map(a => { try { return 'img:' + crypto.createHash('sha256').update(new URL(a.img).toString()).digest('hex').slice(0, 32); } catch (e) { return 'img:x'; } });
+        const vals = await _redis.mget(...keys);
+        const sinCopia = new Set(dead.filter((a, i) => !(vals && vals[i])));
+        if (!sinCopia.size) return ads;
+        return ads.map(a => sinCopia.has(a) ? { ...a, img: null, imgVencida: true } : a);
+      } catch (e) { return ads; }
+    };
     const _liAge = cachedCopy ? Date.now() - (cachedCopy._liAt || cachedCopy._checkedAt || 0) : 0;
     const _hasDeadImg = !!cachedCopy && _liAge > 24 * 60 * 60 * 1000 && (cachedCopy.ads || []).some(a => (a.plat || '') === 'LinkedIn' && _imgExpired(a));
     const cacheFresh = !!cachedCopy && cacheAge < FRESH_MS;
@@ -1324,6 +1340,7 @@ ${items}
             _botAds = dedupeBoardAds(dropJunkCreatives(_scB.ads).filter(a => a.flag !== 'capture_fail' && !a._captureFail));
           } catch (e) {}
         }
+        _botAds = await _sinImgVencida(_botAds);
         // The saved copy's per-platform counts can name ads this list no longer carries (a platform
         // merged in later, or dropped as junk here). Report what is actually served, so a platform tab
         // never opens onto "No ads on this platform" next to a count of 2 (onit.security/google, QA 26 nov).
@@ -1901,7 +1918,7 @@ ${items}
       geoCount: _geoCount == null ? 0 : _geoCount,
       cacheOnly: _cacheOnly || undefined,
       sources: _fix(pull.sources),
-      ads: scAds,
+      ads: await _sinImgVencida(scAds),
       fresh: { checked: Date.now(), checkedAt: lastChecked, stale, listCached, count: scAds.length, scoredNew: sc.scoredNew, reused: sc.reused, pending: sc.pending, scoreError: sc.scoreError || null, rateLimited: !!sc.rateLimited,
         // which ads went to the scorer, per platform, and how many paid ones the board drops (QA D01)
         rank: (() => { const m = {}; for (const a of _toRank) { const k = (a.plat || '?') + (_pagos && _pagos.has(a) ? (_caidos.has(a) ? ':caido' : ':pago') : ':nuevo'); m[k] = (m[k] || 0) + 1; } return m; })(), recorte: _recorte },
