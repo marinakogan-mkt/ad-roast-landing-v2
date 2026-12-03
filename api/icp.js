@@ -1307,7 +1307,13 @@ ${items}
       } catch (e) { _toomany = false; } // medir nunca niega el board
       if (_needHuman) _toomany = true; // el chequeo de humano falla cerrado aunque Redis tropiece despues
     }
-    if ((_isBot || _toomany) && !adminRescore && !prescoreAdmin && wantScore) {
+    /* Revisor de boards (adroast-qa/qa.py; Marina, 3 dic 2026, adroast-1203-1: "x tokens en vez de api no? api no").
+       It must see a board exactly as a visitor does, with every score already paid for, and never buy one:
+       the same free cached path as a bot, but answered without the bot mark so the review can judge it.
+       Nothing to protect behind it (a bot already gets this exact answer), so no key is needed. */
+    const _revisor = String((req.headers || {})['x-adroast-revisor'] || '') === '1';
+    if (_revisor) res.setHeader('Cache-Control', 'no-store');
+    if ((_isBot || _toomany || _revisor) && !adminRescore && !prescoreAdmin && wantScore) {
       if (cachedCopy) {
         let _botAds = dedupeBoardAds(collapseTemplateGroups(dropJunkCreatives(cachedCopy.ads || [])));
         // Attach every score already paid for (free: one mget, no model call), so the saved board reads
@@ -1323,9 +1329,9 @@ ${items}
         // never opens onto "No ads on this platform" next to a count of 2 (onit.security/google, QA 26 nov).
         const _botCnt = (k) => _botAds.filter(a => String(a.plat || '').toLowerCase() === k).length;
         const _botTot = { linkedin: _botCnt('linkedin'), google: _botCnt('google'), meta: _botCnt('meta') };
-        return res.status(200).json({ ...cachedCopy, totals: _botTot, sources: { ...(cachedCopy.sources || {}), ..._botTot }, ads: _botAds, fresh: { checked: Date.now(), checkedAt: cachedCopy._checkedAt || null, stale: cacheAge >= FRESH_MS, listCached: true, count: _botAds.length, scoredNew: 0, reused: 0, pending: 0, bot: true, ...(_aLote ? { lote: true } : {}), ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
+        return res.status(200).json({ ...cachedCopy, totals: _botTot, sources: { ...(cachedCopy.sources || {}), ..._botTot }, ads: _botAds, fresh: { checked: Date.now(), checkedAt: cachedCopy._checkedAt || null, stale: cacheAge >= FRESH_MS, listCached: true, count: _botAds.length, scoredNew: 0, reused: 0, pending: 0, bot: !_revisor, ...(_revisor ? { revisor: true } : {}), ...(_aLote ? { lote: true } : {}), ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
       }
-      return res.status(200).json({ ok: true, ads: [], sources: {}, notes: {}, fresh: { checked: Date.now(), checkedAt: null, stale: true, listCached: false, count: 0, scoredNew: 0, reused: 0, pending: 0, bot: true, ...(_aLote ? { lote: true } : {}), ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
+      return res.status(200).json({ ok: true, ads: [], sources: {}, notes: {}, fresh: { checked: Date.now(), checkedAt: null, stale: true, listCached: false, count: 0, scoredNew: 0, reused: 0, pending: 0, bot: !_revisor, ...(_revisor ? { revisor: true } : {}), ...(_aLote ? { lote: true } : {}), ...(_needHuman ? { human: TURNSTILE_SITE } : {}) } });
     }
 
     // LinkedIn-only retry: Google and the ICP are already done, so "Retry LinkedIn" should re-pull ONLY
