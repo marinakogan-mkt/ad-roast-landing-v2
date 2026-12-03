@@ -222,7 +222,7 @@ export async function r2Clean(redis, { modo = 'huerfanas', token = null, hasta =
    credits, API keys, reports, companies, OAuth clients, newsletter opt-ins and booked-call leads. Images,
    screenshots, caches and sessions are left out: they are big and come back by themselves. Written to
    R2 as respaldo/<YYYY-MM-DD>.json.gz, keeping the last 7. Values are read in batches by one Lua script
-   per 100 keys, so a night costs a few hundred Upstash commands, not one per key. */
+   per 20 keys, so a night costs a few hundred Upstash commands, not one per key. */
 export const RESPALDO_PREFIJOS = ['roast:acct:', 'roast:accounts', 'roast:apikey:', 'roast:apikeyfor:', 'roast:report:',
   'roast:index', 'roast:companies:', 'roast:cos:', 'roast:aliases:', 'roast:granted:', 'roast:welcomed:',
   'oauth:client:', 'news:optin', 'bi:'];
@@ -242,23 +242,34 @@ return out`;
 
 export async function r2Backup(redis, { t0 = Date.now() } = {}) {
   if (!r2Ready() || !redis) return { ok: false, reason: 'r2_not_ready' };
-  const data = {}; let n = 0, comandos = 0, incompleto = false;
+  const data = {}, salteadas = []; let n = 0, comandos = 0, incompleto = false;
   for (const pre of RESPALDO_PREFIJOS) {
     let cursor = '0';
     do {
       if (Date.now() - t0 > 40000) { incompleto = true; break; }
       const [next, keys] = await redis.scan(cursor, { match: pre + '*', count: 1000 }); comandos++;
       cursor = String(next);
-      for (let i = 0; i < keys.length; i += 100) {
-        const lote = keys.slice(i, i + 100);
-        const vals = await redis.eval(LEER_LOTE, lote, []); comandos++;
+      // Upstash answers at most 10 MB per request: 20 keys per batch, and a batch that still goes over is
+      // read one key at a time (a single key over the limit is listed in `salteadas`).
+      const leer = async (lote) => {
+        try { const v = await redis.eval(LEER_LOTE, lote, []); comandos++; return v; }
+        catch (e) {
+          if (!/max request size/i.test(String(e && e.message))) throw e;
+          if (lote.length === 1) { salteadas.push(lote[0]); return [null]; }
+          const out = []; for (const k of lote) out.push(...(await leer([k]))); return out;
+        }
+      };
+      for (let i = 0; i < keys.length; i += 20) {
+        if (Date.now() - t0 > 40000) { incompleto = true; break; }
+        const lote = keys.slice(i, i + 20);
+        const vals = await leer(lote);
         lote.forEach((k, j) => { const x = vals && vals[j]; if (x && x[1] !== false && x[1] != null) { data[k] = { t: x[0], v: x[1], ttl: Number(x[2]) }; n++; } });
       }
     } while (cursor !== '0');
     if (incompleto) break;
   }
   const dia = new Date().toISOString().slice(0, 10);
-  const body = zlib.gzipSync(Buffer.from(JSON.stringify({ dia, n, incompleto, prefijos: RESPALDO_PREFIJOS, data })));
+  const body = zlib.gzipSync(Buffer.from(JSON.stringify({ dia, n, incompleto, salteadas, prefijos: RESPALDO_PREFIJOS, data })));
   const path = 'respaldo/' + dia + '.json.gz';
   const r = await r2Req('PUT', path, { body, headers: { 'content-type': 'application/gzip' } });
   if (!r.ok) return { ok: false, reason: 'put ' + r.status, n };
@@ -270,5 +281,5 @@ export async function r2Backup(redis, { t0 = Date.now() } = {}) {
     if (viejas.length) borradas = await r2DeleteMany(viejas);
   } catch (e) {}
   try { const p = redis.pipeline(); p.hincrby(kOps(month()), 'w', 2 + borradas); await p.exec(); } catch (e) {}
-  return { ok: true, path, n, bytes: body.length, incompleto, comandos, borradas };
+  return { ok: true, path, n, bytes: body.length, incompleto, comandos, borradas, salteadas: salteadas.length };
 }
