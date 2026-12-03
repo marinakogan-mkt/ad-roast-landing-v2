@@ -426,12 +426,7 @@ export async function boardOgHandler(req, res) {
         imgUrl: bImg, imgW: preview ? 1200 : 2400, imgH: preview ? 630 : 1260,
         ld: botLd, content: botContent, noindex });
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      /* Robots de IA y buscadores (Marina, 3 dic 2026, adroast-1203-v3): vercel.json los manda aca por una
-         direccion propia (&para=robot) segun su User-Agent, asi que su copia vive en el CDN aparte de la de las
-         personas y se puede guardar 30 dias. Los bots que arman la tarjeta de un link pegado (LinkedIn, Slack...)
-         nunca entran por esa regla y siguen sin cache. */
-      const paraRobot = req.query && req.query.para === 'robot' && !preview;
-      res.setHeader('Cache-Control', paraRobot ? 'public, max-age=3600, s-maxage=2592000, stale-while-revalidate=2592000' : 'private, no-store');
+      res.setHeader('Cache-Control', 'private, no-store');
       res.setHeader('X-Robots-Tag', noindex ? 'noindex, follow' : 'index, follow');
       res.status(200).send(light);
       return;
