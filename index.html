@@ -2124,6 +2124,28 @@
             setDim({ w, h, clip });
           } catch (_) { /* tainted/canvas blocked: leave the image untrimmed */ }
         };
+        // Text-only creative (Google search / responsive ads come with copy and no image: format
+        // 'search'). Marina, 3 dic 2026 (everstage.com): a scored ad showed only the grey G because the
+        // card waited for an image that never exists. Draw the ad from its copy, like Google shows it.
+        // Also the fallback when an image creative fails to load but the copy is known.
+        if (ad && (!ad.img || dead) && (String(ad.head || '').trim() || String(ad.body || '').trim())) {
+          const host = hostOf(ad.dom || '') || '';
+          if (plat === 'Google') return (
+            <div data-text-ad="1" style={{ width: '100%', background: '#fff', padding: '12px 14px', textAlign: 'left', fontFamily: 'Arial, Helvetica, sans-serif' }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: '#202124', marginBottom: 4 }}>Sponsored</div>
+              <div style={{ fontSize: 13, color: '#202124', lineHeight: 1.25 }}>{ad.advertiser || host}</div>
+              {host && <div style={{ fontSize: 11.5, color: '#4d5156', marginBottom: 6 }}>{'https://www.' + host + '/'}</div>}
+              {String(ad.head || '').trim() && <div style={{ fontSize: 17, color: '#1a0dab', lineHeight: 1.3, marginBottom: 4 }}>{ad.head}</div>}
+              {String(ad.body || '').trim() && <div style={{ fontSize: 13, color: '#4d5156', lineHeight: 1.45, display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{ad.body}</div>}
+            </div>
+          );
+          return (
+            <div data-text-ad="1" style={{ width: '100%', textAlign: 'left', padding: '4px 2px' }}>
+              {String(ad.head || '').trim() && <div style={{ fontSize: 14, fontWeight: 700, color: '#111827', lineHeight: 1.3, marginBottom: 6 }}>{ad.head}</div>}
+              {String(ad.body || '').trim() && <div style={{ fontSize: 12.5, color: '#374151', lineHeight: 1.45, display: '-webkit-box', WebkitLineClamp: 6, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{ad.body}</div>}
+            </div>
+          );
+        }
         if (!ad || !ad.img || dead) return (<span style={{ opacity: 0.3 }}>{plat ? <PlatLogo plat={plat} size={40} /> : <Icon name="alertCircle" className="w-9 h-9 text-gray-300" />}</span>);
         if (plat === 'Google') {
           // Fill the card width; the wrapper's aspect ratio (content-only once measured) crops the grey
@@ -2393,7 +2415,10 @@
       const CO = real ? real.co : (loadingCo || YOUR_CO);
       const ICP = real ? real.icp : (attemptedReal ? '' : YOUR_ICP);
       const ICPeff = (icpOverride != null && icpOverride.trim()) ? icpOverride.trim() : ICP; // what the roast grades against
-      const ads = real ? real.ads : (attemptedReal ? [] : YOUR_ADS);
+      // An ad with no image and no copy has nothing to show: it would render as an empty card with the
+      // platform logo (Marina, 3 dic 2026, everstage.com). Never shown, scored or not.
+      const _legible = (a) => !!(a && (a.img || String(a.head || '').trim() || String(a.body || '').trim() || a.isVideo));
+      const ads = (real ? real.ads : (attemptedReal ? [] : YOUR_ADS)).filter(_legible);
       const scored = ads.filter(a => typeof a.score === 'number');
       // A real pull is in flight and hasn't landed yet (initial silent boot OR a user's
       // "Find my ads"). While pulling, the static Semgrep sample is stale (its Google tiles
