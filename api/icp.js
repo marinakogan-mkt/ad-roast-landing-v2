@@ -1588,7 +1588,11 @@ ${items}
     // of the Anthropic bill in the 30 days to 5 Nov), and Meta went live on 1 Nov, the same day the
     // daily top-ups started. One scored Meta ad is what the /b/<domain>/meta card and the outreach
     // cover need; the rest ride along greyed like any other extras, same as before.
-    const META_SCORE_CAP = 1;
+    /* 2026-12-03, Marina: "siempre las 3 plataformas tienen que tener los mismos criterios". Meta deja
+       de tener su tope de 1 y pasa por las mismas dos filas que LinkedIn y Google (6 para quien mira
+       gratis, hasta SCORE_CAP con clave o plan), con su propio tope para no quitarle lugar a las otras
+       dos: el recorte de LinkedIn y Google queda exactamente como estaba. Costo medido: ~1,2 centavos
+       por ad nuevo, pagado una sola vez (cache de 30 dias por creativo). */
     /* Point the cap at creatives we have ALREADY paid to score.
        The cap is a slice over `pull.ads`, and that list's order is NOT stable between pulls: when the
        list is re-pulled the "first SCORE_CAP" is a DIFFERENT set, so a board that was fully scored two
@@ -1673,6 +1677,7 @@ ${items}
       } catch (e) { return ads; }
     };
     const _notMetaRanked = preferScored(_notMeta);
+    const _metaRanked = preferScored(_meta);
     /* DOS FILAS POR PLATAFORMA para quien mira el board sin clave y sin plan (Marina, 18 nov 2026).
        La grilla de cada plataforma entra 3 tarjetas por fila en el ancho del board, y a quien no tiene
        plan le destapa 6 (FREE_LIMIT en index.html): de la septima en adelante la tarjeta se renderiza
@@ -1682,8 +1687,7 @@ ${items}
        cap de 18 contra 112 con este corte, un 33% menos. El reparto real de esos 10 boards fue Google
        94, LinkedIn 71 y Meta 1, sobre 422 creativos bajados, asi que el corte muerde donde esta el
        volumen (Google: 333 bajados, 94 puntuados) y casi no toca LinkedIn, que ya entra completo.
-       Meta se queda en META_SCORE_CAP, que Marina bajo a 1 el 9 de noviembre por costo: dos filas es
-       un TECHO, nunca un piso, asi que esto no revierte esa decision ni gasta mas en Meta.
+       Meta pasa por las mismas dos filas desde el 3 dic (antes tenia un tope propio de 1).
        NO se le aplica a una clave de API (el motor, los scripts, los clientes que pagan) ni a una
        cuenta con plan: ahi se leen TODOS los puntajes, el gate de envio del motor juzga solo los ads
        puntuados (memoria board-v2-gate-grises) y el motor los compra por Batch API a mitad de precio.
@@ -1770,8 +1774,9 @@ ${items}
     let _toRank, _extras;
     if (_recorte) {
       const [_dentro, _fuera] = _dosFilas(_notMetaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), SCORE_CAP);
-      _toRank = [..._dentro, ..._meta.slice(0, META_SCORE_CAP)];
-      _extras = [..._fuera, ..._meta.slice(META_SCORE_CAP)];
+      const [_mDentro, _mFuera] = _dosFilas(_metaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), CAP_POR_PLAT);
+      _toRank = [..._dentro, ..._mDentro];
+      _extras = [..._fuera, ..._mFuera];
       /* Lo que el recorte hace de verdad, contado en el momento, para no tener que inferirlo de una
          semana de facturacion: `dentro` entra al board, `compra` es lo que este pedido paga de nuevo
          y `cap_18` es lo que habria pagado el cap de 18. La diferencia, por los ~0,0078 USD por
@@ -1798,8 +1803,9 @@ ${items}
       // Mismo arreglo del 28 nov: el slice de 18 sobre una lista con los pagos primero dejaba a
       // LinkedIn afuera cuando Google ya tenia 18 pagos. Cada plataforma entra con sus dos filas.
       const [_dentro, _fuera] = _dosFilas(_notMetaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), SCORE_CAP, true);
-      _toRank = [..._dentro, ..._meta.slice(0, META_SCORE_CAP)];
-      _extras = [..._fuera, ..._meta.slice(META_SCORE_CAP)];
+      const [_mDentro, _mFuera] = _dosFilas(_metaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), SCORE_CAP, true);
+      _toRank = [..._dentro, ..._mDentro];
+      _extras = [..._fuera, ..._mFuera];
     }
     if (prescoreAdmin) {
       const prep = await prescorePrepare(_toRank, body.icp, _redis);
