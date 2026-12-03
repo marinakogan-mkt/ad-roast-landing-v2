@@ -96,7 +96,7 @@ export async function r2Put(path, buf, contentType, redis) {
 export async function r2PutShot(buf, ct, redis) {
   if (!buf || !buf.length) return null;
   const type = String(ct || 'image/jpeg');
-  const ext = /png/i.test(type) ? 'png' : /webp/i.test(type) ? 'webp' : 'jpg';
+  const ext = /png/i.test(type) ? 'png' : /webp/i.test(type) ? 'webp' : /svg/i.test(type) ? 'svg' : /icon/i.test(type) ? 'ico' : /gif/i.test(type) ? 'gif' : 'jpg';
   const h = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 32);
   return r2Put(r2Path('shot/' + h + '.' + ext), buf, type, redis);
 }

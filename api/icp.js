@@ -742,12 +742,31 @@ ${items}
       res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400');
       return res.status(200).send(img.buf);
     };
+    /* Logos from R2 (Marina, 3 dic 2026, adroast-1203-cpu2): logos were the biggest CPU line on Vercel (~60% of
+       the sampled function CPU), because every CDN miss downloaded the image from the company's site and re-sent
+       the bytes. Now the first resolve stores the bytes in R2 once and later misses only read one Redis key and
+       redirect there, like the landing screenshots. */
+    const r2Key = 'logo:r2:v1:' + domain;
+    const keep = async (img) => {
+      if (!_redis || !r2Ready()) return;
+      try { const u = await r2PutShot(img.buf, img.ct, _redis); if (u) await _redis.set(r2Key, u, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
+    };
     try {
+      if (_redis && r2Ready()) {
+        try {
+          const stored = await _redis.get(r2Key);
+          if (stored && /^https:\/\//.test(stored)) {
+            r2CountRead(_redis, stored);
+            res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400');
+            return res.redirect(302, stored);
+          }
+        } catch (e) {}
+      }
       // Fast path: a previously resolved winner for this domain.
       if (_redis) {
         try {
           const cached = await _redis.get(winKey);
-          if (cached) { const img = await tryFetch(cached); if (img) return serve(img); }
+          if (cached) { const img = await tryFetch(cached); if (img) { await keep(img); return serve(img); } }
         } catch (e) {}
       }
       const candidates = await logoCandidates(domain);
@@ -755,6 +774,7 @@ ${items}
         const img = await tryFetch(u);
         if (img) {
           if (_redis) { try { await _redis.set(winKey, u, { ex: 60 * 60 * 24 * 30 }); } catch (e) {} }
+          await keep(img);
           return serve(img);
         }
       }
