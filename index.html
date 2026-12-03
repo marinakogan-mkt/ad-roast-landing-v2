@@ -2078,9 +2078,15 @@
       const _isBlankAd = (a) => {
         const t = String(a.head || a.title || '').trim().toLowerCase();
         if (!t) return false;
+        /* "(untitled ad)" is only the scorer's placeholder headline, not proof the slot is empty: a
+           LinkedIn document ad with a real title, body and image came back that way (dremio.com, 18 nov)
+           and the board said "No ads on this platform" over a scored ad. Untitled counts as blank only
+           when the ad carries no copy of its own. */
+        const _untitled = t === '(untitled ad)' || t === 'untitled ad';
+        if (_untitled) return !String(a.title || '').trim() && !String(a.body || '').trim();
         return /\b(blank|empty|collapsed)\b[\s\S]*\b(ad|unit|slot|creative)\b/.test(t)
           || t.indexOf('no content') !== -1 || t.indexOf('broken ad') !== -1 || t.indexOf('placeholder') !== -1
-          || t === 'blank ad' || t === '(untitled ad)' || t === 'untitled ad';
+          || t === 'blank ad';
       };
       // Brand / non-demand-gen posts (employer branding, company culture, hiring, event recaps,
       // thought-leadership with no offer) are not what a demand-gen ad audit is about. The scorer
