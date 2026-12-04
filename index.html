@@ -5036,7 +5036,7 @@
          SERVICE_QUOTES speak about the positioning work; shown on the service page. */
       const TOOL_QUOTES = [
         { quote: "It helped me craft a system for building ICP messaging for any platform. The messaging got me 5 leads in less than 24 hours of starting a campaign.", name: "Peter Newton", role: "Founder, SaltAndGreen" },
-        { quote: "It's laser-focused on the real pain points of your audience. It translates that into sharp messaging that doesn\u2019t just sound good. It works.", name: "Akash Parvez", role: "Founder, TCR Media" },
+        { quote: "It's laser-focused on the real pain points of your audience. It translates that into sharp messaging that doesn't just sound good. It works.", name: "Akash Parvez", role: "Founder, TCR Media" },
       ];
       const SERVICE_QUOTES = [
         { quote: "An absolute B2B SaaS guru when it comes to positioning and messaging. Extremely thorough, and scientific in its approach. Best in the business.", name: "Chris Godwin", role: "Fractional Demand, B2B Paid Ads" },
@@ -5273,7 +5273,7 @@
       const ServiceOffers = () => {
         const toggle = (k) => setOpenOffers(prev => prev.includes(k) ? prev.filter(x => x !== k) : [...prev, k]);
         const offers = [
-          { key: 'roadmap', popular: true, primary: true, tag: 'Reposition + Rewrite', name: 'Campaign Repositioning Sprint', price: '$6K', sub: 'one-time · 10 days', desc: 'We diagnose where the campaign loses the buyer, reposition it around the right message, and rewrite the ad-to-page journey in 10 days.', who: 'We rewrite it, your team ships it', cta: 'Book a call', fit: "Find out if it's a fit", bullets: ["Pinpoint exactly where you're losing qualified demos", "The one message that makes the right buyer recognize themselves", "3-5 positioning angles to test, ranked by upside", "Rewritten ad and landing-page messaging, ready to ship, no rewriting", "A fix-list ranked by revenue impact, so the biggest win ships first"] },
+          { key: 'roadmap', popular: true, primary: true, tag: 'Reposition + Rewrite', name: 'Campaign Repositioning Sprint', price: '$6K', sub: 'one-time · 10 days', desc: 'We diagnose where the campaign loses the buyer, reposition it around the right message, and rewrite the ad-to-page journey in 10 days.', who: 'We rewrite it, your team ships it', cta: 'Book a call', fit: "Find out if it's a fit", bullets: ["Pinpoint exactly where you're losing qualified demos", "The one message that makes the right buyer recognize themselves", "3-5 positioning angles to test, ranked by upside", "Rewritten ad and landing-page messaging, ready for your team to ship", "A fix-list ranked by revenue impact, so the biggest win ships first"] },
           { key: 'dfy', popular: false, primary: false, tag: 'End-to-End Campaign', name: 'Done-For-You Rebuild', price: '$8K/mo', sub: '3-month sprint', desc: 'Same diagnosis. Then our team builds it, launches it, and optimizes it live.', who: 'We build, launch and run it', cta: 'Book a call', fit: "Casual chat to see if there's a fit", bullets: ["Everything in the Campaign Repositioning Sprint", "New ad creatives built and shipped", "Landing page rebuilt to match the ad narrative", "Campaign launch and ongoing ad management", "Weekly optimization and testing"] }
         ];
         return (
@@ -5309,10 +5309,10 @@
       const ServiceDeliverables = () => {
         const toggle = (i) => setOpenDeliv(prev => prev.includes(i) ? prev.filter(x => x !== i) : [...prev, i]);
         const items = [
-          { icon: 'linkBreak', title: 'A campaign teardown', line: 'Exactly where your ads, landing page, and demo lose the right buyer.', more: 'We walk your live funnel the way your buyer does, ads, landing pages, and demo flow, and map every point where the wrong people opt in and the right ones drop off. You get the specific breakpoints, not a generic score.' },
+          { icon: 'linkBreak', title: 'A campaign teardown', line: 'Exactly where your ads, landing page, and demo lose the right buyer.', more: 'We walk your live funnel the way your buyer does (ads, landing pages and demo flow) and map every point where the wrong people opt in and the right ones drop off. You get the specific breakpoints, not a generic score.' },
           { icon: 'sparkles', title: 'A new positioning direction', line: 'Not tweaks to your words, a clear answer on who you win with and why.', more: 'The strategic core the whole campaign is built on: the segment to lead with, the category you compete in, the core message, and the narrative that ties it together. This is direction, not a copy pass.' },
           { icon: 'zap', title: 'Positioning angles, ranked by upside', line: 'The messaging directions worth testing, ranked so you know where to start.', more: 'Three to five distinct angles to take to market, each with its hook, the buyer it targets, and why it could work, ranked by upside so you test the highest-leverage message first instead of guessing.' },
-          { icon: 'copy', title: 'A rewritten campaign, end to end', line: 'Ad and landing-page messaging that finally carries one story, ready to ship.', more: 'The whole campaign reworked to the new direction: ad hooks and body, landing-page headline and sections, so your ad, page, and demo tell the same story. Ready to paste in, no rewriting.' },
+          { icon: 'copy', title: 'A rewritten campaign, end to end', line: 'Ad and landing-page messaging that finally carries one story, ready to ship.', more: 'The whole campaign reworked to the new direction: ad hooks and body, landing-page headline and sections, so your ad, page, and demo tell the same story. Ready to paste in.' },
           { icon: 'check', title: 'A ranked action plan', line: 'Every fix ordered by revenue impact, so the biggest win ships first.', more: 'A prioritized rollout: what to change, in what order, and the expected impact of each move, so your team knows exactly what to ship first and what can wait.' }
         ];
         return (
@@ -5320,7 +5320,7 @@
             <div className="mb-6">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What you get</div>
               <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 36px)', fontWeight: 300, letterSpacing: '-0.3px' }}>Your whole campaign, repositioned.</h2>
-              <p className="text-gray-400 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.7 }}><strong className="font-semibold text-gray-600">The whole funnel repositioned, not just reworded, delivered in 10 days.</strong> Tap any piece to see what's inside.</p>
+              <p className="text-gray-400 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.7 }}><strong className="font-semibold text-gray-600">Repositioned, not just reworded, and delivered in 10 days.</strong> Tap any piece to see what's inside.</p>
             </div>
             <div className="space-y-3">
               {items.map((it, i) => {
@@ -5348,10 +5348,10 @@
         const steps = [
           { icon: 'alertCircle', day: 'Days 1-2', label: 'Diagnose', sub: 'where demos leak', more: 'We pull apart your live ads, landing pages, and demo flow and pinpoint exactly where the wrong buyers opt in and the right ones drop off.' },
           { icon: 'sparkles', day: 'Day 3', label: 'Reposition', sub: 'the new angle', more: 'In a working session we lock the new direction: the segment to lead with, the category you compete in, and the core message your buyer recognizes.' },
-          { icon: 'zap', day: 'Days 4-5', label: 'Rework messaging', sub: 'ads + landing page', more: 'We rework the whole campaign to the new direction, ad hooks and body, landing-page headline and sections, so every touchpoint tells one story.' },
+          { icon: 'zap', day: 'Days 4-5', label: 'Rework messaging', sub: 'ads + landing page', more: 'We rework the whole campaign to the new direction (ad hooks and body, landing-page headline and sections) so every touchpoint tells one story.' },
           { icon: 'check', day: 'Days 6-7', label: 'Build roadmap', sub: 'ranked fixes', more: 'We turn the fixes into a ranked rollout plan, ordered by revenue impact, so you know exactly what to ship first and what can wait.' },
           { icon: 'rotateCcw', day: 'Day 8', label: 'Review call', sub: 'align + refine', more: 'We walk you through everything on a call, refine whatever needs it, and make sure your team is aligned on the new direction.' },
-          { icon: 'arrowRight', day: 'Days 9-10', label: 'Deliver', sub: 'ready to ship', more: 'You get the full package, teardown, direction, ranked angles, reworked campaign, and action plan, ready to ship.' }
+          { icon: 'arrowRight', day: 'Days 9-10', label: 'Deliver', sub: 'ready to ship', more: 'You get the full package, ready for your team to ship: teardown, direction, ranked angles, reworked campaign and action plan.' }
         ];
         return (
           <section className="mb-16">
@@ -5976,7 +5976,7 @@
             <div className="grid grid-cols-2 gap-4">
               {[
                 { to: 50, suffix: "+", label: "B2B teams repositioned" },
-                { to: 3, suffix: "\u00d7", label: <span>demos in 90 days <em className="font-normal">(same Ad spend)</em></span> }
+                { to: 3, suffix: "\u00d7", label: <span>demos in 90 days <em className="font-normal">(same ad spend)</em></span> }
               ].map((r, i) => (
                 <div key={i} className="p-5 sm:p-7 border border-gray-200 rounded-lg hover:shadow-md hover:border-blue-200 transition-all card-lift">
                   <div style={{ fontSize: 'clamp(36px, 9vw, 44px)', fontWeight: 300, color: '#0a66c2', letterSpacing: '-1px', lineHeight: 1 }} className="mb-3"><CountUp to={r.to} suffix={r.suffix} /></div>
@@ -6001,7 +6001,7 @@
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>In their own words</div>
             <h2 className="text-gray-900 mb-1" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Sound familiar?</h2>
-            <p className="text-gray-400 text-sm mb-6">The lines we hear most from founders. Tap the ones that fit.</p>
+            <p className="text-gray-400 text-sm mb-6">The lines we hear most from founders.</p>
             <div className="grid grid-cols-1 gap-3 max-w-2xl">
               {[
                 "We get traffic. Sales says it's not the right people.",
@@ -6029,14 +6029,14 @@
               : (() => {
                   const has = (i) => svcChecked.includes(i);
                   const dx = has(2) ? { name: 'Weak Differentiation', line: 'buyers get what you do, but not why to pick you over the alternative, so they stall.' }
-                    : has(1) ? { name: 'an Unclear Promise', line: 'the click lands, but what you actually do never clicks, so the visit bounces.' }
+                    : has(1) ? { name: 'an Unclear Promise', line: 'the ads get attention, but the page never gives the right buyer a reason to book.' }
                     : has(0) ? { name: 'Wrong-Fit Traffic', line: 'the ads pull in people who were never going to buy, so sales stops trusting the pipeline.' }
                     : { name: 'Wrong-Fit Demos', line: 'the pipeline fills, then the right buyers go quiet, because the ad is pulling the wrong people in.' };
                   return (
                     <div className="mt-6 max-w-2xl rounded-2xl p-5 sm:p-6" style={{ background: '#f0f6fd', border: '1px solid #cfe0f5' }}>
                       <div className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: '#0a66c2', letterSpacing: '0.08em' }}>Your diagnosis</div>
                       <p className="font-semibold text-gray-900" style={{ fontSize: 'clamp(17px, 3vw, 20px)', lineHeight: 1.4 }}>Your answers point to <span style={{ color: '#0a66c2' }}>{dx.name}</span> across the campaign: {dx.line}</p>
-                      <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-flex items-center gap-1.5 mt-4 px-5 py-2.5 rounded-full font-semibold text-sm no-underline step-in" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>Book a 30-min call <Icon name="arrowRight" className="w-4 h-4" /></a>
+                      <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-flex items-center gap-1.5 mt-4 px-5 py-2.5 rounded-full font-semibold text-sm no-underline step-in" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>Book a call <Icon name="arrowRight" className="w-4 h-4" /></a>
                     </div>
                   );
                 })()}
