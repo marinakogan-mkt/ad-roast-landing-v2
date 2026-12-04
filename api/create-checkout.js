@@ -48,6 +48,8 @@ export default async function handler(req, res) {
     'metadata[plan]': grantKey,
     'metadata[priced_plan]': plan
   };
+  // A 100% promotion code makes the first invoice 0: don't ask for a card then (subscription mode only).
+  if (p.mode === 'subscription') params['payment_method_collection'] = 'if_required';
 
   try {
     const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
