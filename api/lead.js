@@ -1,6 +1,7 @@
 import { Redis } from '@upstash/redis';
 import { storeNewsletterOptIn as _storeNews, NEWS_OPTIN_KEY, NEWS_OPTIN_PENDING, NEWS_ASK_KEY, NEWS_CONSENT, NEWS_CONSENT_REPORT, NEWS_CONSENT_CARD } from './_newsletter.js';
 import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
+import { marcarLead } from './_firsttouch.js';
 const LEAD_ADMIN = new Set(((PORTAL_ROLES.find(r => r.mode === 'master') || {}).emails || []).map(e => String(e).toLowerCase()));
 
 // Notion database: AdRoast V2 Internal
@@ -196,6 +197,7 @@ export default async function handler(req, res) {
         const rec = { email, linkedin, ts: Date.now(), booked: false, followedUp: false };
         await redis.set(key, rec, { ex: RECORD_TTL });
         await redis.sadd(BI_PENDING, email);
+        await marcarLead(redis, email, 'mail', req);
         // Casilla del newsletter en la reserva (sin marcar por defecto).
         if (req.body && req.body.subscribeNewsletter === true) await storeNewsletterOptIn(email, 'booking');
       } else {

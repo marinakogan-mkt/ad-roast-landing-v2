@@ -2,6 +2,7 @@ import { withUsage } from './_usage.js';
 import { Redis } from '@upstash/redis';
 import crypto from 'node:crypto';
 import { readSessionCookie } from './auth/_allowlist.js';
+import { marcarLead } from './_firsttouch.js';
 import { consumeToken, peekAccount, companyKey, checkCompanyAllowed, addCompany } from './_tokens.js';
 import { videoStoryboard, adIsVideo } from './_vframes.js';
 import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform, logClaudeUsage } from './_adlibrary.js';
@@ -1237,6 +1238,7 @@ Return the JSON object defined in the output contract. All fields required.`;
             const summary = { reportId, ts, email: acctEmail, platform: platform || '', company: company || '', website: website || '', domain: _companyKey || '', adUrl: adUrl || '', icp: (icpDescription || '').slice(0, 160), adScore: parsed.overall_score ?? null, lpScore: parsed.landing_page_roast?.overall_score ?? null, matchScore: parsed.ad_landing_mismatch?.alignment_score ?? null, landingStatus, img: (adImageUrl && typeof adImageUrl === 'string') ? adImageUrl : null };
             await _redis.lpush('roast:index', JSON.stringify(summary));
             await _redis.ltrim('roast:index', 0, 999); // keep the most recent 1000
+            if (acctEmail) await marcarLead(_redis, acctEmail, 'roast', req);
             /* Per-account company roster (powers the sidebar + logged-in landing): one hash field
                per brand, keyed by domain, with the display name + latest timestamp. */
             try {

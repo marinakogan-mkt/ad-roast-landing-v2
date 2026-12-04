@@ -24,6 +24,7 @@ import {
 } from './auth/_allowlist.js';
 import { peekAccount } from './_tokens.js';
 import { onNewSignup } from './_welcome.js';
+import { marcarLead } from './_firsttouch.js';
 import { NEWS_OPTIN_KEY, NEWS_ASK_KEY } from './_newsletter.js';
 import { fetchLinkedInAds } from './_adlibrary.js';
 import { handleProtectedResource, handleAuthServerMetadata, handleRegister, handleAuthorize, handleToken, safeNext } from './_oauth.js';
@@ -555,6 +556,7 @@ async function handleVerify(req, res) {
         ip: clientIp(req), ua: req.headers['user-agent'] || 'unknown'
       }));
       await redis.ltrim(`auth:log:${magicData.email}`, 0, 49);
+      if (isRoast) await marcarLead(redis, magicData.email, 'cuenta', req);
       /* Onboarding for brand-new roast accounts (once ever, fail-open). Only on
          the real click, not the prefetch grace path. Routes to Loops when set. */
       /* Cuenta nueva por mail: igual que por Google, se deja una marca para que el sitio pregunte UNA vez
@@ -631,6 +633,8 @@ async function handleRoastLink(req, res) {
   } catch (e) {
     return res.status(500).json({ error: 'Could not generate a sign-in link. Please try again.' });
   }
+  // Dejo el mail: se le pega el primer origen de este navegador (api/_firsttouch.js).
+  await marcarLead(redis, email, 'mail', req);
 
   const proto = (req.headers['x-forwarded-proto'] || 'https');
   const host = req.headers['x-forwarded-host'] || req.headers.host;

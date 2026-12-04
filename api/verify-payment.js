@@ -1,5 +1,6 @@
 import { Redis } from '@upstash/redis';
 import { funnelEv } from './_funnel.js';
+import { marcarLead } from './_firsttouch.js';
 import { grantPlan, downgradeToFree, forceRenew, settleAllAccounts } from './_tokens.js';
 const kv = new Redis({ url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN });
 
@@ -31,6 +32,7 @@ async function grantSessionOnce(session) {
   try {
     await grantPlan(kv, email, plan);
     await funnelEv(kv, 'checkout_paid', { email });
+    await marcarLead(kv, email, 'pago', null); // puede venir del webhook: sin cookie, solo la etapa
     return true;
   } catch (e) {
     try { await kv.del(key); } catch (e2) {}

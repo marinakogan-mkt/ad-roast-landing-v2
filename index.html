@@ -10778,6 +10778,24 @@
       var ref = document.referrer || '', refHost = '';
       try { refHost = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (e) {}
       var dev = (window.matchMedia && window.matchMedia('(max-width:768px)').matches) ? 'mobile' : 'desktop';
+      /* Primer origen (Marina, 4 dic 2026, adroast-1204-medir-visitas): la primera vez que este navegador
+         llega, se guarda de donde vino (utm, referrer, pagina de entrada) en localStorage y en la cookie
+         ar_ft, que viaja sola cuando deja el mail, roastea o paga (api/_firsttouch.js). No se pisa nunca.
+         'previo' = ya habia visitado antes de que existiera esta marca, o sea que no es su primera visita real. */
+      try {
+        var hasFt = /(?:^|;\s*)ar_ft=/.test(document.cookie || '');
+        var ftLs = ''; try { ftLs = localStorage.getItem('ar_ft') || ''; } catch (e) {}
+        if (!hasFt) {
+          var ftStr = ftLs;
+          if (!ftStr) {
+            var selfRef = refHost && /(^|\.)adroast\.in$/.test(refHost);
+            ftStr = JSON.stringify({ src: (q.get('utm_source') || '').slice(0, 80), camp: (q.get('utm_campaign') || '').slice(0, 120), med: (q.get('utm_medium') || '').slice(0, 80),
+              ref: selfRef ? '' : ref.slice(0, 300), host: selfRef ? '' : refHost.slice(0, 120), path: (p + location.search).slice(0, 300), vid: vid, ts: Date.now(), previo: ret });
+            try { localStorage.setItem('ar_ft', ftStr); } catch (e) {}
+          }
+          document.cookie = 'ar_ft=' + encodeURIComponent(ftStr) + '; path=/; max-age=' + (60 * 60 * 24 * 365) + '; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
+        }
+      } catch (e) {}
       var payload = JSON.stringify({ action: 'visit', path: (p + location.search).slice(0, 300), entry: entry, slug: slug, ref: ref, refHost: refHost,
         utm: { source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '', term: q.get('utm_term') || '', content: q.get('utm_content') || '' },
         vid: vid, ret: ret, dev: dev, wd: !!navigator.webdriver });

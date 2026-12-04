@@ -9,6 +9,7 @@
 import { Redis } from '@upstash/redis';
 import { isPrivateReport, readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
 import { roastVer } from './_roast-version.js';
+import { leerLeads } from './_firsttouch.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
 
@@ -304,7 +305,17 @@ export default async function handler(req, res) {
       const tsOf = (v) => (v && typeof v.ts === 'number') ? v.ts : Date.parse(v && v.ts);
       if (since) out = out.filter(v => { const t = tsOf(v); return !Number.isNaN(t) && t >= since; });
       const limit = Math.min(Number(req.query.limit) || 2000, 2000);
-      return res.status(200).json({ count: out.length, visits: out.slice(0, limit) });
+      /* Primer origen de cada lead (api/_firsttouch.js, 4 dic 2026): `leads` trae todos los que dejaron
+         el mail, crearon cuenta, roastearon o pagaron, con su first_touch y las etapas a las que llegaron.
+         Cada visita con mail, o del mismo visitante (vid) que un lead, lleva tambien su first_touch. */
+      const leads = await leerLeads(redis);
+      const ftPorMail = new Map(leads.filter(l => l.first_touch).map(l => [l.email, l.first_touch]));
+      const ftPorVid = new Map(leads.filter(l => l.first_touch && l.first_touch.vid).map(l => [l.first_touch.vid, { ...l.first_touch, email: l.email }]));
+      const conFt = out.slice(0, limit).map(v => {
+        const ft = (v.email && ftPorMail.get(String(v.email).toLowerCase())) || (v.vid && ftPorVid.get(v.vid)) || null;
+        return ft ? { ...v, first_touch: ft } : v;
+      });
+      return res.status(200).json({ count: out.length, visits: conFt, leads });
     }
 
     // Embudo (api/_funnel.js): ultimos 30 dias, un dato por dia y evento, mas el total y el paso a paso.

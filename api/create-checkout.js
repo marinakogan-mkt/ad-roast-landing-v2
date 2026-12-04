@@ -1,5 +1,6 @@
 import { Redis } from '@upstash/redis';
 import { funnelEv } from './_funnel.js';
+import { marcarLead } from './_firsttouch.js';
 const kv = new Redis({ url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN });
 
 /* Plan catalog (monetization #3). Uses stable Stripe Price IDs (created once in
@@ -64,7 +65,7 @@ export default async function handler(req, res) {
     const session = await response.json();
     if (session.error) return res.status(400).json({ error: session.error.message });
 
-    if (session.url) await funnelEv(kv, 'checkout_start', { email });
+    if (session.url) { await funnelEv(kv, 'checkout_start', { email }); await marcarLead(kv, email, 'checkout', req); }
     return res.status(200).json({ ok: true, url: session.url });
   } catch (e) {
     return res.status(500).json({ error: 'Failed to create checkout' });
