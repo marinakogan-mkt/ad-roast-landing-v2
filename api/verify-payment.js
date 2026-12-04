@@ -15,8 +15,12 @@ const GRANTABLE = new Set(['starter', 'pro', 'monthly', 'lifetime']);
    redirect and the checkout.session.completed webhook call this, often at the same
    moment, so the claim is an atomic SET NX: whoever wins grants, the other no-ops.
    If the grant itself fails the claim is released so the other path can retry. */
+/* 'no_payment_required' = a completed session whose total was 0 (100% promotion code or trial).
+   Stripe never marks it 'paid', so without this a 100% code would never activate the plan. */
+const sessionSettled = (s) => !!s && (s.payment_status === 'paid'
+  || (s.payment_status === 'no_payment_required' && s.status === 'complete'));
 async function grantSessionOnce(session) {
-  if (!session || session.payment_status !== 'paid') return false;
+  if (!sessionSettled(session)) return false;
   const email = (session.metadata && session.metadata.email) || session.customer_email
     || (session.customer_details && session.customer_details.email);
   const plan = session.metadata && session.metadata.plan;
@@ -111,7 +115,7 @@ export default async function handler(req, res) {
     const session = await stripeGet(`checkout/sessions/${sessionId}`);
     if (session.error) return res.status(400).json({ error: session.error.message });
 
-    if (session.payment_status === 'paid') {
+    if (sessionSettled(session)) {
       const email = (session.metadata && session.metadata.email) || session.customer_email;
       const plan = session.metadata && session.metadata.plan;
       /* Idempotent per checkout session: refreshing /?payment=success, or the
