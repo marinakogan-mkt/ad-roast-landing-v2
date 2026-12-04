@@ -51,7 +51,7 @@ Paste an ad and its landing page. In about two minutes you get:
 
 Your first roast is free. No call, no card.
 
-Run your first roast: https://www.adroast.in
+Run your first roast: https://www.adroast.in/?utm_source=mail&utm_campaign=bienvenida
 
 Talk soon,
 Marina`;
@@ -109,7 +109,7 @@ function renewedMessage(plan, tokens) {
 
 You now have ${tokens} roasts ready to use.
 
-Run one at https://www.adroast.in — paste an ad and its landing page and get your score plus the exact fixes in about two minutes.
+Run one at https://www.adroast.in/?utm_source=mail&utm_campaign=renovacion — paste an ad and its landing page and get your score plus the exact fixes in about two minutes.
 
 Talk soon,
 Marina`;
