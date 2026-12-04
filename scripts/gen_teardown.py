@@ -316,6 +316,7 @@ EMBED_CSS = (
     ".win.embedwin .liopen:hover{background:#eef4ff}"
     ".vchip{display:inline-flex;align-items:center;font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border-radius:999px;white-space:nowrap}"
     ".embedstage.embed-only{max-width:600px;margin:0 auto;display:block}"
+    ".win.ad .shot{max-height:none}"  # the whole creative, never cropped (Marina, 4 dic 2026)
     "@media(max-width:720px){.win.embedwin iframe.liembed{height:470px}}"
     ".adq{padding:28px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;background:#fff}"
     ".adq p{margin:0;font-size:22px;line-height:1.3;font-weight:600;color:#0f172a}"
