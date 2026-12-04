@@ -469,7 +469,7 @@ export async function servicesOgHandler(req, res) {
     if (!html && !bot) { res.setHeader('Location', '/'); res.status(302).end(); return; }
     const url = 'https://www.adroast.in/services';
     const docTitle = 'Reposition your paid campaigns around the buyer | AdRoast';
-    const desc = 'For B2B SaaS spending on paid: we find where your campaign loses the right buyers and reposition the whole ad-to-page journey. 10-day Campaign Repositioning Sprint.';
+    const desc = 'For B2B SaaS spending on paid: we find where your campaign loses the right buyers and rebuild every ad and landing page around them. 10-day Campaign Repositioning Sprint.';
     const ogTitle = "Spending on ads but the right buyers aren't booking?";
 
     html = replaceTag(html, /<title>[^<]*<\/title>/, `<title>${attr(docTitle)}</title>`);
@@ -484,9 +484,9 @@ export async function servicesOgHandler(req, res) {
     const h2 = 'font-size:18px;font-weight:600;margin-top:26px';
     const content = '<main style="max-width:720px;margin:0 auto;padding:40px 20px;font-family:system-ui,-apple-system,sans-serif;color:#1f2937;line-height:1.65">'
       + '<h1 style="font-size:26px;font-weight:600;letter-spacing:-.3px">Spending on ads but the right buyers aren&rsquo;t booking?</h1>'
-      + '<p>AdRoast&rsquo;s positioning services are built for B2B SaaS teams spending on paid. We find where your campaign loses the right buyers and reposition the whole ad-to-page journey around them, so the demos your ads earn actually show up.</p>'
-      + `<h2 style="${h2}">Message Drift: why the click never becomes a booked demo</h2>`
-      + '<p>In B2B campaigns the ad creates one expectation while the landing page introduces another. Our positioning sprints identify and repair that break across the ad, the landing page and the sales narrative.</p>'
+      + '<p>AdRoast&rsquo;s positioning services are built for B2B software teams spending on paid. We find where your campaign loses the right buyers and rebuild every ad and landing page around them, so the demos your ads earn actually show up.</p>'
+      + `<h2 style="${h2}">Your ads get the click. Then the buyer leaves.</h2>`
+      + '<p>Somewhere between the ad, the page and the sales call, the story changes and the buyer stops. We find where, and rebuild it around one buyer problem.</p>'
       + `<h2 style="${h2}">What you get</h2>`
       + '<ul>'
       + '<li><strong>Campaign Repositioning Sprint</strong> (one-time, 10 days): a campaign teardown, a new positioning direction, messaging angles ranked by upside, a rewritten ad-to-page journey and a ranked action plan. About 3 hours of your time.</li>'
