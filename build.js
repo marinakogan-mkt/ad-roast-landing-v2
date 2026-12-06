@@ -87,6 +87,17 @@ if (out.indexOf('<div id="root"></div>') === -1) {
   process.exit(1);
 }
 
+// Marca corta de invitaciones (Marina, 6 dic 2026): las notas de invitacion de LinkedIn tienen pocos
+// caracteres y "?utm_source=li-dm&utm_campaign=nombre-apellido" se comia ~50. El link lleva "?i=<codigo>"
+// (iniciales, tw / tw2) y, antes de que corra nada, la barra pasa a utm_source=li-invite&utm_campaign=<codigo>
+// para que el beacon de visitas y el primer origen (ar_ft) lo anoten como siempre. El mapa codigo -> persona
+// lo guarda el motor (~/outreach-engine/data/codigos-invite.json) y visitas.py lo traduce.
+{
+  const corta = '<script>(function(){try{var q=new URLSearchParams(location.search),i=q.get("i");if(i&&!q.get("utm_source")&&/^[a-z0-9-]{1,40}$/i.test(i)){q.delete("i");q.set("utm_source","li-invite");q.set("utm_campaign",i.toLowerCase());history.replaceState(null,"",location.pathname+"?"+q.toString()+(location.hash||""));}}catch(e){}})();</script>';
+  if (out.indexOf('<head>') === -1) { console.error('[build] sin <head>: no pude poner la marca corta ?i='); process.exit(1); }
+  out = out.replace('<head>', '<head>\n  ' + corta);
+}
+
 writeFileSync(FILE, out, 'utf8');
 
 // /featured (Marina, adroast-1204-bio-link, 6 dic 2026): la home tal cual para el item Featured del perfil
