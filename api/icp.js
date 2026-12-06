@@ -1993,6 +1993,24 @@ ${items}
   if (NOT_HUMAN_UA.test(String((req.headers || {})['user-agent'] || ''))) {
     return res.status(200).json({ company: '', website: '', summary: '', icp_text: '', tags: [], _bot: true });
   }
+  /* Freno de bots tambien en el ICP (Marina, costos-1204-2, 6 dic 2026): la misma condicion del freno de
+     puntajes de ads-fetch. Pasan la sesion, la clave de cuenta (el motor) y la persona: este navegador mando el
+     aviso de visita en los ultimos 30 minutos y el pedido viene de la propia pagina (sec-fetch-site same-origin).
+     Lo demas (scripts, navegadores automatizados con UA de Chrome) se lleva lo guardado, que ya se sirvio arriba,
+     o nada, y no se escribe nada en el cache. El aviso de visita y el pedido del ICP salen casi juntos al abrir un
+     board, asi que antes de frenar se espera 1,5 s y se vuelve a mirar: esperar no gasta procesamiento. */
+  if (_redis && !icpLote && !readSessionCookie(req) && !(await conClaveDeCuenta(req, _redis)) && !(await isAdminKey(req, _redis))) {
+    const h = req.headers || {};
+    const ip = String(h['x-real-ip'] || h['x-forwarded-for'] || '').split(',')[0].trim();
+    const kp = ip ? 'board:persona:' + Buffer.from(ip).toString('base64url').slice(0, 24) : '';
+    const esPersona = async () => { try { return !!(kp && String(h['sec-fetch-site'] || '') === 'same-origin' && await _redis.get(kp)); } catch (e) { return false; } };
+    let persona = await esPersona();
+    if (!persona && kp && String(h['sec-fetch-site'] || '') === 'same-origin') { await new Promise(r => setTimeout(r, 1500)); persona = await esPersona(); }
+    if (!persona) {
+      try { const kf = 'icp:frenados:' + new Date().toISOString().slice(0, 10); await _redis.hincrby(kf, 'n', 1); await _redis.expire(kf, 60 * 60 * 24 * 30); } catch (e) {}
+      return res.status(200).json({ company: '', website: '', summary: '', icp_text: '', tags: [], _bot: true });
+    }
+  }
 
   // Fetch the site (best-effort — if it fails we infer from the domain alone).
   let site = { title: brand, desc: '', body: '' };
