@@ -36,7 +36,8 @@
     { "source": "/oauth/authorize", "destination": "/api/auth?action=oauth-authorize" },
     { "source": "/oauth/token", "destination": "/api/auth?action=oauth-token" },
     { "source": "/mcp", "destination": "/mcp.html" },
-    { "source": "/privacy", "destination": "/privacy.html" }
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/featured", "destination": "/featured.html" }
   ],
   "crons": [
     { "path": "/api/verify-payment?cron=refills", "schedule": "0 8 * * *" },
