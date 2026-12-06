@@ -88,4 +88,21 @@ if (out.indexOf('<div id="root"></div>') === -1) {
 }
 
 writeFileSync(FILE, out, 'utf8');
+
+// /featured (Marina, adroast-1204-bio-link, 6 dic 2026): la home tal cual para el item Featured del perfil
+// de LinkedIn. LinkedIn guarda el link que la pagina declara (canonical / og:url), no el que le pegas, y asi
+// se perdia el ?utm. Esta copia declara su propia direccion, lleva noindex para no duplicar la home en
+// Google, y antes de que corra nada cambia la barra a /?utm_source=li-featured para que el beacon de visitas
+// y el primer origen (ar_ft) la anoten. Es un archivo estatico: no gasta procesamiento de Vercel.
+try {
+  let feat = out
+    .replace('<link rel="canonical" href="https://www.adroast.in/">', '<link rel="canonical" href="https://www.adroast.in/featured">')
+    .replace('<meta property="og:url" content="https://www.adroast.in/">', '<meta property="og:url" content="https://www.adroast.in/featured">');
+  const marca = '<meta name="robots" content="noindex, follow">\n  <script>(function(){try{if(!/[?&]utm_source=/.test(location.search)){history.replaceState(null,"","/?utm_source=li-featured&utm_campaign=featured"+(location.hash||""));}}catch(e){}})();</script>';
+  if (feat.indexOf('https://www.adroast.in/featured">') === -1 || feat.indexOf('<head>') === -1) throw new Error('no encontre canonical u og:url');
+  feat = feat.replace('<head>', '<head>\n  ' + marca);
+  writeFileSync('featured.html', feat, 'utf8');
+  console.log('[build] featured.html escrito');
+} catch (e) { console.error('[build] featured.html no se armo (la home sigue igual):', e.message); }
+
 console.log('[build] Listo. HTML:', html.length, '->', out.length, 'bytes (', Math.round(100 - out.length / html.length * 100), '% menos ). Bundle aparte:', compiled.length);
