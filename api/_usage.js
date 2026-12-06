@@ -89,8 +89,11 @@ function medirCpu(req, res) {
         const ruta = tag(seg[0] === 'api' ? seg[1] : (seg[0] || 'raiz'));
         const q = u.searchParams;
         const body = (req.body && typeof req.body === 'object') ? req.body : {};
-        const clase = tag(['og', 'shot', 'logo', 'img', 'sitemap', 'hub', 'mcp', 'services'].find(k => q.has(k))
-          || (q.get('action') ? 'a-' + q.get('action') : '') || (body.action ? 'a-' + body.action : '') || String(req.method || '').toLowerCase());
+        // 6 dic 2026 (adroast-1206-cpu): ogimg, p (imagen de ad), boards y el GET de ads-fetch van aparte;
+        // antes caian todos juntos en `get` y no se sabia cual gastaba.
+        const metodo = String(req.method || '').toLowerCase();
+        const clase = tag(['ogimg', 'og', 'shot', 'logo', 'img', 'p', 'boards', 'sitemap', 'hub', 'mcp', 'services'].find(k => q.has(k))
+          || (q.get('action') ? 'a-' + q.get('action') + (metodo === 'get' ? '-get' : '') : '') || (body.action ? 'a-' + body.action : '') || metodo);
         const quien = NOT_HUMAN_UA.test(String((req.headers || {})['user-agent'] || '')) ? 'bot' : 'persona';
         const r = redis();
         if (!r) return;
