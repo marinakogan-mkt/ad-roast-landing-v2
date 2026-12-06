@@ -1363,7 +1363,15 @@ ${items}
        `_liAt` marks the attempt either way, so a library that keeps serving old links costs at most
        one LinkedIn read a day. Bots and the hourly limit never get here (they returned above). */
     let _liRetried = false;
-    if (cacheFresh && _hasDeadImg && wantScore && !adminRescore && !prescoreAdmin && !body.only) {
+    /* Lista fija mientras se arma la tanda (Marina, costos-1205-1, 6 dic 2026): el prepare del motor deja
+       `ads:prepfijo:<dominio>` 48 h, y mientras exista las llamadas con clave admin (el motor) no releen
+       LinkedIn por imagenes vencidas. Antes la vuelta que seguia al prepare traia otros creativos (okta,
+       aprimo, envoy, coad, sentry, redpoints) y esos se pagaban enteros fuera del lote. Las personas siguen
+       igual: para ellas la relectura no cambia. */
+    const _prepFijo = async () => {
+      try { return !!(_redis && domKey && await _redis.get('ads:prepfijo:' + domKey) && await isAdminKey(req, _redis)); } catch (e) { return false; }
+    };
+    if (cacheFresh && _hasDeadImg && wantScore && !adminRescore && !prescoreAdmin && !body.only && !(await _prepFijo())) {
       _liRetried = true;
       try {
         const liPull = await fetchLinkedInAds({ company: body.company, domain: body.domain, limit: 12 }).catch(() => ({ ok: false, ads: [] }));
@@ -1468,7 +1476,7 @@ ${items}
       const _mNote = String((cachedCopy && cachedCopy.notes && cachedCopy.notes.meta) || '');
       const _mFailed = !!_mNote && !/^(ok|no_ads|no_meta_footprint|meta_off)$/.test(_mNote);
       if (META_ON && cacheFresh && !refresh && _mFailed && !_liRetried && wantScore && !adminRescore && !prescoreAdmin && !body.only
-        && Date.now() - Number(cachedCopy._metaRetryAt || 0) > 6 * 60 * 60 * 1000) {
+        && Date.now() - Number(cachedCopy._metaRetryAt || 0) > 6 * 60 * 60 * 1000 && !(await _prepFijo())) {
         try {
           await ensureFootprint();
           const mt = await fetchMetaAds({ company: body.company, domain: body.domain, hintPageId: (metaPage && metaPage.pageId) || '', hintIg: (metaPage && metaPage.igHandle) || '', hintFb: (metaPage && metaPage.vanity) || '', limit: 12, redis: _redis }).catch(() => ({ ok: false, reason: 'meta_fetch_failed', ads: [] }));
@@ -1811,6 +1819,7 @@ ${items}
       _extras = [..._fuera, ..._mFuera];
     }
     if (prescoreAdmin) {
+      if (_redis && domKey) { try { await _redis.set('ads:prepfijo:' + domKey, String(Date.now()), { ex: 48 * 60 * 60 }); } catch (e) {} }
       const prep = await prescorePrepare(_toRank, body.icp, _redis);
       return res.status(200).json({ ...prep, listCount: pull.ads.length, rankCount: _toRank.length, listCached });
     }
