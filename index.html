@@ -2043,6 +2043,11 @@
       }, [railLibrary, acct.signedIn]);
       const [icpOverride, setIcpOverride] = useState(null); // user-edited ICP (null = use detected)
       const [icpEditing, setIcpEditing] = useState(false);
+      // Comprador escrito con el lapiz para ESTE board (null = el detectado). Con el, el board se vuelve a
+      // puntuar entero contra ese comprador (adroast-1206-varios-icp: un comprador por board y el lapiz para
+      // cambiarlo). Las llamadas van con X-Adroast-Lapiz para que el gasto se lea aparte (origen web-lapiz).
+      const lapizRef = React.useRef(null);
+      const _adsHdr = () => (lapizRef.current ? { 'Content-Type': 'application/json', 'X-Adroast-Lapiz': '1' } : { 'Content-Type': 'application/json' });
       const [icpExpanded, setIcpExpanded] = useState(false); // Buyer pill: false = one-line truncated, true = full ICP paragraph
       const [icpDraft, setIcpDraft] = useState('');
 
@@ -2209,7 +2214,7 @@
         let tries = 0;
         while (pending > 0 && tries < 12 && loadSeqRef.current === mySeq) {
           tries++;
-          const res = await fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: co.name, domain: co.domain, icp: icpText }) }).then(r => r.json()).catch(() => null);
+          const res = await fetch('/api/icp', { method: 'POST', headers: _adsHdr(), body: JSON.stringify({ action: 'ads-fetch', company: co.name, domain: co.domain, icp: icpText }) }).then(r => r.json()).catch(() => null);
           if (loadSeqRef.current !== mySeq) return;
           if (!res || !res.ok || !Array.isArray(res.ads)) break;
           const realObj = { co, icp: icpText, ads: _cleanBoardAds(res.ads), notes: res.notes || {}, fresh: res.fresh || null, totals: res.totals || null };
@@ -2230,13 +2235,15 @@
       const loadReal = async (s, opts = {}) => {
         const siteRaw = (s || '').trim();
         if (!siteRaw) return;
+        // El comprador del lapiz sigue en los reintentos del mismo board; un board nuevo vuelve al detectado.
+        { const ov = (opts.icp != null) ? String(opts.icp).trim() : ((opts.refresh || opts.only) ? lapizRef.current : null); lapizRef.current = ov || null; }
         const mySeq = ++loadSeqRef.current; // this load supersedes any in-flight progressive scoring
         // LinkedIn-only retry: Google + the ICP are already loaded, so re-pull ONLY LinkedIn and merge,
         // instead of redoing the whole detection + pull. Reuses the current company + ICP.
         if (opts.only === 'linkedin' && real && real.co && real.icp != null) {
           setPhase('loading'); setStatusMsg('Re-checking your LinkedIn ads…');
           try {
-            const res = await fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: real.co.name, domain: real.co.domain, icp: real.icp, refresh: true, only: 'linkedin' }) }).then(r => r.json()).catch(() => ({}));
+            const res = await fetch('/api/icp', { method: 'POST', headers: _adsHdr(), body: JSON.stringify({ action: 'ads-fetch', company: real.co.name, domain: real.co.domain, icp: real.icp, refresh: true, only: 'linkedin' }) }).then(r => r.json()).catch(() => ({}));
             if (res && res.ok && Array.isArray(res.ads)) {
               const cleanAds = _cleanBoardAds(res.ads);
               const realObj = { ...real, ads: cleanAds, notes: { ...(real.notes || {}), ...(res.notes || {}) }, fresh: res.fresh || null, totals: res.totals || (real && real.totals) || null };
@@ -2255,7 +2262,7 @@
           const icpRes = await fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: siteRaw, refresh: !!opts.refresh }) }).then(r => r.json()).catch(() => ({}));
           const coName = icpRes.company || icpRes.brand || hostOf(siteRaw);
           const co = { name: coName, domain: icpRes.domain || hostOf(siteRaw), initial: (coName || '?').charAt(0).toUpperCase(), color: '#334155', metaPage: icpRes.metaPage || null };
-          const icpText = icpRes.icp_text || '';
+          const icpText = lapizRef.current || icpRes.icp_text || '';
           if (!silent) { setLoadingCo(co); setStatusMsg('Pulling your live ads from LinkedIn, Google and Meta…'); }
           // Progressive first paint: fire the fast Google-only pull and the full pull CONCURRENTLY.
           // On a COLD board the full pull is slow (LinkedIn via Jina, ~30s) while Google returns in ~3s,
@@ -2266,18 +2273,18 @@
           let fullDone = false, renderedFast = false;
           // Anonymous, not a refresh: ask by GET so Vercel's CDN can hand back a finished board without running
           // the server (adroast-1202-vercel2). Signed-in visitors keep the POST: their board can differ.
-          const _anonBoard = !opts.refresh && (() => { try { return !localStorage.getItem('adroast_session'); } catch (e) { return false; } })();
+          const _anonBoard = !opts.refresh && !lapizRef.current && (() => { try { return !localStorage.getItem('adroast_session'); } catch (e) { return false; } })();
           const fullP = (_anonBoard
             ? fetch('/api/icp?' + new URLSearchParams({ action: 'ads-fetch', company: coName || '', domain: co.domain || '', icp: icpText, metaPage: co.metaPage ? JSON.stringify(co.metaPage) : '' }).toString(), { credentials: 'same-origin' })
-            : fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) })
+            : fetch('/api/icp', { method: 'POST', headers: _adsHdr(), body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) })
           ).then(r => r.json()).catch(() => ({}))
             // A GET that did not come back with a board (an old server, a network blip) asks the usual way.
-            .then(d => (_anonBoard && !(d && d.ok)) ? fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) }).then(r => r.json()).catch(() => ({})) : d);
+            .then(d => (_anonBoard && !(d && d.ok)) ? fetch('/api/icp', { method: 'POST', headers: _adsHdr(), body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) }).then(r => r.json()).catch(() => ({})) : d);
           if (!silent && !opts.refresh && !opts.only) {
             // Send the icp so Google comes back SCORED (server caps it at 6 so this stays a few seconds):
             // painting a scored partial matches the board's normal cold UX and avoids a misleading
             // "0 to fix" while everything is unscored. LinkedIn + the rest of the scores fill in behind.
-            fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, only: 'google' }) }).then(r => r.json()).then(g => {
+            fetch('/api/icp', { method: 'POST', headers: _adsHdr(), body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, only: 'google' }) }).then(r => r.json()).then(g => {
               if (!fullDone && !renderedFast && g && g.ok && Array.isArray(g.ads) && g.ads.length && mySeq === loadSeqRef.current) {
                 setEntryMode(false);
                 // Display-only partial: not cached and no background scorer (the full pull is authoritative).
@@ -2295,7 +2302,7 @@
           if (!silent && res && res.fresh && res.fresh.lote && mySeq === loadSeqRef.current) {
             await new Promise(r => setTimeout(r, 2500));
             if (mySeq === loadSeqRef.current) {
-              const r3 = await fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) }).then(r => r.json()).catch(() => null);
+              const r3 = await fetch('/api/icp', { method: 'POST', headers: _adsHdr(), body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) }).then(r => r.json()).catch(() => null);
               if (r3 && r3.ok) res = r3;
             }
           }
@@ -2304,7 +2311,7 @@
           if (!silent && res && res.fresh && res.fresh.human && mySeq === loadSeqRef.current) {
             const tk = await humanToken(res.fresh.human);
             if (tk && mySeq === loadSeqRef.current) {
-              const r2 = await fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null, human: tk }) }).then(r => r.json()).catch(() => null);
+              const r2 = await fetch('/api/icp', { method: 'POST', headers: _adsHdr(), body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null, human: tk }) }).then(r => r.json()).catch(() => null);
               if (r2 && r2.ok) res = r2;
             }
           }
@@ -2914,9 +2921,9 @@
               <div className="font-semibold text-gray-500 uppercase tracking-wider mb-1.5" style={{ fontSize: 10, letterSpacing: '0.1em' }}>Who we grade every ad against</div>
               <textarea value={icpDraft} onChange={(e) => setIcpDraft(e.target.value)} rows={2} placeholder="e.g. Heads of security at Series B+ SaaS spending $20K+/mo on ads" className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 text-gray-900" style={{ resize: 'vertical' }} />
               <div className="flex items-center gap-2 mt-2">
-                <button onClick={() => { setIcpOverride(icpDraft); setIcpEditing(false); }} className="font-semibold text-white rounded-lg" style={{ fontSize: 12.5, padding: '6px 14px', background: '#0a66c2' }}>Save</button>
+                <button onClick={() => { const nv = (icpDraft || '').trim(); setIcpEditing(false); if (real && real.co && nv && nv !== (real.icp || '').trim()) { setIcpOverride(null); loadReal(siteInput || real.co.domain || '', { icp: nv, keepView: true }); } else { setIcpOverride(icpDraft); } }} className="font-semibold text-white rounded-lg" style={{ fontSize: 12.5, padding: '6px 14px', background: '#0a66c2' }}>Save</button>
                 <button onClick={() => setIcpEditing(false)} className="font-semibold text-gray-500 bg-transparent border-none cursor-pointer" style={{ fontSize: 12.5 }}>Cancel</button>
-                <span className="text-gray-400" style={{ fontSize: 11.5 }}>Every roast will be graded against this buyer.</span>
+                <span className="text-gray-400" style={{ fontSize: 11.5 }}>Every ad on this board is re-scored against this buyer.</span>
               </div>
             </div>}
 
