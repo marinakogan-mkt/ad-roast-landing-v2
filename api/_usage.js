@@ -29,7 +29,18 @@ const ADMIN = new Set(((PORTAL_ROLES.find(r => r.mode === 'master') || {}).email
 const NOT_HUMAN_UA = /bot|crawl|spider|slurp|headless|Claude\/|Electron\/|python|curl|wget|lighthouse|facebookexternalhit|embedly|preview/i;
 const tag = s => String(s || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 40);
 
+// Re-puntuadas del lapiz (adroast-1206-varios-icp): el board manda X-Adroast-Lapiz cuando la persona
+// cambio el comprador, y el origen web* pasa a web*-lapiz para que Costos lea ese gasto aparte.
 async function originOf(req) {
+  const o = await originBase(req);
+  try {
+    const h = (req && req.headers) || {};
+    if (String(h['x-adroast-lapiz'] || '') === '1' && /^web/.test(o)) return o + '-lapiz';
+  } catch (e) {}
+  return o;
+}
+
+async function originBase(req) {
   try {
     const h = (req && req.headers) || {};
     if (h['x-roast-migrate']) return 'migrar';
