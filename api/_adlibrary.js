@@ -454,7 +454,7 @@ const _ownWords = (v) => { const s = String(v || '').trim(); return s && !DESCRI
 // prescorePrepare) can ship the SAME prompt, the same images and the same parameters: one place owns
 // the scorer's prompt, so a rubric bump can never leave the batch and the live call out of sync.
 // Returns { params, hadImg }: params is the /v1/messages body, hadImg[i] says whether ad i went as base64.
-export async function buildScoreRequest(ads, icp) {
+export async function buildScoreRequest(ads, icp, { ttl = '5m' } = {}) {
   const IMG_CAP = 14; // bound the vision tokens per board load
   // Pre-fetch the creatives (parallel, server-side) as base64 so the model actually sees them.
   const toFetch = [];
@@ -545,9 +545,13 @@ No markdown. Never use em dashes or en dashes; use commas or periods. Output MUS
   // Prompt caching (2026-10-19): `sys` is byte-identical for every board and every user (~2.9K
   // tokens, above Sonnet 4.6's 1024 minimum), and every per-request piece (ICP, ad lines,
   // images) lives in the user message after it. So the system block is the cache breakpoint.
-  // 1h TTL: a board scores in several batches seconds apart (limit 3/6/8) and boards from
-  // different users arrive minutes apart, so one 2x write is read many times inside the hour.
-  const params = { model: SCORE_MODEL, max_tokens: 8000, ...modelParams(SCORE_MODEL), system: [{ type: 'text', text: sys, cache_control: { type: 'ephemeral', ttl: '1h' } }], messages: [{ role: 'user', content }] };
+  // Cache TTL (costos-1206-r4, 6 dic 2026): live scoring uses the default 5m (1.25x write). Since the
+  // motor moved to the batch, the web makes ~3 board-score calls a day hours apart, so a 1h write (2x)
+  // was almost never reused; the batches of one board load land seconds apart and still hit the 5m
+  // cache. prescorePrepare passes '1h' because a batch can take longer than 5 minutes. The prompt and
+  // the answer are byte-identical either way.
+  const cc = ttl === '1h' ? { type: 'ephemeral', ttl: '1h' } : { type: 'ephemeral' };
+  const params = { model: SCORE_MODEL, max_tokens: 8000, ...modelParams(SCORE_MODEL), system: [{ type: 'text', text: sys, cache_control: cc }], messages: [{ role: 'user', content }] };
   return { params, hadImg: ads.map((a, i) => !!imgByIdx[i]) };
 }
 
@@ -1047,7 +1051,7 @@ export async function prescorePrepare(ads, icp, redis, { perRequest = PRESCORE_P
   let bytes = 0;
   for (let i = 0, n = 0; i < need.length; i += perRequest, n++) {
     const part = need.slice(i, i + perRequest);
-    const { params, hadImg } = await buildScoreRequest(part, icp);
+    const { params, hadImg } = await buildScoreRequest(part, icp, { ttl: '1h' });
     const size = JSON.stringify(params).length;
     if (chunks.length && bytes + size > PRESCORE_MAX_BYTES) { out.truncated = true; break; } // the rest scores live later
     bytes += size;
