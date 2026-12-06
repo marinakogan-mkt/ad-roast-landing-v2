@@ -1,4 +1,5 @@
 import { withUsage } from './_usage.js';
+import { anotarJina } from './_jinauso.js';
 import { Redis } from '@upstash/redis';
 import crypto from 'node:crypto';
 import { readSessionCookie } from './auth/_allowlist.js';
@@ -699,6 +700,7 @@ async function handler(req, res) {
         const jh = { 'X-Return-Format': 'text', 'X-Timeout': '15' };
         if (useKey && process.env.JINA_API_KEY) jh['Authorization'] = 'Bearer ' + process.env.JINA_API_KEY;
         const jr = await fetch('https://r.jina.ai/' + landingUrl.trim(), { headers: jh, signal: jc.signal });
+        await anotarJina(jr, 'roast', 'landing', useKey);
         if (!jr.ok) return { ok: false, status: jr.status };
         const jtext = ((await jr.text()) || '').replace(/\s+/g, ' ').trim().slice(0, 3500);
         // Same junk guard as the direct read: a tracker/cloaker stub or a challenge page is not the LP.

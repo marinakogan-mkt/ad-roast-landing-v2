@@ -10,6 +10,7 @@ import { Redis } from '@upstash/redis';
 import { isPrivateReport, readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
 import { roastVer } from './_roast-version.js';
 import { leerLeads } from './_firsttouch.js';
+import { leerJina } from './_jinauso.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
 
@@ -315,7 +316,9 @@ export default async function handler(req, res) {
         const ft = (v.email && ftPorMail.get(String(v.email).toLowerCase())) || (v.vid && ftPorVid.get(v.vid)) || null;
         return ft ? { ...v, first_touch: ft } : v;
       });
-      return res.status(200).json({ count: out.length, visits: conFt, leads });
+      // Gasto de Jina en prod por dia, funcion y tipo de pagina (api/_jinauso.js, pedido de Costos 6 dic).
+      const jina = await leerJina(redis, 30);
+      return res.status(200).json({ count: out.length, visits: conFt, leads, jina });
     }
 
     // Embudo (api/_funnel.js): ultimos 30 dias, un dato por dia y evento, mas el total y el paso a paso.

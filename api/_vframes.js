@@ -11,6 +11,7 @@
 // for free. Any failure returns null and the caller falls back to the copy-only "not analyzed"
 // path, so a video we can't fetch is never scored on a guess.
 import { spawnSync } from 'node:child_process';
+import { anotarJina } from './_jinauso.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -37,6 +38,7 @@ async function jinaHtml(url) {
       const headers = { 'X-Return-Format': 'html', 'X-Timeout': '20' };
       if (useKey && process.env.JINA_API_KEY) headers['Authorization'] = 'Bearer ' + process.env.JINA_API_KEY;
       const r = await fetch('https://r.jina.ai/' + url, { headers, signal: c.signal });
+      await anotarJina(r, 'vframes', 'detalle', useKey);
       if (!r.ok) return { ok: false, status: r.status };
       const html = await r.text();
       if (!html || html.length < 200) return { ok: false, status: 0 };

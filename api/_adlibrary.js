@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { anotarJina } from './_jinauso.js';
 
 // Helper (underscore prefix => NOT a Vercel Serverless Function, so it does not count
 // against the Hobby 12-function cap). Pulls a company's REAL live LinkedIn ads (with the
@@ -1209,6 +1210,7 @@ async function fetchLinkedInAdsOnce({ company, domain = '', limit = 12, single =
       const controller = new AbortController();
       const t = setTimeout(() => controller.abort(), lastTry ? 26000 : 15000);
       const r = await fetch('https://r.jina.ai/' + target, { headers: h, signal: controller.signal });
+      await anotarJina(r, 'adlibrary', 'busqueda', useKey);
       clearTimeout(t);
       if (!r.ok) {
         lastReason = 'jina_' + r.status + (useKey ? '_keyed' : '_anon');

@@ -28,6 +28,7 @@ const MODEL = process.env.ANTHROPIC_ICP_MODEL || 'claude-sonnet-4-6';
    still hits cache. Pass { refresh: true } to force a fresh inference. Redis is optional:
    if it's unavailable we just skip the cache and infer. */
 import { withUsage, setUsageBoard } from './_usage.js';
+import { anotarJina } from './_jinauso.js';
 import { Redis } from '@upstash/redis';
 import crypto from 'crypto';
 import { fetchAdsViaJina, fetchAllAds, fetchGoogleAds, fetchLinkedInAds, fetchMetaAds, metaHasFootprint, metaImgKey, storeMetaImgCopy, storeImgObject, imgStoreReady, shrinkImg, dedupeBoardAds, META_ON, scoreAdsCached, prescorePrepare, prescoreCommit, dropJunkCreatives, isJunkCreative, ownedByAdvertiser, ownedPerPlatform, icpIsUnknown, collapseTemplateGroups, logClaudeUsage, modelParams, scoreKeyFn } from './_adlibrary.js';
@@ -198,6 +199,7 @@ async function fetchSiteViaJina(url) {
       const headers = { 'X-Return-Format': 'text', 'X-Timeout': '15' };
       if (useKey && process.env.JINA_API_KEY) headers['Authorization'] = 'Bearer ' + process.env.JINA_API_KEY;
       const r = await fetch('https://r.jina.ai/' + url, { headers, signal: c.signal });
+      await anotarJina(r, 'icp', 'landing', useKey);
       if (!r.ok) return { ok: false, status: r.status };
       const raw = await r.text();
       const text = raw.replace(/\s+/g, ' ').trim().slice(0, 10000);
@@ -228,6 +230,7 @@ async function fetchHtmlViaJina(url) {
       if (browser) headers['X-Engine'] = 'browser';
       if (useKey && process.env.JINA_API_KEY) headers['Authorization'] = 'Bearer ' + process.env.JINA_API_KEY;
       const r = await fetch('https://r.jina.ai/' + url, { headers, signal: c.signal });
+      await anotarJina(r, 'icp', 'detalle', useKey);
       if (!r.ok) return { ok: false, status: r.status };
       const html = await r.text();
       if (!html || html.length < 200) return { ok: false, status: 0 };
