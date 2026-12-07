@@ -28,6 +28,9 @@ export async function anotarJina(resp, fn, tipo, keyed) {
       const tok = parseInt((resp.headers && resp.headers.get && resp.headers.get('x-usage-tokens')) || '0', 10) || 0;
       p.hincrby(k, base + 'n', 1);
       if (tok > 0) p.hincrby(k, base + 'tok', tok);
+    } else if (resp.status === 422) {
+      // 422 = la pagina no tiene lo que pide el selector (LinkedIn sin ads, 7 dic 2026): no se cobra y no es error.
+      p.hincrby(k, base + 'vacio', 1);
     } else {
       p.hincrby(k, base + 'err', 1);
     }

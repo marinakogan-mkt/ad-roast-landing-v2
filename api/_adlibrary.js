@@ -1208,6 +1208,12 @@ async function fetchLinkedInAdsOnce({ company, domain = '', limit = 12, single =
     // NOT strip nav/header/footer/aside: tiny extra savings, small risk of eating a card, not worth it.)
     const h = { 'X-Return-Format': 'html', 'X-Timeout': '20', 'X-Remove-Selector': 'script,style,noscript,svg,iframe' };
     if (useKey) h['Authorization'] = 'Bearer ' + process.env.JINA_API_KEY;
+    // Solo las tarjetas (Costos, costos-1206-mas-ahorro a, Marina, 7 dic 2026): Jina devuelve el outerHTML
+    // de cada <li class="search-result-item"> y nada mas de la pagina. parseAdCards corta justo por ese
+    // li, asi que lee lo mismo. Medido el 7 dic: mismas 24 tarjetas, mismos ids y orden, en los dos
+    // motores (8 empresas por defecto, 3 con browser y clave), y la mitad de tokens (Gong 53,8k -> 26,7k).
+    // Sin ads Jina contesta 422 (no se cobra) en vez de 200 con 0 tarjetas: se trata como no_ads abajo.
+    h['X-Target-Selector'] = 'li.search-result-item';
     const lastTry = attempt === 1;
     if (lastTry) h['X-Engine'] = 'browser';
     try {
@@ -1216,6 +1222,9 @@ async function fetchLinkedInAdsOnce({ company, domain = '', limit = 12, single =
       const r = await fetch('https://r.jina.ai/' + target, { headers: h, signal: controller.signal });
       await anotarJina(r, 'adlibrary', 'busqueda', useKey);
       clearTimeout(t);
+      // 422 con el selector = la pagina cargo y no tiene ninguna tarjeta: una empresa sin ads, igual que el
+      // 200 con 0 tarjetas de antes. Se sigue al otro motor, como se hacia con no_ads.
+      if (r.status === 422) { lastReason = 'no_ads'; continue; }
       if (!r.ok) {
         lastReason = 'jina_' + r.status + (useKey ? '_keyed' : '_anon');
         // Key out of credits (402) or unauthorized (401/403): drop it, retry anonymously next round.
