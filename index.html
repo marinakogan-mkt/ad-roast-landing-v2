@@ -2481,11 +2481,11 @@
       const vWorst = _convShown.length ? _convShown.reduce((m, a) => a.score < m.score ? a : m, _convShown[0]) : null;
       const isVFree = (a) => !!vWorst && a === vWorst;
       // Show the recommended (worst / free) creative first, then the rest most-urgent-first. Unscored last.
-      const shownOrdered = shown.slice().sort((a, b) => {
-        const sa = typeof a.score === 'number' ? a.score : 999;
-        const sb = typeof b.score === 'number' ? b.score : 999;
-        return sa - sb;
-      });
+      // roast3b (opcion b, 7 dic 2026): `rank` es el orden del modelo barato y, cuando viene, manda (en todos
+      // los ads, tambien en los 3 con numero), asi todos se ordenan en la misma escala y los 3 peores quedan
+      // arriba. El rank nunca se muestra. Sin rank, el numero de siempre; sin ninguno de los dos, al final.
+      const _ordK = (a) => typeof a.rank === 'number' ? a.rank : typeof a.score === 'number' ? a.score : 999;
+      const shownOrdered = shown.slice().sort((a, b) => _ordK(a) - _ordK(b));
       // Plan gate for the ad grid: free / anonymous viewers see the most-urgent FREE_LIMIT creatives
       // in full; the rest of what we pulled shows blurred + locked, inviting an upgrade. Paid see all.
       const FREE_LIMIT = 6;
@@ -3220,7 +3220,7 @@
                         if (!clean) return null;
                         return (
                           <div style={{ borderLeft: '3px solid #e2e8f0', padding: '1px 0 1px 12px' }}>
-                            <div className="flex items-center gap-1.5" style={{ marginBottom: 7, color: '#94a3b8' }}><span style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Not scored yet</span></div>
+                            <div className="flex items-center gap-1.5" style={{ marginBottom: 7, color: '#94a3b8' }}><span style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{typeof a.rank === 'number' ? 'Roast it for the full score' : 'Not scored yet'}</span></div>
                             <div className="text-gray-500" style={{ fontSize: 12.5, lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', minHeight: '2.5em' }}>{clean.length > 260 ? clean.slice(0, 257).trimEnd() + '…' : clean}</div>
                           </div>
                         );

@@ -454,7 +454,7 @@ const _ownWords = (v) => { const s = String(v || '').trim(); return s && !DESCRI
 // prescorePrepare) can ship the SAME prompt, the same images and the same parameters: one place owns
 // the scorer's prompt, so a rubric bump can never leave the batch and the live call out of sync.
 // Returns { params, hadImg }: params is the /v1/messages body, hadImg[i] says whether ad i went as base64.
-export async function buildScoreRequest(ads, icp, { ttl = '5m' } = {}) {
+export async function buildScoreRequest(ads, icp, { ttl = '5m', model = SCORE_MODEL } = {}) {
   const IMG_CAP = 14; // bound the vision tokens per board load
   // Pre-fetch the creatives (parallel, server-side) as base64 so the model actually sees them.
   const toFetch = [];
@@ -551,7 +551,7 @@ No markdown. Never use em dashes or en dashes; use commas or periods. Output MUS
   // cache. prescorePrepare passes '1h' because a batch can take longer than 5 minutes. The prompt and
   // the answer are byte-identical either way.
   const cc = ttl === '1h' ? { type: 'ephemeral', ttl: '1h' } : { type: 'ephemeral' };
-  const params = { model: SCORE_MODEL, max_tokens: 8000, ...modelParams(SCORE_MODEL), system: [{ type: 'text', text: sys, cache_control: cc }], messages: [{ role: 'user', content }] };
+  const params = { model, max_tokens: 8000, ...modelParams(model), system: [{ type: 'text', text: sys, cache_control: cc }], messages: [{ role: 'user', content }] };
   return { params, hadImg: ads.map((a, i) => !!imgByIdx[i]) };
 }
 
@@ -588,6 +588,88 @@ async function scoreAds(ads, icp) {
     throw e;
   }
 }
+
+// --- Orden barato del board (roast3b, Marina 7 dic 2026, opcion b) ----------------------------
+// Un modelo barato le pone numero a TODOS los ads del board, solo para ordenarlos (el peor arriba);
+// el modelo de siempre explica despues los 3 peores. El numero barato NUNCA se muestra ni entra en
+// un promedio, y vive en su propio cache (adrank:), separado de adscore:, asi que no toca lo que lee
+// el motor (descubrir_verticales, senal.py, el gate de envio juzgan solo puntajes del de siempre:
+// el barato puntua mas bajo, ver memoria puntuador-haiku-descartado).
+const RANK_MODEL = process.env.ANTHROPIC_RANK_MODEL || 'claude-haiku-5-5';
+const RANK_LOTE = 14; // = IMG_CAP de buildScoreRequest: cada ad del lote va con su imagen
+const rankKeyFn = (icp) => { const ih = icpHash(icp); return (a) => 'adrank:v1:' + ih + ':' + creativeSig(a); };
+async function rankLote(ads, icp) {
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) throw new Error('rank: no key');
+  // Pedido completo, no solo-numero: probado el 7 dic en 10 boards por el plan, pedir solo el numero le
+  // cambia la nota a la mitad de los ads y el peor de verdad queda entre los 3 en 8 de 10 boards (9 de 10
+  // con el pedido completo; en snyk.io elegia tres ads de 7 con el 4 abajo). Se guarda solo el numero.
+  const { params, hadImg } = await buildScoreRequest(ads, icp, { model: RANK_MODEL });
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify(params),
+  });
+  const d = await r.json().catch(() => null);
+  logClaudeUsage('board-rank', RANK_MODEL, d, 'ads=' + ads.length);
+  if (!r.ok || !d || d.error || !d.content) {
+    const e = (d && d.error) || {};
+    const err = new Error('rank: ' + (e.message || e.type || ('HTTP ' + r.status)));
+    err.rateLimited = r.status === 429 || r.status === 529;
+    throw err;
+  }
+  return parseScoreText(ads, d.content?.[0]?.text || '', hadImg);
+}
+// Devuelve { bySig: { sig: numero|null }, nuevos, pendientes, error }. null = el barato no lo pudo
+// juzgar (sin texto, captura nuestra, aviso de empleo): queda al final, como hoy. `limit` acota cuantos
+// se compran en esta llamada (60 s de Vercel); el resto vuelve como `pendientes` y el cliente re-llama.
+export async function rankAdsCheap(ads, icp, redis, { limit = RANK_LOTE * 3, cacheOnly = false } = {}) {
+  const bySig = {};
+  if (!icp || !ads.length || icpIsUnknown(icp)) return { bySig, nuevos: 0, pendientes: 0 };
+  const keyOf = rankKeyFn(icp);
+  let need = ads;
+  if (redis) {
+    try {
+      const vals = await redis.mget(...ads.map(keyOf));
+      need = [];
+      ads.forEach((a, i) => {
+        const v = vals && vals[i];
+        const o = v ? (typeof v === 'string' ? JSON.parse(v) : v) : null;
+        if (o && 'r' in o) bySig[creativeSig(a)] = o.r; else need.push(a);
+      });
+    } catch (e) { need = ads; }
+  }
+  if (cacheOnly || !need.length) return { bySig, nuevos: 0, pendientes: cacheOnly ? 0 : need.length };
+  const compra = need.slice(0, Math.max(0, limit));
+  // Mismo candado que scoreAdsCached: dos pedidos del mismo board en el mismo segundo pagan una vez.
+  const lockOf = (a) => 'adranking:' + keyOf(a);
+  let mios = compra;
+  if (redis) {
+    const got = await Promise.all(compra.map(a => redis.set(lockOf(a), '1', { nx: true, ex: 90 }).catch(() => 'OK')));
+    mios = compra.filter((a, i) => !!got[i]);
+  }
+  const lotes = [];
+  for (let i = 0; i < mios.length; i += RANK_LOTE) lotes.push(mios.slice(i, i + RANK_LOTE));
+  let nuevos = 0, error = null;
+  const res = await Promise.allSettled(lotes.map(l => rankLote(l, icp)));
+  const writes = [];
+  res.forEach((r, k) => {
+    if (r.status !== 'fulfilled') { error = String((r.reason && r.reason.message) || r.reason).slice(0, 160); return; }
+    for (const a of r.value) {
+      const n = (!a._captureFail && !a.textless && !a.talent && typeof a.score === 'number') ? a.score : null;
+      bySig[creativeSig(a)] = n;
+      nuevos++;
+      if (redis) writes.push(redis.set(keyOf(a), JSON.stringify({ r: n }), { ex: n == null ? 60 * 60 * 24 * 3 : ADSCORE_TTL }));
+    }
+  });
+  if (redis) { try { await Promise.allSettled(writes); await Promise.all(mios.map(a => redis.del(lockOf(a)))); } catch (e) { /* vencen solos */ } }
+  if (error) console.error('[rankAdsCheap] lote fallido:', error);
+  // Si fallo un lote no se cuenta como pendiente: el cliente dejaria de re-llamar igual que con
+  // scoreError, en vez de martillar la API. La proxima apertura del board lo reintenta.
+  const pendientes = error ? 0 : ads.filter(a => !(creativeSig(a) in bySig)).length;
+  return { bySig, nuevos, pendientes, error };
+}
+export const rankSig = (a) => creativeSig(a);
 
 // Turn the model's text into scored ads (the half of scoreAds after the call). Throws the same errors,
 // with the same messages, as before. hadImg[i]: ad i's creative reached the model as base64.

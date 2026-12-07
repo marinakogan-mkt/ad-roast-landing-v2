@@ -31,7 +31,7 @@ import { withUsage, setUsageBoard } from './_usage.js';
 import { anotarJina } from './_jinauso.js';
 import { Redis } from '@upstash/redis';
 import crypto from 'crypto';
-import { fetchAdsViaJina, fetchAllAds, fetchGoogleAds, fetchLinkedInAds, fetchMetaAds, metaHasFootprint, metaImgKey, storeMetaImgCopy, storeImgObject, imgStoreReady, shrinkImg, dedupeBoardAds, META_ON, scoreAdsCached, prescorePrepare, prescoreCommit, dropJunkCreatives, isJunkCreative, ownedByAdvertiser, ownedPerPlatform, icpIsUnknown, collapseTemplateGroups, logClaudeUsage, modelParams, scoreKeyFn } from './_adlibrary.js';
+import { fetchAdsViaJina, fetchAllAds, fetchGoogleAds, fetchLinkedInAds, fetchMetaAds, metaHasFootprint, metaImgKey, storeMetaImgCopy, storeImgObject, imgStoreReady, shrinkImg, dedupeBoardAds, META_ON, scoreAdsCached, prescorePrepare, prescoreCommit, dropJunkCreatives, isJunkCreative, ownedByAdvertiser, ownedPerPlatform, icpIsUnknown, collapseTemplateGroups, logClaudeUsage, modelParams, scoreKeyFn, rankAdsCheap, rankSig } from './_adlibrary.js';
 import { logoCandidates, normDomain } from './_logo.js';
 import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
 import { funnelEv, FUNNEL_CLIENT_EVENTS } from './_funnel.js';
@@ -1786,8 +1786,13 @@ ${items}
     if (_recorte) {
       const [_dentro, _fuera] = _dosFilas(_notMetaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), SCORE_CAP);
       const [_mDentro, _mFuera] = _dosFilas(_metaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), CAP_POR_PLAT);
-      _toRank = [..._dentro, ..._mDentro];
-      _extras = [..._fuera, ..._mFuera];
+      /* Opcion b de roast3b (Marina, Guardar del 7 dic 2026): el visitante anonimo ya no compra dos filas
+         por plataforma con el modelo de siempre. Entran gratis los que ya estan pagos (como antes: el
+         prospecto ve los numeros que cita el DM) y el resto se ORDENA con el modelo barato, del peor al
+         mejor, sin numero a la vista. Del modelo de siempre se compran solo los 3 peores de todo el board,
+         con numero y explicacion. Lo de abajo (_dosFilas) queda para medir y para los pagos. */
+      _toRank = [..._dentro, ..._mDentro].filter(a => _pagos && _pagos.has(a));
+      _extras = [..._fuera, ..._mFuera, ..._dentro.filter(a => !(_pagos && _pagos.has(a))), ..._mDentro.filter(a => !(_pagos && _pagos.has(a)))];
       /* Lo que el recorte hace de verdad, contado en el momento, para no tener que inferirlo de una
          semana de facturacion: `dentro` entra al board, `compra` es lo que este pedido paga de nuevo
          y `cap_18` es lo que habria pagado el cap de 18. La diferencia, por los ~0,0078 USD por
@@ -1827,7 +1832,48 @@ ${items}
     // scores already paid for, buy none. New creatives stay unscored and off the GEO page until a
     // person opens the board or a full renewal runs. Admin re-score ignores it.
     const _cacheOnly = body.cache_only === true && !adminRescore;
+    /* Orden barato + los 3 peores (solo el camino anonimo). 1) los pagos, gratis, del cache. 2) el barato
+       pone numero a los demas (hasta RANK_TOPE por board; mas alla el board ya los muestra bloqueados).
+       3) con el orden completo, se compran del modelo de siempre los 3 peores que no esten pagos. Si el
+       orden no termino en esta llamada no se compra nada todavia: el cliente re-llama (pending) y los 3
+       peores se eligen sobre el orden entero, nunca sobre la mitad. */
+    let _rank = null, _rankPend = 0, _rankErr = null, _rkPago = {};
+    if (_recorte && !_cacheOnly && body.icp && !icpIsUnknown(body.icp)) {
+      const RANK_TOPE = 60;
+      try {
+        const _cand = _extras.filter(a => !_caidos.has(a)).slice(0, RANK_TOPE);
+        const rk = await rankAdsCheap(_cand, body.icp, _redis, { limit: listCached ? 42 : 14 });
+        _rank = rk.bySig; _rankPend = rk.pendientes; _rankErr = rk.error || null;
+        _rkPago = (await rankAdsCheap(_toRank, body.icp, _redis, { cacheOnly: true })).bySig;
+        if (!_rankPend) {
+          const _pg = await scoreAdsCached(_toRank, body.icp, _redis, { cacheOnly: true });
+          /* Todos se comparan en la escala del barato cuando la tienen: el de siempre puntua mas alto, y
+             si un ad comprado volviera con su numero nuevo, otro pasaria a ser de los 3 peores y se
+             compraria en cada apertura. Con el numero barato guardado, los 3 peores son siempre los mismos. */
+          const _clave = (a) => (typeof _rkPago[rankSig(a)] === 'number' ? _rkPago[rankSig(a)] : typeof a.score === 'number' ? a.score : null);
+          const pool = [
+            ..._pg.ads.filter(a => _clave(a) != null).map(a => ({ a, k: _clave(a), pago: true })),
+            ..._cand.filter(a => typeof _rank[rankSig(a)] === 'number').map(a => ({ a, k: _rank[rankSig(a)], pago: false })),
+          ].sort((x, y) => x.k - y.k);
+          const comprar = pool.slice(0, 3).filter(x => !x.pago).map(x => x.a);
+          if (comprar.length) {
+            _toRank = [..._toRank, ...comprar];
+            _extras = _extras.filter(a => !comprar.includes(a));
+          }
+        }
+      } catch (e) { _rankErr = String(e.message || e).slice(0, 160); }
+    }
     const sc = await scoreAdsCached(_toRank, body.icp, _redis, { force: adminRescore, limit: adminRescore ? 0 : (listCached ? 8 : 3), touch: !listCached, cacheOnly: _cacheOnly });
+    /* El numero barato viaja como `rank` (solo para ordenar; el board nunca lo muestra ni lo promedia), en
+       TODOS los ads que lo tienen, tambien en los 3 explicados: el barato puntua mas bajo que el de siempre,
+       y si el board ordenara a unos por `score` y a otros por `rank`, un ad sin numero podia quedar arriba
+       de los 3 peores. Ordenados todos en la misma escala, los 3 peores quedan arriba. */
+    if (_rank) {
+      const _rk = { ..._rkPago, ..._rank };
+      const _conRank = (a) => (typeof _rk[rankSig(a)] === 'number' ? { ...a, rank: _rk[rankSig(a)] } : a);
+      _extras = _extras.map(_conRank);
+      sc.ads = sc.ads.map(_conRank);
+    }
     // Drop capture_fail ads (homonym / wrong-advertiser / scrape artifact) from the board ENTIRELY,
     // not just from the OG image and worst-pick: a different company that merely shares the name
     // (a conveyor-belt maker under "Conveyor" the SaaS, a trademark-filing firm under "Clutch") must
@@ -1927,7 +1973,7 @@ ${items}
       }
       return out;
     };
-    const _cdnOk = _getBoard && !refresh && !_cacheOnly && scAds.length > 0 && !sc.scoredNew && !sc.pending && !sc.scoreError && !stale
+    const _cdnOk = _getBoard && !refresh && !_cacheOnly && scAds.length > 0 && !sc.scoredNew && !sc.pending && !_rankPend && !sc.scoreError && !stale
       && !readSessionCookie(req) && !(await conClaveDeCuenta(req, _redis));
     res.setHeader('Cache-Control', _cdnOk ? 'public, max-age=0, s-maxage=3600' : 'no-store');
     return res.status(200).json({
@@ -1937,7 +1983,7 @@ ${items}
       cacheOnly: _cacheOnly || undefined,
       sources: _fix(pull.sources),
       ads: await _sinImgVencida(scAds),
-      fresh: { checked: Date.now(), checkedAt: lastChecked, stale, listCached, count: scAds.length, scoredNew: sc.scoredNew, reused: sc.reused, pending: sc.pending, scoreError: sc.scoreError || null, rateLimited: !!sc.rateLimited,
+      fresh: { checked: Date.now(), checkedAt: lastChecked, stale, listCached, count: scAds.length, scoredNew: sc.scoredNew, reused: sc.reused, pending: sc.pending + _rankPend, rankPending: _rankPend || undefined, rankError: _rankErr || undefined, scoreError: sc.scoreError || null, rateLimited: !!sc.rateLimited,
         // which ads went to the scorer, per platform, and how many paid ones the board drops (QA D01)
         rank: (() => { const m = {}; for (const a of _toRank) { const k = (a.plat || '?') + (_pagos && _pagos.has(a) ? (_caidos.has(a) ? ':caido' : ':pago') : ':nuevo'); m[k] = (m[k] || 0) + 1; } return m; })(), recorte: _recorte },
     });
