@@ -1,0 +1,24 @@
+{
+  "_nota": "Fixture de la preview de avisos (9 dic 2026). Datos minimos armados a mano con el formato de ads-fetch: NO son los ads reales de Avoma ni puntajes del modelo. Solo sirven para ver la franja debajo de los tres numeros sin servidor ni base.",
+  "icp": {
+    "company": "Avoma",
+    "domain": "avoma.com",
+    "icp_text": "RevOps and sales leaders at B2B SaaS companies with 50 to 500 employees who run discovery calls every day"
+  },
+  "ads": {
+    "ok": true,
+    "notes": {},
+    "fresh": null,
+    "totals": { "linkedin": 5, "google": 3, "meta": 0 },
+    "ads": [
+      { "adId": "li-av-1", "plat": "LinkedIn", "advertiser": "Avoma", "head": "Your reps forget 70% of what buyers say", "title": "Your reps forget 70% of what buyers say", "body": "Avoma records, transcribes and summarizes every call so nothing slips. Try it free.", "img": null, "score": 4, "verdict": "Stat with no source, and the CTA asks for a trial before the pain lands.", "conversion": true, "job": "demand_gen", "jobLabel": "Direct conversion", "stage": "conversion" },
+      { "adId": "li-av-2", "plat": "LinkedIn", "advertiser": "Avoma", "head": "AI meeting assistant for revenue teams", "title": "AI meeting assistant for revenue teams", "body": "Notes, coaching and forecasting in one place.", "img": null, "score": 5, "verdict": "Category label, no buyer problem. Reads like every other note taker.", "conversion": true, "job": "demand_gen", "jobLabel": "Direct conversion", "stage": "conversion" },
+      { "adId": "li-av-3", "plat": "LinkedIn", "advertiser": "Avoma", "head": "Forecast from what was said, not what reps typed", "title": "Forecast from what was said, not what reps typed", "body": "Deal risk flagged from the call itself. See a sample forecast.", "img": null, "score": 8, "verdict": "Names the RevOps pain and the proof is concrete.", "conversion": true, "job": "demand_gen", "jobLabel": "Direct conversion", "stage": "conversion" },
+      { "adId": "li-av-4", "plat": "LinkedIn", "advertiser": "Avoma", "head": "Coach every rep without sitting in every call", "title": "Coach every rep without sitting in every call", "body": "Scorecards built from your own talk tracks.", "img": null, "score": 7, "verdict": "Clear for sales managers, light on proof.", "conversion": true, "job": "demand_gen", "jobLabel": "Direct conversion", "stage": "conversion" },
+      { "adId": "li-av-5", "plat": "LinkedIn", "advertiser": "Avoma", "head": "Replace Gong at half the price", "title": "Replace Gong at half the price", "body": "Same conversation intelligence, simpler pricing.", "img": null, "score": 6, "verdict": "Price angle works, but it competes on cost instead of outcome.", "conversion": true, "job": "demand_gen", "jobLabel": "Direct conversion", "stage": "conversion" },
+      { "adId": "g-av-1", "plat": "Google", "advertiser": "Avoma", "dom": "avoma.com", "head": "Avoma | AI Meeting Notes", "title": "Avoma | AI Meeting Notes", "body": "Automatic notes and summaries for Zoom, Meet and Teams. Start free.", "img": null, "score": 3, "verdict": "Sells the note taker to anyone with a calendar, not the revenue buyer.", "conversion": true, "job": "demand_gen", "jobLabel": "Direct conversion", "stage": "conversion" },
+      { "adId": "g-av-2", "plat": "Google", "advertiser": "Avoma", "dom": "avoma.com", "head": "Conversation Intelligence | Built for RevOps", "title": "Conversation Intelligence | Built for RevOps", "body": "Pipeline risk, rep coaching and CRM updates from every call.", "img": null, "score": 8, "verdict": "Right buyer, right outcome, specific.", "conversion": true, "job": "demand_gen", "jobLabel": "Direct conversion", "stage": "conversion" },
+      { "adId": "g-av-3", "plat": "Google", "advertiser": "Avoma", "dom": "avoma.com", "head": "Gong Alternative | Avoma", "title": "Gong Alternative | Avoma", "body": "Compare features and pricing side by side.", "img": null, "score": 6, "verdict": "Captures switch intent, says nothing about why switch.", "conversion": true, "job": "demand_gen", "jobLabel": "Direct conversion", "stage": "conversion" }
+    ]
+  }
+}

@@ -1858,6 +1858,67 @@
     // Google + the logo come back empty (a name like "Omni Convert" only ever resolves LinkedIn).
     const isValidUrl = (s) => { s = (s || '').trim(); if (!s || /\s/.test(s)) return false; try { new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s); return /\.[a-z]{2,}/i.test(s); } catch { return false; } };
 
+    /* Avisos del board (Marina, 9 dic 2026): franja debajo de los tres numeros de /b/<slug>. Deja el mail
+       para recibir los ads nuevos de ESA empresa. No pide nada al cargar: el unico request es el envio, a
+       /api/lead action=watch-optin (el copy y la frase guardada viven tambien en api/_watch.js; si cambia
+       uno, cambia el otro). En localhost o con ?mockwatch=1 el envio no sale a la red y contesta ok. */
+    const WATCH_MOCK = (typeof window !== 'undefined') && (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname) || /[?&]mockwatch=1(&|$)/.test(window.location.search));
+    function WatchStrip({ company, slug }) {
+      const [email, setEmail] = useState('');
+      const [hp, setHp] = useState('');
+      const [state, setState] = useState('idle'); // idle | sending | done
+      const [err, setErr] = useState('');
+      const title = 'Catch ' + company + "'s new ads while they're fresh";
+      const btn = 'Email me when they change their ads';
+      const fine = 'One email a week, only if something changed. Unsubscribe anytime.';
+      const submit = async (e) => {
+        e.preventDefault();
+        if (state === 'sending') return;
+        const em = email.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(em)) { setErr('That email does not look right. Check it and try again.'); return; }
+        setErr(''); setState('sending');
+        const payload = { action: 'watch-optin', email: em, slug: slug, company: company, frase: title + ' | ' + btn + ' | ' + fine, hp: hp };
+        let r = null;
+        try {
+          r = WATCH_MOCK
+            ? await new Promise(ok => setTimeout(() => ok({ ok: true, mock: true }), 350))
+            : await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(payload) }).then(x => x.json()).catch(() => null);
+        } catch (x) { r = null; }
+        if (r && r.ok) { setState('done'); return; }
+        setState('idle');
+        setErr(r && r.field === 'email' ? 'That email does not look right. Use your work email.' : 'Something went wrong. Try again in a minute.');
+      };
+      const box = { borderColor: '#0a66c233', background: 'linear-gradient(180deg,#f5f9ff 0%,#ffffff 100%)', padding: '16px 18px', marginBottom: 22, boxShadow: '0 1px 2px rgba(11,15,26,.04)' };
+      if (state === 'done') {
+        return (
+          <div className="rounded-2xl border" style={box} role="status" aria-live="polite">
+            <div className="flex items-start gap-2.5">
+              <span className="flex-none grid place-items-center rounded-full" style={{ width: 22, height: 22, background: '#15803d', color: '#fff', fontSize: 13, fontWeight: 800, marginTop: 1 }}>✓</span>
+              <span className="font-semibold text-gray-900" style={{ fontSize: 14.5, lineHeight: 1.45 }}>{'Done. When a new ' + company + " ad goes live, you'll hear from us."}</span>
+            </div>
+          </div>
+        );
+      }
+      return (
+        <form className="rounded-2xl border" style={box} onSubmit={submit} noValidate>
+          <div className="font-extrabold text-gray-900" style={{ fontSize: 'clamp(16px,4.2vw,18px)', lineHeight: 1.3, letterSpacing: '-0.01em', overflowWrap: 'anywhere' }}>{title}</div>
+          <div className="text-gray-600" style={{ fontSize: 13.5, marginTop: 4, lineHeight: 1.45 }}>Each one with what works, what doesn't, and why. Free.</div>
+          <div className="flex flex-col sm:flex-row gap-2" style={{ marginTop: 12 }}>
+            <input type="email" inputMode="email" autoComplete="email" placeholder="Work email" aria-label="Work email" value={email}
+              onChange={(e) => { setEmail(e.target.value); if (err) setErr(''); }}
+              aria-invalid={err ? 'true' : 'false'}
+              className="w-full sm:flex-1 bg-white rounded-lg text-gray-900 focus:outline-none"
+              style={{ minWidth: 0, fontSize: 16, padding: '10px 12px', border: '1px solid ' + (err ? '#dc2626' : '#d1d5db') }} />
+            <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} name="company_site" style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
+            <button type="submit" disabled={state === 'sending'} className="w-full sm:w-auto flex-none font-bold text-white rounded-lg hover:opacity-90 transition-opacity"
+              style={{ fontSize: 14, padding: '10px 16px', background: '#0a66c2', border: 'none', cursor: state === 'sending' ? 'default' : 'pointer', opacity: state === 'sending' ? 0.7 : 1, lineHeight: 1.3 }}>{btn}</button>
+          </div>
+          {err && <div className="font-semibold" role="alert" style={{ fontSize: 12.5, color: '#dc2626', marginTop: 7 }}>{err}</div>}
+          <div className="text-gray-400" style={{ fontSize: 11.5, marginTop: 8 }}>{fine}</div>
+        </form>
+      );
+    }
+
     function AdLibraryView({ onUnlock, onSignup }) {
       const [modalHead, setModalHead] = useState(null);
       const [fP, setFP] = useState('all');
@@ -2614,6 +2675,8 @@
                 <div className="text-gray-500" style={{ fontSize: 11.5, marginTop: 7 }}>{'across your ' + sc.length + ' scored live ' + (sc.length === 1 ? 'ad' : 'ads')}</div>
               </div>
             </div>
+            {/* Avisos: debajo de los tres numeros, solo en el board de una empresa real (/b/<slug>, /board/<slug>). */}
+            {usingReal && real && real.co && real.co.domain && (WATCH_MOCK || /^\/(b|board)\/./.test(window.location.pathname)) && <WatchStrip key={real.co.domain} company={real.co.name || real.co.domain} slug={real.co.domain} />}
             {/* Ranked spectrum in its OWN card: title + platform logos + count, then preview + track. */}
             <div className="rounded-2xl border bg-white mb-6" style={{ borderColor: '#e8ecf1', padding: '18px 20px' }}>
               <div className="flex items-center justify-between gap-3 flex-wrap" style={{ marginBottom: 4 }}>

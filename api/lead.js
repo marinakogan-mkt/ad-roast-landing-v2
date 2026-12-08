@@ -2,6 +2,7 @@ import { Redis } from '@upstash/redis';
 import { storeNewsletterOptIn as _storeNews, NEWS_OPTIN_KEY, NEWS_OPTIN_PENDING, NEWS_ASK_KEY, NEWS_CONSENT, NEWS_CONSENT_REPORT, NEWS_CONSENT_CARD } from './_newsletter.js';
 import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
 import { marcarLead } from './_firsttouch.js';
+import { WATCH_KEY, WATCH_INDEX, watchFrase, watchSlug, watchCompany, watchMember, watchUnsubVerify } from './_watch.js';
 const LEAD_ADMIN = new Set(((PORTAL_ROLES.find(r => r.mode === 'master') || {}).emails || []).map(e => String(e).toLowerCase()));
 
 // Notion database: AdRoast V2 Internal
@@ -142,6 +143,82 @@ function cleanLinkedIn(raw) {
 export default async function handler(req, res) {
   // ---- Booking-flow lead capture (Redis) — handled before the Notion report path ----
   const action = req.method === 'GET' ? (req.query && req.query.action) : (req.body && req.body.action);
+
+  // ---- Avisos del board (franja de /b/<slug>): alta, baja y lectura admin. Detalle en _watch.js ----
+  // La baja llega por GET desde el link del mail, o por POST de un click (List-Unsubscribe-Post) con
+  // la action en la URL, por eso se mira tambien req.query.
+  if (action === 'watch-unsub' || (req.query && req.query.action === 'watch-unsub')) {
+    res.setHeader('Cache-Control', 'no-store');
+    const wantsJson = (req.query && req.query.format === 'json') || /application\/json/.test(String(req.headers.accept || ''));
+    const reply = (code, msg) => {
+      if (wantsJson) return res.status(code).json(code === 200 ? { ok: true, message: msg } : { ok: false, error: msg });
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.status(code).send('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>AdRoast</title></head>'
+        + '<body style="font-family:system-ui,-apple-system,sans-serif;background:#f6f8fb;color:#111827;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box">'
+        + '<div style="background:#fff;border:1px solid #e8ecf1;border-radius:16px;padding:28px 24px;max-width:420px;text-align:center"><p style="font-size:17px;font-weight:700;margin:0 0 8px">' + msg + '</p>'
+        + '<a href="https://www.adroast.in" style="color:#0a66c2;font-size:14px">adroast.in</a></div></body></html>');
+    };
+    const tok = (req.query && req.query.u) || (req.body && req.body.u) || '';
+    const who = watchUnsubVerify(tok);
+    if (!who) return reply(400, 'That unsubscribe link is not valid.');
+    if (redis) {
+      try {
+        const m = watchMember(who.email, who.slug);
+        await redis.del(WATCH_KEY + m);
+        await redis.srem(WATCH_INDEX, m);
+      } catch (e) { console.error('[Lead API] watch-unsub error:', e.message); return reply(500, 'Something went wrong. Reply to the email and we will take you off.'); }
+    }
+    return reply(200, "You're unsubscribed.");
+  }
+
+  if (action === 'watch-optin') {
+    res.setHeader('Cache-Control', 'no-store');
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    const b = req.body || {};
+    // Campo trampa invisible: una persona nunca lo llena. Se contesta ok sin guardar nada.
+    if (b.hp) return res.status(200).json({ ok: true });
+    const email = String(b.email || '').trim().toLowerCase();
+    if (!isValidEmail(email)) return res.status(400).json({ ok: false, error: 'invalid email', field: 'email', message: 'Please enter a valid work email.' });
+    const slug = watchSlug(b.slug);
+    if (!slug) return res.status(400).json({ ok: false, error: 'invalid board' });
+    const company = watchCompany(b.company, slug);
+    const frase = watchFrase(company);
+    const m = watchMember(email, slug);
+    const rec = { email, slug, company, ts: new Date().toISOString(), frase, source: 'board-strip' };
+    // Lo que el navegador dice que mostro, solo si no coincide (asi se ve si el copy de index.html y el
+    // de _watch.js se separaron).
+    if (typeof b.frase === 'string' && b.frase && b.frase !== frase) rec.frase_cliente = b.frase.slice(0, 600);
+    if (!redis) return res.status(200).json({ ok: true, stored: false });
+    try {
+      // NX: la segunda alta del mismo mail al mismo board no pisa la fecha ni la frase originales.
+      const fresh = await redis.set(WATCH_KEY + m, rec, { nx: true });
+      await redis.sadd(WATCH_INDEX, m);
+      if (fresh) await marcarLead(redis, email, 'mail', req);
+      return res.status(200).json({ ok: true, already: !fresh });
+    } catch (e) {
+      console.error('[Lead API] watch-optin store error:', e.message);
+      return res.status(500).json({ ok: false, error: 'store failed', message: 'Something went wrong. Try again in a minute.' });
+    }
+  }
+
+  if (action === 'watch-optins') {
+    res.setHeader('Cache-Control', 'no-store');
+    if (!(await isAdminKeyLead(req))) return res.status(401).json({ error: 'unauthorized' });
+    if (!redis) return res.status(200).json({ optins: [], count: 0 });
+    try {
+      const members = ((await redis.smembers(WATCH_INDEX)) || []).sort();
+      const recs = [];
+      for (let i = 0; i < members.length; i += 50) {
+        const part = members.slice(i, i + 50);
+        const vals = await redis.mget(...part.map(x => WATCH_KEY + x));
+        part.forEach((x, j) => {
+          const bar = x.lastIndexOf('|');
+          recs.push(vals[j] || { email: x.slice(0, bar), slug: x.slice(bar + 1), missing: true });
+        });
+      }
+      return res.status(200).json({ optins: recs, count: recs.length });
+    } catch (e) { return res.status(200).json({ optins: [], error: e.message }); }
+  }
 
   // ---- Tarjeta unica de newsletter para cuentas nuevas de Google ----
   if (action === 'newsletter-ask' || action === 'newsletter-ask-answer') {
