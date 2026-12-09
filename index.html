@@ -12,8 +12,8 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
-  <title>AdRoast: free live-ad audit for B2B teams</title>
-  <meta name="description" content="AdRoast is a free tool for B2B teams. Enter your website and we pull every live ad you are running on LinkedIn, Google and Meta, score each one against your ideal buyer, and show the exact fixes. No credit card.">
+  <title>AdRoast: free audit of every ad you're running</title>
+  <meta name="description" content="AdRoast is a free audit of every ad you're running. Enter your website and we pull every live ad you are running on LinkedIn, Google and Meta, score each one against your ideal buyer, and show the exact fixes. No credit card.">
   <link rel="canonical" href="https://www.adroast.in/">
 
   <!-- Structured data: ties the "AdRoast" brand to this domain (helps Google rank the right AdRoast) -->
@@ -467,7 +467,7 @@
       const dur = Math.max(18, Math.round(items.length * 2.2)) + 's';
       return (
         <div className="w-full mt-11 lg:mt-20">
-          <p className="text-center text-xs sm:text-sm text-gray-400 uppercase tracking-wide font-medium mb-4">Real roasts of SaaS you know</p>
+          <p className="text-center text-xs sm:text-sm text-gray-400 uppercase tracking-wide font-medium mb-4">Real roasts of brands you know</p>
           <div className="marquee-wrap" style={{ overflow: 'hidden', position: 'relative', WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)', maskImage: 'linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)' }}>
             <div className="marquee-track" style={{ animationDuration: dur }}>
               {loop.map(([name, dom, slug], i) => (
@@ -5993,9 +5993,9 @@
           {/* NAMED PROOF (home copy) - logo wall of SaaS we've roasted; each links to its live board.
               Same section as the services page, surfaced on the home page as social proof. */}
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of brands you know</div>
             <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>We roasted ads you've seen.</h2>
-            <p className="text-gray-400 mb-7" style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 560 }}>Real campaigns from well-known B2B SaaS, scored against their buyer. Hover a logo for its buyer fit, or tap to open the board.</p>
+            <p className="text-gray-400 mb-7" style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 560 }}>Real campaigns from well-known brands, scored against their buyer. Hover a logo for its buyer fit, or tap to open the board.</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {[
                 { name: 'Notion', domain: 'notion.so', slug: 'notion', fit: 6.7 },
@@ -10783,7 +10783,7 @@
       // /services and /work-with-us too (servicesOgHandler in api/_board-og.js).
       if (!isPortal && /^\/(b|board)\/./.test(window.location.pathname)) return;
       if (!isPortal && isServicesPage()) return;
-      document.title = isPortal ? 'AdRoast | Partner Portal' : 'AdRoast: free live-ad audit for B2B teams';
+      document.title = isPortal ? 'AdRoast | Partner Portal' : 'AdRoast: free audit of every ad you're running';
     }
 
     /* ============================================================
