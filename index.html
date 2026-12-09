@@ -2626,7 +2626,7 @@
         // reaching the wrong buyer it pivots to how many are solid-but-not-best-in-class, so there
         // is always an honest next move (Marina: a 7-avg board is NOT "0 to fix").
         const c1 = off > 0
-          ? { num: off, unit: off === 1 ? 'ad to fix' : 'ads to fix', chip: gravAds, cap: [crit > 0 ? crit + ' reaching the wrong buyer' : '', off - crit > 0 ? (off - crit) + ' ' + (off - crit === 1 ? 'needs' : 'need') + ' work' : ''].filter(Boolean).join(', ') }
+          ? { num: off, unit: off === 1 ? 'ad to fix' : 'ads to fix', chip: gravAds, cap: [crit > 0 ? crit + ' reaching the wrong buyer' : '', off - crit > 0 ? (off - crit) + ' at 5/10' : ''].filter(Boolean).join(', ') }
           : six > 0
             ? { num: six, unit: six === 1 ? 'ad to tighten' : 'ads to tighten', chip: chipOf('Needs work', '#b45309'), cap: 'close to the buyer, not landing yet' }
           : strengthen > 0
