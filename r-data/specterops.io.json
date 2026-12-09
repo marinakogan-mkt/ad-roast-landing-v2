@@ -23,20 +23,6 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "Red Team Operations Full Kill Chain",
-   "head": "Red Team Operations: the full kill chain",
-   "score": 6,
-   "verdict": "Speaks directly to red team leads but is event promotion with no outcome or proof to pull in the CISO buyer.",
-   "tags": [
-    "Narrow Audience",
-    "Event Promo",
-    "No Outcome"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF6qY8y8yvo2g/image-pad_1200_1200/B56aA011ugIwAI-/0/1787592924293?e=1792782000&v=beta&t=ijaluvvwDEfGTN8BIA2U8AqKuxPzzngJ-Es__GS9Ubw"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "AI models expanded in cyber capability",
    "head": "AI models have expanded in cyber capability over the last few years, especially ",
    "score": 6,
@@ -48,6 +34,21 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5605AQFabSIr8pk09g/videocover-high/B56aBeg3aAJYBM-/0/1788292071278?e=2147483647&v=beta&t=ZVkzwiXxEaQjTnjprzxGqkcDk7575aB-zpxNgUGO5Aw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The Hunt Is On BloodHound Championship",
+   "head": "Enter the Black Hat Attack Path Championship",
+   "score": 6,
+   "verdict": "Engages the practitioner community well but competition framing delays any product or buying signal.",
+   "tags": [
+    "Community Play",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQH0MeJUtJg9SQ/image_627_1200/B4DZ.pkfuVGkAU-/0/1785256345057/li_apc-hunt_1200x627png?e=2147483647&v=beta&t=xhWRMXQ0zjV9C0EWa0Alt0iWaxA9jl7__rL5LOyasLE",
+   "fresh": true
   }
  ],
  "hidden": [
@@ -107,6 +108,6 @@
   }
  ],
  "board_created": "2026-10-17T00:30:32",
- "sig": "bf84caa0932a5298",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "9310608db567e454",
+ "gen": "2026-12-09T07:46:06Z"
 }

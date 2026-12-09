@@ -23,20 +23,6 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "Can your tech stack open investment opportunities",
-   "head": "Open up your cash investment universe.",
-   "score": 6,
-   "verdict": "Relevant pain framed as a tech question, but stops short of naming the specific instruments or access gap that drives urgency.",
-   "tags": [
-    "ICP Fit",
-    "Vague Offer",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFP9f6l9N6DnA/image-shrink_1080_1080/B4DaEcB86YKoAk-/0/1791471636650?e=1792785600&v=beta&t=CG0wrz2mT5Nr0mGSNHlcHVWi7g0cp0x62zR24yttEmE"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Cash That Works as Hard",
    "head": "Global reach. Real choice.",
    "score": 6,
@@ -48,6 +34,20 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQGSTyaA3XHzFQ/image-shrink_1280/B4DaEblS9MKsAc-/0/1791464124768/2026-BA-Awareness-Image-51jpg?e=2147483647&v=beta&t=dJo7-q2Y944axGjzY2XSssxZ7pTnpdeQHSQB-EbvoWY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Can your tech stack open investment opportunities",
+   "head": "Open up your cash investment universe.",
+   "score": 6,
+   "verdict": "Relevant pain framed as a tech question, but stops short of naming the specific instruments or access gap that drives urgency.",
+   "tags": [
+    "ICP Fit",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
  "hidden": [],
@@ -98,6 +98,6 @@
   }
  ],
  "board_created": "2026-10-17T01:30:32",
- "sig": "e74be5ad20a61b71",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "96eca3a149522801",
+ "gen": "2026-12-09T07:46:06Z"
 }

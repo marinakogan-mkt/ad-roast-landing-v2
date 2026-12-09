@@ -9,20 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "One Business Account Complete Control",
-   "head": "Switch to payabl. business accounts",
-   "score": 3,
-   "verdict": "Generic business account pitch misses the embedded-payments ICP entirely.",
-   "tags": [
-    "Wrong Buyer",
-    "Vague Value",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG19Mi0Zwt0KQ/image-pad_1200_1200/B4DaGUZJ38J4AM-/0/1793490984707?e=1794852000&v=beta&t=2OQx_mE8zveJTZBpS8vOs3pE77PlrkXIXYnyw-zlrqk"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Move Up or Down Whenever",
    "head": "Move up or move down whenever you need to with a payabl. business account. Multi",
    "score": 3,
@@ -48,13 +34,24 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQHzs5b9dCb1fA/videocover-high/B4DaGUbFfEKkBI-/0/1793491492217?e=2147483647&v=beta&t=s97YlPQ8DJuaVzy3nA_fAXpZnmeWC0RtfL4ENA4R9Jc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Get an extra virtual card free",
+   "head": "Get a free virtual card with a payabl. business account",
+   "score": 3,
+   "verdict": "Free virtual card offer targets SMB operators, not platform CTOs embedding payments infrastructure.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFi2d3Ezg_zng/image_627_1200/B56aGUWqlYIkAg-/0/1793490332248/02-1200x628png?e=2147483647&v=beta&t=kCfH4pGFDJfg3JStrmIidQHfuCBn4iDN7Ej8ztnA3OQ",
+   "fresh": true
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 3
-  },
   {
    "plat": "LinkedIn",
    "score": 3
@@ -135,6 +132,6 @@
   }
  ],
  "board_created": "2026-11-13T22:50:34",
- "sig": "756b0bbaba085c9f",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "0c2e639d2b227483",
+ "gen": "2026-12-09T07:46:06Z"
 }

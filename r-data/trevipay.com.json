@@ -9,20 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "See You in Kansas City",
-   "head": "See You in Kansas City",
-   "score": 5,
-   "verdict": "Brand event post promoting an SNL celebrity speaker, not a demand-gen ad for finance buyers.",
-   "tags": [
-    "Brand Event",
-    "No ICP Signal",
-    "No Offer"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQGKmsz5K8p_hA/image-shrink_1080_1080/B56aCwk9ouH0Ak-/0/1789668875057?e=1792789200&v=beta&t=vYT9zq67W-iYNG5ASIRS5rDiDHKF6Om4EEzxSnkGhEk"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Discover How TreviPay Simplifies B2B Payments",
    "head": "See How Guaranteed DSO Works",
    "score": 5,
@@ -48,12 +34,27 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQH5FuCXUWXNtQ/image-shrink_1280/B56aEh74_aG0Ak-/0/1791570710686/Frame21png?e=2147483647&v=beta&t=wbYxmwfRV--WKUIeKmDsWcNPpBmX-GjrpFdvam0zEIY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Agentic AI Next Era of A/R",
+   "head": "Download the Report & See What's Next for A/R Transformation",
+   "score": 6,
+   "verdict": "S&P Global co-brand adds credibility but 'next era' framing is abstract with no concrete outcome for the A/R buyer.",
+   "tags": [
+    "Third-Party Proof",
+    "Vague Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFB_qIiS67FuA/image-shrink_1280/B56aEdYAj7H8Ag-/0/1791494195625/Frame13png?e=2147483647&v=beta&t=IPv3bvDf2OSTU77m1o29WH4LnmttoV2af0TVIpC5-oE",
+   "fresh": true
   }
  ],
  "hidden": [
   {
    "plat": "LinkedIn",
-   "score": 6
+   "score": 5
   }
  ],
  "platforms": [
@@ -103,6 +104,6 @@
   }
  ],
  "board_created": "2026-10-17T02:05:51",
- "sig": "5b6b9ea92699704e",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "8c87775b664184d8",
+ "gen": "2026-12-09T07:46:06Z"
 }

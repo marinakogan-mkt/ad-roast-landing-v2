@@ -38,16 +38,17 @@
   {
    "plat": "LinkedIn",
    "title": "Your Event Only Happens Once",
-   "head": "Make Every Stream Count",
+   "head": "Your event only happens once. Make every stream count. From conferences to hybri",
    "score": 5,
-   "verdict": "Emotional hook lands but no proof, no specific outcome, and no CTA to act on.",
+   "verdict": "Copy mirrors ad 0 with a real-world camera hook but still no proof or CTA to convert.",
    "tags": [
     "No Proof",
     "No CTA",
     "Vague Value"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHNxXo7dnA7cA/image-pad_1200_1200/B56aEccpQMIYAI-/0/1791478633650?e=1794823200&v=beta&t=G0wiUHdOfNaJCFfLKMBIZwMguhChoy8oV8GL37GlfUQ"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHNE-pP70CUTQ/videocover-high/B4DaEg7gICIkBI-/0/1791553833134?e=2147483647&v=beta&t=QIviaE5t8HF_UWpjP9kbT1VXTQ25Q0Dfp4q1xYDPDLs",
+   "fresh": true
   },
   {
    "plat": "Google",
@@ -165,6 +166,6 @@
   }
  ],
  "board_created": "2026-11-11T19:45:35",
- "sig": "e454b58a5683e135",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "91e2cefe22dc39c5",
+ "gen": "2026-12-09T07:46:06Z"
 }

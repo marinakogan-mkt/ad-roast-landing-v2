@@ -23,20 +23,6 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "How Cricket Australia Centralized Testing",
-   "head": "Centralized Testing, Better Release Decisions",
-   "score": 6,
-   "verdict": "Named customer and Jira integration land well, but no outcome number weakens the proof.",
-   "tags": [
-    "Named Customer",
-    "No Outcome",
-    "Clear Integration"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHuIAAyjFAvfg/image-shrink_1080_1080/B4DZ6yruHDI0Ao-/0/1781114266335?e=1795698000&v=beta&t=rdQ9Uej_5GcB3-aYIxR3Cc0X34c2vx1ML7qYm9iOAlk"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Meet SmartBear BearQ for Jira",
    "head": "Explore BearQ for Jira Now →",
    "score": 6,
@@ -48,6 +34,20 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQGpzrdaEe2Usg/image_627_1200/B4DaDOWI5YKgAQ-/0/1790168305441/AD31200x628jpg?e=2147483647&v=beta&t=vG5i48zJ1oZvpWuGWPM6q_EjkqE2LHlAgSpRQjG6VNw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "How Cricket Australia Centralized Testing",
+   "head": "Centralized Testing, Better Release Decisions",
+   "score": 6,
+   "verdict": "Named customer and Jira integration land well, but no outcome number weakens the proof.",
+   "tags": [
+    "Named Customer",
+    "No Outcome",
+    "Clear Integration"
+   ],
+   "fix": "",
+   "img": ""
   },
   {
    "plat": "Google",
@@ -145,6 +145,6 @@
   }
  ],
  "board_created": "2026-11-24T19:46:18",
- "sig": "5d60bd7e147ab3f5",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "933f0c5933d47da6",
+ "gen": "2026-12-09T07:46:06Z"
 }

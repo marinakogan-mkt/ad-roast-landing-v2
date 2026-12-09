@@ -9,20 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "How to prep for Scope 3 now",
-   "head": "Ready for Scope 3?",
-   "score": 5,
-   "verdict": "Scope 3 compliance is adjacent to core ICP pain, not the primary demurrage or tracking trigger.",
-   "tags": [
-    "Adjacent Pain",
-    "Webinar Offer",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEFowtZu-YGAg/image-pad_1200_1200/B4DaAa4e5DJAAI-/0/1787157409737?e=1792785600&v=beta&t=wQ43mcLoEXeiV79-YTKkP0FfKJF_xjOggaHcHe-sFzQ"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Gnosis Freight Hot Sauce is back",
    "head": "🌶️ Gnosis Freight Hot Sauce is back, and summer isn't over yet. Whether you've ",
    "score": 5,
@@ -48,6 +34,21 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQF8aumV3Uklgg/ads-document-cover-images_480/B4DaDocIY1KgAw-/0/1790606090029/GnosisFreightCarbonEmissionsComparisonGuidepdf?e=2147483647&v=beta&t=qxHxwvbxvyHViI8KGB64VjS8Lw_lMCB73alSP0Xrebs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Upcoming Events: NASCES, ALSG, Inland",
+   "head": "We’re hitting the road this September. Find Gnosis Freight at: North American Su",
+   "score": 5,
+   "verdict": "Brand / event post, not a demand-gen ad; judge it on brand lift and conference presence, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "Brand Play",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQF4Yr8CtjoU-g/feedshare-shrink_1280/B4EaAVYROZH8AQ-/0/1787065078991?e=2147483647&v=beta&t=5DBxMgvZJUZ-sfDPZ8xoKK6nKyO-koLH3El220zp_Ek",
+   "fresh": true
   }
  ],
  "hidden": [
@@ -111,6 +112,6 @@
   }
  ],
  "board_created": "2026-10-23T19:30:06",
- "sig": "9dbfaa6c1d27d938",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "cd31683f35a62b96",
+ "gen": "2026-12-09T07:46:06Z"
 }

@@ -9,45 +9,48 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Raccogli dati. Ma li usi davvero?",
-   "head": "Raccogli dati. Ma li usi davvero?",
+   "title": "Complex Products. Simple Selling.",
+   "head": "Simplify Complex Selling with Bit2win AI-CPQ",
    "score": 5,
-   "verdict": "Provocative hook on data activation, but '5 passaggi' teaser is too vague to earn a click.",
+   "verdict": "Punchy three-line hook lands well but no proof, no outcome number, and 'Discover' CTA leaves conversion on the table.",
    "tags": [
     "Sharp Hook",
-    "Vague Offer",
-    "No POV"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGqNKA2VcZ6iQ/image-shrink_1080_1080/B4DaD3WOVNK4Ao-/0/1790856193656?e=1794420000&v=beta&t=uasm709K6pknKoxRstFs6xIILBWk0PVCoZaajY0Vlr0"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Your Promotion Has Ended",
-   "head": "Beyond the Promo: Keep the Relationship Alive",
-   "score": 5,
-   "verdict": "Relatable hook but no specific outcome or next step to earn the click.",
-   "tags": [
-    "Sharp Hook",
-    "No Bridge",
+    "No Proof",
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFhfubUOqvalw/image-shrink_1080_1080/B4DaF33i9BKUAk-/0/1793012412555?e=1794420000&v=beta&t=evKG43-jstDbu3D5dg3RvmvisnobS0ljvTvZQNMguIM"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFsfpOypviY_g/image-shrink_1280/B4DaE1XqucJUAg-/0/1791896759472/12jpg?e=2147483647&v=beta&t=IWAjkRhrf6jODLzXM-H4MMREkKrE-RTlqczkDkuU1cs",
+   "fresh": true
   },
   {
    "plat": "LinkedIn",
-   "title": "La tua promozione e terminata",
-   "head": "Coltiva la relazione col cliente post promo",
-   "score": 5,
-   "verdict": "Relatable hook on post-promo drop-off.",
+   "title": "From complex options to right offer",
+   "head": "As companies expand their portfolios, sales teams face a growing challenge: turn",
+   "score": 6,
+   "verdict": "Clear CPQ value and product screenshot, but no proof and CTA lands on discovery not a demo.",
    "tags": [
     "Sharp Hook",
-    "No CTA",
-    "Teaser Only"
+    "No Proof",
+    "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG2uZinEV2l1g/image-shrink_1080_1080/B4DaE5wsTtJUAk-/0/1791970428412?e=1794420000&v=beta&t=OuwBLbv5z1bJDLdwV6zqO4M1ZuMwy1RzD5ivfsYzfJ4"
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQGKZRI2PEJZGw/feedshare-shrink_1280/B4DaFjTbSyKQAQ-/0/1792667399901?e=2147483647&v=beta&t=1awtrDDUwI8LOa_QpmCYCdn1LMJhLmYKudtr6lNR15M",
+   "fresh": true
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "LA TUA PAUSA DA 10 case study",
+   "head": "Come trasformare un #contest in un’occasione di #engagement che si rinnova ogni ",
+   "score": 6,
+   "verdict": "Named customer and real engagement mechanic shown, but no outcome metric to anchor the story.",
+   "tags": [
+    "Named Customer",
+    "No Outcome",
+    "Real Mechanic"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D1FAQEOTSo0JrCDTQ/feedshare-document-cover-images_480/B4DaEQbbw_KUBA-/0/1791276990941?e=2147483647&v=beta&t=yqcPVyeDJtGNqec7pob0EiPb4NZuoKmdlgAPxYcl6tk",
+   "fresh": true
   }
  ],
  "hidden": [
@@ -57,7 +60,11 @@
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
   },
   {
    "plat": "LinkedIn",
@@ -135,6 +142,6 @@
   }
  ],
  "board_created": "2026-11-07T13:34:10",
- "sig": "401a4653be148c6c",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "f2003b5c8a89e66c",
+ "gen": "2026-12-09T07:46:06Z"
 }

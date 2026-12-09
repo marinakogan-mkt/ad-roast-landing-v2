@@ -9,34 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Request an AI Consultation",
-   "head": "Make your business AI native. No guesswork.",
-   "score": 3,
-   "verdict": "Vague AI pitch with no connection to interactive content, lead gen, or marketer pain.",
-   "tags": [
-    "Wrong Buyer",
-    "Vague Offer",
-    "No Differentiator"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQEsTllLGSwJKg/image-pad_1200_1200/B4DaDyVA30KgAI-/0/1790771990589?e=1792792800&v=beta&t=qavfUW6cOfIk2N-h5R-hIFuPaGTZ_h6YeGH-iSr4QFg"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Smart Symptom Checker Quizzes for Patients",
-   "head": "Healthcare ops wasting 3 hrs daily?",
-   "score": 4,
-   "verdict": "Targets healthcare ops buyers, not marketing managers who build interactive lead-gen content.",
-   "tags": [
-    "Wrong Buyer",
-    "Vertical Niche",
-    "No Demand-Gen Hook"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQExeEUsak2pZg/image-shrink_1080_1080/B56Z0pO9RyG8Ak-/0/1774513280371?e=1792792800&v=beta&t=whhqRsJ_Dy2egaGnFEMPWZYw0xmTR8CRcpK8ndFdofs"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Healthcare Automation Cost Savings 2026",
    "head": "In 2026, healthcare automation is projected to help hospitals and clinics worldw",
    "score": 4,
@@ -48,16 +20,38 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQHbZjEy-FwrIQ/videocover-high/B56Z0uaSk3HkBk-/0/1774600139644/HealthcareSquaremp4?e=2147483647&v=beta&t=uw3lcaZLxDRzbTT_JC4aGcP_Q9gTeXLMCFOPPxZSVpY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Global Legal Services Market Growth",
+   "head": "The global legal services market was valued at $1.03 trillion in 2023 and is pro",
+   "score": 5,
+   "verdict": "Thought-leadership or brand post with no product pitch, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGLA0pJFa5tXw/videocover-high/B56Z0uPnbTHkBk-/0/1774597341037/LawyerAdSquaremp4?e=2147483647&v=beta&t=T4wf-UevV3qpmNGmgyzuZuPh7fmhOksBgMQI8uByk_Y",
+   "fresh": true
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Global Consulting Services Overview",
+   "head": "Global consulting services across all types (management, strategy, operations, t",
+   "score": 5,
+   "verdict": "Thought-leadership or brand post with no product pitch, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFxnpUBtA_wkA/videocover-high/B56Z0ueoQOKwBk-/0/1774601277538/SnowwhiteSquaremp4?e=2147483647&v=beta&t=txiYbD2OFBIiv2kuBe2KLN7Px3IsWsaFkpFql9V4QIA",
+   "fresh": true
   }
  ],
  "hidden": [
   {
    "plat": "LinkedIn",
-   "score": 5
+   "score": 3
   },
   {
    "plat": "LinkedIn",
-   "score": 5
+   "score": 4
   }
  ],
  "platforms": [
@@ -107,6 +101,6 @@
   }
  ],
  "board_created": "2026-10-17T03:23:53",
- "sig": "396a42c443bcb18c",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "aa84e3c8a3c837cf",
+ "gen": "2026-12-09T07:46:06Z"
 }

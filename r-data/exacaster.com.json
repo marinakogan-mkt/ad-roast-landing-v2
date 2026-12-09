@@ -9,20 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Plan your 2027 AI budget",
-   "head": "AI Training for Executives",
-   "score": 5,
-   "verdict": "Exec-level AI budgeting angle is relevant but too generic, no CVM or retention outcome hook.",
-   "tags": [
-    "Vague Offer",
-    "No Role Signal",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQEXtb8CQulm6Q/image-pad_1200_1200/B4DaEV7SomGkAI-/0/1791369227014?e=1792663200&v=beta&t=YcJYBioCGyNcP6BqH4q2tTzLW6xNPdW1rNPZvlDevg4"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "How much CVMs earn in 2026",
    "head": "How much CVMs earn in 2026",
    "score": 5,
@@ -37,25 +23,35 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "Plan your 2027 AI budget",
-   "head": "AI Training for Executives",
+   "title": "Claude for Customer Lifecycle",
+   "head": "Claude for Customer Lifecycle — First 100 seats FREE",
    "score": 6,
-   "verdict": "Founder credibility and budget-planning angle are relevant but too generic to earn a VP CVM click over a platform demo.",
+   "verdict": "Telecom-specific certification with a free-seat hook is credible but targets practitioners, not VP buyers.",
    "tags": [
-    "Relevant Angle",
-    "Founder Proof",
-    "Vague Offer"
+    "Wrong Buyer Level",
+    "Clear Offer",
+    "Weak Outcome"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQGxMN9vRkc9Xw/image-pad_1200_1200/B56aEV7EJEHQAI-/0/1791369167601?e=1792663200&v=beta&t=mVokGz8zvVB6rMgf3nfqyx3GhBi8Skp5kM1BzHia7_E"
-  }
- ],
- "hidden": [
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHuSqZjLbEN0Q/image-shrink_1280/B4DaD2XDkrGkAc-/0/1790839634497/claude-for-cvm-linkedin-ad-C2-USA-square-1200x1200png?e=2147483647&v=beta&t=4frB1BZorVLHy8XwqLa_sot9dj2u7A3uxt5z5IWkylY",
+   "fresh": true
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Plan your 2027 AI budget",
+   "head": "AI Training for Executives",
+   "score": 5,
+   "verdict": "Exec-level AI budgeting angle is relevant but too generic, no CVM or retention outcome hook.",
+   "tags": [
+    "Vague Offer",
+    "No Role Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -103,6 +99,6 @@
   }
  ],
  "board_created": "2026-10-22T13:31:17",
- "sig": "c2cdeb123f617290",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "d8b5a9ee0528306c",
+ "gen": "2026-12-09T07:46:06Z"
 }

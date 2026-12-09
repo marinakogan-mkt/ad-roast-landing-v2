@@ -23,20 +23,6 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "One platform, full visibility",
-   "head": "One platform, full visibility",
-   "score": 5,
-   "verdict": "Audit trail mention is relevant but 'product data and customer follow-up' frames a CRM, not a customs ops tool.",
-   "tags": [
-    "Generic Hook",
-    "Wrong Buyer Signal",
-    "No Differentiator"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGdi_vHfyY8RA/image-shrink_1080_1080/B4EaCL5cINHMAk-/0/1789053485898?e=1793458800&v=beta&t=GtpwI08A-SnICZZmNrbpGKIVCIqbB3zTxF1i0IaBmXU"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Dedicated AI Assistant for Customs",
    "head": "A dedicated AI assistant in your customs process. Discover the features that sim",
    "score": 6,
@@ -48,12 +34,27 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQGGFWmu8G239w/videocover-high/B4EZ1tSRZRG8Bk-/0/1775655001778/AdedicatedAIassistantinyourcustomsprocess-mp4?e=2147483647&v=beta&t=XTLLvoEl7ss3z_44vyQishrmhu79qjaWHSDafA8Yf4s"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Human-assisted AI for customs",
+   "head": "Human-assisted AI, built for customs. Explore the features that simplify every d",
+   "score": 6,
+   "verdict": "Copy is on-ICP but 'simplify every declaration' is generic with no specific proof or outcome.",
+   "tags": [
+    "Clear ICP Fit",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE5PrCny-ywfw/videocover-high/B4EZ1tSR1uIkBo-/0/1775655003687/HumanassistedAImp4?e=2147483647&v=beta&t=-wmMqDFBilEtSVC7B7aMESpCyeAekIskEXR-7wX3GhU",
+   "fresh": true
   }
  ],
  "hidden": [
   {
    "plat": "LinkedIn",
-   "score": 6
+   "score": 5
   }
  ],
  "platforms": [
@@ -103,6 +104,6 @@
   }
  ],
  "board_created": "2026-10-25T19:30:18",
- "sig": "6a4062018c582a47",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "09dba9bafd449610",
+ "gen": "2026-12-09T07:46:06Z"
 }

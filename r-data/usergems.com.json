@@ -23,20 +23,6 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "Your team's talking with us about automating Outbound + ABM",
-   "head": "Hey GTM Team!",
-   "score": 6,
-   "verdict": "Logo bar adds credibility but the hook is vague and the CTA asks for too much from a cold audience.",
-   "tags": [
-    "Weak Hook",
-    "Weak CTA",
-    "Some Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQEwCUUNfjSkFw/image-pad_1200_1200/B4DaEwrfJqKAAM-/0/1791818068786?e=1792789200&v=beta&t=BmA9h1USY8n9LSLSN87xJY62QE9UVMd-_3MQsP7TIVQ"
-  },
-  {
-   "plat": "LinkedIn",
    "title": "AI Command Center for GTM teams",
    "head": "UserGems is the AI Command Center for go-to-market teams. Use AI agents to: ✔ Su",
    "score": 6,
@@ -48,6 +34,20 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQGKbQCiND8gPA/videocover-high/B56Z4DDT9lGsBI-/0/1778167664356/CommandCenter1mp4?e=2147483647&v=beta&t=9JwwYU0KUCfPMVWYpctQhOFYiB0ZCkPCbZeUwjePekA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your team's talking with us about automating Outbound + ABM",
+   "head": "Hey GTM Team!",
+   "score": 6,
+   "verdict": "Logo bar adds credibility but the hook is vague and the CTA asks for too much from a cold audience.",
+   "tags": [
+    "Weak Hook",
+    "Weak CTA",
+    "Some Proof"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
  "hidden": [],
@@ -98,6 +98,6 @@
   }
  ],
  "board_created": "2026-10-17T02:16:51",
- "sig": "bf1840a584092039",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "7585ebb62c524e06",
+ "gen": "2026-12-09T07:46:06Z"
 }

@@ -37,17 +37,18 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "Make a Move, Not a Best Guess",
-   "head": "Get a demo of NewsWhip by Sprout Social",
+   "title": "4 Out of 5 Decision-Makers Watching",
+   "head": "Turn exec LinkedIn into a strategy you own and measure",
    "score": 6,
-   "verdict": "Sharp creative hook but body copy stays vague on what NewsWhip actually does or delivers.",
+   "verdict": "Stat hooks well but the guide's specific content and outcome are never previewed.",
    "tags": [
-    "Sharp Hook",
-    "Vague Value",
-    "No Proof"
+    "Sharp Stat",
+    "No Preview",
+    "Vague Asset"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF7zFiFkINfww/image-shrink_1080_1080/B4EaAgvULxH8Ao-/0/1787255669808?e=1796752800&v=beta&t=WmQOQ-M0Aq3WZ3TlWoybE1VNk74Esc0xuq8Z7-UoncI"
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFx1MhYLMFXaw/image-shrink_1280/B4EaEZI9KnG8Ac-/0/1791423141001/linkedin-executive-report_2026_paid-refresh-v1_1200x1200png?e=2147483647&v=beta&t=Rt9DRbKYRgW22wR9RHw9DUs9vL3ZmnNyNtQTsPqzr0I",
+   "fresh": true
   },
   {
    "plat": "Google",
@@ -96,10 +97,6 @@
   {
    "plat": "Google",
    "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
@@ -161,6 +158,6 @@
   }
  ],
  "board_created": "2026-12-03T22:30:50",
- "sig": "e0746582f5f85e46",
- "gen": "2026-12-09T07:41:57Z"
+ "sig": "9bf773cf97eb935c",
+ "gen": "2026-12-09T07:46:06Z"
 }
