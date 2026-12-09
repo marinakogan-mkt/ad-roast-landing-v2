@@ -47,8 +47,7 @@
     "Vague Asset"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFx1MhYLMFXaw/image-shrink_1280/B4EaEZI9KnG8Ac-/0/1791423141001/linkedin-executive-report_2026_paid-refresh-v1_1200x1200png?e=2147483647&v=beta&t=Rt9DRbKYRgW22wR9RHw9DUs9vL3ZmnNyNtQTsPqzr0I",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFx1MhYLMFXaw/image-shrink_1280/B4EaEZI9KnG8Ac-/0/1791423141001/linkedin-executive-report_2026_paid-refresh-v1_1200x1200png?e=2147483647&v=beta&t=Rt9DRbKYRgW22wR9RHw9DUs9vL3ZmnNyNtQTsPqzr0I"
   },
   {
    "plat": "Google",
@@ -158,6 +157,24 @@
   }
  ],
  "board_created": "2026-12-03T22:30:50",
+ "known": [
+  "1812656e",
+  "1b7bf24d",
+  "1e98924c",
+  "25e99595",
+  "2d1fbfe7",
+  "30edfa6c",
+  "3245ddb9",
+  "3c76b979",
+  "57e59d3c",
+  "66176013",
+  "8552e7ed",
+  "89cab800",
+  "997638fd",
+  "9bbf2898",
+  "b0363dcf",
+  "c632e347"
+ ],
  "sig": "9bf773cf97eb935c",
- "gen": "2026-12-09T07:46:06Z"
+ "gen": "2026-12-09T07:48:59Z"
 }

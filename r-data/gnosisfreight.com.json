@@ -47,8 +47,7 @@
     "No Offer"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E22AQF4Yr8CtjoU-g/feedshare-shrink_1280/B4EaAVYROZH8AQ-/0/1787065078991?e=2147483647&v=beta&t=5DBxMgvZJUZ-sfDPZ8xoKK6nKyO-koLH3El220zp_Ek",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQF4Yr8CtjoU-g/feedshare-shrink_1280/B4EaAVYROZH8AQ-/0/1787065078991?e=2147483647&v=beta&t=5DBxMgvZJUZ-sfDPZ8xoKK6nKyO-koLH3El220zp_Ek"
   }
  ],
  "hidden": [
@@ -112,6 +111,21 @@
   }
  ],
  "board_created": "2026-10-23T19:30:06",
+ "known": [
+  "07938b30",
+  "0ea57a4b",
+  "1ad3afd3",
+  "23bbf3bf",
+  "6581bf69",
+  "6ca21cce",
+  "74dfcaaa",
+  "94344bfa",
+  "96d1d4f5",
+  "b6dd67a2",
+  "b7b270ce",
+  "e6c2f697",
+  "f9983d89"
+ ],
  "sig": "cd31683f35a62b96",
- "gen": "2026-12-09T07:46:06Z"
+ "gen": "2026-12-09T07:48:59Z"
 }

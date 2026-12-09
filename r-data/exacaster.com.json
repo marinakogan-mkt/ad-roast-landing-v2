@@ -33,8 +33,7 @@
     "Weak Outcome"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHuSqZjLbEN0Q/image-shrink_1280/B4DaD2XDkrGkAc-/0/1790839634497/claude-for-cvm-linkedin-ad-C2-USA-square-1200x1200png?e=2147483647&v=beta&t=4frB1BZorVLHy8XwqLa_sot9dj2u7A3uxt5z5IWkylY",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHuSqZjLbEN0Q/image-shrink_1280/B4DaD2XDkrGkAc-/0/1790839634497/claude-for-cvm-linkedin-ad-C2-USA-square-1200x1200png?e=2147483647&v=beta&t=4frB1BZorVLHy8XwqLa_sot9dj2u7A3uxt5z5IWkylY"
   },
   {
    "plat": "LinkedIn",
@@ -99,6 +98,17 @@
   }
  ],
  "board_created": "2026-10-22T13:31:17",
+ "known": [
+  "260d8e15",
+  "3854b400",
+  "7ab9bb36",
+  "857864c4",
+  "a3849e82",
+  "c0d04701",
+  "c6f5d700",
+  "cf71e657",
+  "d8f6bb82"
+ ],
  "sig": "d8b5a9ee0528306c",
- "gen": "2026-12-09T07:46:06Z"
+ "gen": "2026-12-09T07:48:59Z"
 }

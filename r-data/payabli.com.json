@@ -47,8 +47,7 @@
     "No Differentiator"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFi2d3Ezg_zng/image_627_1200/B56aGUWqlYIkAg-/0/1793490332248/02-1200x628png?e=2147483647&v=beta&t=kCfH4pGFDJfg3JStrmIidQHfuCBn4iDN7Ej8ztnA3OQ",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFi2d3Ezg_zng/image_627_1200/B56aGUWqlYIkAg-/0/1793490332248/02-1200x628png?e=2147483647&v=beta&t=kCfH4pGFDJfg3JStrmIidQHfuCBn4iDN7Ej8ztnA3OQ"
   }
  ],
  "hidden": [
@@ -132,6 +131,20 @@
   }
  ],
  "board_created": "2026-11-13T22:50:34",
+ "known": [
+  "0daf94c6",
+  "19d0ef07",
+  "32b231ef",
+  "357be9f4",
+  "6468535c",
+  "69fb8bc6",
+  "74219121",
+  "8779956e",
+  "c54d401e",
+  "cdd88589",
+  "f83b64ba",
+  "fb68297b"
+ ],
  "sig": "0c2e639d2b227483",
- "gen": "2026-12-09T07:46:06Z"
+ "gen": "2026-12-09T07:48:59Z"
 }

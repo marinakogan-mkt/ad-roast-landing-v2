@@ -19,8 +19,7 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFsfpOypviY_g/image-shrink_1280/B4DaE1XqucJUAg-/0/1791896759472/12jpg?e=2147483647&v=beta&t=IWAjkRhrf6jODLzXM-H4MMREkKrE-RTlqczkDkuU1cs",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFsfpOypviY_g/image-shrink_1280/B4DaE1XqucJUAg-/0/1791896759472/12jpg?e=2147483647&v=beta&t=IWAjkRhrf6jODLzXM-H4MMREkKrE-RTlqczkDkuU1cs"
   },
   {
    "plat": "LinkedIn",
@@ -34,8 +33,7 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D22AQGKZRI2PEJZGw/feedshare-shrink_1280/B4DaFjTbSyKQAQ-/0/1792667399901?e=2147483647&v=beta&t=1awtrDDUwI8LOa_QpmCYCdn1LMJhLmYKudtr6lNR15M",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQGKZRI2PEJZGw/feedshare-shrink_1280/B4DaFjTbSyKQAQ-/0/1792667399901?e=2147483647&v=beta&t=1awtrDDUwI8LOa_QpmCYCdn1LMJhLmYKudtr6lNR15M"
   },
   {
    "plat": "LinkedIn",
@@ -49,8 +47,7 @@
     "Real Mechanic"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D1FAQEOTSo0JrCDTQ/feedshare-document-cover-images_480/B4DaEQbbw_KUBA-/0/1791276990941?e=2147483647&v=beta&t=yqcPVyeDJtGNqec7pob0EiPb4NZuoKmdlgAPxYcl6tk",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4D1FAQEOTSo0JrCDTQ/feedshare-document-cover-images_480/B4DaEQbbw_KUBA-/0/1791276990941?e=2147483647&v=beta&t=yqcPVyeDJtGNqec7pob0EiPb4NZuoKmdlgAPxYcl6tk"
   }
  ],
  "hidden": [
@@ -142,6 +139,26 @@
   }
  ],
  "board_created": "2026-11-07T13:34:10",
+ "known": [
+  "27875e2e",
+  "3a9570d0",
+  "477a3535",
+  "59a42843",
+  "5fa984e8",
+  "682519c8",
+  "692e0599",
+  "76132033",
+  "9df565f6",
+  "a7e8ee8e",
+  "b3ad82e7",
+  "c44a51dd",
+  "c949a7d2",
+  "d54ea8de",
+  "d773dd2d",
+  "f008691b",
+  "f6fb94a0",
+  "f9f41bfa"
+ ],
  "sig": "f2003b5c8a89e66c",
- "gen": "2026-12-09T07:46:06Z"
+ "gen": "2026-12-09T07:48:59Z"
 }
