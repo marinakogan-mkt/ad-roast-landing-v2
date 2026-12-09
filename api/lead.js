@@ -2,7 +2,7 @@ import { Redis } from '@upstash/redis';
 import { storeNewsletterOptIn as _storeNews, NEWS_OPTIN_KEY, NEWS_OPTIN_PENDING, NEWS_ASK_KEY, NEWS_CONSENT, NEWS_CONSENT_REPORT, NEWS_CONSENT_CARD } from './_newsletter.js';
 import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
 import { marcarLead } from './_firsttouch.js';
-import { WATCH_KEY, WATCH_INDEX, watchFrase, watchSlug, watchCompany, watchMember, watchUnsubVerify } from './_watch.js';
+import { WATCH_KEY, WATCH_INDEX, watchFrase, watchSlug, watchCompany, watchMember, watchUnsubVerify, watchUnsubUrl, watchConfirmUrl, watchConfirmVerify, watchConfirmMail } from './_watch.js';
 const LEAD_ADMIN = new Set(((PORTAL_ROLES.find(r => r.mode === 'master') || {}).emails || []).map(e => String(e).toLowerCase()));
 
 // Notion database: AdRoast V2 Internal
@@ -184,7 +184,7 @@ export default async function handler(req, res) {
     const company = watchCompany(b.company, slug);
     const frase = watchFrase(company);
     const m = watchMember(email, slug);
-    const rec = { email, slug, company, ts: new Date().toISOString(), frase, source: 'board-strip' };
+    const rec = { email, slug, company, ts: new Date().toISOString(), frase, source: 'board-strip', confirmed: false };
     // Lo que el navegador dice que mostro, solo si no coincide (asi se ve si el copy de index.html y el
     // de _watch.js se separaron).
     if (typeof b.frase === 'string' && b.frase && b.frase !== frase) rec.frase_cliente = b.frase.slice(0, 600);
@@ -193,12 +193,47 @@ export default async function handler(req, res) {
       // NX: la segunda alta del mismo mail al mismo board no pisa la fecha ni la frase originales.
       const fresh = await redis.set(WATCH_KEY + m, rec, { nx: true });
       await redis.sadd(WATCH_INDEX, m);
-      if (fresh) await marcarLead(redis, email, 'mail', req);
-      return res.status(200).json({ ok: true, already: !fresh });
+      const cur = fresh ? rec : ((await redis.get(WATCH_KEY + m)) || rec);
+      if (cur.confirmed) return res.status(200).json({ ok: true, already: true, confirmed: true });
+      // Doble opt-in: el aviso no esta activo hasta que abra el link. Un reenvio como mucho cada 10 min.
+      const gate = await redis.set('watch:vsent:' + m, 1, { nx: true, ex: 600 });
+      if (!gate) return res.status(200).json({ ok: true, already: !fresh, confirm: 'recent' });
+      const mail = watchConfirmMail(company, watchConfirmUrl(email, slug), watchUnsubUrl(email, slug));
+      const sent = await sendEmailJS(EMAILJS.notify_template, { to_email: email, subject: mail.subject, message: mail.message });
+      if (!sent) {
+        await redis.del('watch:vsent:' + m);
+        return res.status(502).json({ ok: false, error: 'mail not sent', message: "We couldn't send the confirmation email. Try again in a minute." });
+      }
+      return res.status(200).json({ ok: true, already: !fresh, confirm: 'sent' });
     } catch (e) {
       console.error('[Lead API] watch-optin store error:', e.message);
       return res.status(500).json({ ok: false, error: 'store failed', message: 'Something went wrong. Try again in a minute.' });
     }
+  }
+
+  // Confirmacion del mail: llega por GET desde el link del mail de verificacion.
+  if (action === 'watch-confirm' || (req.query && req.query.action === 'watch-confirm')) {
+    res.setHeader('Cache-Control', 'no-store');
+    const page = (code, msg) => {
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.status(code).send('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>AdRoast</title></head>'
+        + '<body style="font-family:system-ui,-apple-system,sans-serif;background:#f6f8fb;color:#111827;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box">'
+        + '<div style="background:#fff;border:1px solid #e8ecf1;border-radius:16px;padding:28px 24px;max-width:420px;text-align:center"><p style="font-size:17px;font-weight:700;margin:0 0 8px">' + msg + '</p>'
+        + '<a href="https://www.adroast.in" style="color:#0a66c2;font-size:14px">adroast.in</a></div></body></html>');
+    };
+    const who = watchConfirmVerify((req.query && req.query.c) || '');
+    if (!who) return page(400, 'That confirmation link is not valid.');
+    if (!redis) return page(200, 'Confirmed.');
+    try {
+      const m = watchMember(who.email, who.slug);
+      const cur = await redis.get(WATCH_KEY + m);
+      if (!cur) return page(410, 'This sign-up is no longer active. You can sign up again from the company page.');
+      if (!cur.confirmed) {
+        await redis.set(WATCH_KEY + m, Object.assign({}, cur, { confirmed: true, confirmed_ts: new Date().toISOString() }));
+        await marcarLead(redis, who.email, 'mail', req);
+      }
+      return page(200, "Confirmed. When " + (cur.company || 'this company') + " launches a new ad, you'll hear from us.");
+    } catch (e) { console.error('[Lead API] watch-confirm error:', e.message); return page(500, 'Something went wrong. Try the link again in a minute.'); }
   }
 
   if (action === 'watch-optins') {
@@ -216,7 +251,8 @@ export default async function handler(req, res) {
           recs.push(vals[j] || { email: x.slice(0, bar), slug: x.slice(bar + 1), missing: true });
         });
       }
-      return res.status(200).json({ optins: recs, count: recs.length });
+      const confirmed = recs.filter(x => x.confirmed === true).length;
+      return res.status(200).json({ optins: recs, count: recs.length, confirmed });
     } catch (e) { return res.status(200).json({ optins: [], error: e.message }); }
   }
 

@@ -72,3 +72,51 @@ export function watchUnsubVerify(token) {
   if (bar < 1) return null;
   return { email: m.slice(0, bar), slug: m.slice(bar + 1) };
 }
+
+/* Confirmacion del mail (doble opt-in, Marina 9 dic 2026: "chequear que el mail sea veridico enviandoles
+   verificacion"). Al apretar el boton se guarda el alta SIN confirmar y se manda un mail con este link; el
+   aviso solo queda activo cuando se abre. Mismo esquema firmado que la baja, con otra sal, asi un link de
+   baja no sirve para confirmar ni al reves. */
+function confirmKey() {
+  const base = process.env.UPSTASH_REDIS_REST_TOKEN || '';
+  return base ? crypto.createHash('sha256').update('adroast-watch-confirm|' + base).digest() : null;
+}
+export function watchConfirmToken(email, slug) {
+  const k = confirmKey();
+  if (!k) return '';
+  const payload = b64u(watchMember(email, slug));
+  const sig = crypto.createHmac('sha256', k).update(payload).digest('base64url').slice(0, 32);
+  return payload + '.' + sig;
+}
+export const watchConfirmUrl = (email, slug) =>
+  'https://www.adroast.in/api/lead?action=watch-confirm&c=' + encodeURIComponent(watchConfirmToken(email, slug));
+export function watchConfirmVerify(token) {
+  const k = confirmKey();
+  const t = String(token || '');
+  const dot = t.lastIndexOf('.');
+  if (!k || dot < 1) return null;
+  const payload = t.slice(0, dot), sig = t.slice(dot + 1);
+  const want = crypto.createHmac('sha256', k).update(payload).digest('base64url').slice(0, 32);
+  if (sig.length !== want.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return null;
+  let m = '';
+  try { m = Buffer.from(payload, 'base64url').toString('utf8'); } catch (e) { return null; }
+  const bar = m.lastIndexOf('|');
+  if (bar < 1) return null;
+  return { email: m.slice(0, bar), slug: m.slice(bar + 1) };
+}
+// El unico mail que sale solo: pedir que confirme. No promete frecuencia.
+export function watchConfirmMail(company, url, unsubUrl) {
+  return {
+    subject: 'Confirm your email for ' + company + ' ad alerts',
+    message:
+`You asked to hear from AdRoast when ${company} launches a new ad.
+
+Confirm your email to turn it on:
+
+${url}
+
+Until you confirm, we won't send you anything. If it wasn't you, ignore this email and nothing happens.
+${unsubUrl ? '\nChanged your mind later? Unsubscribe: ' + unsubUrl + '\n' : ''}
+AdRoast`
+  };
+}

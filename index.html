@@ -1867,6 +1867,7 @@
       const [email, setEmail] = useState('');
       const [hp, setHp] = useState('');
       const [state, setState] = useState('idle'); // idle | sending | done
+      const [already, setAlready] = useState(false); // true si ese mail ya estaba confirmado
       const [err, setErr] = useState('');
       const title = 'Catch ' + company + "'s new ads while they're fresh";
       const btn = 'Email me when they change their ads';
@@ -1884,9 +1885,9 @@
             ? await new Promise(ok => setTimeout(() => ok({ ok: true, mock: true }), 350))
             : await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(payload) }).then(x => x.json()).catch(() => null);
         } catch (x) { r = null; }
-        if (r && r.ok) { setState('done'); return; }
+        if (r && r.ok) { setAlready(r.confirmed === true); setState('done'); return; }
         setState('idle');
-        setErr(r && r.field === 'email' ? 'That email does not look right. Use your work email.' : 'Something went wrong. Try again in a minute.');
+        setErr(r && r.field === 'email' ? 'That email does not look right. Use your work email.' : (r && r.message) || 'Something went wrong. Try again in a minute.');
       };
       const box = { borderColor: '#0a66c233', background: 'linear-gradient(180deg,#f5f9ff 0%,#ffffff 100%)', padding: '16px 18px', marginBottom: 22, boxShadow: '0 1px 2px rgba(11,15,26,.04)' };
       if (state === 'done') {
@@ -1894,7 +1895,7 @@
           <div className="rounded-2xl border" style={box} role="status" aria-live="polite">
             <div className="flex items-start gap-2.5">
               <span className="flex-none grid place-items-center rounded-full" style={{ width: 22, height: 22, background: '#15803d', color: '#fff', fontSize: 13, fontWeight: 800, marginTop: 1 }}>✓</span>
-              <span className="font-semibold text-gray-900" style={{ fontSize: 14.5, lineHeight: 1.45 }}>{'Done. When a new ' + company + " ad goes live, you'll hear from us."}</span>
+              <span className="font-semibold text-gray-900" style={{ fontSize: 14.5, lineHeight: 1.45 }}>{already ? "You're already on the list for " + company + '.' : 'Check your inbox. We sent you a link to confirm. Until you do, we won\'t send anything.'}</span>
             </div>
           </div>
         );

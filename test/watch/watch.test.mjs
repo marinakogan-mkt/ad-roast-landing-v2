@@ -7,10 +7,17 @@ process.env.UPSTASH_REDIS_REST_URL = 'http://redis.invalid';
 process.env.UPSTASH_REDIS_REST_TOKEN = 'token-de-prueba';
 const { STORE } = await import('./redis-mem.mjs');
 const { default: handler } = await import('../../api/lead.js');
-const { watchUnsubToken, watchFrase, WATCH_KEY, WATCH_INDEX } = await import('../../api/_watch.js');
+const { watchUnsubToken, watchConfirmToken, watchFrase, WATCH_KEY, WATCH_INDEX } = await import('../../api/_watch.js');
 
-// fetch nunca deberia llamarse en estas actions.
-globalThis.fetch = async () => { throw new Error('red no permitida en el test'); };
+// La unica red permitida es EmailJS (el mail de verificacion); se captura y no sale a ningun lado.
+const MAILS = [];
+let EMAILJS_OK = true;
+globalThis.fetch = async (url, init) => {
+  if (String(url) !== 'https://api.emailjs.com/api/v1.0/email/send') throw new Error('red no permitida en el test: ' + url);
+  const body = JSON.parse(init.body);
+  MAILS.push(body.template_params);
+  return { ok: EMAILJS_OK, status: EMAILJS_OK ? 200 : 500, text: async () => '' };
+};
 
 function call({ method = 'POST', body, query = {}, headers = {} }) {
   return new Promise((resolve) => {
@@ -34,8 +41,9 @@ test('alta valida guarda registro e indice', async () => {
   const frase = watchFrase('Avoma');
   const r = await call({ body: { action: 'watch-optin', email: '  Jordan.Lee@Northwind-SaaS.io ', slug: 'avoma', company: 'Avoma', frase } });
   assert.equal(r.status, 200);
-  assert.deepEqual(r.body, { ok: true, already: false });
+  assert.deepEqual(r.body, { ok: true, already: false, confirm: 'sent' });
   const rec = STORE.get(WATCH_KEY + 'jordan.lee@northwind-saas.io|avoma.com');
+  assert.equal(rec.confirmed, false);
   assert.equal(rec.email, 'jordan.lee@northwind-saas.io');
   assert.equal(rec.slug, 'avoma.com');
   assert.equal(rec.company, 'Avoma');
@@ -66,14 +74,15 @@ test('duplicado: idempotente, no pisa la fecha original', async () => {
   const ts0 = STORE.get(k).ts;
   await new Promise(r => setTimeout(r, 5));
   const r = await call({ body: { action: 'watch-optin', email: 'jordan.lee@northwind-saas.io', slug: 'avoma.com', company: 'Avoma' } });
-  assert.deepEqual(r.body, { ok: true, already: true });
+  assert.deepEqual(r.body, { ok: true, already: true, confirm: 'recent' });
+  assert.equal(MAILS.length, 1); // no se reenvia dentro de los 10 minutos
   assert.equal(STORE.get(k).ts, ts0);
   assert.equal(STORE.get(WATCH_INDEX).size, 1);
 });
 
 test('mismo mail a otro board es otra alta; frase distinta se guarda aparte', async () => {
   const r = await call({ body: { action: 'watch-optin', email: 'jordan.lee@northwind-saas.io', slug: 'gong.io', company: 'Gong', frase: 'otro texto' } });
-  assert.deepEqual(r.body, { ok: true, already: false });
+  assert.deepEqual(r.body, { ok: true, already: false, confirm: 'sent' });
   const rec = STORE.get(WATCH_KEY + 'jordan.lee@northwind-saas.io|gong.io');
   assert.equal(rec.frase_cliente, 'otro texto');
   assert.equal(STORE.get(WATCH_INDEX).size, 2);
@@ -106,6 +115,63 @@ test('lectura con clave admin lista todo', async () => {
   assert.deepEqual(r.body.optins.map(x => x.slug).sort(), ['avoma.com', 'gong.io']);
   const r2 = await call({ method: 'GET', query: { action: 'watch-optins' }, headers: { 'x-api-key': ADMIN_KEY } });
   assert.equal(r2.body.count, 2);
+});
+
+test('verificacion: el mail sale una vez, con link de confirmar, y no promete nada hasta confirmar', async () => {
+  assert.equal(MAILS.length, 2); // avoma y gong
+  const m = MAILS[0];
+  assert.equal(m.to_email, 'jordan.lee@northwind-saas.io');
+  assert.match(m.subject, /Confirm your email/);
+  assert.match(m.message, /action=watch-confirm&c=/);
+  assert.match(m.message, /Until you confirm, we won't send you anything/);
+  assert.doesNotMatch(m.message, /weekly|every/i);
+});
+
+test('sin confirmar: figura como pendiente y no cuenta como activo', async () => {
+  const r = await call({ method: 'GET', query: { action: 'watch-optins' }, headers: { authorization: 'Bearer ' + ADMIN_KEY } });
+  assert.equal(r.body.count, 2);
+  assert.equal(r.body.confirmed, 0);
+  assert.ok(r.body.optins.every(x => x.confirmed === false));
+});
+
+test('confirmar: token malo 400, el de baja no sirve, el bueno activa y es idempotente', async () => {
+  assert.equal((await call({ method: 'GET', query: { action: 'watch-confirm', c: 'abc.def' } })).status, 400);
+  const unsub = watchUnsubToken('jordan.lee@northwind-saas.io', 'avoma.com');
+  assert.equal((await call({ method: 'GET', query: { action: 'watch-confirm', c: unsub } })).status, 400);
+  const tok = watchConfirmToken('jordan.lee@northwind-saas.io', 'avoma.com');
+  const ok = await call({ method: 'GET', query: { action: 'watch-confirm', c: tok } });
+  assert.equal(ok.status, 200);
+  assert.match(ok.body, /Confirmed\. When Avoma launches a new ad/);
+  const rec = STORE.get(WATCH_KEY + 'jordan.lee@northwind-saas.io|avoma.com');
+  assert.equal(rec.confirmed, true);
+  assert.match(rec.confirmed_ts, /^\d{4}-/);
+  const ts = rec.confirmed_ts;
+  await call({ method: 'GET', query: { action: 'watch-confirm', c: tok } });
+  assert.equal(STORE.get(WATCH_KEY + 'jordan.lee@northwind-saas.io|avoma.com').confirmed_ts, ts);
+  const list = await call({ method: 'GET', query: { action: 'watch-optins' }, headers: { authorization: 'Bearer ' + ADMIN_KEY } });
+  assert.equal(list.body.confirmed, 1);
+  // La otra (gong) sigue sin confirmar.
+  assert.equal(STORE.get(WATCH_KEY + 'jordan.lee@northwind-saas.io|gong.io').confirmed, false);
+});
+
+test('ya confirmado: volver a apretar no manda otro mail', async () => {
+  const antes = MAILS.length;
+  const r = await call({ body: { action: 'watch-optin', email: 'jordan.lee@northwind-saas.io', slug: 'avoma.com', company: 'Avoma' } });
+  assert.deepEqual(r.body, { ok: true, already: true, confirmed: true });
+  assert.equal(MAILS.length, antes);
+});
+
+test('si EmailJS falla: 502 y se puede reintentar enseguida', async () => {
+  EMAILJS_OK = false;
+  const r = await call({ body: { action: 'watch-optin', email: 'sam@acme.io', slug: 'hubspot.com', company: 'HubSpot' } });
+  assert.equal(r.status, 502);
+  assert.match(r.body.message, /couldn't send/);
+  EMAILJS_OK = true;
+  const r2 = await call({ body: { action: 'watch-optin', email: 'sam@acme.io', slug: 'hubspot.com', company: 'HubSpot' } });
+  assert.equal(r2.body.confirm, 'sent');
+  // limpieza para que el test de baja siga contando 2
+  STORE.delete(WATCH_KEY + 'sam@acme.io|hubspot.com');
+  STORE.get(WATCH_INDEX).delete('sam@acme.io|hubspot.com');
 });
 
 test('baja: token malo 400, token bueno borra y es idempotente', async () => {
