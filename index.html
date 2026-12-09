@@ -445,34 +445,21 @@
       );
     };
 
-    /* Social-proof marquee: a moving, clickable grayscale strip of every SaaS we've roasted. It feeds
-       itself from /sitemap-boards.xml (every live board), so new roasts auto-join. Falls back to a
-       curated set when the sitemap can't be read (e.g. local preview with no backend). Each wordmark
-       links straight to that company's live board. */
+    /* Social-proof marquee: solo empresas conocidas con su teardown publicado (Marina, 9 dic 2026,
+       neg2027-1209-4: "no poner 300 empresas... las que ya tengamos hechas las paginas, los case
+       studies"). Antes se llenaba sola con hasta 300 boards y armaba el nombre con el primer pedazo del
+       dominio ("Corp", "Fr", "Linkedin"). Ahora es una lista fija, con el nombre bien escrito, y cada
+       logo lleva a su teardown (/teardowns/<slug>). Al publicar un teardown nuevo, sumarlo aca. */
     const ProofMarquee = () => {
-      const prettify = (dom) => {
-        let p = String(dom).replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].split('.');
-        let name = p[0];
-        if (['app', 'go', 'get', 'try', 'my', 'hi', 'use', 'join'].includes(name) && p[1]) name = p[1];
-        return name.charAt(0).toUpperCase() + name.slice(1);
-      };
-      const FALLBACK = [['Notion', 'notion.so'], ['monday', 'monday.com'], ['ClickUp', 'clickup.com'], ['Klaviyo', 'klaviyo.com'], ['HubSpot', 'hubspot.com'], ['Canva', 'canva.com'], ['Webflow', 'webflow.com'], ['Semrush', 'semrush.com'], ['Gong', 'gong.io'], ['Ramp', 'ramp.com']];
-      const [items, setItems] = useState(FALLBACK);
-      useEffect(() => {
-        let alive = true;
-        // Only companies currently running ads (not positioning-only boards).
-        fetch('/api/icp?boards=live').then((r) => (r.ok ? r.json() : null)).then((data) => {
-          if (!alive || !data || !Array.isArray(data.companies)) return;
-          const seen = new Set(); const list = [];
-          for (const raw of data.companies) {
-            const dom = String(raw || '').replace(/\/+$/, '').toLowerCase();
-            if (!dom || seen.has(dom)) continue;
-            seen.add(dom); list.push([prettify(dom), dom]);
-          }
-          if (list.length >= 6) setItems(list.slice(0, 300));
-        }).catch(() => {});
-        return () => { alive = false; };
-      }, []);
+      const items = [
+        ['monday.com', 'monday.com', 'monday'], ['Klaviyo', 'klaviyo.com', 'klaviyo'], ['Webflow', 'webflow.com', 'webflow'],
+        ['ClickUp', 'clickup.com', 'clickup'], ['Databricks', 'databricks.com', 'databricks'], ['Typeform', 'typeform.com', 'typeform'],
+        ['Snyk', 'snyk.io', 'snyk'], ['Drata', 'drata.com', 'drata'], ['Semgrep', 'semgrep.dev', 'semgrep'],
+        ['Cato Networks', 'catonetworks.com', 'cato-networks'], ['Orca Security', 'orca.security', 'orca-security'], ['Descope', 'descope.com', 'descope'],
+        ['Cyberhaven', 'cyberhaven.com', 'cyberhaven'], ['Silverfort', 'silverfort.com', 'silverfort'], ['Apiiro', 'apiiro.com', 'apiiro'],
+        ['Cycode', 'cycode.com', 'cycode'], ['Endor Labs', 'endorlabs.com', 'endor-labs'], ['OX Security', 'ox.security', 'ox-security'],
+        ['Hyperproof', 'hyperproof.io', 'hyperproof'], ['Kanopy Security', 'kanopysecurity.com', 'kanopy-security'],
+      ];
       // Duplicate enough times for a seamless loop, and keep the scroll speed roughly constant
       // regardless of how many logos there are.
       const reps = items.length < 10 ? 4 : 2;
@@ -483,8 +470,8 @@
           <p className="text-center text-xs sm:text-sm text-gray-400 uppercase tracking-wide font-medium mb-4">Real roasts of SaaS you know</p>
           <div className="marquee-wrap" style={{ overflow: 'hidden', position: 'relative', WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)', maskImage: 'linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent)' }}>
             <div className="marquee-track" style={{ animationDuration: dur }}>
-              {loop.map(([name, dom], i) => (
-                <a key={dom + '-' + i} href={"/b/" + dom} aria-label={"See the " + name + " roast"} title={name} className="flex items-center gap-2 flex-shrink-0 no-underline" style={{ padding: '0 22px', height: 52 }}>
+              {loop.map(([name, dom, slug], i) => (
+                <a key={dom + '-' + i} href={"/teardowns/" + slug} aria-label={"Read the " + name + " teardown"} title={name} className="flex items-center gap-2 flex-shrink-0 no-underline" style={{ padding: '0 22px', height: 52 }}>
                   {/* Real brand mark (favicon, grayscale) + wordmark. The icon is the company's own logo;
                       the name keeps it unambiguous. Hides the icon if it truly fails to load. */}
                   <img
