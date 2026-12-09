@@ -309,5 +309,6 @@ export async function emailForAccessToken(token) {
 // Only same-site consent resumes are allowed as a post-sign-in destination.
 export function safeNext(next) {
   const n = String(next || '');
-  return /^\/oauth\/authorize\?rid=[a-f0-9]{32}$/.test(n) ? n : '';
+  // Tambien vale volver a un board (landing por empresa: quien entra desde /r/<dominio> cae en su board).
+  return (/^\/oauth\/authorize\?rid=[a-f0-9]{32}$/.test(n) || /^\/b\/[a-z0-9][a-z0-9.-]{0,99}$/.test(n)) ? n : '';
 }

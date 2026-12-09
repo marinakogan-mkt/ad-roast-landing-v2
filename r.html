@@ -104,7 +104,7 @@ footer .st{font-size:13px;color:var(--slate)}footer .st b{color:var(--ink);font-
 .tdc2{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--edge);border-radius:18px;padding:14px;text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s}.tdc2:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,102,194,.12);border-color:var(--accent)}.tdc2 .tav{width:48px;height:48px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;position:relative;overflow:hidden}.tdc2 .tav img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}.tdc2 b{display:flex;gap:8px;align-items:center;font-size:15px}.tdc2 span.t{display:block;color:var(--slate);font-size:13px;margin-top:3px}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:760px){.adc{grid-template-columns:1fr}.adimg{border-right:0;border-bottom:1px solid var(--edge);min-height:200px}.pc3,.tc3,.steps3{grid-template-columns:1fr}.pc .pim{height:160px}.hero{padding:12px}.th{width:96px}}
-</style></head><body>
+.alertb{background:var(--accent-light);border:1px solid #bfdbfe;color:var(--ink);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:600;font-size:14.5px;text-align:center}.th .nw{position:absolute;top:6px;left:6px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;letter-spacing:.04em;z-index:2}.gate .alt{margin:12px 0 0;font-size:14px;color:var(--slate)}.gate .alt a{color:var(--accent);font-weight:600}</style></head><body>
 <header><div class="logo"><img src="/favicon.png" alt="">AdRoast</div><div class="hr" style="grid-column:2/4;justify-content:flex-end"><nav class="menu" id="menu" aria-label="Steps"></nav><div class="gift" id="gift"></div><button class="pill hide-m" id="tdb">Example teardowns</button><button class="pill p" id="b1">Book a call</button></div></header><div id="ov"></div>
 <main id="m"><p class="lead">Loading…</p></main>
 <footer id="ft"></footer>
@@ -122,7 +122,9 @@ const urlFor=s=>'/r/'+slug()+'/'+s+(location.search.includes('open=')?'':'');
 const fire=(a,x)=>{if(a!=='lp-lead'&&a!=='lp-view')return;if(a==='lp-view'){try{if(sessionStorage.getItem('lpv-'+slug()))return;sessionStorage.setItem('lpv-'+slug(),'1')}catch(e){}}try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify(Object.assign({action:a,slug:slug()},x||{}))],{type:'application/json'}))}catch(e){}};
 const sc=s=>s<=3?'s-r':s<=6?'s-a':'s-b';
 const seenKey='lp-seen-'+slug();let seen=[];try{seen=JSON.parse(sessionStorage.getItem(seenKey)||'[]')}catch(e){}
-let D,TD=[],step='verdict',sel=0;
+let D,TD=[],step='verdict',sel=0,ME,ALERT=false;
+async function loadMe(){if(ME!==undefined)return;ME='loading';try{const x=await fetch('/api/auth?action=me',{credentials:'same-origin'});ME=x.ok?await x.json():false}catch(e){ME=false}if(step==='review')render()}
+const fmtD=s=>{try{return new Date(s).toLocaleDateString('en-US',{month:'short',day:'numeric'})}catch(e){return ''}};
 const BOOKQ=BOOK+'?hide_gdpr_banner=1&embed_type=Inline';
 function go(s,push){step=s;if(push!==false)history.pushState({},'',urlFor(s));if(!seen.includes(s)){seen.push(s);try{sessionStorage.setItem(seenKey,JSON.stringify(seen))}catch(e){}}closeOv();render();window.scrollTo(0,0);fire('lp-step',{what:s})}
 function closeOv(){document.getElementById('ov').innerHTML='';}
@@ -152,7 +154,11 @@ const PI=p=>p==='LinkedIn'?'<svg class="pi" viewBox="0 0 24 24"><rect width="24"
 const phold=(a)=>a.img?`<img src="${esc(img(a.img))}" alt="${esc(a.title)}" loading="lazy" onerror="this.style.display='none'">`:`<span>${PI(a.plat)}<br>${esc(a.plat)} ad<br>(no image captured)</span>`;
 const adCard=(a,cta)=>`<div class="adc"><div class="adimg ${a.img?'':'none'}">${phold(a)}</div><div class="adx"><div class="pm">${PI(a.plat)}${esc(a.plat)}<span class="live ${sc(a.score)}">${a.score}/10</span></div><h3>${esc(a.head||a.title)}</h3><p class="why">${esc(a.verdict)}</p><div class="tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${cta===false?'':`<button class="btn" data-go="review">Get the fix for this one</button>`}</div></div>`;
 const barc=s=>s<=3?'#dc2626':s<=6?'#d97706':'#0a66c2';
-const strip=(selIdx,clickable)=>`<div class="strip">${D.shown.map((x,k)=>`<button class="th ${k===selIdx?'sel':''}" data-sel="${k}"><span class="im" style="background-image:url('${esc(img(x.img))}')"></span><span class="bd ${sc(x.score)}">${x.score}/10</span><span class="ft2">${PI(x.plat)}${esc(x.plat)}</span><span class="bar" style="display:block;background:${barc(x.score)}"></span></button>`).join('')}</div>`;
+const strip=(selIdx,clickable)=>`<div class="strip">${D.shown.map((x,k)=>`<button class="th ${k===selIdx?'sel':''}" data-sel="${k}"><span class="im" style="background-image:url('${esc(img(x.img))}')"></span>${x.fresh?'<span class="nw">New</span>':''}<span class="bd ${sc(x.score)}">${x.score}/10</span><span class="ft2">${PI(x.plat)}${esc(x.plat)}</span><span class="bar" style="display:block;background:${barc(x.score)}"></span></button>`).join('')}</div>`;
+const gateHtml=()=>{const em=ME&&ME.session&&ME.session.email;
+  if(ME==='loading'||ME===undefined)return `<div class="gate"><h2>Your board is ready</h2><p>Checking your account…</p></div>`;
+  if(em)return `<div class="gate"><h2>Your board is ready</h2><p>You are signed in as ${esc(em)}. Open it with one click.</p><a class="btn" href="${boardUrl()}" data-open>Open your full board →</a></div>`;
+  return `<div class="gate"><h2>Create your free AdRoast account to open your board</h2><p>Already have an account? Use the same email: the link signs you in and takes you straight to your board.</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">Email me the link</button></form><div class="msg" id="msg"></div><p class="alt">Or <a href="/api/auth?action=google-start&mode=roast&next=${encodeURIComponent(boardUrl())}">continue with Google</a>.</p></div>`};
 function render(){
   chrome();
   const i=STEPS.indexOf(step),m=document.getElementById('m'),ft=document.getElementById('ft');let h='';
@@ -160,8 +166,8 @@ function render(){
   const cur=D.shown[sel]||D.shown[0];
   if(step==='verdict'){
     h=`<div class="eyebrow">Your ad review</div><h1>${esc(D.company)} has <em>${D.to_fix} ads</em> that need fixing for its buyer</h1><p class="lead">Real live ads, scored against the person they are written for. Tap any ad to see its diagnosis.</p>
-<div class="chipco"><img src="${esc(LOGO(D.domain))}" alt=""><div><b>${esc(D.company)}</b><small>${esc(D.domain)} · ${D.scored} live ads scored</small></div></div>
-${adCard(cur)}${strip(sel)}`;
+<div class="chipco"><img src="${esc(LOGO(D.domain))}" alt=""><div><b>${esc(D.company)}</b><small>${esc(D.domain)} · ${D.scored} live ads scored${D.gen?' · checked '+fmtD(D.gen):''}</small></div></div>
+${ALERT&&cur.fresh?`<div class="alertb">🔔 New ad from ${esc(D.company)}. Here is what we found.</div>`:''}${adCard(cur)}${strip(sel)}`;
     ft.innerHTML=foot(1,'buyer',null,'See the details →','buyer');
   }else if(step==='buyer'){
     const x=D.shown[Math.min(1,D.shown.length-1)];
@@ -188,19 +194,21 @@ ${adCard(cur)}${strip(sel)}`;
   }else{
     const x=D.shown[D.shown.length-1];
     h=`<div class="eyebrow">Step 6 · The full review</div><h1>Get the full review of <em>all ${D.to_fix}</em> ads, each with its fix</h1><p class="lead">Above, the ads we already showed you. The full review adds the rewrite for every one that misses.</p>${strip(-1)}
-<div class="gate"><h2>Send me the full review</h2><p>Leave your work email. No card needed.</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">Send it to me</button></form><div class="msg" id="msg"></div><p style="margin:12px 0 0;font-size:14px"><a href="${boardUrl()}" style="color:var(--accent);font-weight:600">Skip and open the full board →</a></p></div>
+${gateHtml()}
 <div class="cal"><iframe src="${BOOKQ}" title="Book a call" loading="lazy"></iframe></div>`;
     ft.innerHTML=foot(6,null,'teardowns');
   }
+  if(step==='review')loadMe();
   m.innerHTML=h;
   document.querySelectorAll('main [data-go],footer [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   m.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{sel=+b.dataset.sel;render()});
   document.querySelectorAll('[data-book]').forEach(b=>b.onclick=bookModal);
   const f=document.getElementById('f');
   if(f)f.onsubmit=async e=>{e.preventDefault();const g=document.getElementById('msg');g.className='msg';g.textContent='Sending…';
-    try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'lp-lead',slug:slug(),email:f.email.value,ref:document.referrer||''})});const j=await r.json();
-      if(!r.ok||!j.ok){g.textContent=j.message||'Please check the email and try again.';return}
-      g.className='msg ok';g.textContent='Thanks. We have your email and will send the full review to '+f.email.value+'.';f.style.display='none';g.insertAdjacentHTML('afterend','<p style="margin:12px 0 0"><a class="btn" href="'+boardUrl()+'">Open your full board →</a></p>')}catch(x){g.textContent='Something failed. Try again in a minute.'}};
+    try{const x=await fetch('/api/auth?action=roast-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,next:boardUrl()})});const j=await x.json().catch(()=>({}));
+      if(!x.ok){g.textContent=j.error||'Please check the email and try again.';return}
+      fire('lp-lead',{email:f.email.value.trim().toLowerCase(),ref:'signin-link'});
+      g.className='msg ok';g.textContent='Check your inbox: the link signs you in and opens your board (expires in 15 min).';f.style.display='none'}catch(err){g.textContent='Something failed. Try again in a minute.'}};
 }
 async function main(){
   document.getElementById('b1').onclick=bookModal;document.getElementById('tdb').onclick=drawer;
@@ -209,6 +217,7 @@ async function main(){
   try{TD=await (await fetch((window.LP_API||'')+'/r-teardowns.json')).json()}catch(e){TD=[]}
   document.title=D.company+': '+D.to_fix+' ads to fix | AdRoast';
   step=stepFromUrl();
+  {const u=new URLSearchParams(location.search);if(u.get('utm_campaign')==='new-ad'||u.get('from')==='alert'){const k=D.shown.findIndex(x=>x.fresh);if(k>=0){sel=k;ALERT=true}}}
   if(!seen.includes(step))seen.push(step);
   window.onpopstate=()=>{step=stepFromUrl();render()};
   document.addEventListener('click',e=>{const g=document.getElementById('gift');if(g&&!g.contains(e.target)){const p=g.querySelector('.pop');if(p)p.remove()}});
