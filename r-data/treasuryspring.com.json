@@ -1,0 +1,100 @@
+{
+ "slug": "treasuryspring.com",
+ "company": "TreasurySpring",
+ "domain": "treasuryspring.com",
+ "buyer": "The core buyers are Treasurers, CFOs, Finance Directors, and Treasury Managers at institutions that hold material cash balances and are underserved by traditional bank deposit options. The account universe spans large corporates, multinatio",
+ "to_fix": 3,
+ "scored": 16,
+ "avg": 7.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "A safer financial system, one institution at a time",
+   "head": "Setting new standards in cash investing",
+   "score": 5,
+   "verdict": "Mission-level framing speaks to company purpose, not the buyer's immediate cash-return pain.",
+   "tags": [
+    "No Pain Signal",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHDa4KAm82G9A/image-shrink_1280/B4DaEblS.RKoAc-/0/1791464124720/2026-BA-Awareness-Image-31jpg?e=2147483647&v=beta&t=TdH13lp6bT0UkpIUw4Hv1BGgCOXlL3OfHSxzYUjYdPw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Can your tech stack open investment opportunities",
+   "head": "Open up your cash investment universe.",
+   "score": 6,
+   "verdict": "Relevant pain framed as a tech question, but stops short of naming the specific instruments or access gap that drives urgency.",
+   "tags": [
+    "ICP Fit",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFP9f6l9N6DnA/image-shrink_1080_1080/B4DaEcB86YKoAk-/0/1791471636650?e=1792785600&v=beta&t=CG0wrz2mT5Nr0mGSNHlcHVWi7g0cp0x62zR24yttEmE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Cash That Works as Hard",
+   "head": "Global reach. Real choice.",
+   "score": 6,
+   "verdict": "Relatable aspiration but no specific instrument, proof, or reason to click over a competitor.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGSTyaA3XHzFQ/image-shrink_1280/B4DaEblS9MKsAc-/0/1791464124768/2026-BA-Awareness-Image-51jpg?e=2147483647&v=beta&t=dJo7-q2Y944axGjzY2XSssxZ7pTnpdeQHSQB-EbvoWY"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "No Pain Signal",
+   "n": 1
+  },
+  {
+   "t": "ICP Fit",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "slug": "globalmeet.com",
+ "company": "GlobalMeet",
+ "domain": "globalmeet.com",
+ "buyer": "The buyer is a team lead or director in Corporate Communications, Investor Relations, Human Resources, or Marketing at a large enterprise or Fortune 500 company, often in banking and financial services, healthcare and pharma, energy, legal,",
+ "to_fix": 8,
+ "scored": 12,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Your Brand Matters, Not Ours",
+   "head": "Some webcasting platforms limit your branding & promote themselves during your event. Our virtual event experts work alongside your team to ensure every experience reflects your brand.",
+   "score": 5,
+   "verdict": "White-label angle is relevant but the pain is understated and no CTA or proof closes the loop.",
+   "tags": [
+    "Relevant Pain",
+    "No Proof",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQF7QKbItPqlKA/image-shrink_1280/B56ZzeMaI8HIAc-/0/1773254321390/04Brandpng?e=2147483647&v=beta&t=WkVcpfpOWldo7scLv_NkmQR-aCuOR3k4FnvPeEhvMoc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "We Believe in Redundancy Plans",
+   "head": "Enterprise Events Require Enterprise Reliability",
+   "score": 6,
+   "verdict": "Pain is vivid but no proof, number, or CTA anchors the reliability claim.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFQ6hIGPrbWJA/image-shrink_1280/B56ZzeMaG6JkAc-/0/1773254321086/03Techpng?e=2147483647&v=beta&t=xvXPz1c6OatUka3xB5U_kAWYaKhkqJtxjOhKvEuRTkU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Supporting Your Strategy, Not Slowing You Down",
+   "head": "Webcasting Shouldn’t Require a Training Manual",
+   "score": 6,
+   "verdict": "Relatable pain hook but no specific outcome, proof, or next step to convert.",
+   "tags": [
+    "Good Pain Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHfPqXt8QQkyw/image-shrink_1280/B56ZzeTScjGgAg-/0/1773256124647/02Supportpng?e=2147483647&v=beta&t=WJ03VtlVuSyciSCq0A9g5-ezVMcysf-Oe2_J_GVKeE8"
+  },
+  {
+   "plat": "Google",
+   "title": "Live, Simu-Live & On-Demand",
+   "head": "Live, Simu-Live & On-Demand",
+   "score": 4,
+   "verdict": "Format list headline with no outcome or proof leaves the buyer with nothing to act on.",
+   "tags": [
+    "Feature List",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4690092264933059251"
+  },
+  {
+   "plat": "Google",
+   "title": "One Platform, Every Event",
+   "head": "One Platform, Every Event",
+   "score": 5,
+   "verdict": "Sitelinks add utility but the body stays generic and no proof anchors the platform claim.",
+   "tags": [
+    "Feature List",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1281860553060273097"
+  },
+  {
+   "plat": "Google",
+   "title": "Plan Your First Hybrid Event",
+   "head": "Plan Your First Hybrid Event",
+   "score": 6,
+   "verdict": "'Trusted by enterprise clients' is thin proof and the offer lacks a specific outcome for high-stakes buyers.",
+   "tags": [
+    "Weak Proof",
+    "Thin Outcome",
+    "Relevant Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11791364735139013406"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "Vague Value",
+   "n": 5
+  },
+  {
+   "t": "Feature List",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "No CTA",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  }
+ ]
+}

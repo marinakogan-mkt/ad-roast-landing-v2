@@ -1,0 +1,141 @@
+{
+ "slug": "incredibuild.com",
+ "company": "Incredibuild",
+ "domain": "incredibuild.com",
+ "buyer": "The core buyers are engineering leaders and practitioners, including VP of Engineering, Director of Engineering, Build/DevOps/Platform Engineers, and Lead Software Engineers, at companies with large development teams (dozens to hundreds of ",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "인크레디빌드 C++ 가속화",
+   "head": "인크레디빌드",
+   "score": 3,
+   "verdict": "Brand-name headline with a generic C++ acceleration claim and no CTA or proof at all.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5697764891265476036"
+  },
+  {
+   "plat": "Google",
+   "title": "Increased Developer Velocity",
+   "head": "Incredibuild - Increased Developer Velocity",
+   "score": 4,
+   "verdict": "Generic category claim with no speed number, no proof, and no hard CTA in the ad itself.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17427647085954899149"
+  },
+  {
+   "plat": "Google",
+   "title": "간단한 조작 동일한 코드",
+   "head": "간단한 조작 & 동일한 코드 - 인크레디빌드",
+   "score": 4,
+   "verdict": "Ease-of-use angle is a weak hook for speed-hungry engineers; no metric and no CTA visible.",
+   "tags": [
+    "Weak Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/523645643539638299"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 14,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 9
+  },
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "Weak Hook",
+   "n": 3
+  }
+ ]
+}

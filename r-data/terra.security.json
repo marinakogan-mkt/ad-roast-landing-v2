@@ -1,0 +1,113 @@
+{
+ "slug": "terra.security",
+ "company": "Terra Security",
+ "domain": "terra.security",
+ "buyer": "The core buyers are security leaders and practitioners, including CISOs, Security Engineers, AppSec Engineers, GRC and Compliance Managers, and offensive security leads at MSSPs or security service providers, who operate complex attack surf",
+ "to_fix": 6,
+ "scored": 14,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Terra Security wins AWS CrowdStrike NVIDIA accelerator",
+   "head": "Terra Security won the 2025 Amazon Web Services (AWS) , CrowdStrike & NVIDIA Cyb",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Award Win",
+    "Brand Post",
+    "No Buyer Pain"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQGnX7QcMntawg/feedshare-shrink_1280/B4DZagGqnpGgAk-/0/1746442824944?e=2147483647&v=beta&t=_GQumt-9EUd0BLvmrS11sWRfDoiJHwQXVIJilqNGMQw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Why I'm excited about Terra",
+   "head": "We call this one, \"Why I'm excited about Terra, the Iain Paterson Big Breakbeat\"",
+   "score": 5,
+   "verdict": "Customer testimonial video has ICP-adjacent signal but copy gives no hook or outcome to earn the click.",
+   "tags": [
+    "Testimonial Format",
+    "Weak Hook",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQHhypCkWSIYxQ/videocover-high/B56Z.zAtghHUBQ-/0/1785414739230?e=2147483647&v=beta&t=DofsRf5jwpmJ2WihNzlwahRUQ3PLCK4IVg0UcLio4i8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Native Cybersecurity Coming Soon",
+   "head": "Coming soon 🔊 ...",
+   "score": 5,
+   "verdict": "Teaser copy gives no hook, no offer, and no reason for a security buyer to act.",
+   "tags": [
+    "No Hook",
+    "No Offer",
+    "Vague CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQE_craxeJ9ung/videocover-high/B56aE_0psZGkBM-/0/1792085571318?e=2147483647&v=beta&t=_frB4cMRO8ebIXFgW9lssX2vBIT4b2B6Jt7-CKd2Ops"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 6,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No CTA",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Brand Play",
+   "n": 2
+  },
+  {
+   "t": "Strong Social Proof",
+   "n": 2
+  },
+  {
+   "t": "No Product CTA",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "slug": "uncountable.com",
+ "company": "Uncountable",
+ "domain": "uncountable.com",
+ "buyer": "R&D Directors, VP of R&D, Lab Managers, QC Managers, Head of PLM, and Chief Scientific Officers at science-driven manufacturers and research organizations in chemicals (coatings, paints, cosmetics, petrochemicals), advanced materials (batte",
+ "to_fix": 4,
+ "scored": 16,
+ "avg": 7.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Transform R&D with Digitalization and Sustainability",
+   "head": "R&D Digitalization Strategies for Sustainable Growth",
+   "score": 5,
+   "verdict": "Sustainability framing dilutes the data-silo pain that actually drives this ICP to buy.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQExo06Yy2ra9Q/image-shrink_1280/B56Z6PIv0oIcAg-/0/1780517895676/720x900-ABM-2jpg?e=2147483647&v=beta&t=5VimA342IV-D_wC_GDNkZcb6A1huwqPoe17flWil-h0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Drive R&D Efficiency with Digital Tools",
+   "head": "Drive R&D Efficiency with Digital Tools and Best Practices",
+   "score": 6,
+   "verdict": "Beiersdorf name adds credibility but hook stays generic, no specific pain called out.",
+   "tags": [
+    "Named Customer",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFFgM2oqPlWcA/image-shrink_1280/B56Z6PIv1AGgAc-/0/1780517895743/720x900-ABM-4jpg?e=2147483647&v=beta&t=WpXeJbNd_dt-RM9TNVyOk4CCDyHpZrbprc0TyBLElWo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Uncover R&D Digitalization for Sustainable Innovation",
+   "head": "Unified R&D Data for Sustainable Product Development",
+   "score": 6,
+   "verdict": "Named speakers add credibility but 'sustainable product innovation' framing obscures the data-silo pain.",
+   "tags": [
+    "Named Customer",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEbCjxOZJfLYA/image-shrink_1280/B56Z6PIv3tJQAg-/0/1780517895885/720x900-ABM-1jpg?e=2147483647&v=beta&t=Z3bgl3sd-1aea3JGxzn6koSF6OfamRY6OV8NKuzH00M"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Weak POV",
+   "n": 3
+  },
+  {
+   "t": "Named Customer",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Named Proof",
+   "n": 1
+  }
+ ]
+}

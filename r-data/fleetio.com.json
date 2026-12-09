@@ -1,0 +1,163 @@
+{
+ "slug": "fleetio.com",
+ "company": "Fleetio",
+ "domain": "fleetio.com",
+ "buyer": "Fleet managers, operations managers, maintenance directors, and fleet supervisors at organizations that own or operate fleets of 10 or more vehicles or equipment assets, spanning service providers, construction companies, trucking and freig",
+ "to_fix": 11,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "One place to run maintenance",
+   "head": "One place to run fleet maintenance.",
+   "score": 5,
+   "verdict": "Correct buyer, correct pain, but 'one place' is a category claim every competitor can make.",
+   "tags": [
+    "Clear ICP",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHi1x0Xsf202g/videocover-high/B4DaDUXICoJMBM-/0/1790269228883?e=2147483647&v=beta&t=FUgbMxHC0-fGc10bQVRaAmsZheYOpGtnHKTfg-k4RhA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Crew Behind the Scenes",
+   "head": "The winner stands in victory lane, but it’s the crew behind the scenes that gets",
+   "score": 5,
+   "verdict": "Relatable fleet-team analogy builds warmth but no product hook or outcome lands in the copy.",
+   "tags": [
+    "Good Analogy",
+    "No POV",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGo0M1cl2W2xw/videocover-high/B4EaGnV8byKIAs-/0/1793808925968?e=2147483647&v=beta&t=h78QSZM7WzRYm6Z_oHxJGUzSEOAP1r6tqGvyhQ1Vw8E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Bring assets, maintenance, costs together",
+   "head": "Bring assets, maintenance and costs together.",
+   "score": 5,
+   "verdict": "Copy names the right three pillars but stays at category level with no proof, outcome, or hook.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEBmZynx4Mljw/videocover-high/B4DaDUV5.OKQBI-/0/1790268908545?e=2147483647&v=beta&t=sZavvXvkMZt4QJjvJAQeV50ts4F-Pel_H8Kt1ZSuTt8"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Service Advisor Fleetio",
+   "head": "AI Service Advisor | Fleetio",
+   "score": 5,
+   "verdict": "Headline names a compelling feature but body copy pivots to generic pricing talk, breaking the promise.",
+   "tags": [
+    "Off Query",
+    "Split Promise",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3979307383322427540"
+  },
+  {
+   "plat": "Google",
+   "title": "Fleetio Large Fleet Management",
+   "head": "Fleetio Large Fleet Management",
+   "score": 5,
+   "verdict": "Category headline and feature list are on-ICP but generic, no proof or specific outcome to earn the click.",
+   "tags": [
+    "On-ICP Segment",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9796663364467525612"
+  },
+  {
+   "plat": "Google",
+   "title": "Meet Your Fleet's New Pit Crew",
+   "head": "Meet Your Fleet's New Pit Crew",
+   "score": 6,
+   "verdict": "Specific integration value lands but 'Learn more' CTA is too soft for a display ad with a clear product claim.",
+   "tags": [
+    "Specific Value",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1462476350513809086"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Strong CTA",
+   "n": 3
+  },
+  {
+   "t": "Clear ICP",
+   "n": 2
+  }
+ ]
+}

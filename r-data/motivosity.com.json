@@ -1,0 +1,105 @@
+{
+ "slug": "motivosity.com",
+ "company": "Motivosity",
+ "domain": "motivosity.com",
+ "buyer": "Buyers are HR leaders, People Operations leaders, Employee Experience managers, Talent Development leads, and Internal Communications specialists at companies with several hundred to several thousand employees who are running disconnected r",
+ "to_fix": 4,
+ "scored": 14,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Is the water cooler dead?",
+   "head": "Is the water cooler dead? We spent two years telling ourselves that remote work ",
+   "score": 5,
+   "verdict": "Intriguing remote-work hook but no product offer or CTA lands the ICP buyer.",
+   "tags": [
+    "Sharp Hook",
+    "No CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGJ4QWBv-GV5Q/videocover-high/B4EZ6OUJqtKAAk-/0/1780504115259?e=2147483647&v=beta&t=2lDEjIlMNuxAc9WzW6kQ5nj_Tz5KlDL6Ho5f-xHOLL8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Making Your People Feel Like People",
+   "head": "What leadership skill did you never expect to need? Making your people feel like",
+   "score": 5,
+   "verdict": "Thought-leadership tone with no product signal or outcome makes this feel brand, not demand-gen.",
+   "tags": [
+    "No Product Signal",
+    "Weak CTA",
+    "Brand Tone"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH9gbLach8VgA/videocover-high/B4DZ5qMP5LKYAk-/0/1779898061222?e=2147483647&v=beta&t=srW_amVlp__ibx-_ifYmbvpzi9umwAMr47wM2K9X3Go"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Employee experience starts on day one",
+   "head": "Your employee experience starts on day one. It doesn't stop there. From the welc",
+   "score": 6,
+   "verdict": "Warm lifecycle framing lands on-ICP but lacks a specific outcome or proof to earn the click.",
+   "tags": [
+    "Weak Proof",
+    "No Differentiator",
+    "Soft Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEM3e0xlchzYQ/videocover-high/B56aBAFIgFIwAo-/0/1787781486243?e=2147483647&v=beta&t=J_pCb-5mz0LEM5q0DCMgJSGkhYNQFZY8-uoUoAMC8nE"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Thought Leadership",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  },
+  {
+   "t": "No Product Signal",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "slug": "mirakl.com",
+ "company": "Mirakl",
+ "domain": "mirakl.com",
+ "buyer": "The core buyers are VP or Director of eCommerce, Chief Digital Officer, VP of Marketplace or Platform Business, VP of Merchandising, and Head of Supplier or Vendor Management at enterprise retailers, B2B distributors, and manufacturers with",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Find out which marketplaces fit",
+   "head": "Which marketplaces are the best match for your brand?",
+   "score": 4,
+   "verdict": "Quiz hook is accessible but targets sellers, not enterprise platform buyers, missing ICP entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQE8F-sdF-EXcg/image-shrink_1280/B4DaIXj1NtHkAY-/0/1795691598946/1200x1204png?e=2147483647&v=beta&t=WNIBJzhMRuegFp5RDu7n3d3Ck_s45cm965RBY2aF-TQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Ready to meet customers where they shop",
+   "head": "See how soon you could be selling",
+   "score": 4,
+   "verdict": "'28 days on average' is a real proof point but the seller-side framing misses the enterprise platform ICP.",
+   "tags": [
+    "Wrong Buyer",
+    "Weak Hook",
+    "Buried Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHzpKrzCYfiLg/image-shrink_1280/B4DaITlwL0JYAc-/0/1795624993807/1200x1200png?e=2147483647&v=beta&t=V6RuDQ1_hX4SO6pY9tuLEF664IBFgwDab1pvIptsUp8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Meet customers where they shop",
+   "head": "Meet your customers where they love to shop",
+   "score": 4,
+   "verdict": "Seller-side quiz offer misses the enterprise platform buyer; no differentiation from ad #1.",
+   "tags": [
+    "Wrong Buyer",
+    "Generic Hook",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQENdcJTwTJcYA/image-shrink_1280/B4DaIXkWQ4KcAY-/0/1795691734343/1200x1200png?e=2147483647&v=beta&t=YI_EEnRaxKO8ZW_Z7Nbdbejbx5vNXWuj2jMwkBsaHbo"
+  },
+  {
+   "plat": "Google",
+   "title": "Mirakl Nexus Agentic Commerce Brain",
+   "head": "Mirakl Nexus",
+   "score": 4,
+   "verdict": "Intriguing brand name but 'Agentic Commerce Brain' is jargon with no concrete outcome for the buyer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14362685873748089659"
+  },
+  {
+   "plat": "Google",
+   "title": "Online Marketplace Guide des Marketplaces",
+   "head": "Online Marketplace - Plus de 150 experts - Le Guide des Marketplaces",
+   "score": 6,
+   "verdict": "Three clear use-case sitelinks cover B2C, B2B and eCommerce but the headline leans on a guide asset rather than a platform outcome.",
+   "tags": [
+    "Relevant Sitelinks",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9056921001405458330"
+  },
+  {
+   "plat": "Google",
+   "title": "Catalog Management Supplier Catalogues",
+   "head": "Catalog management",
+   "score": 6,
+   "verdict": "Targets a real ICP pain but 'simplify the integration' is a feature claim with no outcome, proof or CTA to drive action.",
+   "tags": [
+    "Relevant Use Case",
+    "Thin Outcome",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7617739384521939711"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer",
+   "n": 6
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "slug": "accelevents.com",
+ "company": "Accelevents",
+ "domain": "accelevents.com",
+ "buyer": "Event managers, event marketing managers, field marketing managers, VP of Operations, and senior marketing directors at mid-market to enterprise organizations that run recurring or high-volume events including conferences, trade shows, sale",
+ "to_fix": 4,
+ "scored": 16,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Being in Events is Saying",
+   "head": "If you work in events, you know there are seasons. But this one feels longgggg I",
+   "score": 6,
+   "verdict": "Strong emotional resonance with the ICP but no bridge to the product or a next step.",
+   "tags": [
+    "Sharp Hook",
+    "No Bridge",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHUZjafIbkVMg/feedshare-image-high-res/B4EaGm5cNzJUAU-/0/1793801438521?e=2147483647&v=beta&t=8O4IaPCzKaa0tmMciWmC6l4AJeMV_KEvLiU_KElGsVA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Scan Leads VS Book Meetings",
+   "head": "There are two ways to do tradeshows. Scan leads VS Book meetings. Last week was ",
+   "score": 6,
+   "verdict": "Punchy trade-show POV but the packed calendar creative is unreadable and no product bridge is made.",
+   "tags": [
+    "Sharp Hook",
+    "No Bridge",
+    "Weak Creative"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGd8IiykPrguQ/feedshare-shrink_1280/B4EaFUpO00JgAU-/0/1792421457570?e=2147483647&v=beta&t=Nft_xaEPQpJqRsxedHT_wSWd0GXkZuj-xc_h3IMOjpg"
+  },
+  {
+   "plat": "Google",
+   "title": "Powerful Event Management Software",
+   "head": "Powerful Event Management Software",
+   "score": 5,
+   "verdict": "Broad category claim with no specific outcome, proof, or pain hook to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2919575930359356811"
+  },
+  {
+   "plat": "Google",
+   "title": "Event Management Made Easy",
+   "head": "Event Management Made Easy",
+   "score": 6,
+   "verdict": "Relatable creative hook lands but 'Made Easy' is a generic claim with no specific outcome or differentiator.",
+   "tags": [
+    "Relatable Creative",
+    "Generic Value",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6457256999889077587"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "No Bridge",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Vague Value",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  }
+ ]
+}

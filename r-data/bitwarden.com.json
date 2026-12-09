@@ -1,0 +1,164 @@
+{
+ "slug": "bitwarden.com",
+ "company": "Bitwarden",
+ "domain": "bitwarden.com",
+ "buyer": "Primary business buyers are IT and security decision-makers including CISOs, IT Directors, Systems Engineers, CTOs, and CIOs at organizations of any size from growing teams to large enterprises who need centralized, policy-driven credential",
+ "to_fix": 14,
+ "scored": 19,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Visibility Into Credential Risks",
+   "head": "What sets a password manager apart? Visibility into credential risks. Control to",
+   "score": 6,
+   "verdict": "Strong ICP framing but copy cuts off before landing the value or CTA.",
+   "tags": [
+    "Sharp Hook",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHolKUfEtcDeg/videocover-high/B56aHW56ahKABI-/0/1794606872328?e=2147483647&v=beta&t=kwHq_wYXPjf7367z2l72vnSqpmEKQZLs0qR5mPQdv0o"
+  },
+  {
+   "plat": "Google",
+   "title": "Bitwarden Passwort-Manager",
+   "head": "Bitwarden Passwort-Manager",
+   "score": 4,
+   "verdict": "Broad three-audience mention dilutes the business signal and no outcome or CTA is present to drive a click.",
+   "tags": [
+    "Broad Audience",
+    "No Differentiator",
+    "Thin Copy"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16477670859514567612"
+  },
+  {
+   "plat": "Google",
+   "title": "Open Source Password Vault",
+   "head": "Open Source Password Vault",
+   "score": 5,
+   "verdict": "Headline names the product category but body copy is purely functional with no outcome or differentiator for the security buyer.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1144330203800682491"
+  },
+  {
+   "plat": "Google",
+   "title": "Manage Passwords Syncs Across All Devices",
+   "head": "Manage Passwords Syncs Across All Devices",
+   "score": 5,
+   "verdict": "Device-sync headline skews personal rather than enterprise, diluting ICP fit despite business-oriented sitelinks.",
+   "tags": [
+    "Wrong Buyer Signal",
+    "Mixed Messages",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7255507451545055772"
+  },
+  {
+   "plat": "Meta",
+   "title": "99/100 G2 Satisfaction Score",
+   "head": "99/100 G2 satisfaction score",
+   "score": 6,
+   "verdict": "G2 score is strong proof but the reviewer quote targets personal use, weakening enterprise credibility.",
+   "tags": [
+    "Strong Score",
+    "Wrong Reviewer",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent-lga3-2.xx.fbcdn.net/v/t39.35426-6/868406266_1004391559373088_4798060115580267478_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=dafev_vDJxgQ7kNvwFnZI_L&_nc_oc=Adq1A73YmXR1Bkw9JHODLxxDPm03NeqbNeg0HKMzV6_Msaz747BfSMjda3Z4jOjvPFU&_nc_zt=14&_nc_ht=scontent-lga3-2.xx&_nc_gid=yWKGh3nf5jxJWvFv2EA8lA&_nc_ss=70180&oh=00_AQSYl2cynCQ-90OMzH9tc-cJh1xcq9rJdFcT5x7FMVaqvQ&oe=6B07142F"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 16,
+   "fix": 12,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Thin Copy",
+   "n": 2
+  }
+ ]
+}

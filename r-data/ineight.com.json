@@ -1,0 +1,147 @@
+{
+ "slug": "ineight.com",
+ "company": "InEight",
+ "domain": "ineight.com",
+ "buyer": "Buyer roles include VP or Director of Program Controls, Project Controls Manager, Director of Program Management, Chief Project Officer, and IT or digital transformation leaders at capital-intensive organizations. The defining account situa",
+ "to_fix": 7,
+ "scored": 11,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Work Faster, Win More",
+   "head": "Deliver more value, win more projects. Explore InEight today.",
+   "score": 4,
+   "verdict": "Generic outcome claim with no specific proof or differentiator to earn a click from a skeptical project controls buyer.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF4zsJizaogLA/image_627_1200/B4DaC2Wzw7JUAQ-/0/1789765827935/WorkFaster1200x627jpg?e=2147483647&v=beta&t=ZFMO8QrSppFV4owiWfiRQKKFUlkZu41S_J9tQE-1SMI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "For Confident Decisions, Get Real-Time Data",
+   "head": "Pursuing project certainty starts with InEight.",
+   "score": 5,
+   "verdict": "Right buyer and pain named, but 'project certainty' headline and 'integrated solution' body are category claims with no proof or specific outcome.",
+   "tags": [
+    "Right Buyer",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGxqVvdHodj1A/image-shrink_800/B4EZ3kyBDWGkAg-/0/1777659810263/800x800jpg?e=2147483647&v=beta&t=QZiBedxUIgMQjaLdfe95F-GAge5QIsScGqN0X27Oi8g"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "8 Ways Capital Project Leaders Think Differently",
+   "head": "Our e-book gives guidance for winning in the megaproject era.",
+   "score": 5,
+   "verdict": "ICP-named title and numbered promise are relevant, but body copy stays at strategic platitude with no teaser finding to earn the download.",
+   "tags": [
+    "Right Buyer",
+    "No Preview",
+    "Generic Asset"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQERCdpXW7TvrQ/image-shrink_800/B4EZ23EL4MJcAg-/0/1776892821277/20260414_ADV_8WaysLeadersEbook_800x800jpg?e=2147483647&v=beta&t=F3E1568HfCZtLvfooFtjFNSCx7PPcK8cqQRdzCU2d5Y"
+  },
+  {
+   "plat": "Google",
+   "title": "Work Smarter Scale Profitably",
+   "head": "WORK SMARTER, SCALE PROFITABLY",
+   "score": 4,
+   "verdict": "Generic growth slogan and 'Trusted' claim carry no proof or specific outcome for a high-stakes capital project buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10916229439537149156"
+  },
+  {
+   "plat": "Google",
+   "title": "Cut Risk in Capital Construction",
+   "head": "CUT RISK IN CAPITAL CONSTRUCTION",
+   "score": 5,
+   "verdict": "Right industry, right pain, but no specific outcome or proof to earn the click.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4565885407148093905"
+  },
+  {
+   "plat": "Meta",
+   "title": "For Confident Decisions, Get Real-Time Data",
+   "head": "Pursuing project certainty starts with InEight.",
+   "score": 6,
+   "verdict": "Creative headline directly names the core ICP pain of delayed data, but body copy reverts to category claims with no proof or hard CTA.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://scontent.ftij3-1.fna.fbcdn.net/v/t39.35426-6/858161122_2320705018779830_8896623005618608071_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Zi791Bn-W5YQ7kNvwEA3BjR&_nc_oc=AdpnutysfKK8Eb1EalyzlbQw0ypdFOqmFjh9GYpER-eieeVwxppjvZ4LTn-koPA13acrYUZzOt7J3Qu-Fz3tU3jp&_nc_zt=14&_nc_ht=scontent.ftij3-1.fna&_nc_gid=vqW4392b5CldfEH8Y5m1kg&_nc_ss=70180&oh=00_AQQblQ8xVuw2K5Af1-YHzaEZI7li_x1A1LnS6LURswlUwQ&oe=6B01E20B"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Value",
+   "n": 5
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Right Buyer",
+   "n": 2
+  },
+  {
+   "t": "No Preview",
+   "n": 2
+  }
+ ]
+}

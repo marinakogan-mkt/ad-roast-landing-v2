@@ -1,0 +1,123 @@
+{
+ "slug": "linearb.io",
+ "company": "LinearB",
+ "domain": "linearb.io",
+ "buyer": "Primary buyers are engineering leaders at mid-market to enterprise software companies: CTOs, VPs of Engineering, Engineering Operations Leads, Platform Engineering Managers, and Developer Experience leads who own software delivery performan",
+ "to_fix": 6,
+ "scored": 17,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Agentic Studio: Engineering Context on Demand",
+   "head": "Agentic Studio: Engineering context on demand | LinearB Blog",
+   "score": 6,
+   "verdict": "Tagline 'Engineering context on demand' is intriguing but the blog post framing buries the buyer pain behind a launch announcement.",
+   "tags": [
+    "No POV",
+    "Teaser Only",
+    "Weak Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQGmBxRB1TNGMA/articleshare-shrink_1280_800/B56aHR4eQCKUAY-/0/1794522606026?e=2147483647&v=beta&t=6LKq3RF7kO2iT8C85O5iQZ8VslQmNxABMISXsDpvhxg"
+  },
+  {
+   "plat": "Google",
+   "title": "Software Dark Factory Context Layer",
+   "head": "Software Dark Factory Context Layer",
+   "score": 4,
+   "verdict": "'Dark Factory' is an unfamiliar concept that needs explanation before it can persuade a high-intent searcher.",
+   "tags": [
+    "Vague Offer",
+    "Off Query",
+    "Jargon Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16732760041204223750"
+  },
+  {
+   "plat": "Google",
+   "title": "Enhance Developer Productivity AI Governance",
+   "head": "Enhance Developer Productivity AI Governance",
+   "score": 5,
+   "verdict": "Broad category claim with no specific outcome or proof; sitelinks add depth but headline stays generic.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7886248202652870997"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Spend Management for Devs",
+   "head": "AI Spend Management for Devs",
+   "score": 5,
+   "verdict": "Relevant topic but 'productivity platform for modern engineering teams' body adds nothing specific to the AI spend hook.",
+   "tags": [
+    "Right Topic",
+    "Vague Body",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6047344973761452337"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Off Query",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "Jargon Hook",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "Vague Value",
+   "n": 1
+  }
+ ]
+}

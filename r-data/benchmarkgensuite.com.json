@@ -1,0 +1,109 @@
+{
+ "slug": "benchmarkgensuite.com",
+ "company": "Benchmark Gensuite",
+ "domain": "benchmarkgensuite.com",
+ "buyer": "The core buyers are EHS Directors and Managers, VP or Head of Sustainability, Chief Sustainability Officers, Environmental Compliance Managers, Quality Managers, and Operational Risk or EHS IT leads at mid-to-large enterprises with multi-si",
+ "to_fix": 5,
+ "scored": 17,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "AI Changes Work People Change Workplace",
+   "head": "What AI Can't Do for EHS (And Why Leaders Need it Anyway)",
+   "score": 5,
+   "verdict": "Thought-leadership framing with no product offer, outcome, or reason to click beyond a vague AI observation.",
+   "tags": [
+    "No POV",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQFif1DR8etdQQ/article-cover_image-shrink_720_1280/B4EZ847qziJ0AU-/0/1783366594884?e=2147483647&v=beta&t=18wCY9w59nvKYwLrasVnAeJfbUEweKdGNLzp683DU10"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Is AI on Your 2027 EHS Roadmap",
+   "head": "Benchmark Your AI Program Plans",
+   "score": 6,
+   "verdict": "EHS-specific framing lands but the offer is a maturity assessment, not a product proof point.",
+   "tags": [
+    "Clear ICP Signal",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEPeqQ4K40Gvw/image_627_1200/B4DaChQXdPIMAQ-/0/1789411817473/AIMaturityQuizRetargeting4png?e=2147483647&v=beta&t=MKqgW-qnjyegH4U_aaX0KZgQm7Uyg2cnk5kD4XZG97o"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "2027 EHS AI Maturity Assessment",
+   "head": "See Where Your AI Program Stands",
+   "score": 6,
+   "verdict": "Right buyer, right timing hook, but the offer is a self-assessment tool with no outcome or proof to compel a click.",
+   "tags": [
+    "Sharp Role Signal",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQF5eGVI_pnp7Q/image-shrink_1280/B4DaCgUlsxKIAA-/0/1789396147268/AIMaturityQuizRetargeting3png?e=2147483647&v=beta&t=djCSDc-pf0pZaShCsDzX1mqTTP20M12a9_bC9wlfaSA"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "No POV",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  }
+ ]
+}

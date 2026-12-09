@@ -1,0 +1,113 @@
+{
+ "slug": "mocoapp.com",
+ "company": "MOCO",
+ "domain": "mocoapp.com",
+ "buyer": "Managing directors, operations leads, and office managers at small to mid-sized agencies, management consultancies, and IT service providers (roughly 1 to 300 employees) in Germany, Switzerland, and Austria who run project-based, billable-h",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Switch Off On Your Holiday",
+   "head": "Switch Off On Your Holiday",
+   "score": 4,
+   "verdict": "Holiday-stress angle is too indirect and emotional to convert a buyer actively searching for agency project software.",
+   "tags": [
+    "Weak Hook",
+    "Vague Offer",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14600159875084742589"
+  },
+  {
+   "plat": "Google",
+   "title": "ERP: 3 Minuten Account erstellen",
+   "head": "ERP",
+   "score": 5,
+   "verdict": "Generic 'ERP' headline matches the query but names no agency-specific pain or differentiator.",
+   "tags": [
+    "Vague Offer",
+    "Weak Sitelinks",
+    "Clear Trial CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14326741326224439936"
+  },
+  {
+   "plat": "Google",
+   "title": "ERP Software Business Software Agency Software",
+   "head": "ERP Software, Business Software, Agency Software?",
+   "score": 5,
+   "verdict": "Category-comparison framing attracts researchers but offers no specific value or reason to choose MOCO.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1386191273067649155"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Off Query",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 1
+  },
+  {
+   "t": "Clear Trial CTA",
+   "n": 1
+  }
+ ]
+}

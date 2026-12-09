@@ -1,0 +1,133 @@
+{
+ "slug": "hydrolix.io",
+ "company": "Hydrolix",
+ "domain": "hydrolix.io",
+ "buyer": "The core buyers are Data Engineers, Platform Engineers, Engineering Managers, and Head of Data or Analytics roles at companies operating internet-scale infrastructure, typically those running CDNs, large streaming or broadcast platforms, on",
+ "to_fix": 6,
+ "scored": 16,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "State of AI Bots 2026",
+   "head": "The state of AI bots in 2026",
+   "score": 5,
+   "verdict": "Report topic is adjacent to CDN security but the advertiser connection to Hydrolix is invisible, weakening asset relevance.",
+   "tags": [
+    "Generic Asset",
+    "No Bridge",
+    "Weak Relevance"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEKwb5h7e1GhA/image-shrink_1280/B4DaBuTht8KAAc-/0/1788557008199/hydrolixDpng?e=2147483647&v=beta&t=B58E4hhfvc-ZzGhixtVzJTZ7g_-F50kmwlrG0eRCXI8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "re:Invent Reception with Hydrolix",
+   "head": "re:Invent Reception with The New Stack & Hydrolix",
+   "score": 6,
+   "verdict": "Logistics are clear but there is no concrete draw, speaker, demo, or reason to attend beyond networking at a steakhouse.",
+   "tags": [
+    "No Reason To Meet",
+    "Good Logistics",
+    "Weak Draw"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQFqmJgtaWgLVg/articleshare-shrink_1280_800/B56aIGCwkkIEA8-/0/1795397718137?e=2147483647&v=beta&t=l-HT60pHfqjOJ8iO1ZN6lW6iymJh6OJi_MELjYL6Ly0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Bot Risk Ranked by Leaders",
+   "head": "Detection alone won't cut it",
+   "score": 6,
+   "verdict": "Creative delivers a specific ranked stat preview but the asset relevance to Hydrolix's core log-data ICP is indirect and the bridge is missing.",
+   "tags": [
+    "Strong Stat",
+    "No Bridge",
+    "Weak Relevance"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH4jc8neDTlPQ/image-shrink_1280/B4DaBuT2vYK4Ao-/0/1788557094128/hydrolixGpng?e=2147483647&v=beta&t=LGNGsG6eWtvxN_nj88TJN1Rm1kQ6FoCWG844bE-K7aI"
+  },
+  {
+   "plat": "Google",
+   "title": "Hydrolix Real-Time Data Platform",
+   "head": "Hydrolix - Real-Time Data Platform",
+   "score": 5,
+   "verdict": "CloudFront mention hints at CDN fit.",
+   "tags": [
+    "Thin Outcome",
+    "Weak Sitelinks",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/578210593463453091"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Crawler Visibility Bot Strategy",
+   "head": "AI Crawler Visibility - Build a Smarter Bot Strategy - hydrolix.io",
+   "score": 5,
+   "verdict": "Content-publisher framing and bot analytics angle sits at the edge of ICP, with no outcome or proof to close the gap.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3922415108348996877"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 13,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Bridge",
+   "n": 2
+  },
+  {
+   "t": "Weak Relevance",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Generic Asset",
+   "n": 1
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 1
+  }
+ ]
+}

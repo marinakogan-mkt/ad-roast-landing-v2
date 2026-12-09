@@ -1,0 +1,145 @@
+{
+ "slug": "foleon.com",
+ "company": "Foleon",
+ "domain": "foleon.com",
+ "buyer": "The core buyers are VP or Director level leaders in Marketing, Demand Generation, Corporate Communications, Sales Enablement, and HR at enterprise and upper-mid-market organizations (typically 500 or more employees) that operate across mult",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Great Content Shouldn't Wait in Line",
+   "head": "Foleon lets you ship better content in a fraction of the time.",
+   "score": 6,
+   "verdict": "Relatable pain framed well but value stays generic and no proof or hard CTA closes the gap.",
+   "tags": [
+    "Good Pain Frame",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFI_SlIhQ893w/image-shrink_1280/B4EaFoilkrIEAc-/0/1792755260098/22-Variation-Apng?e=2147483647&v=beta&t=KUDliz0RJ2Vucgp_AjnB8-xfsl9hlUgGKO2IwvhUy1U"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Does Updating Content Feel Like Scavengers Hunt?",
+   "head": "Foleon keeps humans and agents on brand and on track.",
+   "score": 6,
+   "verdict": "Governance chaos hook is on-ICP but the creative question and body describe the same problem twice without resolving to a clear outcome.",
+   "tags": [
+    "Relatable Pain",
+    "No Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEq24U72KUNOw/image-shrink_1280/B4EaFolhgvHEAc-/0/1792756029790/08-08-Ads-Variantion-Apng?e=2147483647&v=beta&t=GJIxTVgageGMYAX760AdunH6xS8msBwem_fDEsi7bIw"
+  },
+  {
+   "plat": "Google",
+   "title": "Create Online Portfolios",
+   "head": "Create Online Portfolios - Easy to Create, Hard to Forget",
+   "score": 4,
+   "verdict": "Portfolio query attracts designers and freelancers, not enterprise marketing or comms buyers in the ICP.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Query",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2046968665040006836"
+  },
+  {
+   "plat": "Google",
+   "title": "Create Interactive PDFs",
+   "head": "Create Interactive PDFs - Digital Publishing Made Easy",
+   "score": 5,
+   "verdict": "Captures the right search intent but 'Digital Publishing Made Easy' undersells the brand-governance and engagement-data value.",
+   "tags": [
+    "Query Match",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3959450657291904302"
+  },
+  {
+   "plat": "Google",
+   "title": "Beyond Microsoft Publisher",
+   "head": "Beyond Microsoft Publisher - Design Faster with Foleon",
+   "score": 5,
+   "verdict": "Comparison hook targets a low-intent query and the body stays generic with no outcome or proof.",
+   "tags": [
+    "Weak Rival",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15929015281456382895"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "Off Query",
+   "n": 1
+  }
+ ]
+}

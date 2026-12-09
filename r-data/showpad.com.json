@@ -1,0 +1,121 @@
+{
+ "slug": "showpad.com",
+ "company": "Showpad",
+ "domain": "showpad.com",
+ "buyer": "The core buyers are Sales Enablement Managers, Revenue Operations leaders, Chief Revenue Officers, VP of Sales, and Marketing leaders at mid-market to enterprise companies (2,000+ global companies served) that run field sales teams selling ",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 5.9,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "You Can Rely on Showpad",
+   "head": "You Can Rely on Showpad",
+   "score": 4,
+   "verdict": "Category claim with no specific outcome or reason to click over rivals.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8493060065888664477"
+  },
+  {
+   "plat": "Google",
+   "title": "You Can Rely on Showpad",
+   "head": "You Can Rely on Showpad",
+   "score": 4,
+   "verdict": "Category claim with no specific outcome or reason to click over rivals.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4190709534838707475"
+  },
+  {
+   "plat": "Google",
+   "title": "Switch to Showpad + Bigtincan",
+   "head": "Switch to Showpad + Bigtincan",
+   "score": 5,
+   "verdict": "Comparison intent is clear but the claim stays at category level with no named rival, no outcome, and no bottom-funnel CTA.",
+   "tags": [
+    "Unnamed Rival",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13594755271982012388"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 10,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Value",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Unnamed Rival",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  }
+ ]
+}

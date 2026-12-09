@@ -1,0 +1,163 @@
+{
+ "slug": "origamirisk.com",
+ "company": "Origami Risk",
+ "domain": "origamirisk.com",
+ "buyer": "Buyer roles include Risk Managers, Chief Risk Officers, VP of Risk and Insurance, EHS Directors, Safety Managers, Compliance Officers, Chief Compliance Officers, Internal Audit Leaders, Claims Directors, and Insurance Operations leaders at ",
+ "to_fix": 11,
+ "scored": 17,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Smarter Manufacturing with AI",
+   "head": "AI Maturity Roadmap for Manufacturers",
+   "score": 6,
+   "verdict": "Good segment hook and stat-free creative, but no preview of what the roadmap contains.",
+   "tags": [
+    "Sharp Segment",
+    "No Preview",
+    "Vague Asset"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGw9PDWWVqbKQ/image-shrink_1280/B56Z3a5SVJH0Ag-/0/1777493943953/OrigamiRisk_LinkedIn_ABM_ManufacturerAIMaturityRoadmap_1080x1080png?e=2147483647&v=beta&t=Lwntm2TSh8XbwXKM2In09AQ4PdScW17svZ03CEwOpmU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Key Risk & Safety Trends in Manufacturing",
+   "head": "Guide: Key Risk & Safety Trends in Manufacturing",
+   "score": 6,
+   "verdict": "The $43,000 stat on the creative is a strong hook but the body copy cuts off before delivering the payoff.",
+   "tags": [
+    "Sharp Stat",
+    "No POV",
+    "Weak Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEGwhiFcH_7kQ/image-shrink_1280/B56Z3ayAs2KgAg-/0/1777492036636/OrigamiRisk_LinkedIn_ABM_ManufacturerInfographic_1080x1080png?e=2147483647&v=beta&t=w8Ft8x3mUpq7meUxgy_pfihDlTYSv26bEBglu-bRBvg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Maturity Roadmap for Risk Leaders",
+   "head": "AI is reshaping transportation risk management. Discover where you stand and how",
+   "score": 6,
+   "verdict": "Roadmap title and 'why moving deliberately isn't falling behind' angle is a credible POV, but no concrete finding previewed.",
+   "tags": [
+    "Credible POV",
+    "Right Buyer",
+    "No Preview"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGZLZTG1MuSQw/ads-document-cover-images_480/B56Z3a6fvRHUA0-/0/1777494263181/OrigamiRisk_Guide_The-AI-Maturity-Roadmap-for-Risk-and-Insurance-Leaderspdf?e=2147483647&v=beta&t=pQpvWpblTPlbbhC6q6B9lpwKxFQrNvAJQ-YwLi72juQ"
+  },
+  {
+   "plat": "Google",
+   "title": "Origami Risk Policy Billing Claims",
+   "head": "Origami Risk Policy Billing Claims",
+   "score": 3,
+   "verdict": "Brand-name headline with no hook; body lists functions without a reason to choose Origami.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18060474906002274605"
+  },
+  {
+   "plat": "Google",
+   "title": "Future Of Risk Management Simplify",
+   "head": "Future Of Risk Management Simplify",
+   "score": 3,
+   "verdict": "Headline is a vague aspiration and body repeats the same generic claims with no specific outcome.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5671146763140596937"
+  },
+  {
+   "plat": "Google",
+   "title": "Empower Your Organization Platform",
+   "head": "Empower Your Organization Platform",
+   "score": 3,
+   "verdict": "'Empower Your Organization' is the weakest possible hook; body lists admin functions with no outcome.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14415135104016725409"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 9,
+   "fix": 6,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Preview",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "juicebox.ai",
+ "company": "Juicebox (PeopleGPT)",
+ "domain": "juicebox.ai",
+ "buyer": "Recruiters, Talent Sourcers, Talent Acquisition Managers, Heads of Recruiting, and Recruiting Operations leads at two distinct account types: (1) in-house TA teams at growth-stage startups through large public enterprises, especially in tec",
+ "to_fix": 7,
+ "scored": 18,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "AI candidate sourcing category",
+   "head": "The AI candidate sourcing category",
+   "score": 5,
+   "verdict": "Educational framing attracts researchers, not buyers ready to act on a sourcing pain.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "Wrong Intent"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2574965298562597184"
+  },
+  {
+   "plat": "Google",
+   "title": "Save 15% with Juicebox",
+   "head": "Save 15% with Juicebox™",
+   "score": 6,
+   "verdict": "Cost savings hook lands but 'every profile' claim needs proof to convert skeptical buyers.",
+   "tags": [
+    "Vague Offer",
+    "Weak Proof",
+    "Price Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11999719416629938146"
+  },
+  {
+   "plat": "Google",
+   "title": "Save 15% with Juicebox",
+   "head": "Save 15% with Juicebox™",
+   "score": 6,
+   "verdict": "Cost savings hook lands but 'every profile' claim needs proof to convert skeptical buyers.",
+   "tags": [
+    "Vague Offer",
+    "Weak Proof",
+    "Price Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18197733404224046190"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 7,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak Proof",
+   "n": 3
+  },
+  {
+   "t": "Price Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  },
+  {
+   "t": "Wrong Intent",
+   "n": 1
+  }
+ ]
+}

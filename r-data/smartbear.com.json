@@ -1,0 +1,147 @@
+{
+ "slug": "smartbear.com",
+ "company": "SmartBear",
+ "domain": "smartbear.com",
+ "buyer": "Buyer roles include QA Engineers, QA Leads, SDETs, Test Managers, Engineering Managers, DevOps Engineers, and API Architects at software-driven organizations of all sizes, from growth-stage to large enterprise, that ship web, mobile, or API",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "State of Software Quality Report",
+   "head": "Lessons from the State of Software Quality and Testing report, post 1 of 3: Small batches",
+   "score": 6,
+   "verdict": "The creative quote nails the ICP pain precisely, but 'post 1 of 3' framing and anonymous 'LEADER' attribution weaken the draw.",
+   "tags": [
+    "Strong POV",
+    "No Bridge",
+    "Anonymous Source"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5612AQEzBsWUuqpUpg/article-cover_image-shrink_600_2000/B56aDyhl.ZJcAM-/0/1790775287952?e=2147483647&v=beta&t=Ll5oiEBDU2hKfptXmPOipoY2MzrWpK1ADrmCL4InmSU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "How Cricket Australia Centralized Testing",
+   "head": "Centralized Testing, Better Release Decisions",
+   "score": 6,
+   "verdict": "Named customer and Jira integration land well, but no outcome number weakens the proof.",
+   "tags": [
+    "Named Customer",
+    "No Outcome",
+    "Clear Integration"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHuIAAyjFAvfg/image-shrink_1080_1080/B4DZ6yruHDI0Ao-/0/1781114266335?e=1795698000&v=beta&t=rdQ9Uej_5GcB3-aYIxR3Cc0X34c2vx1ML7qYm9iOAlk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Meet SmartBear BearQ for Jira",
+   "head": "Explore BearQ for Jira Now →",
+   "score": 6,
+   "verdict": "Clear product name and Atlassian badge establish credibility, but no hook or tension line to earn attention on a cold feed.",
+   "tags": [
+    "Clear Product Name",
+    "Atlassian Badge",
+    "No Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGpzrdaEe2Usg/image_627_1200/B4DaDOWI5YKgAQ-/0/1790168305441/AD31200x628jpg?e=2147483647&v=beta&t=vG5i48zJ1oZvpWuGWPM6q_EjkqE2LHlAgSpRQjG6VNw"
+  },
+  {
+   "plat": "Google",
+   "title": "SmartBear industry-leading solutions",
+   "head": "SmartBear",
+   "score": 3,
+   "verdict": "Generic brand claim with no product, no pain, no CTA, and no reason to click.",
+   "tags": [
+    "Vague Offer",
+    "No Role Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4782940121237279479"
+  },
+  {
+   "plat": "Google",
+   "title": "SmartBear TestComplete",
+   "head": "SmartBear | TestComplete",
+   "score": 5,
+   "verdict": "Same generic category claim as ads 2 and 3, no outcome, proof, or CTA to drive action.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17935438140497036135"
+  },
+  {
+   "plat": "Google",
+   "title": "SmartBear TestComplete unified automation",
+   "head": "SmartBear | TestComplete",
+   "score": 5,
+   "verdict": "Covers the right product category but offers no outcome, differentiator, or CTA to act on.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10282084604919863576"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 13,
+   "fix": 11,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 11
+  },
+  {
+   "t": "Weak CTA",
+   "n": 11
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 9
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Role Signal",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  }
+ ]
+}

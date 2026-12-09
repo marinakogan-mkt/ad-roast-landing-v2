@@ -1,0 +1,109 @@
+{
+ "slug": "civicmarketplace.com",
+ "company": "Civic Marketplace",
+ "domain": "civicmarketplace.com",
+ "buyer": "Primary buyers are procurement leaders and purchasing managers at local and state government entities including municipalities, counties, school districts, universities, and public agencies who operate under strict compliance requirements a",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "AI and Data Readiness for the Public Sector",
+   "head": "How did the City of University Park, Texas, close a $600k gap in federal overtim",
+   "score": 5,
+   "verdict": "Thought-leadership event recap with no product offer or demo CTA; brand and awareness play, not demand-gen.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGBTE9JgXU17A/feedshare-shrink_1280/B4EaAlMz9cH4AM-/0/1787330511224?e=2147483647&v=beta&t=24fk7AvI9slrO1eWWTgdYyAzyxI9uNptJOb3z9iMjwY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The Modern Platform for Public Sector Procurement",
+   "head": "[Free Demo] The Platform Built for Government Buyers",
+   "score": 6,
+   "verdict": "Clear ICP targeting and demo CTA, but 'modern platform' is generic and no specific outcome or proof earns the click.",
+   "tags": [
+    "Right Buyer",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH5nY8rfk4K_A/image-shrink_1280/B4DZpuXmUfGQAQ-/0/1762788271886/21png?e=2147483647&v=beta&t=NmAIbuaYd1apfb6TEqbWNXIyWDQ_5yFExldb8-EbWlk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Procurement Gets New AI Connections",
+   "head": "Procurement Gets New AI Connections via Civic Marketplace",
+   "score": 6,
+   "verdict": "Third-party press mention adds credibility but the buyer benefit stays vague and abstract.",
+   "tags": [
+    "Weak Hook",
+    "No Clear Outcome",
+    "Thin Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQGPzIW06opIFA/articleshare-shrink_1280_800/B4EaBip.ncHQAk-/0/1788361567377?e=2147483647&v=beta&t=huGwrp2H6xNltocrev52XpHN9EvB0APSoWvR8DkSMw8"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No CTA",
+   "n": 2
+  },
+  {
+   "t": "No Clear Outcome",
+   "n": 2
+  },
+  {
+   "t": "Brand Post",
+   "n": 1
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  },
+  {
+   "t": "Right Buyer",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "slug": "augury.com",
+ "company": "Augury",
+ "domain": "augury.com",
+ "buyer": "Buyers are operations, maintenance, and reliability leaders at mid-to-large manufacturing and industrial facilities, including Plant Managers, Maintenance Superintendents, Reliability Engineers and Managers, VP Manufacturing and Engineering",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Forward-Deployed Engineer at Augury",
+   "head": "As a Forward-Deployed Engineer at Augury , my job is to learn how a plant really",
+   "score": 6,
+   "verdict": "Thought-leader format has credible floor-level voice but copy cuts off before delivering any concrete insight or POV.",
+   "tags": [
+    "Credible Voice",
+    "No POV",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQH6SkXU62AkLA/feedshare-shrink_1280/B56aGsWGmAKoAI-/0/1793892838131?e=2147483647&v=beta&t=cSkKNUpd-tEfDnwfwjbQAEwsSy4Fuq8V5k35yYCyXPA"
+  },
+  {
+   "plat": "Google",
+   "title": "Stop Waiting, Choose Augury",
+   "head": "Stop Waiting... Choose Augury",
+   "score": 3,
+   "verdict": "Self-declared leadership claim with no specific outcome, proof, or query-matched value for the searching buyer.",
+   "tags": [
+    "Vague Offer",
+    "Unbacked Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12319743202911055495"
+  },
+  {
+   "plat": "Google",
+   "title": "Why Just Watch Assets?",
+   "head": "Why Just Watch Assets?",
+   "score": 4,
+   "verdict": "Vague comparison hook with no specific outcome or query match to pull a searching buyer.",
+   "tags": [
+    "Vague Offer",
+    "Off Query",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8425526271476351473"
+  },
+  {
+   "plat": "Google",
+   "title": "Augury: Maximize Your Yield",
+   "head": "Augury: Maximize Your Yield",
+   "score": 5,
+   "verdict": "Production-uptime hook resonates with the ICP but 'maximize yield' is vague.",
+   "tags": [
+    "Relevant Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5877283606963717169"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 3,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 0,
+   "best": 7
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Query Match",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "slug": "luzmo.com",
+ "company": "Luzmo",
+ "domain": "luzmo.com",
+ "buyer": "Product managers, CPOs, and engineering or data leads at SaaS companies and software vendors who must deliver customer-facing analytics as a core part of their product, but lack the time or team to build secure, multi-tenant, white-label da",
+ "to_fix": 5,
+ "scored": 12,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The Everywhere Index Survey 2026",
+   "head": "Where do your users actually get answers from your product's data? Not where you",
+   "score": 6,
+   "verdict": "Sharp ICP hook but survey ask is low-intent and the payoff for clicking stays vague.",
+   "tags": [
+    "Strong Hook",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGvXXnWE4gdnA/feedshare-shrink_1280/B4EaCj3_toG8AM-/0/1789455760547?e=2147483647&v=beta&t=hoqQ5VxF1fqWWZLOYcuknZc81a7PQtemTwIX9ckmmw4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Benchmark Customer-Facing Analytics Survey",
+   "head": "If you’re responsible for analytics inside a software product, I’d like your inp",
+   "score": 6,
+   "verdict": "Solid ICP targeting but creative copy is thinner and less visually arresting than the flagship version.",
+   "tags": [
+    "Role Signal",
+    "Weak Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQE_nIZwt0fQlQ/image_627_1200/B4DaCp_xoPIcAQ-/0/1789558463256?e=2147483647&v=beta&t=PJ4DG7O9YIBBeyDE6OMO3_sShv3layuhtaDxaAR91d4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Category Moved Measuring How Far",
+   "head": "Is your product's analytics still a 3.6?",
+   "score": 6,
+   "verdict": "Intriguing category framing but too abstract to signal clear value or urgency to the ICP buyer.",
+   "tags": [
+    "Weak Hook",
+    "No Role Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEKoEez7RytSg/image-shrink_1280/B4DaDN0PWGHwAc-/0/1790159419004/02-fromto-dark-squarepng?e=2147483647&v=beta&t=CMPrGmyBGh6pKbyEzxTypEuFJ4EB-dBIKDnpjXZTA6A"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Strong Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Right Buyer",
+   "n": 2
+  },
+  {
+   "t": "No Product Offer",
+   "n": 2
+  }
+ ]
+}

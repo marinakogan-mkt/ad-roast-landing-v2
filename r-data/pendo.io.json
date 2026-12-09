@@ -1,0 +1,155 @@
+{
+ "slug": "pendo.io",
+ "company": "Pendo",
+ "domain": "pendo.io",
+ "buyer": "Primary buyers are Product Managers, Directors of Product, VP of Product, and Product Operations leaders at B2B SaaS companies and digital product teams who own adoption, retention, and feature engagement metrics. Secondary buyers include C",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Agent slop is a choice",
+   "head": "The context that makes agents actually helpful.",
+   "score": 6,
+   "verdict": "Bold creative line is memorable but the text-line value prop is vague and no CTA or proof follows.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGoHMSJlUGo4A/image-shrink_1280/B4DaDFeZekJEAc-/0/1790019475697/p4a-pm-agent-slop-lipng?e=2147483647&v=beta&t=SHEh3t7Xo7ZnEI-vQv5niu6iTnyNZ7z-I-6FP5xwQCk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Lost in the AI jungle field guide",
+   "head": "Find out where you stand",
+   "score": 6,
+   "verdict": "Relatable hook and gated asset signal are clear, but the asset topic is too broad to earn an email from a busy PM.",
+   "tags": [
+    "Relatable Hook",
+    "Generic Asset",
+    "No Preview"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFufE9xfx18OQ/image-shrink_1280/B4DaBjc_LNJgAc-/0/1788374938832/Q2FY27_Pendo_EvergreenCampaign_Ads-_1200x1200-Hub-2png?e=2147483647&v=beta&t=_kunWYG2BAIbq6m33IB0VVrJ0ZwuiT5vYl9OLMETAfY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Build fast. Build what lasts.",
+   "head": "Build fast. Build what lasts.",
+   "score": 6,
+   "verdict": "Aspirational tagline is on-brand but 'product context is the missing piece' stays abstract with no proof or CTA.",
+   "tags": [
+    "On-Brand",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGGzGo9-ja7vQ/image-shrink_800/B4DaA5ZdWSI8Ag-/0/1787669372735/brand-build-fast-linkedin-gifgif?e=2147483647&v=beta&t=95x_IKKJcaLxDoH0UlaXdIr5BlYYB7ym_MvYupQ6pOM"
+  },
+  {
+   "plat": "Google",
+   "title": "Mobile Analytics",
+   "head": "Mobile Analytics",
+   "score": 5,
+   "verdict": "Headline matches query but 'powerful analytics and guides' is a category claim with no specific outcome.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16767426104506703146"
+  },
+  {
+   "plat": "Google",
+   "title": "Collect Product Feedback - Know Customers",
+   "head": "Collect Product Feedback - Know Customers",
+   "score": 6,
+   "verdict": "Pain hook lands but outcome stays vague; no specific result beyond 'better decisions'.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Good Query Match"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/712541650277158364"
+  },
+  {
+   "plat": "Google",
+   "title": "Product Analytics - Better Product Analytics",
+   "head": "Product Analytics - Better Product Analytics",
+   "score": 6,
+   "verdict": "AI-powered next steps add a differentiator but 'uncover trends' stays generic without a concrete outcome.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Good Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18286897813707043598"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Good Query Match",
+   "n": 2
+  }
+ ]
+}

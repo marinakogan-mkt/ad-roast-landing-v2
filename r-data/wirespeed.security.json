@@ -1,0 +1,109 @@
+{
+ "slug": "wirespeed.security",
+ "company": "Wirespeed",
+ "domain": "wirespeed.security",
+ "buyer": "Security and network engineering leaders such as CISOs, Security Architects, and Network Security Engineers at mid-market to enterprise organizations that operate high-throughput network environments and need real-time or near-real-time thr",
+ "to_fix": 5,
+ "scored": 12,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Enterprise Automated Detection Response Guide",
+   "head": "Get the free Enterprise Guide to Automated Detection & Response",
+   "score": 5,
+   "verdict": "Copy targets SOC speed well but creative pivots to spend framing, splitting the message.",
+   "tags": [
+    "Weak Hook",
+    "Mixed Message",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG2_uRgsXpgkg/image-shrink_800/B4EaBuZQZTIkAg-/0/1788558509956/WS-Ad-Sq-Guide-6png?e=2147483647&v=beta&t=w7dZIZ8BNdrdo5NPKdPv2b1stYN04Pjx-1LsymTZCd0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Silver Bullet Guide Offer",
+   "head": "Get the free Enterprise Guide to Automated Detection & Response",
+   "score": 6,
+   "verdict": "Creative metaphor is clever but vague, and the gated guide offer softens urgency for a buyer who needs a concrete outcome.",
+   "tags": [
+    "Vague Offer",
+    "Weak Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHWpT0mjxeAog/image-shrink_1280/B4EaBuaZ1vKUAc-/0/1788558810720/WS-Ad-Vertical-Guide-8png?e=2147483647&v=beta&t=iUO_OuL2PCDpdh5NLNkEg6FpfdPk9Zhk8gqpUUMeER8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Is a Security Silver Bullet",
+   "head": "Get the free Enterprise Guide to Automated Detection & Response",
+   "score": 6,
+   "verdict": "Gated guide offer is solid but creative POV is generic and the headline buries the asset.",
+   "tags": [
+    "Vague Offer",
+    "No Role Signal",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHcIKs6yQeFUg/image-shrink_800/B4EaBuaDogIIAg-/0/1788558719798/WS-Ad-Sq-Guide-8png?e=2147483647&v=beta&t=rxiuVrBrMeu_BuffZx5CYOQiWozY4MQ067aQP3ojArM"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "No Role Signal",
+   "n": 3
+  },
+  {
+   "t": "Mixed Message",
+   "n": 1
+  },
+  {
+   "t": "Soft CTA",
+   "n": 1
+  }
+ ]
+}

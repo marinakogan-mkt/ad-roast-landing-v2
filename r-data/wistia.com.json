@@ -1,0 +1,137 @@
+{
+ "slug": "wistia.com",
+ "company": "Wistia",
+ "domain": "wistia.com",
+ "buyer": "Marketing managers, demand generation managers, content marketers, video producers, and marketing operations professionals at small to mid-market and enterprise companies that use video as a core channel for lead generation, brand building,",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Rage Against The Mochine",
+   "head": "Rage Against The Mochine . Out now.",
+   "score": 3,
+   "verdict": "Memorable-sounding line, but weak brand fluency and no buyer anchor.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE2N9E70EnVXw/videocover-high/B4EaHB6I8OJwAs-/0/1794254607483?e=2147483647&v=beta&t=edDoU1gA76a9zvJJq_4vqLHkfY44y3OFBaouxxw3DFg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The Text Every Builder Wants",
+   "head": "Real texts from home, while we build Mochine . Doesn't get much better than this",
+   "score": 4,
+   "verdict": "Distinct, emotionally engaging builder story, though brand recognition is thin.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQFb59ZW4pogyg/feedshare-shrink_1280/B56aHGaHMHHUAI-/0/1794330096675?e=2147483647&v=beta&t=MfMXe41DQfmpo-Kkc3JuUyla0Fdw1GyRBsv2KXt6cM0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Wistia Agency Partner Program",
+   "head": "Surprise: Wistia is relaunching our Agency Partner Program 🎉 If your agency hel",
+   "score": 5,
+   "verdict": "Announcement is clear but gives agencies no concrete benefit or revenue reason to apply.",
+   "tags": [
+    "Right Audience",
+    "Vague Offer",
+    "No Benefit"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFYH1d0ekJobw/image-shrink_1280/B4EaHWB4oFGoAY-/0/1794592181484?e=2147483647&v=beta&t=ZJu9z--YxyiSd-uiuN6tHXnsaoXfvyUTDc-KjGGuX7s"
+  },
+  {
+   "plat": "Google",
+   "title": "Wistia Video Hosting and Management",
+   "head": "Wistia Video Hosting and Management",
+   "score": 4,
+   "verdict": "Generic category headline and broad body copy miss the specific pain that separates Wistia from any video host.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16233367377423869418"
+  },
+  {
+   "plat": "Google",
+   "title": "Wistia Video Hosting and Management",
+   "head": "Wistia Video Hosting and Management",
+   "score": 5,
+   "verdict": "Sitelinks for webinars and video podcast add useful specificity but the headline and body stay generic category claims.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Useful Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14695904732277614450"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 0,
+   "best": 7
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Bridge",
+   "n": 2
+  },
+  {
+   "t": "No POV",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  }
+ ]
+}

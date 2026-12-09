@@ -1,0 +1,105 @@
+{
+ "slug": "fluix.io",
+ "company": "Fluix",
+ "domain": "fluix.io",
+ "buyer": "Operations Managers, Field Service Managers, HSE Managers, Safety Officers, Maintenance Managers, and IT Coordinators at companies running asset-intensive field operations, typically in wind energy, construction, aviation, oil and gas, HVAC",
+ "to_fix": 4,
+ "scored": 16,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Let's Talk Field Safety and Inspections",
+   "head": "In two weeks, we’re heading to the HSE Summit by The Global Series . Our Nick La",
+   "score": 5,
+   "verdict": "Brand/event post for HSE Summit attendance, not a demand-gen offer.",
+   "tags": [
+    "Event Promo",
+    "ICP Relevant",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQHhRzXNqSZXOw/feedshare-image-high-res/B4DaE1icydGsAU-/0/1791899585957?e=2147483647&v=beta&t=v4lTUW-O1AOIhfvPKp125ea54RIfWoM6XP71qX1aoiU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Fluix MCP Skills Library",
+   "head": "Fluix MCP Skills Library",
+   "score": 5,
+   "verdict": "Body copy teases a relatable pain but the headline names an internal product label that means nothing to a cold buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Role Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4D27AQHyPuIhtqNLsw/articleshare-shrink_1280_800/B4DaDD6IXxGYAg-/0/1789993191235?e=2147483647&v=beta&t=xFCqtH12i0Bz0d98VaRcsmydeYi3MeDYz20gL0KX9iQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Fluix Integration With Microsoft Copilot",
+   "head": "Fluix integration with Microsoft Copilot",
+   "score": 6,
+   "verdict": "Intriguing safety data hook but the Copilot integration angle is too abstract without a clear outcome or CTA.",
+   "tags": [
+    "Relevant Data",
+    "Vague Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQFn2fZ_M4eCkg/articleshare-shrink_1280_800/B56aElgOxqHQAg-/0/1791630569150?e=2147483647&v=beta&t=3tb7P_GSaVSZIQriVq80staARNAJBbmjffY_Cl7v8Js"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Event Promo",
+   "n": 1
+  },
+  {
+   "t": "ICP Relevant",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "No Role Signal",
+   "n": 1
+  }
+ ]
+}

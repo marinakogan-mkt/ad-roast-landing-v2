@@ -1,0 +1,105 @@
+{
+ "slug": "dreamdata.com",
+ "company": "Dreamdata",
+ "domain": "dreamdata.com",
+ "buyer": "The core buyer is B2B marketing leaders and marketing operations managers at mid-market to enterprise B2B companies running multi-channel demand generation, including VP of Marketing, Head of Demand Generation, Marketing Ops Manager, and Re",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Assume Every Ad Is the First",
+   "head": "Get Mathilde's full approach to LinkedIn creative in our LinkedIn Ads Benchmarks Report here.",
+   "score": 5,
+   "verdict": "Peer quote on creative strategy is interesting but disconnected from attribution or pipeline pain.",
+   "tags": [
+    "Weak ICP Link",
+    "No Offer",
+    "Third-Party Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGclTUIvVdyhA/image-shrink_1280/B4EaDDjmseHQAc-/0/1789987286041/MathildeDechansiaud-Quotepng?e=2147483647&v=beta&t=j6Qrb8xhE-KdIi-efliM5VgplK4lEkg7p1cuixkvBVs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Harder to Build Brand Relationship",
+   "head": "See why Anthony says Thought Leader Ads win the long game in our LinkedIn Ads Benchmarks Report here.",
+   "score": 5,
+   "verdict": "Thought-leader quote on human connection is too generic to connect to attribution or pipeline ROI pain.",
+   "tags": [
+    "Weak ICP Link",
+    "No Offer",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFRsrWBP4kXPg/image-shrink_1280/B4EaDDj8_TJoAc-/0/1789987377390/AnthonyBlatner-Quotepng?e=2147483647&v=beta&t=SJen_IUO96_yPyrmoL1ZRBr0wVI6rKaE1-lygtxW4mo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "B2B sales cycle or knitting project",
+   "head": "Is it a B2B sales cycle or a long-form knitting project? Honestly, it’s hard to ",
+   "score": 6,
+   "verdict": "Playful analogy earns attention but the hook alone cannot carry the ICP case without visible proof or offer.",
+   "tags": [
+    "Creative Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQGd0aiDmSi0uA/videocover-high/B4EZzXo743KQBc-/0/1773144365091?e=2147483647&v=beta&t=hBqZxIvkICgiIHBtjT_vmZZtAg9vPN2tR5KwYN5naAU"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak ICP Link",
+   "n": 2
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Third-Party Proof",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "Creative Hook",
+   "n": 1
+  }
+ ]
+}

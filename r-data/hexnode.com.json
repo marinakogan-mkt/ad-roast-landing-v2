@@ -1,0 +1,175 @@
+{
+ "slug": "hexnode.com",
+ "company": "Hexnode",
+ "domain": "hexnode.com",
+ "buyer": "IT administrators, IT managers, system administrators, CIOs, and IT security leads at mid-market to enterprise organizations that operate mixed-device fleets spanning Windows, macOS, Linux, Android, iOS, ChromeOS, and IoT or rugged endpoint",
+ "to_fix": 15,
+ "scored": 18,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Multiple Solutions All-in-One Console",
+   "head": "Schedule a personalized demo today.",
+   "score": 5,
+   "verdict": "Creative names real features but headline stays generic, no proof or specific outcome to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEF5opWY1iiOA/image-shrink_1280/image-shrink_1280/0/1717755256331/CreativesforLinkedInDisplayAds-Campaign4-02png?e=2147483647&v=beta&t=AWvaxBt52HotUT8ycmxHIsA95KXXeH-Ui__sQST1IVo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Achieve More; Do Less",
+   "head": "Manage devices from enrollment to decommission with Hexnode UEM.",
+   "score": 5,
+   "verdict": "Catchy tagline but zero specific outcome, proof, or differentiator for the IT admin buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEzIeU24rgqpg/image-shrink_1280/image-shrink_1280/0/1689336162710/achievemoredolessv2png?e=2147483647&v=beta&t=gpKkyI_jTrczEOyBAm0QcaRRXy0Sdl9pYgMVKmuhsOs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Device Management Not a Snoozefest",
+   "head": "Create automation scripts & maintain compliance handsfree with Hexnode.",
+   "score": 5,
+   "verdict": "Playful tone lands but 'automate mundane tasks' is too vague to earn a click from a skeptical IT admin.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQExthDEfUaRtw/image-shrink_1280/image-shrink_1280/0/1689402804456/snoozefestv1png?e=2147483647&v=beta&t=9DjwAEgEwgK-5BXpPjkyNveGXdUAQSOQnyZlTzcY754"
+  },
+  {
+   "plat": "Google",
+   "title": "Lockdown iPad into Kiosk",
+   "head": "Lockdown iPad into Kiosk",
+   "score": 6,
+   "verdict": "Covers kiosk modes and compliance well but body copy reads as a run-on list with no CTA or trial offer.",
+   "tags": [
+    "Query Match",
+    "Weak CTA",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3097870770504135595"
+  },
+  {
+   "plat": "Google",
+   "title": "Apple MDM Solutions",
+   "head": "Apple MDM solutions",
+   "score": 6,
+   "verdict": "Automation benefit lands but Apple-only framing undersells a multi-OS platform to a mixed-fleet buyer.",
+   "tags": [
+    "Thin Outcome",
+    "Narrow Segment",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/188223743969165448"
+  },
+  {
+   "plat": "Google",
+   "title": "Experience Best Windows MDM",
+   "head": "Experience Best Windows MDM",
+   "score": 6,
+   "verdict": "Query-matched and CTA is clear, but 'Best' is an unbacked superlative and no specific outcome lifts it above generic.",
+   "tags": [
+    "Vague Offer",
+    "Weak Sitelinks",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14498365384578142832"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 11,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Vague Value",
+   "n": 7
+  },
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "No Preview",
+   "n": 3
+  },
+  {
+   "t": "Clear CTA",
+   "n": 2
+  }
+ ]
+}

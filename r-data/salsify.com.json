@@ -1,0 +1,171 @@
+{
+ "slug": "salsify.com",
+ "company": "Salsify",
+ "domain": "salsify.com",
+ "buyer": "The primary buyers are ecommerce, digital shelf, PXM, or product content leaders at mid-market to enterprise consumer goods brands (CPG, food and beverage, fashion, beauty, home goods, industrials) managing large SKU catalogs across multipl",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Free Guide Manufacturing Leaders",
+   "head": "Free Guide",
+   "score": 5,
+   "verdict": "Asset is relevant but body copy is vague and no preview of what is inside.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEXVpiB3XObmg/image-shrink_1280/B4DaHujQy0J8AY-/0/1795003583903/SalsifyWhitepaperProductDataBottleneckGraphic02-1200x1200png?e=2147483647&v=beta&t=XXi_jYzKWMOgS5G2J7jmONjq_ERpb5yIEgBElKLef-w"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "5 Cs of Product Data Excellence",
+   "head": "🎙️ 𝗡𝗘𝗪 𝗘𝗣𝗜𝗦𝗢𝗗𝗘 𝗔𝗟𝗘𝗥𝗧! The 5 Cs of product data excellence. Have ",
+   "score": 5,
+   "verdict": "Podcast episode hook is on-topic but the '5 Cs' framework teaser is too thin to earn a listen from a cold feed.",
+   "tags": [
+    "Weak Hook",
+    "No POV",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEj8ZWlEHJEvQ/feedshare-shrink_1280/B4EaIX0ausIgAM-/0/1795695947025?e=2147483647&v=beta&t=VmRQaeX_WzZQbuYJtbUXEyEKA7X9dzH1gXTlhG1ipKo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Atkore Case Study",
+   "head": "Free Case Study",
+   "score": 5,
+   "verdict": "Named customer is recognizable in industrials but no outcome or number is shown, so the proof does not land.",
+   "tags": [
+    "Named Customer",
+    "No Outcome",
+    "No Preview"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFYmwKgqPTbeQ/image-shrink_1280/B4DaGnaEg8JcAc-/0/1793809991950/AtkoreLinkedinBanner01-1200x1200V2png?e=2147483647&v=beta&t=nh0IVPcNYG3pfD5-CZpVFCYwsXKpNE2uuJLh97ENvR4"
+  },
+  {
+   "plat": "Google",
+   "title": "Shopping Assistants: What Is an AI Chatbot?",
+   "head": "Shopping Assistants: What Is an AI Chatbot? | Salsify",
+   "score": 3,
+   "verdict": "Headline targets a consumer-facing AI chatbot query while body pitches PIM, creating a split promise that loses both audiences.",
+   "tags": [
+    "Off Query",
+    "Split Promise",
+    "Wrong Buyer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14349446585328407466"
+  },
+  {
+   "plat": "Google",
+   "title": "Agentic Commerce Is a Reality",
+   "head": "Agentic Commerce Is a Reality",
+   "score": 4,
+   "verdict": "Undefined 'Agentic Commerce' buzzword with no specific outcome or query match makes this too vague for high-intent search.",
+   "tags": [
+    "Vague Offer",
+    "Off Query",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8522928613616255469"
+  },
+  {
+   "plat": "Google",
+   "title": "Centralize Your Product Data",
+   "head": "Centralize Your Product Data",
+   "score": 4,
+   "verdict": "Right buyer, right problem, but every phrase is category-level with no differentiator or CTA.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13006654914632837991"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 10,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  }
+ ]
+}

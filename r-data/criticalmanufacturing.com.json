@@ -1,0 +1,99 @@
+{
+ "slug": "criticalmanufacturing.com",
+ "company": "Critical Manufacturing",
+ "domain": "criticalmanufacturing.com",
+ "buyer": "VP of Manufacturing, Director of Manufacturing Operations, Plant Manager, Head of MES/OT, VP of Digital Transformation, or CIO/CTO at mid-to-large discrete manufacturers operating complex, high-mix or high-volume production environments, pa",
+ "to_fix": 3,
+ "scored": 7,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Pre-Sales Industry Segment Expert Life Sciences",
+   "head": "Join us!",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Recruiting Post",
+    "Not Demand-Gen"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHdsrTUYkhKqw/image-shrink_1280/B4DaEfiZowHcAc-/0/1791530474278/1200x12001png?e=2147483647&v=beta&t=ZXZcWLvUfO1DOGQE7-1DXq5GMiqCzCBhcDLTn-xvDEM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "MES Industry Summit 4.0 Porto",
+   "head": "MES & Industry Summit 4.0 | May 20-21, Porto",
+   "score": 6,
+   "verdict": "Right audience and topic but 'Save the Date' for 2027 creates no urgency to act now.",
+   "tags": [
+    "ICP Aligned",
+    "Weak Urgency",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFvhn5UTNG-Lg/image-shrink_1280/B4DaBrYHcSIoAc-/0/1788507879457/MESI27_Savethedate_1200x1200_1jpg?e=2147483647&v=beta&t=opjDj35I0mC4V921d3wz-fqmho2qPqPReyQhCILt3EA"
+  },
+  {
+   "plat": "Google",
+   "title": "Scaling Production Is Hard MES",
+   "head": "Scaling Production Is Hard - Critical Manufacturing MES",
+   "score": 5,
+   "verdict": "Pain hook is on target but body is generic filler with no proof, outcome, or CTA to earn the click.",
+   "tags": [
+    "Weak CTA",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17219502931399280594"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 1,
+   "best": 5
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Recruiting Post",
+   "n": 1
+  },
+  {
+   "t": "Not Demand-Gen",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "ICP Aligned",
+   "n": 1
+  }
+ ]
+}

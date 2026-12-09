@@ -1,0 +1,100 @@
+{
+ "slug": "fidesic.com",
+ "company": "Fidesic",
+ "domain": "fidesic.com",
+ "buyer": "Controllers, AP Managers, CFOs, and Finance Directors at mid-market to enterprise organizations (roughly 50 to 1,000 employees) that run Microsoft Dynamics GP or D365 Business Central and operate multiple locations, branches, or entities, i",
+ "to_fix": 3,
+ "scored": 8,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "GP to BC Data Migration Tips",
+   "head": "Clean Data Decides Whether Your Migration Succeeds",
+   "score": 5,
+   "verdict": "Useful migration angle for a GP audience but bridges away from AP automation, the core product problem Fidesic solves.",
+   "tags": [
+    "Relevant Platform Signal",
+    "Weak Bridge",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG2aeWoxPaHJA/image-shrink_1280/B4EaGONlyIKEAc-/0/1793387289936/mullins-article-LIjpg?e=2147483647&v=beta&t=l5IGRFlMeFprzaRBQnun1FOdSktT8IbyqNElo2QsAf0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Agentic Accounting Success in AP",
+   "head": "95% of AI Pilots Fail. Here Is How AP Avoids It",
+   "score": 6,
+   "verdict": "Punchy stat hook earns attention but 'five custom AI agents' is vague and the asset preview cuts off before delivering the payoff.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Preview",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFN1XCgJWFrew/image-shrink_1280/B4EaGONlyHHwAg-/0/1793387289940/agentic-accounting-fido-LIjpg?e=2147483647&v=beta&t=lHmymo66HRzgglyfnnRnl0sk3eSJ53nkiuLBOzzvTIM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "7 Tips for Staying on GP",
+   "head": "7 Tips for Staying on Dynamics GP",
+   "score": 6,
+   "verdict": "Hits the right GP audience but the content bridges to AI modernization, not AP automation, leaving the product connection thin.",
+   "tags": [
+    "Sharp Platform Hook",
+    "Weak Bridge",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF61wzBLKrVdQ/image-shrink_1280/B4EaGONl0rHwAc-/0/1793387290080/page-article-LIjpg?e=2147483647&v=beta&t=mCUI9eVaee3O5R6y880zG-YuQjM_DR77seJoFMAirWQ"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Bridge",
+   "n": 2
+  },
+  {
+   "t": "No POV",
+   "n": 2
+  },
+  {
+   "t": "Relevant Platform Signal",
+   "n": 1
+  },
+  {
+   "t": "Teaser Only",
+   "n": 1
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 1
+  },
+  {
+   "t": "Vague Preview",
+   "n": 1
+  }
+ ]
+}

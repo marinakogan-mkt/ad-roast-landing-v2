@@ -1,0 +1,133 @@
+{
+ "slug": "appzen.com",
+ "company": "AppZen",
+ "domain": "appzen.com",
+ "buyer": "Primary buyers are CFOs, CIOs, VP/Directors of Finance, AP Managers, Shared Services Leaders, and T&E Program Managers at mid-market to large enterprises and global organizations that process high volumes of invoices and expense reports and",
+ "to_fix": 6,
+ "scored": 11,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "CFO's Guide to AI-Driven Success",
+   "head": "Get your copy of “The CFO’s Guide to AI-Driven Success.”",
+   "score": 6,
+   "verdict": "CFO role signal is right but 'competitive edge is intelligence' is too vague to compel a click.",
+   "tags": [
+    "Right Buyer",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEdhOJ_rNfLpw/image-shrink_1280/B56ZoKQKxuI0AM-/0/1761108602627/Set01-Ad01-D7png?e=2147483647&v=beta&t=SphJ3QHQMGgDf6xYGmc76ZKSi7no3dSed-6B78yMXPo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The CFO's Guide to AI-Driven Success",
+   "head": "Download “The CFO’s Guide to AI-Driven Success”",
+   "score": 6,
+   "verdict": "CFO role signal is right but 'AI-Driven Success' is too vague to promise a specific AP or T&E outcome.",
+   "tags": [
+    "Clear Role Signal",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHQg3fp20KDDA/image-shrink_1280/B56ZoKTZMsJsAM-/0/1761109448379/Set01-Ad02-A4png?e=2147483647&v=beta&t=DzF_PqYsJuALWocKchjyl8JySaQuWUAaTlKkiFKFwec"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The CFO's Guide to AI-Driven Success",
+   "head": "Download “The CFO’s Guide to AI-Driven Success”",
+   "score": 6,
+   "verdict": "CFO framing and 'Download now' CTA are on target but the promise stays generic with no AP or compliance specificity.",
+   "tags": [
+    "Clear Role Signal",
+    "Vague Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQG5I1b2DK6qEQ/image-shrink_1280/B56ZoKSfU4JkAQ-/0/1761109211244/Set01-Ad01-D9png?e=2147483647&v=beta&t=UmeHqbjDkxiQ3bwt3yMmTgKdS4tkcy7GlEWzZfRV6XY"
+  },
+  {
+   "plat": "Google",
+   "title": "Best AP Automation Software Leading AP Automation Software",
+   "head": "Best AP Automation Software Leading AP Automation Software",
+   "score": 5,
+   "verdict": "Self-referential superlative headline wastes the high-intent moment; body lists benefits but proof is absent.",
+   "tags": [
+    "Weak Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6729855741025974429"
+  },
+  {
+   "plat": "Google",
+   "title": "Talk with an AP Expert",
+   "head": "Talk with an AP Expert",
+   "score": 5,
+   "verdict": "Soft CTA and body copy mismatch, invoice extraction claim does not follow from the expert hook.",
+   "tags": [
+    "Weak CTA",
+    "Copy Mismatch",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12941238931075322000"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Weak Hook",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Clear Role Signal",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Copy Mismatch",
+   "n": 1
+  }
+ ]
+}

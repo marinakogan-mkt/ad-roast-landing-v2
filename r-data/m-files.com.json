@@ -1,0 +1,143 @@
+{
+ "slug": "m-files.com",
+ "company": "M-Files",
+ "domain": "m-files.com",
+ "buyer": "Buyer roles include IT Directors, CIOs, Operations Directors, Compliance Managers, and business unit leaders (e.g. CFOs, Managing Partners, Engineering Managers) at mid-market to enterprise organizations that are document-driven and complia",
+ "to_fix": 11,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Get More Value from Microsoft 365",
+   "head": "Put Your Business-Critical Information to Work",
+   "score": 6,
+   "verdict": "Solid M365 positioning but headline is generic and no proof or specific outcome is offered.",
+   "tags": [
+    "Weak Hook",
+    "No Proof",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGimv9-NK24rg/image-shrink_1280/B56aIOQgY8IwAY-/0/1795535537956/MFilesMicrosoft_Campaign_PaidSoc1_1200x1200png?e=2147483647&v=beta&t=ebGzKHPYwY13hnBd-NFOKHm2UGctn-MihIA4CEMhl90"
+  },
+  {
+   "plat": "Google",
+   "title": "Upptack kontextdriven dokumenthantering",
+   "head": "Upptack kontextdriven dokumenthantering",
+   "score": 4,
+   "verdict": "Category-level claim with no specific outcome, proof, or CTA to drive action.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10143675368675995889"
+  },
+  {
+   "plat": "Google",
+   "title": "Improve Workflow Automation, AI Metadata",
+   "head": "Improve Workflow Automation, AI Metadata",
+   "score": 5,
+   "verdict": "Benefit claims are generic and sitelinks are vague, missing a specific outcome for the searcher.",
+   "tags": [
+    "Vague Offer",
+    "Generic Hook",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/531961744112384305"
+  },
+  {
+   "plat": "Google",
+   "title": "Document Organization System",
+   "head": "Document Organization System",
+   "score": 5,
+   "verdict": "Category-level headline and generic body copy fail to differentiate against any document management rival.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10891558506504294367"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 16,
+   "fix": 10,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 2
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  }
+ ]
+}

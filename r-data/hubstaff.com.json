@@ -1,0 +1,189 @@
+{
+ "slug": "hubstaff.com",
+ "company": "Hubstaff",
+ "domain": "hubstaff.com",
+ "buyer": "Operations managers, HR directors, finance leads, agency owners, and IT or workforce administrators at SMB-to-enterprise companies that employ remote, hybrid, field, or outsourced workers and need verifiable time capture, productivity visib",
+ "to_fix": 18,
+ "scored": 29,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "AI is changing what clients pay for",
+   "head": "",
+   "score": 5,
+   "verdict": "Interesting agency hook but the creative shows a team photo with no copy, killing the content bridge.",
+   "tags": [
+    "Relevant Hook",
+    "No Bridge",
+    "Weak Creative"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGpKoJoMlXUgw/image-shrink_800/B4EaIykJaXI0Ak-/0/1796144666708?e=2147483647&v=beta&t=Z2pFZD0euhZ7z-edzfnP_B7a8tB6136353QWz0EhdYk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Productivity Shift Report",
+   "head": "AI adoption is easy to survey. Impact is harder to measure. The AI Productivity ",
+   "score": 6,
+   "verdict": "Intriguing hook on AI impact measurement but the asset and its findings are not previewed enough to earn the click.",
+   "tags": [
+    "Relevant Hook",
+    "No Preview",
+    "Weak Asset Tease"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQE5l2UNLC1QAw/videocover-high/B56aHVd9fZHgBI-/0/1794582765750?e=2147483647&v=beta&t=IyMTOTCARPWQkwytaQeEpzjBc_-oy21-pNNLKGs62lg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Focus Is the New KPI",
+   "head": "Time Tracking Software For Employees",
+   "score": 6,
+   "verdict": "Punchy POV line lands well for ops leaders, but 'webinar recap' framing and vague 'Get takeaways' CTA reduce urgency.",
+   "tags": [
+    "Sharp Hook",
+    "Weak CTA",
+    "Light Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFbZZDEEtsuUw/image-shrink_1280/B56aGfGzNQHQAc-/0/1793670722614/Hubstaff_focus-new-kpi_1080x1080jpg?e=2147483647&v=beta&t=XIA7ymknQn2Cc5GeAi6wMkA5F54g59TWx9PQ6m8-XGw"
+  },
+  {
+   "plat": "Google",
+   "title": "Spend Less Time Tracking",
+   "head": "Spend Less Time Tracking",
+   "score": 4,
+   "verdict": "Headline contradicts the product's core job and the body is generic corporate speak with no specific outcome.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5603549689628573668"
+  },
+  {
+   "plat": "Google",
+   "title": "Try it Out Free, Thousands of Companies",
+   "head": "Hubstaff | Try it Out Free - Used By Thousands of Companies",
+   "score": 5,
+   "verdict": "Free trial hook is clear but 'thousands of companies' is vague proof and body outcomes lack specificity.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15577916876339565060"
+  },
+  {
+   "plat": "Google",
+   "title": "Start Your Free Trial Today",
+   "head": "Start Your Free Trial Today",
+   "score": 6,
+   "verdict": "Free trial CTA is clear but value claim is generic and no specific outcome or proof is shown.",
+   "tags": [
+    "Clear CTA",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1126267984987491635"
+  },
+  {
+   "plat": "Meta",
+   "title": "Visibility. Flow. Momentum.",
+   "head": "Time Tracking Software For Employees",
+   "score": 4,
+   "verdict": "Teaches engineering focus concepts, but the time-tracking bridge is weak.",
+   "tags": [],
+   "fix": "",
+   "img": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/710481836_1531950328325198_2957315195722158773_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=isCxLzh5DqkQ7kNvwGRKRgx&_nc_oc=AdrcebjR119M0CSh4SLetLi6MLvNCvJ8v08aFyNdth_IlQA7GYh0oktgEjf5VdpTRHFgvMxGmtYBPQEPC3GUnTdc&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=L8Cf5fosSxLRSsA7B68jjw&_nc_ss=70389&oh=00_AQWmt_nYeluRotuo9AppxjAHg0v0bazFLiGd266KpMHrBQ&oe=6B1E3D5C"
+  },
+  {
+   "plat": "Meta",
+   "title": "Technical Leader's Productivity Playbook",
+   "head": "Time Tracking Software For Employees",
+   "score": 5,
+   "verdict": "Asset title is role-specific but no preview of what is inside, and body copy is vague about the friction it promises to fix.",
+   "tags": [
+    "Segment Fit",
+    "No Preview",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/710756125_27392576903713022_8451606430673044192_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=t4F63itrk1EQ7kNvwGxYFQq&_nc_oc=AdpYB7WMKfZb2tHyOA59YLPSwOfE1ykk4iloqB4mbIvsiYC7AD5l6PnHim5Y0fcy8XRIOMLVUGzSypYxW43zhxY9&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jNB9CtwoQ3XtPs2pBa-9xw&_nc_ss=70389&oh=00_AQWKTZnp74lhY9KrgCnDp-7vTkIvzeDo00qkTj3Oyy_8Cg&oe=6B1E446E"
+  },
+  {
+   "plat": "Meta",
+   "title": "Scale AI Ops With Visibility",
+   "head": "Sign Up For A Free 14 Day Trial: No CC Required",
+   "score": 5,
+   "verdict": "Report hook is specific but headline pushes free trial, creating a split job that dilutes both.",
+   "tags": [
+    "Split Promise",
+    "Niche Segment",
+    "No Preview"
+   ],
+   "fix": "",
+   "img": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/652684562_1413937873391612_3359441513276785371_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=nrN56ythrVYQ7kNvwGHre30&_nc_oc=AdoOlFg386h3ps2KvevcQFMu2iJbLxLaz4K1nIm3TTc8EOv839H2pHE2kTwvdHVWCmnIDjzTDfFN3c4A9U7dYRdg&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jNB9CtwoQ3XtPs2pBa-9xw&_nc_ss=70389&oh=00_AQWPbP8diNZefgxK66orsEq3OW-r1fLh2h1rWo_sZq2e0Q&oe=6B1E2257"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 7,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 12,
+   "fix": 9,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Preview",
+   "n": 8
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Niche Segment",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  }
+ ]
+}

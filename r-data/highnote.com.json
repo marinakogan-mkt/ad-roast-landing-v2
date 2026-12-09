@@ -1,0 +1,147 @@
+{
+ "slug": "highnote.com",
+ "company": "Highnote",
+ "domain": "highnote.com",
+ "buyer": "Buyers are Head of Payments, VP Product, CTO, or Head of Fintech/Embedded Finance at companies that operate or want to launch card programs, credit programs, spend management tools, AP/bill pay automation, fleet payment solutions, travel pa",
+ "to_fix": 12,
+ "scored": 13,
+ "avg": 5.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Built for Credit Programs",
+   "head": "Branded credit built for loyalty and growth",
+   "score": 4,
+   "verdict": "Category claim with no outcome, proof, or reason to act now.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFAOfTRAQhN3g/image-shrink_1280/B4EaHMMa4aGkAY-/0/1794427170598/BFY-2F_1200x1200png?e=2147483647&v=beta&t=fRgc8CBCVpW1OvBA5UEBs0utz4yWfHtd0MW3jGUjZRA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Built for Operators",
+   "head": "Visibility and control across every program",
+   "score": 4,
+   "verdict": "Operator framing is too broad and the value claim stays abstract with no proof or CTA.",
+   "tags": [
+    "Vague Audience",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHZ3zRZpQxTKw/image-shrink_1280/B4EaHMNn8JKQAc-/0/1794427486322/BFY-3D_1200x1200png?e=2147483647&v=beta&t=9LegfAJezu9eQCS7kr_fdMsIQs4NHUHYYTYx4_74UrQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Built for Acquiring",
+   "head": "Acquiring built to scale clean",
+   "score": 5,
+   "verdict": "Right pain named but no proof, outcome, or CTA to convert interest.",
+   "tags": [
+    "No Proof",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGlUQnqsNY39w/image_627_1200/B56aIOttNoKYAg-/0/1795543192630/BFY-4B_1200x628png?e=2147483647&v=beta&t=Jikxp_0VYrqSUKEjPKOxzEAOLn4wa2SByjonZ7HSK7E"
+  },
+  {
+   "plat": "Google",
+   "title": "Highnote Official Site",
+   "head": "Highnote | Official Site",
+   "score": 6,
+   "verdict": "Capability list is solid but sitelinks dilute focus and no outcome is stated.",
+   "tags": [
+    "Thin Outcome",
+    "Weak Sitelinks",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12426455103141757799"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 11,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 2,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 11
+  },
+  {
+   "t": "Weak CTA",
+   "n": 11
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Vague Audience",
+   "n": 2
+  },
+  {
+   "t": "Sharp Segmentation",
+   "n": 2
+  }
+ ]
+}

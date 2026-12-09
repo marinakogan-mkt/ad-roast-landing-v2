@@ -1,0 +1,108 @@
+{
+ "slug": "turnkey.com",
+ "company": "Turnkey",
+ "domain": "turnkey.com",
+ "buyer": "The core buyer is a technical founder, CTO, head of engineering, or senior product/platform engineer at a company building an onchain product or embedding crypto functionality into an existing application. Fit accounts include crypto-native",
+ "to_fix": 5,
+ "scored": 11,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Turnkey x Lightspark Happy Hour",
+   "head": "Turnkey x Lightspark Happy Hour at Money20/20",
+   "score": 5,
+   "verdict": "Brand / event post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Invite",
+    "Brand Play",
+    "No Product Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEXENxEYXtnNw/image-shrink_1280/B56aD45J63GcAc-/0/1790882128096/Participantspng?e=2147483647&v=beta&t=YF8rziQfijntGIVniJ2bOIBm2VfdbhRe1rjD9szNCGA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Turnkey x Lightspark Happy Hour",
+   "head": "Turnkey x Lightspark Happy Hour at Money20/20",
+   "score": 5,
+   "verdict": "Brand / event post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "No Offer",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFGN1pMzje0rg/image-shrink_1280/B56aD45Hj8GcAg-/0/1790882118428/Money2020EUpng?e=2147483647&v=beta&t=-15hLeiJHGDOzA0QwiElriHSEjI8AIiLbVJmRqJQiWw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Turnkey Earn Is Live",
+   "head": "ICYMI: Turnkey Earn is live! 📈 Your users’ balances shouldn't sit still. They s",
+   "score": 6,
+   "verdict": "Product launch hook is relevant.",
+   "tags": [
+    "Product Launch",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQGio4gIchgqkQ/videocover-high/B56aDKGGY8H0BQ-/0/1790096993285?e=2147483647&v=beta&t=8YNGGi-LYrbu2wuNsBtVsH7-hxqQTrVDTk9yq7Dt-6w"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Brand Play",
+   "n": 2
+  },
+  {
+   "t": "ICP Adjacent",
+   "n": 2
+  },
+  {
+   "t": "Event Invite",
+   "n": 1
+  },
+  {
+   "t": "No Product Hook",
+   "n": 1
+  },
+  {
+   "t": "Event Promo",
+   "n": 1
+  }
+ ]
+}

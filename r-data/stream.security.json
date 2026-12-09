@@ -1,0 +1,109 @@
+{
+ "slug": "stream.security",
+ "company": "Stream Security",
+ "domain": "stream.security",
+ "buyer": "Buyer roles include CISOs, VP of Security, Security Operations leads, SOC managers, SecOps architects, and Cloud Security engineers at companies running production workloads across AWS, Azure, GCP, Kubernetes, SaaS, and on-prem identity sys",
+ "to_fix": 5,
+ "scored": 16,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Everything your team and AI needs",
+   "head": "Everything your team and AI needs to move faster than modern threats.",
+   "score": 5,
+   "verdict": "Stack list signals breadth but headline is generic and the body reads like a feature checklist.",
+   "tags": [
+    "Generic Hook",
+    "No POV",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEHPzIFafQHJg/image-shrink_1280/B4DZ5D5DuIHgAc-/0/1779255491705/69fc43f28cf633f5db1c327c_investigate-toppng?e=2147483647&v=beta&t=6ucMhrisMFkfnVDYdyzIsYezHcF762J7KC_IcvAfzjg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI-First platform fights AI-enabled attacks",
+   "head": "Stream is an AI-First platform built to fight AI-enabled attacks.",
+   "score": 6,
+   "verdict": "Punchy positioning but no specifics on what 'AI-First' means for the SOC buyer's real pain.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEj9dNgu24eQA/videocover-high/B4EaCEflZQJMBI-/0/1788929270222?e=2147483647&v=beta&t=UNVEuxr8meEiJNeJN-0ZTmzkWqyJ5tytBAYHaxGhmPQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Mitigate risks, detect threats, act safely",
+   "head": "Mitigate risks, detect threats, and act safely.",
+   "score": 6,
+   "verdict": "Real-time positioning is on-ICP but copy stays generic with no proof or specific outcome.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQE0UVyBhedV7g/image-shrink_1280/B4DaD39bPyIoAc-/0/1790866472002/Screenshot2026-09-29at113214png?e=2147483647&v=beta&t=xKxSHvIteP-DljgsEo11GI-UdiVMv9f4akndRISH9Z4"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "ICP Adjacent",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "No POV",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  }
+ ]
+}

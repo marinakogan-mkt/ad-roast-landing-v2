@@ -1,0 +1,96 @@
+{
+ "slug": "blastwave.com",
+ "company": "BlastWave",
+ "domain": "blastwave.com",
+ "buyer": "The core buyers are CISOs, OT Security Engineers, and Plant Managers at asset-heavy organizations that operate ICS, SCADA, HMIs, PLCs, and RTUs in critical infrastructure environments, including oil and gas, energy and utilities, manufactur",
+ "to_fix": 3,
+ "scored": 6,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "OT Zero Trust Industrial Network Security",
+   "head": "BlastWave: OT Zero Trust - Industrial Network Security",
+   "score": 5,
+   "verdict": "ICP-aligned category but body copy is generic, no specific outcome or proof.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12495355393677025305"
+  },
+  {
+   "plat": "Google",
+   "title": "Schedule a demo today",
+   "head": "Schedule a demo today - Schedule a demo now",
+   "score": 5,
+   "verdict": "Demo CTA is clear but a car key image on an OT security ad badly undermines credibility.",
+   "tags": [
+    "Vague Offer",
+    "Wrong Visual",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17258596367334223845"
+  },
+  {
+   "plat": "Google",
+   "title": "Prevent Cyberattacks on OT",
+   "head": "Prevent Cyberattacks on OT - Prevent Cyberattacks",
+   "score": 6,
+   "verdict": "Headline matches high-intent query but body stays generic, missing specific mechanism or proof.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7087131109989403235"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Wrong Visual",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  }
+ ]
+}

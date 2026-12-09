@@ -1,0 +1,114 @@
+{
+ "slug": "worthai.com",
+ "company": "Worth AI",
+ "domain": "worthai.com",
+ "buyer": "Risk, compliance, and operations leaders including Heads of Underwriting, Chief Risk Officers, VP of Compliance, Head of Merchant Onboarding, and VP of Operations at mid-market to enterprise financial institutions and fintech platforms that",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 7.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Meet CODI: Autonomous Underwriting",
+   "head": "Meet CODI: Autonomous Underwriting",
+   "score": 6,
+   "verdict": "Product-launch framing puts the feature first and the buyer pain last, making it harder for a risk leader to self-identify.",
+   "tags": [
+    "Feature Forward",
+    "No Pain Signal",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEZy5sYzu2meQ/image_627_1200/B4DaE1x7Q9KAAQ-/0/1791903642948?e=2147483647&v=beta&t=jcr1T18xhZicawXv308OM6WxaWOSmuuwbauIj_o6Dys"
+  },
+  {
+   "plat": "Google",
+   "title": "Use the Wallet Now",
+   "head": "Use the Wallet Now - Worth",
+   "score": 5,
+   "verdict": "Wallet framing and tokenized info are unclear to a risk or compliance buyer searching for onboarding automation.",
+   "tags": [
+    "Vague Offer",
+    "Off Query",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17315638017266715568"
+  },
+  {
+   "plat": "Google",
+   "title": "Get Started consolidating KYB KYC IDV",
+   "head": "Get Started",
+   "score": 6,
+   "verdict": "Consolidation angle and 3-field hook are relevant but 'Get Started' headline wastes the prime position on a generic CTA.",
+   "tags": [
+    "Weak Headline",
+    "Good ICP Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6339026898394045702"
+  },
+  {
+   "plat": "Google",
+   "title": "Instant Decision-Making with Worth Score",
+   "head": "Instant Decision-Making with Worth Score™",
+   "score": 6,
+   "verdict": "Score visual is compelling but no data proof or ICP pain named to earn the click.",
+   "tags": [
+    "Clear CTA",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4356751348889635385"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Clear CTA",
+   "n": 2
+  },
+  {
+   "t": "Off Query",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Feature Forward",
+   "n": 1
+  }
+ ]
+}

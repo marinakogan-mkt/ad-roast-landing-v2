@@ -1,0 +1,105 @@
+{
+ "slug": "northbeam.io",
+ "company": "Northbeam",
+ "domain": "northbeam.io",
+ "buyer": "The core buyers are Directors and VPs of Performance Marketing, Growth Marketing, Paid Media, and Customer Acquisition, plus CMOs and CFOs at DTC and ecommerce brands that run significant paid media budgets across channels like Meta, Google",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "AI Powerful and Dangerous Magic",
+   "head": "My favorite take on AI: It's extremely powerful and dangerous magic, unleashed o",
+   "score": 5,
+   "verdict": "Thought-leadership or brand post with no product pitch, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQHB64a9BebT3Q/videocover-high/B56aDzr1wSJcBQ-/0/1790794755612?e=2147483647&v=beta&t=HX8lX-CeiLMmJ70ElRv-i1BDxx4c9xdcL-QUqKszdFE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Three Eyes Emoji",
+   "head": "👀👀👀",
+   "score": 5,
+   "verdict": "Thought-leadership or brand post with no product pitch, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQEMeeD3mzAaIg/videocover-high/B56aDyi69oJIBU-/0/1790775638321?e=2147483647&v=beta&t=WCsosu3u19Sy_5YoA6oljkPo3Xj3UcvYN_oQg2L0BU0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Top 1% talking about viewthroughs",
+   "head": "The top 1% of marketers are talking about viewthroughs, again",
+   "score": 6,
+   "verdict": "View-through angle is on-pain but 'top 1%' framing is vague and the stock-photo creative adds nothing.",
+   "tags": [
+    "Relevant Pain",
+    "Vague Proof",
+    "Weak Creative"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5612AQGjTU90QJQX0Q/article-cover_image-shrink_720_1280/B56aEcmT_YHQAQ-/0/1791481170696?e=2147483647&v=beta&t=l6Ckmmb384iKlINv060WwfIZWXIleCMX0cs_e8oUp7o"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No CTA",
+   "n": 2
+  },
+  {
+   "t": "Relevant Pain",
+   "n": 1
+  },
+  {
+   "t": "Vague Proof",
+   "n": 1
+  },
+  {
+   "t": "Weak Creative",
+   "n": 1
+  },
+  {
+   "t": "Named Customer",
+   "n": 1
+  },
+  {
+   "t": "Missing Pain Hook",
+   "n": 1
+  }
+ ]
+}

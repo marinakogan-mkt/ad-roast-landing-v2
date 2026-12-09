@@ -1,0 +1,109 @@
+{
+ "slug": "outgrow.co",
+ "company": "Outgrow",
+ "domain": "outgrow.co",
+ "buyer": "Marketing managers, demand generation managers, content marketers, and growth marketers at SMB to mid-market companies across ecommerce, SaaS, finance, education, media, and professional services who run digital lead generation programs and",
+ "to_fix": 5,
+ "scored": 7,
+ "avg": 5.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Request an AI Consultation",
+   "head": "Make your business AI native. No guesswork.",
+   "score": 3,
+   "verdict": "Vague AI pitch with no connection to interactive content, lead gen, or marketer pain.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEsTllLGSwJKg/image-pad_1200_1200/B4DaDyVA30KgAI-/0/1790771990589?e=1792792800&v=beta&t=qavfUW6cOfIk2N-h5R-hIFuPaGTZ_h6YeGH-iSr4QFg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Smart Symptom Checker Quizzes for Patients",
+   "head": "Healthcare ops wasting 3 hrs daily?",
+   "score": 4,
+   "verdict": "Targets healthcare ops buyers, not marketing managers who build interactive lead-gen content.",
+   "tags": [
+    "Wrong Buyer",
+    "Vertical Niche",
+    "No Demand-Gen Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQExeEUsak2pZg/image-shrink_1080_1080/B56Z0pO9RyG8Ak-/0/1774513280371?e=1792792800&v=beta&t=whhqRsJ_Dy2egaGnFEMPWZYw0xmTR8CRcpK8ndFdofs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Healthcare Automation Cost Savings 2026",
+   "head": "In 2026, healthcare automation is projected to help hospitals and clinics worldw",
+   "score": 4,
+   "verdict": "Healthcare ops savings angle misses marketing buyers who need interactive content tools.",
+   "tags": [
+    "Wrong Buyer",
+    "Vertical Niche",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHbZjEy-FwrIQ/videocover-high/B56Z0uaSk3HkBk-/0/1774600139644/HealthcareSquaremp4?e=2147483647&v=beta&t=uw3lcaZLxDRzbTT_JC4aGcP_Q9gTeXLMCFOPPxZSVpY"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer",
+   "n": 3
+  },
+  {
+   "t": "Vertical Niche",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "No Demand-Gen Hook",
+   "n": 1
+  }
+ ]
+}

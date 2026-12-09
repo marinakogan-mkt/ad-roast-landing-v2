@@ -1,0 +1,133 @@
+{
+ "slug": "everstage.com",
+ "company": "Everstage",
+ "domain": "everstage.com",
+ "buyer": "Revenue Operations Managers, Sales Compensation Analysts and Partners, Sales Operations Directors, Finance and FP&A leaders, and Sales Leaders at mid-market to enterprise companies (roughly 50 to 1000+ commissioned payees) who operate compl",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "CROs Track Pipeline Too Closely",
+   "head": "Most CROs track pipeline more closely than any other number, even though they're",
+   "score": 5,
+   "verdict": "The framework visual is clean but the POV stays at consensus level and never bridges to commission or comp visibility as the missing lever.",
+   "tags": [
+    "No Bridge",
+    "No POV",
+    "Generic Framework"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE37g235yoPhA/image-shrink_1280/B4EaGmrz57HUAg-/0/1793797865861?e=2147483647&v=beta&t=Xrii1QA4KnHclkW8kMPzJmSJUqHvguhRgkBt3C2j7Zs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Hundreds of Companies Still Build Quotes Manually",
+   "head": "Hundreds of multi-billion dollar companies still employ a team whose entire job ",
+   "score": 6,
+   "verdict": "Intriguing observation about manual quoting teams but no data, no POV payoff, and the bridge to Everstage is invisible.",
+   "tags": [
+    "Weak Bridge",
+    "No POV Payoff",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGcYkuC8stiuw/image-shrink_1280/B4EaCwGLZeGgAc-/0/1789660805858?e=2147483647&v=beta&t=H6J3hhOyFKVU8r5ymCuu6cu_8QlbSRAp_q3vaKsSvJg"
+  },
+  {
+   "plat": "Google",
+   "title": "Get Best ROI in the Industry",
+   "head": "Get Best ROI in the Industry",
+   "score": 4,
+   "verdict": "Unbacked 'best ROI' headline and generic platform description give a sales commission searcher no specific reason to click.",
+   "tags": [
+    "Unbacked Claim",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1142907600886078289"
+  },
+  {
+   "plat": "Google",
+   "title": "Best Commission Management",
+   "head": "Best Commission Management",
+   "score": 4,
+   "verdict": "Category headline and one-line description match the query but offer no differentiator, proof, or CTA to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2836814117777222639"
+  },
+  {
+   "plat": "Google",
+   "title": "Best Sales Commission Tracker",
+   "head": "Best Sales Commission Tracker",
+   "score": 4,
+   "verdict": "Generic category claim with no specific outcome or proof; 'top sales teams worldwide' is vague social proof.",
+   "tags": [
+    "Vague Offer",
+    "Weak Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3967750213657772364"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  }
+ ]
+}

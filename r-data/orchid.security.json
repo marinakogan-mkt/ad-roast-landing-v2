@@ -1,0 +1,112 @@
+{
+ "slug": "orchid.security",
+ "company": "Orchid Security",
+ "domain": "orchid.security",
+ "buyer": "Buyers are IAM Program Leaders, Identity Architects, CISOs, GRC and Audit Managers, and Incident Response leads at mid-to-large enterprises operating complex, heterogeneous application estates that include custom-built, legacy, on-prem, and",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Meet Me at Gartner London",
+   "head": "𝗬𝗼𝘂𝗿 𝗔𝗜 𝗮𝗴𝗲𝗻𝘁𝘀 𝗮𝗿𝗲 𝗿𝗲𝗮𝗱𝘆 𝗳𝗼𝗿 𝘄𝗼𝗿𝗸. 𝗔𝗿𝗲 𝘆𝗼𝘂 𝗿𝗲",
+   "score": 5,
+   "verdict": "Event presence post with no product claim or buyer pain, brand play not demand-gen.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQHYj4gQigYsVA/feedshare-image-high-res/B56aCqfVw0JwAU-/0/1789566737705?e=2147483647&v=beta&t=fycgp6Y6HDF299dIDGx0FrWl8ndkd3aJVYVPRZ2WIGY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Orchid Rouge Team Building",
+   "head": "Product 🤝 Finance Nobody says “budget.” Nobody says “roadmap tradeoffs.” Nobody",
+   "score": 5,
+   "verdict": "Brand culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "Culture Content"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQHfEKKyX8k3Tg/videocover-high/B4DaBin2lQIYBU-/0/1788361010588?e=2147483647&v=beta&t=e_lZIBD7y7fk2dth7hvGEvu9PTgfgMgUCMjeKOzVwxA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Agentic Identity Security Next Chapter",
+   "head": "Identity security is entering its next chapter: Agentic identity security. I spe",
+   "score": 5,
+   "verdict": "Thought-leadership framing with no concrete pain or offer leaves the buyer with nothing to act on.",
+   "tags": [
+    "No Offer",
+    "Vague Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGESFIWO9v6hQ/feedshare-shrink_1280/B4EaCkNi2gHQAM-/0/1789461410326?e=2147483647&v=beta&t=GeSbNDL945ShsfkGtae-u5FcUitltPV97bE8zTXgZM0"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 6,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "No Offer",
+   "n": 3
+  },
+  {
+   "t": "Brand Post",
+   "n": 2
+  },
+  {
+   "t": "No Pain Signal",
+   "n": 1
+  },
+  {
+   "t": "Culture Content",
+   "n": 1
+  },
+  {
+   "t": "Vague Hook",
+   "n": 1
+  }
+ ]
+}

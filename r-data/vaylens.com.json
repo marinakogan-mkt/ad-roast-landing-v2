@@ -1,0 +1,175 @@
+{
+ "slug": "vaylens.com",
+ "company": "vaylens",
+ "domain": "vaylens.com",
+ "buyer": "The core buyer is any organization that owns, deploys, or operates EV charging stations at scale and needs software to manage, monetize, and grow that network without manual overhead. Buyer roles include Charge Point Operators (CPOs), Fleet",
+ "to_fix": 14,
+ "scored": 16,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Biete deinen Kunden eine Komplettlösung",
+   "head": "Biete deinen Kunden eine Komplettlösung und ergänze deine Ladeinfrastrukturproje",
+   "score": 5,
+   "verdict": "Copy mirrors ad 0 but video content is unseen and no proof or CTA is visible in text.",
+   "tags": [
+    "No Proof",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG7-iEcyZiDGg/videocover-high/B4DaFTwNtWK8BM-/0/1792406512144?e=2147483647&v=beta&t=2gex9yR4gGbzweIVcSnuQHZIEapXr7S5P00fxS8_MR4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Optimisez votre recharge de flotte EV",
+   "head": "Réservez un appel avec notre expert",
+   "score": 5,
+   "verdict": "Fleet segment is clear but value stays generic with no proof or specific outcome.",
+   "tags": [
+    "Segment Fit",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFRQwHGi-mjRg/image_627_1200/B4DZyQMEGzHIAg-/0/1771945608115/MeetThomascampaign-04jpg?e=2147483647&v=beta&t=QaTzpdQwJo4WYM11TAbaICQNGA9_bSTCAVeuqgeF6Ow"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Simplifier la gestion de vos bornes",
+   "head": "Il est temps de simplifier la gestion de vos bornes de recharge",
+   "score": 5,
+   "verdict": "Pain is named correctly but three generic feature labels replace any specific outcome or proof.",
+   "tags": [
+    "Right Buyer",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEq5PsCKiQe3A/image_627_1200/B4DZyPu9sUGQAo-/0/1771937979599/MeetThomascampaign-01jpg?e=2147483647&v=beta&t=BxjLx7axbLoH0DNLMXJOOXincwkysOZ7ixDdJdRq9Hk"
+  },
+  {
+   "plat": "Google",
+   "title": "Discover vaylens portal live",
+   "head": "Discover vaylens portal live",
+   "score": 4,
+   "verdict": "Covers three segments but delivers no specific outcome or CTA beyond 'Open'.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6650867121640990747"
+  },
+  {
+   "plat": "Google",
+   "title": "Smart EV Charging Solutions",
+   "head": "EV Charging Station Software - Smart EV Charging Solutions",
+   "score": 4,
+   "verdict": "Generic superlatives and no specific outcome make this the weakest ad in the set.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1913145750653749976"
+  },
+  {
+   "plat": "Google",
+   "title": "Ladelösung für Elektroautos",
+   "head": "Ladelösung für Elektroautos - Finde Ladesoftware für E-Autos",
+   "score": 5,
+   "verdict": "Query-matched headline but body repeats the category claim with no specific outcome or proof.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15593150716387038984"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 9,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 7,
+   "fix": 7,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  }
+ ]
+}

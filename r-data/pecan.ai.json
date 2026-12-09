@@ -1,0 +1,104 @@
+{
+ "slug": "pecan.ai",
+ "company": "Pecan AI",
+ "domain": "pecan.ai",
+ "buyer": "Buyers are business-side leaders and data-adjacent analysts including Directors and VPs of Marketing, Marketing Operations, Customer Success, Sales Operations, Finance, and Strategic Analytics, as well as Data Leaders and BI Analysts who ow",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 7.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Pecan.ai in 30 Seconds",
+   "head": "Were you at Meta London? Here is what pecan.ai does in 30 seconds: predictive AI",
+   "score": 5,
+   "verdict": "Event-retargeting hook limits reach; copy is cut off before the value lands.",
+   "tags": [
+    "Narrow Audience",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHu5PIavycn2Q/videocover-high/B4DaD2HAeAGYBI-/0/1790835429185?e=2147483647&v=beta&t=ndUsVuzatJHd6-DPcPC_VNF-dkE0G5qMopM_P-JCnJc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Demand forecast you can finally trust",
+   "head": "Forecast You Can Finally Trust",
+   "score": 5,
+   "verdict": "'Finally trust' implies pain but stays vague with no proof or specifics to back the claim.",
+   "tags": [
+    "Vague Claim",
+    "No Proof",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFYHedEyNhbYQ/image-shrink_1280/B4DaDjIwEZHgAc-/0/1790517117657/DFLinkedInbanner1png?e=2147483647&v=beta&t=uvqZn7M8IZsjgmptd7jauABZDjQp7E1QPOJxLPmVI5I"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Bring Your Data, Leave with a Forecast",
+   "head": "Bring your data. Leave with a forecast.",
+   "score": 6,
+   "verdict": "Clean promise but no specifics on speed, use case, or what makes Pecan different from any forecasting tool.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHXsOToPj4Y8A/image-shrink_1280/B4DaDnPUHbJEAc-/0/1790585946983/rmkt-2png?e=2147483647&v=beta&t=erVQ24mSVdhjkweibxJ2lgJ7YwJ9_muUapENg8TFH0I"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 0,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Narrow Audience",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Vague Claim",
+   "n": 1
+  },
+  {
+   "t": "Weak Differentiator",
+   "n": 1
+  }
+ ]
+}

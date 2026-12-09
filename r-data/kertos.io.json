@@ -1,0 +1,113 @@
+{
+ "slug": "kertos.io",
+ "company": "Kertos",
+ "domain": "kertos.io",
+ "buyer": "Founders, CEOs, COOs, DPOs, Head of Legal, and Compliance or Information Security Managers at European scale-ups, SMEs, and growth-stage companies that must achieve one or more certifications or regulatory approvals (ISO 27001, GDPR, SOC 2,",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "37 Percent Unaware NIS2 Applies",
+   "head": "Mehr als jedes dritte Unternehmen wusste nicht, dass NIS2 gilt. 37% kannten wede",
+   "score": 6,
+   "verdict": "Stat-based awareness hook lands the fear but stops short of connecting to a solution or next step.",
+   "tags": [
+    "Stat Hook",
+    "No CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFUAl2wzozMzw/image-shrink_1280/B4EaERbOLZIUAc-/0/1791293711383/nis2-survey-ad-Dpng?e=2147483647&v=beta&t=A0PceUm9QcTlbkBSY7aTE2LswR9bOSkS-FIvkI3Vzyo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Platform Managing Your Risk",
+   "head": "Where your data lives matters. Who controls it matters more.",
+   "score": 6,
+   "verdict": "Clever data-sovereignty angle but the creative headline stays abstract with no specific outcome or proof.",
+   "tags": [
+    "Relevant Angle",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFwGj6sYK5-LA/image-shrink_1280/B4EaCQYcG5H8Ac-/0/1789128721208/DataSovereigntyLinkedInAd-selection1png?e=2147483647&v=beta&t=cEmTPeCTP4W0AQO-GNTL7BgaMAh1TaQtvCBb6TriByY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Who Controls Your ISMS",
+   "head": "Where your data lives matters. Who controls it matters more.",
+   "score": 6,
+   "verdict": "Data sovereignty angle is relevant but the risk framing stays abstract with no proof or specific outcome.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFRCZOW8ai5_Q/image-shrink_1280/B4EaCQZzH4JYAk-/0/1789129077596/DataSovereigntyLinkedInAd-selection2png?e=2147483647&v=beta&t=PZ7QS566z69M6VRCNUZhF7_n_7aj_7ZfDdo01QNePd4"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 6,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Stat Hook",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  }
+ ]
+}

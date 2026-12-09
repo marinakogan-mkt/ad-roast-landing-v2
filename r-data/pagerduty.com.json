@@ -1,0 +1,127 @@
+{
+ "slug": "pagerduty.com",
+ "company": "PagerDuty",
+ "domain": "pagerduty.com",
+ "buyer": "Primary buyers are SREs, DevOps Engineers, Platform Engineers, Incident Commanders, VP/Director of Engineering, and IT Operations leaders at mid-market to enterprise organizations that run always-on digital services where downtime directly ",
+ "to_fix": 8,
+ "scored": 11,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "On-call for small businesses",
+   "head": "On-call for small businesses",
+   "score": 3,
+   "verdict": "Explicitly targets SMBs and startups, directly outside the mid-market to enterprise ICP.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7739213351246389628"
+  },
+  {
+   "plat": "Google",
+   "title": "Integrate w/ Monitoring Tools",
+   "head": "Integrate w/ Monitoring Tools",
+   "score": 5,
+   "verdict": "Relevant query match but value prop stops at 'more automation power', no specific outcome.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15046548488966037083"
+  },
+  {
+   "plat": "Google",
+   "title": "PagerDuty Official Site Easy-To-Use",
+   "head": "PagerDuty Official Site Easy-To-Use",
+   "score": 5,
+   "verdict": "Broad brand headline and generic body dilute a high-intent moment; sitelinks partially rescue specificity.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12325713462927188444"
+  },
+  {
+   "plat": "Meta",
+   "title": "Operational Gaps Don't Stay Quiet",
+   "head": "Cut costs without cutting corners.",
+   "score": 6,
+   "verdict": "Creative hook is evocative but the text-line offer is generic cost-cutting with no specific outcome or proof.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent.fbts12-1.fna.fbcdn.net/v/t39.35426-6/857141838_1117799680735870_6506603503877336807_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Sh7lj7zcv3kQ7kNvwHyYyxa&_nc_oc=AdqtHX5UDNZRZkZ0s26g7h3WESrUTiGkeCtRO762M6MsTkWNnb44EdWa8u6Kyv3K-zg&_nc_zt=14&_nc_ht=scontent.fbts12-1.fna&_nc_gid=I6SxvLE5LNv1I1CeNzfV2w&_nc_ss=70389&oh=00_AQS2wRLYTEa2X1cS2o8xCstGZrftkMto89IipHARHZ7ZVA&oe=6B0B32BF"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Free Trial CTA",
+   "n": 2
+  }
+ ]
+}

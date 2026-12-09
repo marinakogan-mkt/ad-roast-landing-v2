@@ -1,0 +1,128 @@
+{
+ "slug": "transfermate.com",
+ "company": "TransferMate",
+ "domain": "transfermate.com",
+ "buyer": "Primary buyers are Heads of Payments, Chief Product Officers, and VP Engineering at banks, financial institutions, ERP software providers, procurement platforms, global payroll platforms, e-commerce platforms, and FX brokers that want to em",
+ "to_fix": 5,
+ "scored": 8,
+ "avg": 5.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Scaling Globally: Payments Infrastructure Webinar",
+   "head": "Scaling globally doesn’t fail on strategy — it fails on infrastructure. &#160; A",
+   "score": 6,
+   "verdict": "PE-portfolio angle is a narrow segment outside the core ICP, and a webinar CTA lowers urgency for the primary buyer.",
+   "tags": [
+    "Narrow Segment",
+    "Weak CTA",
+    "Named Speakers"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGzwl6oz3FdHA/feedshare-image-high-res/B4EZ6YGfD_JMAU-/0/1780668297774?e=2147483647&v=beta&t=gUNA_Bowwy7mhQMP0YsLzUnNc6gkxCU4QVp6buLvAu8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "We Standardize Money Movement in SAP",
+   "head": "TransferMate, embedded within SAP, helps organizations simplify global payments ",
+   "score": 6,
+   "verdict": "SAP integration is clear but 'standardize money movement' is vague where the other ad names concrete benefits.",
+   "tags": [
+    "Weak POV",
+    "No Proof",
+    "Clear ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQESFJbUmZL9Jg/image-shrink_1280/B4EZ_wO138IkAc-/0/1786441850735/AdAsset1png?e=2147483647&v=beta&t=XVYKR8oRaq7xp9RytVCcEhPNuFseNFHaMtc-YLF8BTw"
+  },
+  {
+   "plat": "Google",
+   "title": "Are You an Amazon Seller?",
+   "head": "ARE YOU AN AMAZON SELLER?",
+   "score": 4,
+   "verdict": "Amazon seller SMB audience sits well outside the enterprise and embedded-payments ICP.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8089408668715259394"
+  },
+  {
+   "plat": "Google",
+   "title": "Amazon Store Global Multi-Currency Accounts",
+   "head": "TAKE YOUR AMAZON STORE GLOBAL WITH TRANSFERMATE'S MULTI-CURRENCY ACCOUNTS",
+   "score": 4,
+   "verdict": "Multi-currency angle is relevant but Amazon seller framing targets SMB, not enterprise finance or platform buyers.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Query",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10423359966639572799"
+  },
+  {
+   "plat": "Google",
+   "title": "Amazon Store Global Multi-Currency Accounts",
+   "head": "TAKE YOUR AMAZON STORE GLOBAL WITH TRANSFERMATE'S MULTI-CURRENCY ACCOUNTS",
+   "score": 4,
+   "verdict": "Identical SMB Amazon seller framing misses the enterprise and embedded-payments ICP entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Query",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2122137646056996464"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 3,
+   "best": 4
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer",
+   "n": 3
+  },
+  {
+   "t": "Off Query",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "Narrow Segment",
+   "n": 1
+  },
+  {
+   "t": "Named Speakers",
+   "n": 1
+  }
+ ]
+}

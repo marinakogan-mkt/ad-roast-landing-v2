@@ -1,0 +1,155 @@
+{
+ "slug": "screendragon.com",
+ "company": "Screendragon",
+ "domain": "screendragon.com",
+ "buyer": "Buyers are VP or Director of Marketing Operations, Head of In-House Agency, Agency Operations Director, Project Management Lead, Chief Marketing Officer, or Head of Content Operations at mid-to-large enterprises and global creative or produ",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Orchestrate Your Marketing Engine",
+   "head": "Workflows, AI, and people working in sync.",
+   "score": 5,
+   "verdict": "Broad enterprise positioning with no specific outcome, proof, or CTA to convert a cold LinkedIn buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFdXdcbJ85KAw/image-shrink_1280/B4DaDt_M2GHwAc-/0/1790699163331/ABM_Enterprise_image_1jpg?e=2147483647&v=beta&t=CXH-KWAUGSUQYcGAt62v4iQ3z8dD6HqcT6lmpXTyKsQ"
+  },
+  {
+   "plat": "Google",
+   "title": "Digital Asset Management",
+   "head": "Digital Asset Management",
+   "score": 3,
+   "verdict": "Headline targets a DAM query Screendragon does not own, creating a mismatch between query intent and product.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15979968793685401025"
+  },
+  {
+   "plat": "Google",
+   "title": "Efficiency Re-Invented",
+   "head": "Screendragon - Efficiency Re-Invented",
+   "score": 4,
+   "verdict": "Brand-slogan headline wastes the high-intent search moment with no specific value claim.",
+   "tags": [
+    "Vague Offer",
+    "Off Query",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15103338760035738413"
+  },
+  {
+   "plat": "Google",
+   "title": "No-Code Automated Workflows",
+   "head": "Screendragon - No-Code Automated Workflows",
+   "score": 5,
+   "verdict": "'No-Code' is a useful differentiator.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14912800253062946386"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 3,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 15,
+   "fix": 13,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 11
+  },
+  {
+   "t": "Vague Offer",
+   "n": 8
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "On Query",
+   "n": 4
+  },
+  {
+   "t": "Vague Outcome",
+   "n": 3
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 3
+  }
+ ]
+}

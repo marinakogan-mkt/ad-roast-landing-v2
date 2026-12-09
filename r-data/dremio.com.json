@@ -1,0 +1,147 @@
+{
+ "slug": "dremio.com",
+ "company": "Dremio",
+ "domain": "dremio.com",
+ "buyer": "The core buyers are data platform leaders and analytics engineering leaders, including VP of Data Engineering, Chief Data Officer, Head of Data Platform, Data Architect, and Analytics Engineering Manager, at large enterprises (typically 1,0",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The Open Lakehouse Architecture",
+   "head": "(untitled ad)",
+   "score": 6,
+   "verdict": "Strong ICP signal and architecture framing, but no POV or concrete finding to earn the click.",
+   "tags": [
+    "Sharp Topic",
+    "No POV",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHGu693sZxRbg/image-shrink_1280/B56aFqpzPCKoAU-/0/1792790705605?e=2147483647&v=beta&t=fQ6vDCgyhd5hkNSfmvknCYvEHaU1hyhTOfH_fmGQKE8"
+  },
+  {
+   "plat": "Google",
+   "title": "Join the Lakehouse Revolution",
+   "head": "Join the Lakehouse Revolution",
+   "score": 4,
+   "verdict": "Vague category claim with no specific value, proof, or CTA to convert a high-intent buyer.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13678620627615198973"
+  },
+  {
+   "plat": "Google",
+   "title": "Agentic Lakehouse Built for AI",
+   "head": "The Agentic Lakehouse Built for AI",
+   "score": 5,
+   "verdict": "Category claim lands on the right buyer but offers no proof, outcome, or reason to click over rivals.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7892539185840509274"
+  },
+  {
+   "plat": "Google",
+   "title": "Agentic Lakehouse Built for AI",
+   "head": "The Agentic Lakehouse Built for AI",
+   "score": 5,
+   "verdict": "Benefit chips are relevant but too vague and unquantified to earn a click over competing lakehouse claims.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4290318842128254689"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 17,
+   "fix": 11,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  }
+ ]
+}

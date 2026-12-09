@@ -1,0 +1,109 @@
+{
+ "slug": "caravelo.com",
+ "company": "Caravelo",
+ "domain": "caravelo.com",
+ "buyer": "The core buyer is a Chief Commercial Officer, VP of Revenue, Head of Digital, or Head of Ancillaries at an airline, low-cost carrier, or travel operator with meaningful seat or inventory volume, where seasonality, distressed inventory, and ",
+ "to_fix": 5,
+ "scored": 11,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Vueling Barcelona Madrid Shuttle",
+   "head": "On 5 October, Vueling brought back the Barcelona–Madrid shuttle. Two flights a d",
+   "score": 4,
+   "verdict": "Shares a competitor news story with no Caravelo value prop or CTA for the ICP buyer.",
+   "tags": [
+    "No Offer",
+    "Wrong POV",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQElha4Pl1D-JA/feedshare-image-high-res/B4EaFD_ZnBHwAc-/0/1792142056339?e=2147483647&v=beta&t=5WdVferDn30Mlwq2WFotieyE35lYFX61uMEy_81VnFA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "First World Aviation Festival",
+   "head": "15 years ago, JoseLuis Vilar 🤓 and I went to our first World Aviation Festival.",
+   "score": 5,
+   "verdict": "Brand/founder story post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "Event Recap"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEq0CinsJlBSg/feedshare-shrink_1280/B4EaFYnV_HHwAM-/0/1792488071411?e=2147483647&v=beta&t=pK5I4ShKyA_gpV4BSzot_YdJe9WIPkq6PDHbHjrH5xw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Jet Fuel Prices Near Highest Levels",
+   "head": "Jet fuel is back near the April highs. American said this month that its Q4 fuel",
+   "score": 6,
+   "verdict": "Cost pressure angle is real for airlines but does not connect to Caravelo's revenue solution or a clear next step.",
+   "tags": [
+    "ICP Relevant",
+    "No Connection to Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQF7zrapow2C7g/feedshare-shrink_480/B4EaDsfEFcI8Ao-/0/1790673961608?e=2147483647&v=beta&t=m-1FjDog4sddYKS7GSeS_tYKBYkJN1jeD2jC15KZ0zQ"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No CTA",
+   "n": 4
+  },
+  {
+   "t": "No Offer",
+   "n": 3
+  },
+  {
+   "t": "ICP Relevant",
+   "n": 2
+  },
+  {
+   "t": "Wrong POV",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Brand Post",
+   "n": 1
+  }
+ ]
+}

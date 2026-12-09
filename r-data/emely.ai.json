@@ -1,0 +1,121 @@
+{
+ "slug": "emely.ai",
+ "company": "Emely AI",
+ "domain": "emely.ai",
+ "buyer": "Primary buyers are IT leaders, data architects, enterprise architects, and product managers at mid-to-large enterprises that already run Microsoft Azure and need to deploy AI over private internal knowledge bases without sending data to pub",
+ "to_fix": 10,
+ "scored": 10,
+ "avg": 4.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Data Platform Humans AI Agents",
+   "head": "Plataforma de dados open source",
+   "score": 3,
+   "verdict": "Generic data platform pitch with no Azure, private AI, compliance, or RBAC signal for this ICP.",
+   "tags": [
+    "No Differentiator",
+    "No Proof",
+    "Wrong Buyer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGEFkJqpoW3dQ/image-shrink_1280/B4DZ3eoEyFGwAc-/0/1777556540896/file_000000007284720eae479a423ffaec84png?e=2147483647&v=beta&t=MZ3MmRSXtGHGnC1O418JUbfsBVvcADN31tY9rGTPUmI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Plataforma Dados Humanos Agentes IA",
+   "head": "Sua plataforma de dados opensource",
+   "score": 3,
+   "verdict": "Broad open-source data platform message misses private AI, data sovereignty, and compliance triggers entirely.",
+   "tags": [
+    "No Differentiator",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHAr7HRkFUhig/image-shrink_1280/B4DZ3e0VlyGwAg-/0/1777559755430/198cbc6274729c389060cf63e7e38c0a79863b95717dbb30afe97bcfa7cb5d63png?e=2147483647&v=beta&t=FxG2PZ_HNFNJ_OzWsA9-43Vcp1n_UjClUq1_obHe30E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Plataforma Dados Humanos Agentes IA",
+   "head": "Sua plataforma de dados opensource",
+   "score": 3,
+   "verdict": "Unified data platform creative lacks any hook on private AI, Azure governance, or regulated-industry pain.",
+   "tags": [
+    "No Differentiator",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFjNG1kgsrywQ/image-shrink_1280/B4DZ3ewWaWJAAg-/0/1777558710239/2563ef46595ad687eaa2f8539c022a6657b5721b33982f94315c3aed035e6f5bpng?e=2147483647&v=beta&t=U7ZsoWoryNFRBjCEsOY02icM9vFIKyQf7WmieS1wCME"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 10,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Differentiator",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "No Role Signal",
+   "n": 4
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 3
+  }
+ ]
+}

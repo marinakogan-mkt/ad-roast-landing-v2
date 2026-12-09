@@ -1,0 +1,136 @@
+{
+ "slug": "zipsec.com",
+ "company": "Zip Security",
+ "domain": "zipsec.com",
+ "buyer": "Primary buyers are IT Managers, COOs, and Engineering Managers at SMBs and high-growth companies (roughly 10 to 500 employees) that need a complete security program but have no dedicated security team or only a small IT function. vCISOs and",
+ "to_fix": 7,
+ "scored": 17,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "You don't go through good security",
+   "head": "You don’t go through good security, you go around it. For many bad actors today,",
+   "score": 4,
+   "verdict": "Thought-leadership hook with no offer or CTA loses the demand-gen moment.",
+   "tags": [
+    "No CTA",
+    "No Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQH9469zPg04nA/feedshare-image-high-res/B4EZ2oTwHrJkAU-/0/1776645243710?e=2147483647&v=beta&t=J0yGQqtsxOeQ9SDRzvtjpvMg4oMeA-0m-NxjjnSy-x0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Zip x CrowdStrike fastest in deployment",
+   "head": "Great time in Austin with the CrowdStrike team, including a few laps around the ",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Partner Signal",
+    "No Offer",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQG-fQr65P7EVA/feedshare-image-high-res/B4EaBYHD44IoAU-/0/1788184641451?e=2147483647&v=beta&t=L0DHEhBd1b329hqV4bGo_MTrdHNu0hZMz4j0TmC33HE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Frontier AI Broke Economics of Attack",
+   "head": "Frontier AI Broke the Economics of Attack. It Can Fix the Economics of Defense.",
+   "score": 5,
+   "verdict": "Provocative framing but stops at concept with no product tie-in or next step for the SMB buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5612AQG9V-6hifmZ_A/article-cover_image-shrink_720_1280/B56aB.HmIgIAAU-/0/1788822320251?e=2147483647&v=beta&t=yedFS3ExuUFr8mLjSyECBmnCqzenYpPQqSq2gxmiD58"
+  },
+  {
+   "plat": "Google",
+   "title": "Security After an Incident",
+   "head": "Security After an Incident - Protect Your Business Fast",
+   "score": 6,
+   "verdict": "Post-incident trigger is real but narrower than the compliance and audit pain that drives most ICP searches.",
+   "tags": [
+    "Narrow Trigger",
+    "Clear Offer",
+    "Weak Audit Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11258142716544287373"
+  },
+  {
+   "plat": "Google",
+   "title": "MDM for Teams Without IT",
+   "head": "MDM for Teams Without IT - Protect your business with MDM",
+   "score": 6,
+   "verdict": "Good ICP hook on no-IT teams but body reads like a blog post, not a product offer.",
+   "tags": [
+    "Good ICP Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10217319329380742715"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 9,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No CTA",
+   "n": 4
+  },
+  {
+   "t": "No Offer",
+   "n": 4
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Partner Signal",
+   "n": 1
+  },
+  {
+   "t": "Brand Play",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

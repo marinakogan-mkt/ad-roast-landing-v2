@@ -1,0 +1,167 @@
+{
+ "slug": "lightcast.io",
+ "company": "Lightcast",
+ "domain": "lightcast.io",
+ "buyer": "Buyer roles span workforce analysts, institutional research directors, provosts and deans, HR and talent strategy leaders, economic development officers, workforce board directors, and staffing firm strategists, all of whom operate organiza",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Who's hiring the talent you need?",
+   "head": "Who’s hiring the talent you need? Which skills are in demand? What could change ",
+   "score": 6,
+   "verdict": "Three sharp ICP questions but no proof, offer, or CTA to convert the curiosity.",
+   "tags": [
+    "Sharp Hook",
+    "No CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG64-rka_g8hA/videocover-high/B4EaGypo05G8BI-/0/1793998625019?e=2147483647&v=beta&t=XnDdlNudx8hc5nfABUVw04PkH9fMe9nweRdMcq3We2Y"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "See How Your State Ranks",
+   "head": "Discover the job growth trends shaping your state",
+   "score": 6,
+   "verdict": "State-level framing targets the right buyer but the blurred bar chart withholds every finding, leaving no reason to click beyond curiosity.",
+   "tags": [
+    "Relevant Audience",
+    "No Preview",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHtnuaD8cEgUA/image-shrink_1280/B4EaGySmxSKQAg-/0/1793992584662/Ad2TASv2gif?e=2147483647&v=beta&t=NpHY_aaoadAsjQqchL0g-I9TZtQxAwpC9X31DCn3xOY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Understand AI's impact on work",
+   "head": "Understand AI’s impact on work, task by task",
+   "score": 6,
+   "verdict": "Relevant AI-and-tasks angle for the ICP but no proof, no specific outcome.",
+   "tags": [
+    "Relevant Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFaM96P-Q-fqw/image-shrink_1280/B4EaHWOTraKgAY-/0/1794595439131/WorkIntelligenceAd2gif?e=2147483647&v=beta&t=CCCeRasVxjCAF15WogIBTvpUXcrSzTp5Oes72uVKF4c"
+  },
+  {
+   "plat": "Google",
+   "title": "Lightcast Labor Market Insights",
+   "head": "Lightcast Labor Market Insights",
+   "score": 4,
+   "verdict": "Bare brand-name headline with a generic tagline gives a searcher no specific reason to click over a competitor.",
+   "tags": [
+    "Generic Hook",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6081649112254083145"
+  },
+  {
+   "plat": "Google",
+   "title": "Lightcast Official Site Data-Driven Strategies",
+   "head": "Lightcast Official Site Data-Driven Strategies",
+   "score": 5,
+   "verdict": "Broad homepage ad with sitelinks covers pricing and data but the headline and body are generic category claims with no specific outcome.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3453149591910125410"
+  },
+  {
+   "plat": "Google",
+   "title": "Burning Glass Is Now Lightcast",
+   "head": "Burning Glass Is Now Lightcast",
+   "score": 6,
+   "verdict": "Rebrand announcement captures name-searchers well but 'world-class' and 'global leader' are generic claims with no specific outcome.",
+   "tags": [
+    "Rebrand Signal",
+    "Vague Value",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3094591171958326921"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "No Preview",
+   "n": 3
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "slug": "spreedly.com",
+ "company": "Spreedly",
+ "domain": "spreedly.com",
+ "buyer": "The core buyer is a Head of Payments, VP of Product, Director of Fintech, or senior payments engineer at a mid-market to enterprise company that processes significant online transaction volume and operates across multiple geographies or pay",
+ "to_fix": 7,
+ "scored": 17,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "36% Let AI Buy Without Approval",
+   "head": "36% Would Let AI Buy Without Asking",
+   "score": 6,
+   "verdict": "Compelling stat but 'Is Your Stack Ready?' pivot is too vague to drive a specific action from the payments buyer.",
+   "tags": [
+    "Sharp Hook",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQG6FeFryVkKaQ/image_627_1200/B4DaEIuTjuKUAQ-/0/1791147719139?e=2147483647&v=beta&t=zjHi8Cb13fqd8rU-Omt97obaVwh9VF1hPegx2wg8oII"
+  },
+  {
+   "plat": "Google",
+   "title": "Payments Initiated by AI Agents",
+   "head": "Spreedly",
+   "score": 5,
+   "verdict": "Novel AI-agent angle is intriguing but too niche and undefined to earn a confident click from the core ICP.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4985504577204896150"
+  },
+  {
+   "plat": "Google",
+   "title": "Open Payments Platform Proven Performance",
+   "head": "Spreedly - Open Payments Platform - Proven Performance",
+   "score": 6,
+   "verdict": "Broad gateway connectivity message lands on ICP pain but proof and specificity are thin.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "Relevant Pain"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16147119653461873754"
+  },
+  {
+   "plat": "Google",
+   "title": "Spreedly Proven Performance Orchestration",
+   "head": "Spreedly - Proven Performance",
+   "score": 6,
+   "verdict": "500-company proof point is solid but headline is generic and the offer is undefined.",
+   "tags": [
+    "Clear Proof",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13739274492803962305"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 15,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Relevant Pain",
+   "n": 2
+  },
+  {
+   "t": "Clear Offer",
+   "n": 2
+  },
+  {
+   "t": "Vague Outcome",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "slug": "evaluate.com",
+ "company": "Evaluate",
+ "domain": "evaluate.com",
+ "buyer": "Buyer roles span commercial strategy, forecasting, business development and licensing, portfolio strategy, and competitive intelligence leaders inside mid-to-large biopharma and medtech companies, as well as analysts and partners at investm",
+ "to_fix": 6,
+ "scored": 16,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "New Targets, New Modalities, New Leaders",
+   "head": "Watch on demand to explore emerging opportunities in immunology",
+   "score": 6,
+   "verdict": "Immunology competitive landscape is squarely on-ICP but the episode framing buries the commercial intelligence value.",
+   "tags": [
+    "Relevant Topic",
+    "Weak Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEjtBr9J8KG2w/image-shrink_1280/B4EaFkCLIcKsAc-/0/1792679654228/Ep3-1png?e=2147483647&v=beta&t=A5X_Wae-Qm9jRHnW1G66U7nhAFMNKryU5SFYomYHO7g"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "New Targets, New Modalities, New Leaders",
+   "head": "Watch on demand to explore emerging opportunities in immunology",
+   "score": 6,
+   "verdict": "Immunology angle is ICP-relevant but the hook names topics without delivering a specific insight or data point to compel the click.",
+   "tags": [
+    "Relevant Vertical",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEM5Kxf-uV_oA/image-shrink_1280/B4EaFkCPbRKgAk-/0/1792679671783/Ep3-2png?e=2147483647&v=beta&t=XcSyjEhR_BjF7ETxzPKmTenscyPOE1nvJuuROk04IQM"
+  },
+  {
+   "plat": "Google",
+   "title": "医薬品ビジネスをデータで最大化",
+   "head": "医薬品ビジネスをデータで最大化",
+   "score": 5,
+   "verdict": "Headline is generic data-for-pharma with no sitelinks, no proof, and no specific use case to anchor the ICP buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1067799429574158886"
+  },
+  {
+   "plat": "Google",
+   "title": "ポートフォリオ戦略チーム必見",
+   "head": "ポートフォリオ戦略チーム必見 - 医療機器分野の戦略的意思決定",
+   "score": 6,
+   "verdict": "Medtech portfolio strategy angle is on-ICP but body copy stays generic with no proof or specific outcome.",
+   "tags": [
+    "Role Signal",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1948392074729962311"
+  },
+  {
+   "plat": "Google",
+   "title": "医薬品ビジネスをデータで最大化",
+   "head": "医薬品ビジネスをデータで最大化 - 医薬品の開発全体像を把握",
+   "score": 6,
+   "verdict": "BD and licensing sitelink is a strong ICP signal but headline outcome is too broad to earn the click.",
+   "tags": [
+    "ICP Sitelinks",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11629970756693279522"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 9,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  }
+ ]
+}

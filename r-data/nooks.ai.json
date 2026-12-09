@@ -1,0 +1,105 @@
+{
+ "slug": "nooks.ai",
+ "company": "Nooks",
+ "domain": "nooks.ai",
+ "buyer": "Buyers are VP of Sales, Head of Sales Development, SDR/BDR Manager, GTM Leader, or Revenue Operations Leader at B2B companies running outbound and inbound sales motions, typically with a dedicated SDR or BDR function. The defining account s",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "One Workspace for Outbound",
+   "head": "One Workspace for Outbound",
+   "score": 5,
+   "verdict": "Only one benefit visible and no CTA makes this the weakest variant of the consolidation message.",
+   "tags": [
+    "ICP Pain Match",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6901557026615137572"
+  },
+  {
+   "plat": "Google",
+   "title": "One Workspace for Outbound",
+   "head": "One Workspace for Outbound",
+   "score": 5,
+   "verdict": "Consolidation angle fits ICP but single benefit shown is too thin to earn a click.",
+   "tags": [
+    "Vague Offer",
+    "Thin Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1430873271840078538"
+  },
+  {
+   "plat": "Google",
+   "title": "All-In-One AI-Powered Sales Platform",
+   "head": "The All-In-One Sales Platform - AI-Powered Sales Solutions",
+   "score": 5,
+   "verdict": "Generic all-in-one framing with no proof or named outcome dilutes an otherwise relevant pitch.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14717071123786860040"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 8,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Thin Proof",
+   "n": 3
+  },
+  {
+   "t": "ICP Pain Match",
+   "n": 1
+  },
+  {
+   "t": "Thin Copy",
+   "n": 1
+  }
+ ]
+}

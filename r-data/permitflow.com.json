@@ -1,0 +1,165 @@
+{
+ "slug": "permitflow.com",
+ "company": "PermitFlow",
+ "domain": "permitflow.com",
+ "buyer": "The core buyers are operations and pre-construction leaders at construction and trades companies: COOs, VPs of Operations, Directors of Construction, and CEOs at home services contractors (HVAC, roofing, solar, electrical, plumbing), commer",
+ "to_fix": 15,
+ "scored": 19,
+ "avg": 5.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "PermitFlow $54M Series B Raise",
+   "head": "PermitFlow raised a $54M Series B, led by Accel alongside Kleiner Perkins , Feli",
+   "score": 3,
+   "verdict": "Funding announcement is generic; little brand distinctiveness or buyer anchoring.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQEVaBgrxGYjlg/videocover-high/B56aA.ULN8JMBI-/0/1787751873898?e=2147483647&v=beta&t=wTSRzlvGANxU8P7QuB-ohaXFuUCULFOzFQz8T24x4Ww"
+  },
+  {
+   "plat": "Google",
+   "title": "Permitting Solution Permits Software",
+   "head": "Permitting Solution Permits Software",
+   "score": 3,
+   "verdict": "Headline is the domain name repeated, body is a feature list with no outcome or clear CTA.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10394293970859325362"
+  },
+  {
+   "plat": "Google",
+   "title": "Permitting Made Simple",
+   "head": "Permitting Made Simple - Construction Permit Help",
+   "score": 4,
+   "verdict": "Consumer-level permit examples (door, fence, window) miss the high-volume contractor ICP entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17502576551225042038"
+  },
+  {
+   "plat": "Google",
+   "title": "Simplify Permit Process",
+   "head": "Simplify Permit Process",
+   "score": 4,
+   "verdict": "Pain is named but the value proposition stops at 'we simplify approvals' with no outcome, proof, or CTA.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6583883463131929762"
+  },
+  {
+   "plat": "Meta",
+   "title": "Permits Handled Anywhere You Work",
+   "head": "Permitting Across Jurisdictions. Simplified.",
+   "score": 6,
+   "verdict": "Jurisdiction pain is on target but no specific outcome or proof stops it from being forgettable.",
+   "tags": [
+    "Good ICP Visual",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent.fdmm3-1.fna.fbcdn.net/v/t39.35426-6/792917720_1094879359860070_6621376809458900273_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=sJVbuXgaxMMQ7kNvwFrdWKD&_nc_oc=AdqE8puFu4LSmIoIasPfF22aJ5De_Zq15PwfeA97E8-iD2JOq2oLLJNJ30rMh_sxklqK3h4I_YMQZGIzvqPOguwZ&_nc_zt=14&_nc_ht=scontent.fdmm3-1.fna&_nc_gid=yDOudy6a2YQUmFGvl-NN7w&_nc_ss=70180&oh=00_AQSHN5W28Nyf_Tl2t1YrIXOzcpwB83Srz-62Lqh_rBqVxw&oe=6B01F325"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 1,
+   "fix": 1,
+   "best": 3
+  },
+  {
+   "plat": "Google",
+   "scored": 17,
+   "fix": 13,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Vague Value",
+   "n": 6
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  }
+ ]
+}

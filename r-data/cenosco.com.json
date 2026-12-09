@@ -1,0 +1,107 @@
+{
+ "slug": "cenosco.com",
+ "company": "Cenosco",
+ "domain": "cenosco.com",
+ "buyer": "Integrity engineers, reliability engineers, inspection managers, functional safety managers, and plant/asset managers at large asset-heavy industrial operators running upstream or offshore production, midstream pipelines and terminals, refi",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "I'm Attending ADIPEC 2026",
+   "head": "🌍 Next week I’m off to Abu Dhabi for #ADIPEC2026 ! From 2 to 5 November, I’ll b",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Presence",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQHVDMkS5WrZ_A/feedshare-image-high-res/B4DaFYt9QrJMAY-/0/1792489805109?e=2147483647&v=beta&t=ioIdtjejUSd1KPpaKM64L0JzDfCFJH8v8q8T9JNuWQI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "I Am Exhibiting at ADIPEC 2026",
+   "head": "I am looking forward to exhibiting at #ADIPEC2026 in Abu Dhabi from 2-5 November",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Presence",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG9LNCLWSphtw/image-shrink_1280/B4DaFPAAnfJMAg-/0/1792326765362?e=2147483647&v=beta&t=lDxh8Qq4g150JjhpFlP9I4moV1QWMOOT5t7HY37Hr9g"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "I'm Attending ADIPEC 2026",
+   "head": "🌍 Heading to Abu Dhabi for ADIPEC 2026! From 2–5 November, I’ll be joining the ",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Awareness",
+    "No Offer",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQGV2Ol_VCEUXg/feedshare-shrink_1280/B4DaFYyiFKLEAM-/0/1792491004993?e=2147483647&v=beta&t=GXRj3njp9xYsUD2y1LbfnW4Q8Qr_1IIkAfHf4C9kObg"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Brand Play",
+   "n": 4
+  },
+  {
+   "t": "Event Presence",
+   "n": 2
+  },
+  {
+   "t": "Event Awareness",
+   "n": 2
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Clear Role Signal",
+   "n": 1
+  },
+  {
+   "t": "Vague Differentiator",
+   "n": 1
+  }
+ ]
+}

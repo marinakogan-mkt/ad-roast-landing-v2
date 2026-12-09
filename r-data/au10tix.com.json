@@ -1,0 +1,119 @@
+{
+ "slug": "au10tix.com",
+ "company": "AU10TIX",
+ "domain": "au10tix.com",
+ "buyer": "Chief Compliance Officers, Chief Risk Officers, Heads of KYC/AML, VP/Director of Fraud, Chief Product Officers, and CTOs at mid-market to enterprise companies that onboard users digitally and operate in regulated or fraud-prone environments",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Sleep Easier, Fraud Covered",
+   "head": "Sleep easier. We've got fraud covered.",
+   "score": 4,
+   "verdict": "Vague emotional promise with no specific capability, proof, or outcome to justify booking a meeting.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQELzc02w_zhMw/image_627_1200/B56aErTCmjIQAQ-/0/1791727774291/LinkedIn_banners_Money_2020_USA_2026_1200x628_-_1png?e=2147483647&v=beta&t=PZGdN8As12i0oHnyVrrcvh0GLL1tHU2Ye5vFQRJv-88"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Everyone Leaves Money20/20 With Tote",
+   "head": "Everyone leaves Money20/20 with a tote bag. But almost nobody leaves with a head",
+   "score": 5,
+   "verdict": "Witty event hook but the creative shows only the Money20/20 venue with no AU10TIX value prop or meeting reason.",
+   "tags": [
+    "Weak Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEU5fAttmmVQw/image-shrink_1280/B4EaERTpfMG0Ag-/0/1791291726082?e=2147483647&v=beta&t=35pc64Zo2WI8V7MJBVCZlz9411Bd5rlLGUbbKbU4u-c"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Fraud Never Sees Us Coming",
+   "head": "Fraud never sees us coming.",
+   "score": 5,
+   "verdict": "Punchy villain framing lands on-ICP but no specific capability or outcome is named before the meeting CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGINtvl9hJseg/image_627_1200/B56aErTBfPHUAQ-/0/1791727770823/LinkedIn-banners-Money-2020-USA-2026gif?e=2147483647&v=beta&t=gbg7rZRn26LNYltOczLnHjQ9SfzkGSuN4runMFGq6oY"
+  },
+  {
+   "plat": "Google",
+   "title": "AU10TIX KYB",
+   "head": "AU10TIX KYB",
+   "score": 6,
+   "verdict": "Relevant KYB query match with a clear workflow promise, but no differentiator or proof to beat generic alternatives.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10254415786845168461"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 1,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Differentiator",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak Offer",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  }
+ ]
+}

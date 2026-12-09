@@ -1,0 +1,123 @@
+{
+ "slug": "userpilot.com",
+ "company": "Userpilot",
+ "domain": "userpilot.com",
+ "buyer": "The core buyers are Product Managers, Product Marketing Managers, Growth Managers, UX Designers, and Customer Success leaders at B2B or B2C SaaS companies and software products, typically with an established user base where activation, adop",
+ "to_fix": 6,
+ "scored": 17,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Userpilot Event Networking Photo",
+   "head": "These days trying to work out whether AI applications are pure hype or genuinely",
+   "score": 5,
+   "verdict": "Brand/event post with no product offer or buyer pain addressed; not demand-gen.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQFQuh-j_DGO7A/feedshare-image-high-res/B56aCGwsSUKIAU-/0/1788967306684?e=2147483647&v=beta&t=g3lfAeaAoJAob7FBMSyvQO6NWdAOxblnH55kvYSmr94"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Userpilot Happy Hour ATX Event",
+   "head": "We’re hosting a Userpilot happy hour at Driftwood Downtown in ATX and wanted you",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Event",
+    "No Offer",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGZlIdGGtGxlA/videocover-high/B4DaCQqPRqHcBQ-/0/1789133390427?e=2147483647&v=beta&t=tHlBgEyeh0rGpGO4-dBiFIfDRr7CM-HzL_o1QAOM8p8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Agents Future of Product Happy Hour",
+   "head": "AI, Agents & The Future for Product - Happy Hour With Userpilot · Luma",
+   "score": 5,
+   "verdict": "Brand event post, not demand-gen; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Post",
+    "Brand Play",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4D27AQGO6mdYLcZWEg/articleshare-shrink_800/B4DaBnGLktJsAY-/0/1788436068893?e=2147483647&v=beta&t=1FDatD_rChw6AhpuNoitlCcTE4_z7kJKsPQxs6qVeRw"
+  },
+  {
+   "plat": "Google",
+   "title": "This Is The Real Userpilot",
+   "head": "This Is The Real Userpilot",
+   "score": 6,
+   "verdict": "Brand-protection ad defending against impostor traffic, not selling the product.",
+   "tags": [
+    "Brand Defense",
+    "No Value Prop",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3701609736331503803"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Offer",
+   "n": 3
+  },
+  {
+   "t": "No ICP Signal",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Brand Post",
+   "n": 1
+  },
+  {
+   "t": "Brand Event",
+   "n": 1
+  },
+  {
+   "t": "Event Post",
+   "n": 1
+  }
+ ]
+}

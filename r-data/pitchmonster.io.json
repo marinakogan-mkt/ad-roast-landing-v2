@@ -1,0 +1,100 @@
+{
+ "slug": "pitchmonster.io",
+ "company": "PitchMonster",
+ "domain": "pitchmonster.io",
+ "buyer": "Primary buyers are VP of Sales, Head of Sales Enablement, Director of Learning and Development, and Head of People at companies with active sales teams ranging from small businesses to large enterprises (50 to 1000+ employees) across any B2",
+ "to_fix": 3,
+ "scored": 16,
+ "avg": 7.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Hey I just met you sales pitch",
+   "head": "Cold calls can feel awkward. That's normal. 😅 Most start hopeful, a bit chaotic",
+   "score": 6,
+   "verdict": "Relatable meme hook entertains but never connects the cold-call pain to a specific solution or outcome.",
+   "tags": [
+    "Weak Payoff",
+    "No Differentiator",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQFNID1Sijlzhg/feedshare-shrink_1280/B56Z2.ZxrrGgAM-/0/1777015921660?e=2147483647&v=beta&t=vNQPMSUU5PEMuzNaOckuAn7ubq54LkUu-lztnWWrUPc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Set up role-plays by voice",
+   "head": "Just say it 🎙️ You can now build a role-play with your voice, no typing. Click ",
+   "score": 6,
+   "verdict": "Feature-level hook appeals to existing users more than cold ICP buyers.",
+   "tags": [
+    "Feature Focus",
+    "Weak Hook",
+    "Narrow Appeal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQGGFXp39AwZTA/videocover-high/B4EaEoFKtLJ0BM-/0/1791673806746?e=2147483647&v=beta&t=LjwQ25zGxoHvRizEB9lXWWnjVR4ob0o4-07NZ6jRuas"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "4 Ways AI Can Build a Winning Sales Team",
+   "head": "You don't have time to review every role-play. Nobody does. 4 ways AI builds a w",
+   "score": 6,
+   "verdict": "Listicle framing is educational but generic, no specific pain or proof to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQF3gze2vrCehg/ads-document-cover-images_480/B56Z7UKrrxGsAw-/0/1781676031822?e=2147483647&v=beta&t=wl3UnD2Q7FwQhmrjNLBbO4ie6LgpJO1S3myQHTl5jrY"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak Payoff",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Feature Focus",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Narrow Appeal",
+   "n": 1
+  }
+ ]
+}

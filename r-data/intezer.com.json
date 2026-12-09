@@ -1,0 +1,147 @@
+{
+ "slug": "intezer.com",
+ "company": "Intezer",
+ "domain": "intezer.com",
+ "buyer": "The core buyers are CISOs, Heads of Cybersecurity, SOC Managers, Security Operations Directors, and CTOs at enterprises with 500 or more endpoints that run an internal SOC or rely on an MDR provider and face chronic alert fatigue, incomplet",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Loop engineering comes to the SOC",
+   "head": "Organizational context in AI SOC is table stakes. Every serious AI SOC product h",
+   "score": 5,
+   "verdict": "Feature announcement framing with no buyer pain or outcome stated; 'Org Brain' needs context to land.",
+   "tags": [
+    "No Pain Hook",
+    "Feature Focus",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQGGwn6bPbWpdQ/feedshare-shrink_1280/B4DZ.FDfkxKsAM-/0/1784643713778?e=2147483647&v=beta&t=9eoRpAVY4-VULjog42eBWN8dMG4qM4XlQX7KxkgjB3Q"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The superior AI SOC",
+   "head": "See the superior AI SOC | Get a $219 gift card",
+   "score": 6,
+   "verdict": "Specific metrics are strong but 'superior' opener is a self-claim that blunts the proof.",
+   "tags": [
+    "Weak Hook",
+    "Clear Proof",
+    "Gartner Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEhQx0ZfAa24g/image-shrink_1280/B4DaCwnwSeIcAc-/0/1789669606849/ThesuperiorAISOC-42png?e=2147483647&v=beta&t=MNzROzI2syjJe4qMtMrkrZB9Vt8qqSxqhlBdqPZaYww"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The complete AI SOC",
+   "head": "See a demo. Get a $219 gift card",
+   "score": 6,
+   "verdict": "Solid specifics in body but 'complete' headline is a generic claim that needs the stat to do the work.",
+   "tags": [
+    "Vague Hook",
+    "Clear Proof",
+    "Strong CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGqu1GfalT34A/image-shrink_1280/B4DaCwRut3HsAg-/0/1789663833428/ThecompleteAISOC-42png?e=2147483647&v=beta&t=YURWgEfn3wHqxOqLLWZvuvhRkGgTdi5gp7YNHpdLXsM"
+  },
+  {
+   "plat": "Google",
+   "title": "Intezer The #1 AI SOC",
+   "head": "Intezer - The #1 AI SOC",
+   "score": 6,
+   "verdict": "Concrete alert-coverage stat lands well but '#1' claim is unsubstantiated and CTA is soft.",
+   "tags": [
+    "Specific Stat",
+    "Unsubstantiated Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6251692615266165629"
+  },
+  {
+   "plat": "Google",
+   "title": "Intezer The #1 AI SOC",
+   "head": "Intezer - The #1 AI SOC",
+   "score": 6,
+   "verdict": "Concrete alert-coverage stat lands well but '#1' claim is unsubstantiated and CTA is soft.",
+   "tags": [
+    "Specific Stat",
+    "Unsubstantiated Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4565744295943020304"
+  },
+  {
+   "plat": "Google",
+   "title": "Intezer The #1 AI SOC",
+   "head": "Intezer - The #1 AI SOC",
+   "score": 6,
+   "verdict": "Concrete alert-coverage stat lands well but '#1' claim is unsubstantiated and CTA is soft.",
+   "tags": [
+    "Specific Stat",
+    "Unsubstantiated Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9851759306239069199"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 7,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Specific Stat",
+   "n": 4
+  },
+  {
+   "t": "Unsubstantiated Claim",
+   "n": 4
+  },
+  {
+   "t": "Clear Proof",
+   "n": 2
+  },
+  {
+   "t": "Incentive Noise",
+   "n": 2
+  },
+  {
+   "t": "No Pain Hook",
+   "n": 1
+  }
+ ]
+}

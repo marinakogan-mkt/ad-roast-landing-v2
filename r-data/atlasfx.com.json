@@ -1,0 +1,100 @@
+{
+ "slug": "atlasfx.com",
+ "company": "AtlasFX",
+ "domain": "atlasfx.com",
+ "buyer": "The core buyer is the corporate treasury function at mid-to-large multinational companies, including roles such as Treasurer, Treasury Manager, Treasury Lead, FX Risk Manager, and VP of Finance, at organizations that operate across multiple",
+ "to_fix": 3,
+ "scored": 17,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "From Traditional FX to Stablecoin FX",
+   "head": "Stablecoins and Corporate FX Risk Management: What Happens Next?",
+   "score": 5,
+   "verdict": "Thought-leadership angle on stablecoins is timely but offers no concrete value or CTA for the treasury buyer.",
+   "tags": [
+    "Relevant Audience",
+    "No CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQGIxaUl-Hlmcg/article-cover_image-shrink_720_1280/B4EaEvafuVHwAU-/0/1791796837564?e=2147483647&v=beta&t=hti1sB3SEP3CMQRs9U_VUDa4cmiS0NrkwNKlgn1vbX0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "See You at EuroFinance",
+   "head": "What treasury pros are saying about FX risk",
+   "score": 5,
+   "verdict": "Brand / event presence post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "Brand Play",
+    "Right Audience"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGdncKEmzeT1A/image_627_1200/B56ZxN89VzJ0Ag-/0/1770834351697/AFX-EuroFinanceWestCoast_LIAd3png?e=2147483647&v=beta&t=G4Vzr8VxyLPkyNuH8f9L-WM_NKM1sqj9dKbwgQ4Fb10"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Meet AtlasFX at EuroFinance 2026",
+   "head": "What treasury pros are saying about FX risk",
+   "score": 5,
+   "verdict": "Event presence ad with no value proposition beyond logistics, intentional but low demand-gen pull.",
+   "tags": [
+    "Event Promo",
+    "No Value Prop",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEF44-1UQYJIA/image_627_1200/B56aBbLOgrIsAQ-/0/1788236065036/AFX-EuroFinanceSept26_PreEventPromo_Ad3png?e=2147483647&v=beta&t=y1xkw5yeMJ9aVheUz6ZGrCyGA_WWqsylYj0cJlBEDYQ"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Event Promo",
+   "n": 2
+  },
+  {
+   "t": "Relevant Audience",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Brand Play",
+   "n": 1
+  }
+ ]
+}

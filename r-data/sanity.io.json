@@ -1,0 +1,131 @@
+{
+ "slug": "sanity.io",
+ "company": "Sanity",
+ "domain": "sanity.io",
+ "buyer": "The core buyers are developers and engineering leads (frontend, full-stack, platform), heads of content operations or digital experience, and product owners at companies that operate content-heavy digital products: ecommerce and retail bran",
+ "to_fix": 8,
+ "scored": 17,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "No more midnight launch scrambles.",
+   "head": "Stage every market before you go live",
+   "score": 6,
+   "verdict": "Relatable pain hook is strong but the body copy is generic and no proof or CTA converts the interest.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEqYWau6AqWqA/image-shrink_1280/B56aIm9w6jH0AY-/0/1795950055297?e=2147483647&v=beta&t=94Gy1ha0dkcqsNwTSbl51Vlcl5uDmYQuqQKhgzPbe6U"
+  },
+  {
+   "plat": "Google",
+   "title": "Do More With Sanity",
+   "head": "Do More With Sanity",
+   "score": 3,
+   "verdict": "Headline is a generic brand line and the body feature claim gives no reason to click over any other CMS.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17050306186398268852"
+  },
+  {
+   "plat": "Google",
+   "title": "Sitecore: Do More With Sanity",
+   "head": "Sitecore: Do More With Sanity",
+   "score": 3,
+   "verdict": "Headline reads 'Sitecore' but the ad is for Sanity, a confusing brand error that destroys trust at first glance.",
+   "tags": [
+    "Brand Error",
+    "Wrong Hook",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15523877704963079455"
+  },
+  {
+   "plat": "Google",
+   "title": "Do More With Sanity",
+   "head": "Sanity: Do More With Sanity",
+   "score": 4,
+   "verdict": "Collaborative editing is a feature, not a pain-point outcome for the ICP buyer.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11222803079812017122"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  }
+ ]
+}

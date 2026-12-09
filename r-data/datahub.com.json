@@ -1,0 +1,100 @@
+{
+ "slug": "datahub.com",
+ "company": "DataHub",
+ "domain": "datahub.com",
+ "buyer": "The core buyers are data platform engineers, data architects, Chief Data Officers, VP/Head of Data, and data governance leads at mid-to-large enterprises (typically 500+ employees, often thousands of data assets and dozens to hundreds of da",
+ "to_fix": 4,
+ "scored": 11,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Why DataHub? What we built, how it works",
+   "head": "Register free: CONTEXT 2026 virtual summit, November 4",
+   "score": 5,
+   "verdict": "Opening keynote framing is brand and product narrative, not a buyer pain hook; low urgency for cold audience.",
+   "tags": [
+    "No Pain Hook",
+    "Brand Play",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGJ1xtD1_4msw/image-shrink_1280/B4EaFGbyTAH0Ak-/0/1792183051721/context2026-img6-openingkeynotepng?e=2147483647&v=beta&t=IewP_HVdSnn0t1zrHXoTgeir_GddTOTKc9fMBSC6hJU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "What's the meta with your data?",
+   "head": "Docs get you started. How another team wired it up in production lives in conver",
+   "score": 6,
+   "verdict": "Clever wordplay hooks data practitioners but the offer is community tips, not a product value prop.",
+   "tags": [
+    "Sharp Hook",
+    "Weak Offer",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF0byi6RIr-KQ/image-shrink_1280/B4EaB3q3pDIEAk-/0/1788714122447?e=2147483647&v=beta&t=WM_WJFvzC0wcDkbYtRBeHUOq793-LX5oH0q2VscZ7xI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Context in production at Calix",
+   "head": "Register free: CONTEXT 2026 virtual summit, November 4",
+   "score": 6,
+   "verdict": "Real practitioner case study is credible but Calix is a niche name that may not resonate broadly with the ICP.",
+   "tags": [
+    "Named Customer",
+    "Weak Brand Signal",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFIjDw7b_NMVA/image-shrink_1280/B4EaFGccs2IQAg-/0/1792183225368/context2026-img10-calixpng?e=2147483647&v=beta&t=weLgqJiO53fCIZ1p8TbnHiwWpWJsF7acrxXiZTA2UwM"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Pain Hook",
+   "n": 2
+  },
+  {
+   "t": "Clear CTA",
+   "n": 2
+  },
+  {
+   "t": "Weak Offer",
+   "n": 2
+  },
+  {
+   "t": "Brand Play",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 1
+  }
+ ]
+}

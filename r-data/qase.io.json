@@ -1,0 +1,119 @@
+{
+ "slug": "qase.io",
+ "company": "Qase",
+ "domain": "qase.io",
+ "buyer": "QA Engineers, QA Leads, Engineering Managers, Directors of Engineering, and VP of Engineering at software companies, financial services firms, and software development agencies who manage growing test backlogs, fragmented test results acros",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 7.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "New Dashboard, Add Widget",
+   "head": "Hi there! 👋 We have some good news at Qase ! Until now, Qase users lived in a w",
+   "score": 6,
+   "verdict": "Customizable dashboards are a real QA visibility win but the hook buries the benefit behind a feature announcement.",
+   "tags": [
+    "Weak Hook",
+    "Feature Focus",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQFgnav9xx_kTQ/videocover-high/B4EaDXz3JQG0BM-/0/1790327093122?e=2147483647&v=beta&t=R8vQqxNWsQOmyrm3yLmKjVuSF7J9JtBH_ZtA9UIpzIA"
+  },
+  {
+   "plat": "Google",
+   "title": "Test Management Tool",
+   "head": "Test Management Tool",
+   "score": 6,
+   "verdict": "Release chaos framing hits the ICP trigger but stays generic without proof or specifics.",
+   "tags": [
+    "Relevant Pain",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18270680822891973503"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered QA Testing Platform",
+   "head": "AI-Powered QA Testing Platform",
+   "score": 6,
+   "verdict": "Unified manual and automated angle fits ICP but 'AI-powered' and 'enterprise-grade' are generic claims without proof.",
+   "tags": [
+    "ICP Fit",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9336768072143335596"
+  },
+  {
+   "plat": "Google",
+   "title": "Test Management Tool",
+   "head": "Test Management Tool",
+   "score": 6,
+   "verdict": "'Modern QA teams' is vague and 'AI-powered' is table stakes; free trial CTA is the only differentiator here.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Strong CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5671300055143733180"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Feature Focus",
+   "n": 1
+  }
+ ]
+}

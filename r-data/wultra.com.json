@@ -1,0 +1,105 @@
+{
+ "slug": "wultra.com",
+ "company": "Wultra",
+ "domain": "wultra.com",
+ "buyer": "The core buyer is a security, identity, or digital banking technology leader at a bank, neobank, or fintech company, spanning titles such as CISO, Head of Digital Identity, Head of Mobile Banking, VP of Security Engineering, or Compliance O",
+ "to_fix": 4,
+ "scored": 15,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "EUDIW Gateway Credential Cards",
+   "head": "Digital ID Wallet Gateway",
+   "score": 5,
+   "verdict": "Visually polished and on-topic for eIDAS buyers, but no proof, no pain point, and 'Learn More' CTA adds no pull.",
+   "tags": [
+    "No Proof",
+    "Vague CTA",
+    "No Pain Point"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG-nw-J6sfwhQ/image-shrink_1280/B4DZznixCMIQAg-/0/1773411176941/EUDIWAdSquareApng?e=2147483647&v=beta&t=bdo0xG9Hyes3qsZk1kfEYubduHIwFjapkaBIy1cBhO0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Prepare for PSD3/PSR Webinar",
+   "head": "Prepare for PSD3/PSR",
+   "score": 6,
+   "verdict": "Regulatory hook is on-target but generic creative and no named proof point make it forgettable next to sharper alternatives.",
+   "tags": [
+    "Relevant Hook",
+    "No Proof",
+    "Generic Creative"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFtjxmNnG_iMA/image-shrink_1280/B4DaAqr8vyJUAc-/0/1787422559675/202609WebinarAdsASQLIjpg?e=2147483647&v=beta&t=32_LxGF_JCzNo4OfW4wnNv9-ox_ZIEW62eavommHzDM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Authentication Built Around Customer Segments",
+   "head": "Authentication should be designed around customer segments, not around a single ",
+   "score": 6,
+   "verdict": "Relevant framing for bank buyers but no compliance urgency or proof to compel a click.",
+   "tags": [
+    "No Urgency",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQFNfS7T1t3q9w/feedshare-image-high-res/B4DaA329uFKUAU-/0/1787643550889?e=2147483647&v=beta&t=vhSmuluUl3YBvoJ0UydYkN9hpULXHB50LhZcoFSsg3g"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "No Urgency",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Good ICP Signal",
+   "n": 2
+  },
+  {
+   "t": "Vague CTA",
+   "n": 1
+  },
+  {
+   "t": "No Pain Point",
+   "n": 1
+  }
+ ]
+}

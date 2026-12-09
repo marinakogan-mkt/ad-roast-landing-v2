@@ -1,0 +1,117 @@
+{
+ "slug": "tacton.com",
+ "company": "Tacton",
+ "domain": "tacton.com",
+ "buyer": "Manufacturers of highly configurable or engineer-to-order products, typically mid-market to large enterprise, operating across industrial machinery, heavy vehicles, fluid handling, energy and greentech, medical and pharma equipment, electro",
+ "to_fix": 8,
+ "scored": 16,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Automate Quotes With Tacton",
+   "head": "Automate Quotes With Tacton",
+   "score": 5,
+   "verdict": "AI investment stat is intriguing but the body pivots to a report tease rather than a quoting outcome or CTA.",
+   "tags": [
+    "Weak CTA",
+    "Split Promise",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5078054428948354587"
+  },
+  {
+   "plat": "Google",
+   "title": "Smart CPQ for Complex Products",
+   "head": "Tacton Systems - CPQ | Precision Manufacturing",
+   "score": 5,
+   "verdict": "Correct buyer and category but 'Boost Sales' is generic.",
+   "tags": [
+    "On Query",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13713071016680822376"
+  },
+  {
+   "plat": "Google",
+   "title": "A 2026 Gartner CPQ Leader",
+   "head": "A 2026 Gartner CPQ Leader",
+   "score": 5,
+   "verdict": "Analyst badge is credible but body offers no outcome, no differentiator, and no next step.",
+   "tags": [
+    "Weak Outcome",
+    "No Next Step",
+    "Thin Story"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1023872207759874304"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 3
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 16,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Split Promise",
+   "n": 3
+  },
+  {
+   "t": "On Query",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "No Hook",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "slug": "cyble.com",
+ "company": "Cyble",
+ "domain": "cyble.com",
+ "buyer": "CISOs, VP/Directors of Security Operations, Threat Intelligence leads, SOC Managers, and government cybersecurity officials at mid-to-large enterprises and federal or critical-infrastructure agencies operating complex, multi-cloud environme",
+ "to_fix": 9,
+ "scored": 16,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Analyst-Hour Savings Headcount Neutral",
+   "head": "Analyst-Hour Savings: Headcount Neutral Cybersecurity",
+   "score": 5,
+   "verdict": "Headcount-neutral framing is relevant but the value stays abstract with no number, no named outcome, and the creative is identical to ad 1 so proof is diluted.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQG4BRGuuA-d1g/image-shrink_1280/B56aFnbRXCJQAc-/0/1792736565042/14png?e=2147483647&v=beta&t=DEcVo0JL1rhwSlw5rxTKim9uvw0RqbvstVQ0Vc9xSho"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "See Every Asset Control Every Risk",
+   "head": "See Every Asset. Control Every Risk",
+   "score": 5,
+   "verdict": "Attack-surface framing fits the ICP but the headline is a generic category claim and the creative adds no specific outcome or proof to differentiate.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEj3v5SjL97Qg/image-shrink_1280/B56aGLhnioIsAc-/0/1793342208675/2000x2000-6png?e=2147483647&v=beta&t=Iwxci--vsUfEz8OlumLNi3Um73ErpLVdYujh_bTGylw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "92% Signal-to-Noise Ratio",
+   "head": "92% Signal-to-Noise Ratio for Cyber Alerts",
+   "score": 6,
+   "verdict": "The 92% stat is a strong hook but the creative body reverts to generic category copy, and no named proof or hard CTA converts the interest.",
+   "tags": [
+    "Sharp Hook",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEX2R8i5g3o1Q/image-shrink_1280/B56aFnap0mI4Ac-/0/1792736403146/12png?e=2147483647&v=beta&t=i2aDxJ82UbYop5FFxaK9voMTK32OXwQQo1GlNoe4F54"
+  },
+  {
+   "plat": "Google",
+   "title": "Cyble Threat Intelligence",
+   "head": "Cyble Threat Intelligence",
+   "score": 5,
+   "verdict": "Hits the right pain but no proof, no outcome, and no CTA to act on.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12725223456337545628"
+  },
+  {
+   "plat": "Google",
+   "title": "Next-Gen Cyber Intelligence",
+   "head": "Cyble Inc Security Solutions - Next-Gen Cyber Intelligence",
+   "score": 6,
+   "verdict": "98.5% takedown stat is the strongest signal but buried in sitelinks.",
+   "tags": [
+    "Sharp Stat",
+    "Vague Headline",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/480430614993573252"
+  },
+  {
+   "plat": "Google",
+   "title": "Request a Demo AI Dark Web",
+   "head": "Request a Demo Today - AI-Powered Dark Web Monitoring",
+   "score": 6,
+   "verdict": "Hard CTA and named product are good, but 'unseen risks lurking' is vague and no proof supports the ask.",
+   "tags": [
+    "Strong CTA",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10007711686911311974"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 3
+  },
+  {
+   "t": "Repeated Creative",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  }
+ ]
+}

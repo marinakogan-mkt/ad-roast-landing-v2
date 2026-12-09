@@ -1,0 +1,121 @@
+{
+ "slug": "harfanglab.io",
+ "company": "HarfangLab",
+ "domain": "harfanglab.io",
+ "buyer": "The core buyers are CISOs, Security Architects, SOC Managers, and IT Security Managers at mid-to-large European organizations that operate sensitive or regulated environments and need endpoint and workspace protection deployable on-prem, in",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Cybersecurity: How to Measure ROI",
+   "head": "Struggling to measure your security ROI? Download this step by step guide and cl",
+   "score": 4,
+   "verdict": "ROI guide targets budget justification, a secondary pain, while the ICP's core pains of alert fatigue and data sovereignty go unaddressed.",
+   "tags": [
+    "Wrong Pain",
+    "Vague Offer",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEqbwxAPsU0Dw/ads-document-cover-images_480/B4EaDZOogrJcAw-/0/1790350887913/Cybersecurity-HowtomeasureROI1pdf?e=2147483647&v=beta&t=9Sp_Z3ofykJhAy25DBMxdr60gl_xmmSvoCRhmUn_0pg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Detect. Respond. Protect. One Platform.",
+   "head": "Discover Workspace Detection & Response",
+   "score": 5,
+   "verdict": "Module list shows breadth but generic tagline and no European-sovereign or compliance differentiator to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Capability List"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEiI2sZPsd2Tw/image-shrink_1280/B4EaC1Qe55J8Ak-/0/1789747392397/WDR-EN1png?e=2147483647&v=beta&t=TJ9h1kDOwOEFV4IDcLq2dwuLXqWMeJwGd7evLO9IkJo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "HarfangLab ISO 27001:2022 Certified",
+   "head": "HarfangLab is now ISO 27001:2022 certified - HarfangLab",
+   "score": 5,
+   "verdict": "Brand / trust post announcing a certification milestone, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Trust Signal",
+    "Brand Post",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQE-yOQyG0jNJw/articleshare-shrink_1280_800/B4EaCgmW0ZIgAg-/0/1789400805467?e=2147483647&v=beta&t=euy2RYWQ_AHX90LBVxtQxOnaVdBNzWbYYm5FOz7D8lk"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Differentiator",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Clear Offer",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Wrong Pain",
+   "n": 1
+  }
+ ]
+}

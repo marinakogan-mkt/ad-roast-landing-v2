@@ -1,0 +1,110 @@
+{
+ "slug": "cyolo.io",
+ "company": "Cyolo",
+ "domain": "cyolo.io",
+ "buyer": "The buyer is an OT Security Manager, CISO, IT/OT Director, Plant/Automation Engineer, or IT Manager at an organization that operates industrial control systems, SCADA, PLCs, or other cyber-physical infrastructure and must grant remote acces",
+ "to_fix": 4,
+ "scored": 17,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Key Practices for Super Intelligence",
+   "head": "What if the next security incident isn't an attack, but an AI going beyond its i",
+   "score": 5,
+   "verdict": "Thought-leadership or brand post with no product pitch, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQFsjCqbooPPOA/feedshare-shrink_800/B4DaFYpKvdK4Ac-/0/1792488549746?e=2147483647&v=beta&t=cheIvOPy5YzzoQLKepZVQPlyMsA-zAt5khkwmn909aY"
+  },
+  {
+   "plat": "Google",
+   "title": "SRA Future of OT Security",
+   "head": "SRA: Future of OT Security",
+   "score": 5,
+   "verdict": "Uptime promise is relevant but 'SRA' jargon and no specifics on how make this too thin to earn the click.",
+   "tags": [
+    "Vague Offer",
+    "Jargon Hook",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10701412732715650444"
+  },
+  {
+   "plat": "Google",
+   "title": "Secure Remote Access Session Control",
+   "head": "Cyolo: Secure Remote Access - Session Control",
+   "score": 6,
+   "verdict": "Cyber-physical framing is on-ICP.",
+   "tags": [
+    "Clear ICP Fit",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/611295364986490222"
+  },
+  {
+   "plat": "Google",
+   "title": "Secure Remote Access You Can Trust",
+   "head": "Cyolo: Secure Remote Access - Remote Access You Can Trust",
+   "score": 6,
+   "verdict": "Cyber-physical and third-party vendor signals are right but generic trust tagline.",
+   "tags": [
+    "Clear ICP Fit",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12974049518181715732"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 7,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Clear ICP Fit",
+   "n": 2
+  },
+  {
+   "t": "Jargon Hook",
+   "n": 1
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

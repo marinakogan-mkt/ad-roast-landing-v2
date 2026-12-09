@@ -1,0 +1,145 @@
+{
+ "slug": "butterflymx.com",
+ "company": "ButterflyMX",
+ "domain": "butterflymx.com",
+ "buyer": "Property managers, building owners, real estate developers, and COOs/operations leads responsible for access control and security across multifamily apartment communities, HOAs and condos, gated communities, commercial and coworking offices",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "View Your Property Anytime Anywhere",
+   "head": "View what’s happening at your property anytime, from anywhere. ButterflyMX Secur",
+   "score": 5,
+   "verdict": "Benefit claim is generic with no proof, no outcome metric, and no visible CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG8Z9v0OF9OsA/videocover-high/B4DZ3VyVQ0HoBM-/0/1777408236677/Youtube-Facebook_16x9_beautybulletsecuritycamera_RC1mp4?e=2147483647&v=beta&t=fR-61xmRC_GpemZESm5w08w2N9EzDJWkkG7AITlmAG8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Enter With Just Your Smile",
+   "head": "Property Access Made Simple | ButterflyMX",
+   "score": 5,
+   "verdict": "Face-unlock hook is memorable, and the creative shows a gate kiosk with no outcome claim.",
+   "tags": [
+    "Memorable Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEVRe1HepdCPA/image-shrink_1280/image-shrink_1280/0/1716390534976/12s-sunscreen-gated-community-installation-retouch-tech-ridgejpg?e=2147483647&v=beta&t=9zwDEymTqpCjW-26SP5Ox0OtZdnryZDfmvcUszS-Oxk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "How It Started, How It's Going",
+   "head": "Property access made simple | ButterflyMX",
+   "score": 5,
+   "verdict": "Product range visual is clear but the copy is a brand origin story with no specific value or CTA.",
+   "tags": [
+    "No Value Prop",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFVsT2xLVPhEQ/image-shrink_1280/B4DZ3WBo7oG4Ac-/0/1777412247608/1440x1440-started-vs-going-logo-product-groupingpng?e=2147483647&v=beta&t=Aq2qwuRBWxlWGG14Rq-U8gBKHDylVARnWukO2r-b7Us"
+  },
+  {
+   "plat": "Google",
+   "title": "Property Access Made Simple",
+   "head": "Property Access Made Simple",
+   "score": 4,
+   "verdict": "Tagline and product imagery are on-brand but the claim is generic with no proof, outcome, or real CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6128491677265723864"
+  },
+  {
+   "plat": "Google",
+   "title": "Apartment Building Intercom No Wiring",
+   "head": "Apartment Building Intercom No Wiring",
+   "score": 5,
+   "verdict": "Matches the search query but the value stops at installation ease with no outcome or differentiator.",
+   "tags": [
+    "Query Match",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13380066369413253160"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 0,
+   "best": 7
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Clear Pain",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Vague Value",
+   "n": 1
+  }
+ ]
+}

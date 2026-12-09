@@ -1,0 +1,128 @@
+{
+ "slug": "unstructured.io",
+ "company": "Unstructured",
+ "domain": "unstructured.io",
+ "buyer": "The core buyer is an AI engineer, data engineer, ML engineer, or head of AI at a mid-to-large enterprise (Fortune 500 scale down to well-funded AI teams) who is building or scaling RAG pipelines, agentic AI systems, or document-heavy automa",
+ "to_fix": 6,
+ "scored": 14,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "#3 on OmniParseBench",
+   "head": "Unstructured is #3 on OmniParseBench. OmniParseBench is Datalab's new open bench",
+   "score": 6,
+   "verdict": "Benchmark chart is credible proof but third place is a hard sell without a framing that makes it the honest winner.",
+   "tags": [
+    "Real Proof",
+    "Third Place Risk",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHjHggafHL4SA/feedshare-image-high-res/B4EaFpouryJgAU-/0/1792773647403?e=2147483647&v=beta&t=sk7gEC8XT3lMFq44exR_6sKv4ECXcC8ksHB3VRxIyCM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Frontier Models Got Dramatically Better",
+   "head": "Frontier models got dramatically better over the last two years, and the easy pr",
+   "score": 6,
+   "verdict": "Intriguing setup about model progress, leaving the bridge to the product unclear.",
+   "tags": [
+    "Teaser Only",
+    "No POV Delivered",
+    "Weak Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQFpQ6QQ1uDbCw/videocover-high/B56aDt8ZjLIUBM-/0/1790698434408?e=2147483647&v=beta&t=gZg0WNh-ZeKSWlhmRcyd0gzd2GrCjdTI69xawqX1JzA"
+  },
+  {
+   "plat": "Google",
+   "title": "Agentic Document Intelligence",
+   "head": "Agentic Document Intelligence",
+   "score": 5,
+   "verdict": "Category label headline with no specific outcome or CTA to drive the click.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2911785060167560541"
+  },
+  {
+   "plat": "Google",
+   "title": "Make Your Data LLM-Ready",
+   "head": "Make Your Data LLM-Ready",
+   "score": 6,
+   "verdict": "Outcome headline is clear but generic, and the body names pain without an offer or CTA to convert.",
+   "tags": [
+    "Generic Hook",
+    "Names Pain",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3991165472838388571"
+  },
+  {
+   "plat": "Google",
+   "title": "Make Your Data LLM-Ready",
+   "head": "Make Your Data LLM-Ready",
+   "score": 6,
+   "verdict": "Strong hook and pain-specific body, but no proof or CTA to close the click.",
+   "tags": [
+    "Sharp Hook",
+    "Pain Specific",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16670573985319509640"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "Pain Specific",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  }
+ ]
+}

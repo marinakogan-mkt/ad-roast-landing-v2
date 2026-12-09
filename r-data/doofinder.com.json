@@ -1,0 +1,142 @@
+{
+ "slug": "doofinder.com",
+ "company": "Doofinder",
+ "domain": "doofinder.com",
+ "buyer": "eCommerce store owners, heads of eCommerce, digital directors, SEO leads, and merchandising managers at online retailers running Shopify, WooCommerce, Magento, BigCommerce, PrestaShop, or custom storefronts, typically with catalogs large en",
+ "to_fix": 6,
+ "scored": 20,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The Employee Your eCommerce Deserves",
+   "head": "Help your customers and see your sales grow",
+   "score": 5,
+   "verdict": "Clever metaphor but no specific outcome or proof to convert.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH2MYQNjLmRLw/image-shrink_1280/image-shrink_1280/0/1713794671981/LINK-1200x627jpgjpeg?e=2147483647&v=beta&t=kv-Fv7s-JfKwA7dGtR0-KqA0xw7sXB0WNuD4CisktFM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Boost Sales By 20%",
+   "head": "Maximize Your eCommerce Sales!",
+   "score": 6,
+   "verdict": "Strong number on creative but 'Free Download' CTA signals lead magnet, not a demo.",
+   "tags": [
+    "Mixed Signal CTA",
+    "Sharp Number",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGBkGV_5V759A/image-shrink_1280/image-shrink_1280/0/1686223032404/Boost20-191png?e=2147483647&v=beta&t=L-kWkGTlGvt7tDDGJVEYVh7vz59wHLhPQLOpzuOWw_M"
+  },
+  {
+   "plat": "Google",
+   "title": "AI for Your E-Commerce Search",
+   "head": "AI for Your E-Commerce Search",
+   "score": 5,
+   "verdict": "Broad category claim with no specific outcome, proof, or differentiated hook.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8337542083333264393"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Search for eCommerce",
+   "head": "AI Search for eCommerce",
+   "score": 6,
+   "verdict": "Query-matched headline but body stays generic with no specific outcome.",
+   "tags": [
+    "On Query",
+    "Vague Offer",
+    "Good Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/376073521695732144"
+  },
+  {
+   "plat": "Meta",
+   "title": "Personalized Search Results",
+   "head": "doofinder",
+   "score": 5,
+   "verdict": "Feature list replaces a single compelling outcome, no proof and no CTA visible.",
+   "tags": [
+    "Feature Dump",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent.fvvc1-1.fna.fbcdn.net/v/t39.35426-6/749161398_2271885566880491_8091100014925087363_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=mm8AdpmMf7sQ7kNvwH2J2UQ&_nc_oc=AdqhZo2hOnfxypEaceHIo9R7VF6B8bv3BzeiWItlTHUOLnuSOtsCHlGvH9xFxSwXHmM&_nc_zt=14&_nc_ht=scontent.fvvc1-1.fna&_nc_gid=EDbSbNCVlx9JG30wlPKUgA&_nc_ss=70389&oh=00_AQVMWPhWwz7f4A7FCKTZR6eIOdP3_WSknXaX-rkBqheRMA&oe=6B1E4B8B"
+  },
+  {
+   "plat": "Meta",
+   "title": "Turn Visits into Sales Today",
+   "head": "Turn Visits into Sales Today",
+   "score": 6,
+   "verdict": "Headline promises conversion but body reverts to feature list with no specific outcome or proof.",
+   "tags": [
+    "Weak Value",
+    "Feature List",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent.fvvc1-1.fna.fbcdn.net/v/t39.35426-6/914355266_1127115723265655_4945545640484877184_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=UZyRu64Z3McQ7kNvwFKcevb&_nc_oc=Adr327JOCrMI6jlCAy07iOmJzHPsYOA02Rqyxj2XOgBjXyKcIpnlK_qqURv51XDi5q8&_nc_zt=14&_nc_ht=scontent.fvvc1-1.fna&_nc_gid=MLeoFbhYZR2RgMOJTrI9jA&_nc_ss=70389&oh=00_AQVOosdCNBkIEkg8zhN8WJluS1L-zKCrDo1hQs93p3RrEg&oe=6B1E5D0B"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 2,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 10,
+   "fix": 2,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Vague Value",
+   "n": 1
+  }
+ ]
+}

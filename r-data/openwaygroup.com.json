@@ -1,0 +1,109 @@
+{
+ "slug": "openwaygroup.com",
+ "company": "OpenWay Group",
+ "domain": "openwaygroup.com",
+ "buyer": "The buyer is a Head of Payments, Chief Digital Officer, CTO, or VP of Product at a Tier-1 or Tier-2 bank, national or regional payment processor, card network operator, or growth-stage fintech that operates card issuing, merchant acquiring,",
+ "to_fix": 5,
+ "scored": 8,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "#1 Payment Processing System",
+   "head": "#1 Payment processing system - Global and local payments",
+   "score": 5,
+   "verdict": "Rank claim without proof and vague merchant framing misses the infrastructure buyer.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17886459127166805081"
+  },
+  {
+   "plat": "Google",
+   "title": "Digital Merchant Platform End-to-End",
+   "head": "Digital Merchant Platform - End-to-End Merchant System",
+   "score": 5,
+   "verdict": "Merchant-side framing and thin body copy undersell the platform to a payments infrastructure buyer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1215311113692720575"
+  },
+  {
+   "plat": "Google",
+   "title": "Way4 Plateforme de Paiements e-commerce",
+   "head": "Way4 Plateforme de Paiements - Atouts e-commerce Renforcés",
+   "score": 6,
+   "verdict": "Modular architecture claim is relevant but vague, and e-commerce framing narrows appeal versus the full ICP.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Narrow Framing"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13448419785461853405"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Narrow Framing",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "slug": "planday.com",
+ "company": "Planday",
+ "domain": "planday.com",
+ "buyer": "Operations managers, general managers, HR managers, and payroll administrators at businesses running shift-based workforces, typically from 20 to several hundred employees across one or more sites. Sweet-spot segments include hospitality (r",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Supported Web Browsers Planday",
+   "head": "Supported Web Browsers Planday",
+   "score": 1,
+   "verdict": "Help Center browser-support page served as an ad, completely mismatched to any buyer intent.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14017096324293079606"
+  },
+  {
+   "plat": "Google",
+   "title": "Skapa scheman snabbare",
+   "head": "Planday",
+   "score": 5,
+   "verdict": "Covers the right jobs but stays generic with no proof, no outcome size, and no CTA.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2339129749659660275"
+  },
+  {
+   "plat": "Google",
+   "title": "Planday Staff Rota Software",
+   "head": "Planday - Planday Staff Rota Software",
+   "score": 5,
+   "verdict": "Category-correct but body copy is generic and sitelinks mix languages, diluting a coherent message.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "Mixed Signals"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10463259271225972801"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 16,
+   "fix": 12,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Value",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  }
+ ]
+}

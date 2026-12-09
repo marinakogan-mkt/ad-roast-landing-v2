@@ -1,0 +1,105 @@
+{
+ "slug": "trevipay.com",
+ "company": "TreviPay",
+ "domain": "trevipay.com",
+ "buyer": "The core buyer is a CFO, VP of Finance, Controller, Head of Accounts Receivable, or VP of Payments at a mid-market to enterprise B2B seller or marketplace that extends trade credit, net terms, or pay-by-invoice to business customers and is ",
+ "to_fix": 4,
+ "scored": 6,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "See You in Kansas City",
+   "head": "See You in Kansas City",
+   "score": 5,
+   "verdict": "Brand event post promoting an SNL celebrity speaker, not a demand-gen ad for finance buyers.",
+   "tags": [
+    "Brand Event",
+    "No ICP Signal",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGKmsz5K8p_hA/image-shrink_1080_1080/B56aCwk9ouH0Ak-/0/1789668875057?e=1792789200&v=beta&t=vYT9zq67W-iYNG5ASIRS5rDiDHKF6Om4EEzxSnkGhEk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Discover How TreviPay Simplifies B2B Payments",
+   "head": "See How Guaranteed DSO Works",
+   "score": 5,
+   "verdict": "Generic simplification claim misses the specific DSO and credit-risk pain that moves this buyer.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH7WZQ7KMcVeg/image-shrink_1280/B56aEh8pLPHUAc-/0/1791570908046/Demo11png?e=2147483647&v=beta&t=lZ0azJ4R0ZEV8udUDnjTVCwCNhieibCquQr2ujArGFw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Eliminate Manual Processes, Scale Without Headcount",
+   "head": "See How Guaranteed DSO Works",
+   "score": 6,
+   "verdict": "Operational pain points are on target.",
+   "tags": [
+    "Clear ICP Fit",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH5FuCXUWXNtQ/image-shrink_1280/B56aEh74_aG0Ak-/0/1791570710686/Frame21png?e=2147483647&v=beta&t=wbYxmwfRV--WKUIeKmDsWcNPpBmX-GjrpFdvam0zEIY"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Brand Event",
+   "n": 1
+  },
+  {
+   "t": "No ICP Signal",
+   "n": 1
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  }
+ ]
+}

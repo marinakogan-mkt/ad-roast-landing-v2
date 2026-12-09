@@ -14,7 +14,12 @@
       "maxDuration": 60
     }
   },
+  "headers": [
+    { "source": "/r/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }] },
+    { "source": "/r-data/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
   "rewrites": [
+    { "source": "/r/(.*)", "destination": "/r.html" },
     { "source": "/sitemap-boards.xml", "destination": "/api/icp?sitemap=boards" },
     { "source": "/boards", "destination": "/api/icp?hub=boards" },
     { "source": "/services", "destination": "/api/icp?services=1" },

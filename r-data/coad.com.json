@@ -1,0 +1,171 @@
+{
+ "slug": "coad.com",
+ "company": "CoAd",
+ "domain": "coad.com",
+ "buyer": "Small business owners, CEOs, COOs, and office managers at companies with roughly 5 to 200 employees who are operating without a dedicated HR department or with a lean HR function and are struggling to keep up with payroll accuracy, multi-st",
+ "to_fix": 14,
+ "scored": 26,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Payroll That's Built For You",
+   "head": "Payroll that's built for you",
+   "score": 5,
+   "verdict": "Personalization hook is warm but outcome stays generic with no differentiator or proof.",
+   "tags": [
+    "Generic Value",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11510070542026108588"
+  },
+  {
+   "plat": "Google",
+   "title": "Payroll Management Services",
+   "head": "Payroll Management Services - Payroll Processing Services -",
+   "score": 5,
+   "verdict": "Covers the right pain but repeats 'off your plate' twice and offers no specific outcome or proof.",
+   "tags": [
+    "Repetitive Copy",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2832255518545005597"
+  },
+  {
+   "plat": "Google",
+   "title": "Payroll Processing Services CoAd",
+   "head": "Payroll Processing Services CoAd",
+   "score": 5,
+   "verdict": "Query-matched headline but body repeats itself and adds no specific outcome.",
+   "tags": [
+    "Query Match",
+    "Thin Outcome",
+    "Repetitive Copy"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16641099508391052684"
+  },
+  {
+   "plat": "Meta",
+   "title": "HR and Payroll Built for Hospitality",
+   "head": "HR & Payroll Built for Hospitality",
+   "score": 3,
+   "verdict": "Hospitality focus fits, but no offer, proof or next step.",
+   "tags": [],
+   "fix": "",
+   "img": "https://scontent.fgua1-2.fna.fbcdn.net/v/t39.35426-6/772468673_1555545289588525_6062537277330629098_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=-fq4EZKlkFcQ7kNvwHx1j9P&_nc_oc=AdqKvq1WrQvuFLdcBvcTngl-D5onVKz85CZHWjiICvdwu3rsxCLaYyhpPnH1uudsfoKLSU88j5SNolXS7NKFRczE&_nc_zt=14&_nc_ht=scontent.fgua1-2.fna&_nc_gid=cFLqiVDCDiH3Irg7weqULQ&_nc_ss=70389&oh=00_AQVWwRa8M2aUkTzzjN08jIef3xh1HF-7CB7sNgSZ3M3zfw&oe=6B17D1FF"
+  },
+  {
+   "plat": "Meta",
+   "title": "Simplify HR and Payroll",
+   "head": "Simplify HR & Payroll, Amplify Your Business",
+   "score": 5,
+   "verdict": "Right buyer, right pain, but no proof, no specific outcome, and no CTA to act on.",
+   "tags": [
+    "No Proof",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent.fgua2-2.fna.fbcdn.net/v/t39.35426-6/774468982_27742208625422166_6972631002921963307_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7NRuCWhwn4kQ7kNvwFeMroR&_nc_oc=AdrFGRxv4d8OAAmBgkn_YPNkXHDVbKygT3gEcq5Tc_WEtuk3Rfhkmv-MHNNJteE-jcwnclcj18rcfPy94-Dc1AF2&_nc_zt=14&_nc_ht=scontent.fgua2-2.fna&_nc_gid=cFLqiVDCDiH3Irg7weqULQ&_nc_ss=70389&oh=00_AQU_Jk3TjKFgvzg0zdK4PLzqNxxazqMO_awYRb2rc5TO1g&oe=6B17A99D"
+  },
+  {
+   "plat": "Meta",
+   "title": "HR and Payroll for Auto Shops",
+   "head": "HR & Payroll Built for Your Business",
+   "score": 6,
+   "verdict": "Named real customer in a sweet-spot segment with a clear pain, but no outcome number or CTA.",
+   "tags": [
+    "Sharp Segment",
+    "Named Customer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent.fgua1-3.fna.fbcdn.net/v/t39.35426-6/768978625_1303556359503279_5035322170164115642_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=zHyELtpbqPkQ7kNvwHzlTTC&_nc_oc=AdqRcFvKKhzz0fx1kEv5uJ-1ciKLaDAhONieMwzcCfHdXFwoFOuefLZtJ-ERnSMOPcCspZiX5auLtMueOjxc2hI6&_nc_zt=14&_nc_ht=scontent.fgua1-3.fna&_nc_gid=z6y_RFRSMZ0iT26gd4EkWA&_nc_ss=70389&oh=00_AQVCyDG2_qi3StajM1UX9VjNz3PwSH59KkPA__7e4VeSbQ&oe=6B17CE3E"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 8,
+   "fix": 5,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "No Differentiator",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Repetitive Copy",
+   "n": 2
+  },
+  {
+   "t": "Named Customer",
+   "n": 2
+  }
+ ]
+}

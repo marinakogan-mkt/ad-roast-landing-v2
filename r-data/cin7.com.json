@@ -1,0 +1,151 @@
+{
+ "slug": "cin7.com",
+ "company": "Cin7",
+ "domain": "cin7.com",
+ "buyer": "Buyers are Operations Managers, Inventory Managers, Supply Chain Managers, Founders, and Finance Directors at product-based SMBs and scaling mid-market companies, typically 10 to 500 employees, that manufacture, wholesale, or retail physica",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "You Relax, We Manage Inventory",
+   "head": "Real-time inventory visibility across every channel",
+   "score": 5,
+   "verdict": "Charming creative but the value prop stays generic with no specific outcome or proof to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEnpma7-9TkbA/image-shrink_1280/B56aHBxBWAKoAY-/0/1794252215972/Instagrampost-124png?e=2147483647&v=beta&t=xeRKuLyLVG23Qx4BCpvuakkmn0u8QjldLpt2tryYNAg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Demand Plan: Build One in 5 Steps",
+   "head": "Demand Plan: How to Build One That Works in 5 Steps | Cin7",
+   "score": 5,
+   "verdict": "Retail growth stat is a credible hook but the article framing stays educational with no bridge to Cin7's solution.",
+   "tags": [
+    "Relevant Topic",
+    "No Bridge",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQFhHSi1m2dhoA/articleshare-shrink_1280_800/B56aF4y7.gH4AY-/0/1793027982215?e=2147483647&v=beta&t=AeZ6IT35z-DfxTJZ7gfg1G0cnI7Dhza3y1f7X_FUMB0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Demand Planning Is Rewriting Rules",
+   "head": "How AI Demand Planning is Rewriting the Rules | Cin7",
+   "score": 5,
+   "verdict": "Punchy claim but no concrete finding or Cin7-specific angle gives the reader no reason to click over any AI article.",
+   "tags": [
+    "Trendy Topic",
+    "No POV",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQHOy3ayREKfHQ/articleshare-proxy-image-offsite-ads_627_1200/B56aF2IioqJYAI-/0/1792983313672?e=2147483647&v=beta&t=hG7ed_2f_j4GbucTo5zrJ2gsGh3vVBYr8Ya0ELFn-M0"
+  },
+  {
+   "plat": "Google",
+   "title": "Automate Manual Processes",
+   "head": "Cin7 - Automate Manual Processes",
+   "score": 5,
+   "verdict": "Generic automation claim with no specific outcome or proof to separate Cin7 from rivals.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1295798029276338302"
+  },
+  {
+   "plat": "Google",
+   "title": "Cin7 Best-In-Class Inventory Mgmt",
+   "head": "Cin7 Best-In-Class Inventory Mgmt",
+   "score": 5,
+   "verdict": "Feature list without a specific outcome or proof makes 'best-in-class' a hollow claim.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7893928628372847581"
+  },
+  {
+   "plat": "Google",
+   "title": "#1 Rated Inventory Software",
+   "head": "#1 Rated Inventory Software - #1 for Fast Growing Brands",
+   "score": 6,
+   "verdict": "'#1 Rated' claim needs a source to be credible; body is broad but sitelinks add useful depth.",
+   "tags": [
+    "Unbacked Claim",
+    "Broad Body",
+    "Strong Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18257229659659861113"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "No Bridge",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "No POV",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "slug": "orangelogic.com",
+ "company": "Orange Logic",
+ "domain": "orangelogic.com",
+ "buyer": "The core buyers are Marketing Operations leaders, Creative Operations directors, Brand Managers, Content Production heads, IT and Technology leaders, and Librarians or Archivists at organizations with large and growing digital content libra",
+ "to_fix": 11,
+ "scored": 17,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The Platform That Manages Content Lifecycle",
+   "head": "Agentic content orchestration. End to end.",
+   "score": 5,
+   "verdict": "Category claim with no proof, no specific outcome, and no reason to click over any rival DAM.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHnJA8FEwg_NA/image-shrink_1280/B56aA_CHr5JYAc-/0/1787763915763/Evergreen-3-1080-1080png?e=2147483647&v=beta&t=DOKWpSieM1IZ4hnYeQt1aIgT-1Y28MV9W7g_adEpeWE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Agentic Content Orchestration Beyond DAM",
+   "head": "The future of content operations",
+   "score": 5,
+   "verdict": "Sharp positioning against legacy DAM but no proof, no outcome, and 'See How' is too soft for conversion.",
+   "tags": [
+    "No Proof",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHGLUmaE1BjTQ/image-shrink_1280/B56aA_Ai7xJsAc-/0/1787763503233/Evergreen-1-1920-1080png?e=2147483647&v=beta&t=91-xts6rA6duGYjsq6VqygkHQHaqlSsx6n7FCs_THIo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Content platform without limits",
+   "head": "The content platform without limits",
+   "score": 5,
+   "verdict": "Scalability promise lands but no proof or specific outcome anchors the claim.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH4YUJhqrIPKA/image-shrink_1280/B56aA_FkRlKEAc-/0/1787764819311/Evergreen-2-1080-1080png?e=2147483647&v=beta&t=Lps2laDS5ufLjHzKVQZOXlXEGAmfjbVMfQPM-NNkGAQ"
+  },
+  {
+   "plat": "Google",
+   "title": "Video Asset Management",
+   "head": "Video Asset Management",
+   "score": 5,
+   "verdict": "Matches the query well but offers no differentiator or outcome beyond category description.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13930014116214414471"
+  },
+  {
+   "plat": "Google",
+   "title": "DAM Tool, Secure External Sharing",
+   "head": "Digital Asset Management Tool - Secure External Sharing - High-Spe...",
+   "score": 5,
+   "verdict": "Feature list is relevant.",
+   "tags": [
+    "Query Match",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12567969463783583720"
+  },
+  {
+   "plat": "Google",
+   "title": "DAM for Video, Faster Time-to-Market",
+   "head": "Orange Logic DAM for Video - Faster Time-to-Market - Rich...",
+   "score": 5,
+   "verdict": "Faster time-to-market is a real outcome hook but the body reverts to generic category copy.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14515039110639854377"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 9
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Query Match",
+   "n": 2
+  }
+ ]
+}

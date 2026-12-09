@@ -1,0 +1,154 @@
+{
+ "slug": "pentera.io",
+ "company": "Pentera",
+ "domain": "pentera.io",
+ "buyer": "The core buyer is the enterprise security leader or practitioner, including CISOs, Directors of Cybersecurity, Cybersecurity Engineering Managers, IT Security and Risk Management leads, and Red Team leads, at organizations large enough to r",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Web Apps Front Door Always Open",
+   "head": "Web applications are the front door that is always open. They sit on the interne",
+   "score": 6,
+   "verdict": "Solid threat framing for web app security.",
+   "tags": [
+    "Good Framing",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEG6S5VLNqLXQ/videocover-high/B4EaHFffJKHAAo-/0/1794314733121?e=2147483647&v=beta&t=P_w7H09WtK4djkdKKkFNEpAKauQ4aCuJEIVWW-vS97I"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Pentera Apps CPO Launch Announcement",
+   "head": "Three months ago I stepped into the Chief Product Officer role. Today we announc",
+   "score": 6,
+   "verdict": "Personal milestone hook is engaging.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQG2-K47cQHmCQ/videocover-high/B4DaHtOFLAKEBM-/0/1795015921666?e=2147483647&v=beta&t=qIOB90uYZFKHfBZhznVE4VaOHpvZFmf9e86yN4aS1_A"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Pentera Apps Early Access Open",
+   "head": "Today we opened early access to Pentera Apps! We're bringing agentic pentesting ",
+   "score": 6,
+   "verdict": "Early access urgency and agentic pentesting hook are strong but the benefit is cut before the buyer knows why to care.",
+   "tags": [
+    "Urgency Signal",
+    "No Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGJrVOSEOQO_g/videocover-high/B4EaHu6ntCGsAo-/0/1795009709223?e=2147483647&v=beta&t=Z17CfFfqvi9tJHUpby7XWbKOVZubF6Fqc331TWrpxFs"
+  },
+  {
+   "plat": "Google",
+   "title": "Scale Up Your Pentesting",
+   "head": "Pentera - Scale Up Your Pentesting",
+   "score": 5,
+   "verdict": "Generic scale message with no specific outcome or proof; sitelinks add breadth but the headline does not earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13144831724957527202"
+  },
+  {
+   "plat": "Google",
+   "title": "The Key to Security Validation",
+   "head": "Pentera - The Key to Security Validation",
+   "score": 5,
+   "verdict": "'1000s of security pros' is weak social proof and the headline is a category label, not a value proposition.",
+   "tags": [
+    "Generic Hook",
+    "Weak Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2183057460040255691"
+  },
+  {
+   "plat": "Google",
+   "title": "Automated Penetration Testing Click",
+   "head": "Pentera",
+   "score": 5,
+   "verdict": "Category claim lands the query but no outcome, proof, or CTA to convert the intent.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1433075405191981862"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 6,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak Proof",
+   "n": 2
+  }
+ ]
+}

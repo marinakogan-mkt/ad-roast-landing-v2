@@ -1,0 +1,151 @@
+{
+ "slug": "avoma.com",
+ "company": "Avoma",
+ "domain": "avoma.com",
+ "buyer": "Primary buyers are RevOps Leaders, Sales Leaders, Sales Enablement Managers, Customer Success Leaders, and Account Executives at B2B companies running quota-carrying sales teams, typically SMB through Enterprise, who rely on video conferenc",
+ "to_fix": 8,
+ "scored": 16,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Build vs. Buy: When They Choose Build",
+   "head": "Build vs. Buy: The argument (and the deal) you win by helping them build",
+   "score": 6,
+   "verdict": "Relatable objection scenario but the bridge to Avoma's product is absent, leaving it as generic sales advice.",
+   "tags": [
+    "Relatable Hook",
+    "No Bridge",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5612AQFiKGTagZI7pg/article-cover_image-shrink_720_1280/B56aCGcNLRIsAQ-/0/1788961942553?e=2147483647&v=beta&t=iMMMWfxt7PQuofy7wk239CSLxov2q38nOHUINSVAFPE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Lose the Deal Before Demo",
+   "head": "Why some reps lose the deal before the demo even starts",
+   "score": 6,
+   "verdict": "Sharp hook for reps but newsletter format dilutes product bridge and conversion path.",
+   "tags": [
+    "Sharp Hook",
+    "No Bridge",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D12AQEncE0PgFmT1w/article-cover_image-shrink_720_1280/B4DaE1izxMJUAY-/0/1791899686827?e=2147483647&v=beta&t=Uwj7oQh-HFZ2BM98SmWHuUH_RTgdwBlT0TNpLdlIeTA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Introducing personalized Avoma Home",
+   "head": "🚀 Introducing personalized Avoma Home! 🏠 What if your CRM and AI tools told yo",
+   "score": 6,
+   "verdict": "Launch hook is clear but the 'what if' framing dilutes urgency and no outcome is shown in copy.",
+   "tags": [
+    "Vague Launch",
+    "Feature Without Why",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQHOq-0kdvPZdg/videocover-high/B56aGtauAbHsBM-/0/1794560208713?e=2147483647&v=beta&t=8Xe6mJs_lo-9LIG665vclOHINUAiMxJ6GJoztZ1iJLQ"
+  },
+  {
+   "plat": "Google",
+   "title": "Avoma AI",
+   "head": "Avoma AI",
+   "score": 3,
+   "verdict": "Brand name as headline with a generic feature list gives a high-intent searcher no reason to click over rivals.",
+   "tags": [
+    "Vague Offer",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17566415350340285374"
+  },
+  {
+   "plat": "Google",
+   "title": "Better Meeting Analytics",
+   "head": "Better Meeting Analytics",
+   "score": 4,
+   "verdict": "Headline is a vague category claim and the body pivots to pricing philosophy, leaving the value proposition unresolved.",
+   "tags": [
+    "Vague Offer",
+    "Split Promise",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8095843917392236782"
+  },
+  {
+   "plat": "Google",
+   "title": "Avoma Official Website",
+   "head": "Avoma Official Website",
+   "score": 5,
+   "verdict": "Brand query captured but value prop lists features without a specific outcome.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14679368955745784550"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 9,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "No Bridge",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "Split Promise",
+   "n": 1
+  }
+ ]
+}

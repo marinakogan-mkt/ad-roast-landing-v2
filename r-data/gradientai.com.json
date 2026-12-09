@@ -1,0 +1,167 @@
+{
+ "slug": "gradientai.com",
+ "company": "Gradient AI",
+ "domain": "gradientai.com",
+ "buyer": "Chief Underwriting Officers, Chief Actuary Officers, VP of Claims, Chief Risk Officers, and analytics or data science leaders at insurance carriers, Managing General Agents (MGAs), and Professional Employer Organizations (PEOs) operating in",
+ "to_fix": 13,
+ "scored": 17,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Stan Smith on Future of AI",
+   "head": "🎧 Give it a listen",
+   "score": 4,
+   "verdict": "Podcast and health literacy hook, but no clear product bridge.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGWnj0G2TtrlA/image_627_1200/B4DaFaVsnZGYAg-/0/1792516999871/stan-smith-podcast-0926png?e=2147483647&v=beta&t=d8V_22efukMXkuCbJD7OGOFv7PiGCMJYc_qyIXv26Xk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI and the Human Adjuster",
+   "head": "Is AI going to replace the human adjuster? 🤔",
+   "score": 5,
+   "verdict": "Past-event recap framing limits urgency and the blog label buries the panel insight behind a generic AI debate hook.",
+   "tags": [
+    "Teaser Only",
+    "No POV",
+    "Weak Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFxy9AzRgb2jQ/image_627_1200/B56aFBsMoUJEAU-/0/1792103467767/elevate-summary-blogpng?e=2147483647&v=beta&t=N3mvfToyjJ2E19J4ZV6RdGkGaWZk60WaJRcHuletr4w"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Guidewire Connections Press Release",
+   "head": "Read the full press release for details. 👇",
+   "score": 5,
+   "verdict": "Announces presence at a named event but gives no concrete reason for the ICP to care or act.",
+   "tags": [
+    "No Reason To Meet",
+    "No Logistics",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFUGssXjSYG6A/image-shrink_1280/B4EaE7yjehIwAg-/0/1792004470935/press-100826-1024x535png?e=2147483647&v=beta&t=5vSmD6Wa7tmIrI6RNgfE4txh8_wvdg5lBOkQAUrh_Ek"
+  },
+  {
+   "plat": "Google",
+   "title": "AI for Carriers Underwriting AI",
+   "head": "Gradient AI - AI for Carriers - Insurance Underwriting AI",
+   "score": 5,
+   "verdict": "Query-matched headline lands the right buyer but 'advantage beyond the numbers' is too vague to differentiate or compel a click.",
+   "tags": [
+    "Right Buyer",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8529612851537931723"
+  },
+  {
+   "plat": "Google",
+   "title": "Insurance AI You Can Trust",
+   "head": "AI for Insurance - Insurance AI You Can Trust",
+   "score": 5,
+   "verdict": "Covers the right use cases but 'You Can Trust' is a generic trust claim with no proof or specific outcome to back it.",
+   "tags": [
+    "Right Buyer",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17043245611394788391"
+  },
+  {
+   "plat": "Google",
+   "title": "Health Underwriting Carrier Perspective",
+   "head": "Health Underwriting: The Carrier Perspective Gradient AI",
+   "score": 5,
+   "verdict": "Targets the right segment but 'experts discuss' is a generic tease with no named speaker, finding, or reason to click over a competitor.",
+   "tags": [
+    "Right Vertical",
+    "No POV",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5268517650369851422"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 8,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 5,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Right Buyer",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Teaser Only",
+   "n": 2
+  },
+  {
+   "t": "No POV",
+   "n": 2
+  },
+  {
+   "t": "Weak Bridge",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  }
+ ]
+}

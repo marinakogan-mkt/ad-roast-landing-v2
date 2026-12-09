@@ -1,0 +1,137 @@
+{
+ "slug": "secomea.com",
+ "company": "Secomea",
+ "domain": "secomea.com",
+ "buyer": "Primary buyers are OT/IT security leads, plant managers, and operations technology managers at manufacturing companies, machine builders, OEMs, system integrators, and critical infrastructure operators who need to enable and govern secure r",
+ "to_fix": 7,
+ "scored": 17,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Secure OT access. Anywhere, anytime.",
+   "head": "Secure OT access. Anywhere, anytime.",
+   "score": 5,
+   "verdict": "Right message, but no proof, no differentiator, and a surreal stock image kills credibility.",
+   "tags": [
+    "No Proof",
+    "No Differentiator",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGEWTXegHKVtg/image-shrink_1280/B4DaFdXLVLJcAc-/0/1792567719733?e=2147483647&v=beta&t=pV15QreG70kfJBLxskzae7A2h6y_kkws4_abkxnG_xM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "OT remote support. Anytime, anywhere.",
+   "head": "OT remote support. Anytime, anywhere.",
+   "score": 5,
+   "verdict": "Correct ICP pain but nearly identical to ad 0, with no proof or specificity to earn the click.",
+   "tags": [
+    "No Proof",
+    "No Differentiator",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH_t6ph2JZfkg/image-shrink_1280/B4DaFdXNNmLIAc-/0/1792567727527?e=2147483647&v=beta&t=Yp-UqykMLCshAx-xuBVox1UfZX4q61-UWIFfQ7ZXt1o"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "OT on Tour Nuremberg October 26",
+   "head": "OT on Tour is coming to Nüremberg on October 28. Will we see you there?",
+   "score": 5,
+   "verdict": "Brand event post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Invite",
+    "Brand Play",
+    "ICP Audience"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHCzYwvBlUjBg/image-shrink_1280/B56aEaoXM_HEAc-/0/1791448151165/nuremberg-adpng?e=2147483647&v=beta&t=meJaXmX7W3RsKd-u5KnbsgyagnS5CLFj-m0ZycbN-O0"
+  },
+  {
+   "plat": "Google",
+   "title": "Visibility Won't Fix Downtime",
+   "head": "Visibility Won't Fix Downtime",
+   "score": 6,
+   "verdict": "Provocative hook is intriguing but the leap to remote access control is abrupt and lacks a CTA.",
+   "tags": [
+    "Interesting Hook",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12889239770697103506"
+  },
+  {
+   "plat": "Google",
+   "title": "Secure Remote Access Platform",
+   "head": "Secure Remote Access platform - Best OT remote access solution",
+   "score": 6,
+   "verdict": "Self-declared 'best' claim without proof weakens credibility despite solid ICP keyword targeting.",
+   "tags": [
+    "Good ICP Signal",
+    "No Proof",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/83869088513910373"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 9,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 2,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Generic Creative",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "slug": "astronomer.io",
+ "company": "Astronomer",
+ "domain": "astronomer.io",
+ "buyer": "Data engineers, data platform engineers, and ML/AI engineers at mid-market to enterprise companies that run Apache Airflow or are evaluating it for orchestrating ETL/ELT, ML, AI agent, and operational analytics pipelines at scale. The defin",
+ "to_fix": 10,
+ "scored": 17,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Connect with the Airflow experts",
+   "head": "Connect with the Airflow experts 🤝",
+   "score": 5,
+   "verdict": "ICP-relevant brand but copy is pure invitation with no value hook or pain addressed.",
+   "tags": [
+    "Weak Hook",
+    "No POV",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFiKMC6v7JAtA/videocover-high/B4EZ3lDibyHcBI-/0/1777664404875/Vid3-infrathatworks2mp4?e=2147483647&v=beta&t=lTeM78Kqwq3NUKzaGtFjKT3GOoFVrxqKMgDctnkZQX4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "See Astro in action",
+   "head": "Discuss your orchestration goals with the Airflow experts and see Astro in actio",
+   "score": 6,
+   "verdict": "Demo framing is right for the ICP but 'orchestration goals' is generic corporate speak with no pain signal.",
+   "tags": [
+    "Weak Hook",
+    "Corporate Speak",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHYyyzJ4zZp-g/videocover-high/B4EZ3lARGCHcBI-/0/1777663547269/Vid4-shortorcheverything1mp4?e=2147483647&v=beta&t=1j2zI2SjiW8yLPXYZTMN2Bu43OwlZJOCLJhTHnkDqoo"
+  },
+  {
+   "plat": "Google",
+   "title": "Trusted By Top Data Teams",
+   "head": "Trusted By Top Data Teams",
+   "score": 4,
+   "verdict": "Generic brand claim with no Airflow signal or pain-point hook for the ICP.",
+   "tags": [
+    "Vague Offer",
+    "No Airflow Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11527520083705097969"
+  },
+  {
+   "plat": "Google",
+   "title": "Free Fundamentals eBook Apache Airflow Made Easy",
+   "head": "Free Fundamentals eBook - Apache Airflow Made Easy",
+   "score": 5,
+   "verdict": "Targets beginners, not the experienced engineers drowning in ops overhead who are the real ICP.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6923506873439602763"
+  },
+  {
+   "plat": "Google",
+   "title": "Learn Apache Airflow eBook",
+   "head": "Learn Apache Airflow - Apache Airflow eBook",
+   "score": 5,
+   "verdict": "455-page guide is a credible proof point but 'learn' framing targets novices, not overloaded platform engineers.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10251072524273536367"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 13,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Airflow Named",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 2
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 2
+  }
+ ]
+}

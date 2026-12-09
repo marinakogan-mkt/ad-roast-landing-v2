@@ -1,0 +1,117 @@
+{
+ "slug": "aiven.io",
+ "company": "Aiven",
+ "domain": "aiven.io",
+ "buyer": "The defining buyer is a software engineering leader or hands-on developer, titles such as VP Engineering, Head of Platform Engineering, Staff or Principal Engineer, Data Engineer, or CTO, at a company that runs or is building production app",
+ "to_fix": 7,
+ "scored": 18,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Build with PostgreSQL for Free",
+   "head": "Build with PostgreSQL for Free - Get Started with a Free Tier",
+   "score": 5,
+   "verdict": "Generic 'scale and monitor web apps' body undersells the managed-ops value and misses the ICP's real pain.",
+   "tags": [
+    "Vague Value",
+    "Generic Hook",
+    "Clear Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11353148464131939769"
+  },
+  {
+   "plat": "Google",
+   "title": "Managed PostgreSQL Service Free Tier",
+   "head": "Managed PostgreSQL Service Free Tier",
+   "score": 5,
+   "verdict": "Headline and CTA are clear but body is too thin to justify a click over any competitor.",
+   "tags": [
+    "Vague Value",
+    "Weak Body",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15939243101563438868"
+  },
+  {
+   "plat": "Google",
+   "title": "PostgreSQL for Analytics Free Tier",
+   "head": "PostgreSQL for Analytics Free Tier",
+   "score": 5,
+   "verdict": "Social proof signal 'developers are switching' is vague and sitelinks dilute focus with off-topic destinations.",
+   "tags": [
+    "Vague Proof",
+    "Weak Sitelinks",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/117644699233621496"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Value",
+   "n": 5
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Clear Offer",
+   "n": 2
+  },
+  {
+   "t": "Weak Body",
+   "n": 1
+  },
+  {
+   "t": "Clear CTA",
+   "n": 1
+  }
+ ]
+}

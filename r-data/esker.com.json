@@ -1,0 +1,137 @@
+{
+ "slug": "esker.com",
+ "company": "Esker",
+ "domain": "esker.com",
+ "buyer": "Finance and operations leaders such as CFOs, Controllers, AP/AR Managers, and Procurement Directors at mid-market to enterprise companies across manufacturing, distribution, business services, and retail who struggle with manual, paper-base",
+ "to_fix": 7,
+ "scored": 18,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Agentic AI for Office of CFO",
+   "head": "Discover How Finance Leaders Can Leverage AI for Growth",
+   "score": 6,
+   "verdict": "CFO audience is clear but 'sustainable strategic growth' is generic and no teaser finding or concrete outcome earns the download.",
+   "tags": [
+    "Clear Audience",
+    "Vague Outcome",
+    "No Preview"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFwID1kVYz2EA/image-shrink_1280/B56aAbtxn4GgAg-/0/1787171380028/LinkedIn-AIAutomationfortheOCFO_v4-ESpng?e=2147483647&v=beta&t=x_OhA8OqNK4ksM8KP2hH-b1xtNX7lks8dtkLMhc7eZM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Is Your Customer Service AI B2B?",
+   "head": "Built for the Realities of B2B Customer Service | Get the Report",
+   "score": 6,
+   "verdict": "Forrester recognition adds real credibility but 'Notable Vendor' is a weak tier and the report's inside value is never teased.",
+   "tags": [
+    "Analyst Proof",
+    "Weak Asset Tease",
+    "No Preview"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFopG-nC1vK8w/image-shrink_1280/B56aH6.Xs.K4AY-/0/1795212016640/b2bcsforresterjpg?e=2147483647&v=beta&t=6bdek045oHizpgXdbMoPkNp-v4VQkbMWSgI2mJkWAJo"
+  },
+  {
+   "plat": "Google",
+   "title": "Sitio Oficial Esker AP AR",
+   "head": "Sitio oficial Esker",
+   "score": 5,
+   "verdict": "Brand homepage with a process list but no outcome, proof, or CTA to convert a searcher already in market.",
+   "tags": [
+    "No Outcome",
+    "Weak CTA",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6262503582430734247"
+  },
+  {
+   "plat": "Google",
+   "title": "Esker Automatisierung Finanzprozesse",
+   "head": "Esker",
+   "score": 5,
+   "verdict": "Category-level brand homepage with no specific outcome, proof, or offer to convert a German searcher with intent.",
+   "tags": [
+    "No Outcome",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7013793787495708096"
+  },
+  {
+   "plat": "Google",
+   "title": "Offizielle Esker Site",
+   "head": "Offizielle Esker Site",
+   "score": 5,
+   "verdict": "Covers the right processes but no outcome, proof, or reason to click over rivals.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15695527500786219472"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No Outcome",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "No Preview",
+   "n": 2
+  },
+  {
+   "t": "Clear CTA",
+   "n": 2
+  }
+ ]
+}

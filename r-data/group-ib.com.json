@@ -1,0 +1,117 @@
+{
+ "slug": "group-ib.com",
+ "company": "Group-IB",
+ "domain": "group-ib.com",
+ "buyer": "Security and fraud leaders at mid-to-large enterprises and government entities, including CISOs, SOC Managers, Security Analysts, Heads of Fraud, Heads of Brand Protection, and Heads of Threat Intelligence, who operate complex digital envir",
+ "to_fix": 5,
+ "scored": 17,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "90-Day Fusion Playbook",
+   "head": "One Adversary: The 90-Day Fusion Playbook",
+   "score": 6,
+   "verdict": "Insider editorial framing is credible but 'Fusion' concept is jargon-heavy and the offer is unclear to a cold buyer.",
+   "tags": [
+    "Vague offer",
+    "No CTA",
+    "Niche Framing"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFaEwYo9bYneQ/image-shrink_1280/B4DaCArwf3GYAg-/0/1788865349928/LinkedIn_1104x736png?e=2147483647&v=beta&t=Aiv2jNyZQz1HJQprb_E2LinPeyogGechbieN06j_atw"
+  },
+  {
+   "plat": "Google",
+   "title": "Blank ad",
+   "head": "Blank ad",
+   "score": 1,
+   "verdict": "Empty ad slot, nothing to show.",
+   "tags": [
+    "No Content"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6364307266515146391"
+  },
+  {
+   "plat": "Google",
+   "title": "Global Leader Threat Intelligence",
+   "head": "Global Leader Threat Intelligence",
+   "score": 5,
+   "verdict": "Generic 'global leader' claim with no specific proof or pain point to separate it from any competitor.",
+   "tags": [
+    "Generic hook",
+    "No differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17790258497032120759"
+  },
+  {
+   "plat": "Google",
+   "title": "Inteligencia IA Alertas En Tiempo Real",
+   "head": "Inteligencia IA Alertas En Tiempo Real",
+   "score": 6,
+   "verdict": "Solid localized hook and demo CTA, but sitelinks feel scattered and body copy stays generic without a differentiator.",
+   "tags": [
+    "Localized",
+    "Demo CTA",
+    "Generic body"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18119341295805590315"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No differentiator",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "No Content",
+   "n": 1
+  },
+  {
+   "t": "Generic hook",
+   "n": 1
+  },
+  {
+   "t": "Vague offer",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "slug": "kanmon.dev",
+ "company": "Kanmon",
+ "domain": "kanmon.dev",
+ "buyer": "Product managers, CTOs, and heads of fintech or financial products at B2B SaaS platforms, vertical software companies, and marketplaces that want to embed lending or financing capabilities into their product. The defining situation is a pla",
+ "to_fix": 5,
+ "scored": 14,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Embedded lending: working capital belongs inside platforms",
+   "head": "Most small businesses run into trouble because cash and opportunity don’t arrive",
+   "score": 6,
+   "verdict": "SMB cash-timing insight is real but frames the end customer's pain, not the platform builder's decision.",
+   "tags": [
+    "Wrong Buyer Frame",
+    "Clear Category",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQF2MGs0qjudUQ/feedshare-shrink_1280/B56aAf4_v3IMAM-/0/1787241430453?e=2147483647&v=beta&t=PSlBr2T2h-KKoUp-urYUlyk5pqoGFOY29Rx47PxBnBI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Finance the order. Not a cut of every sale.",
+   "head": "Bridge the cash timing behind cross-border orders.",
+   "score": 6,
+   "verdict": "Pricing model contrast is intriguing but targets the end borrower's perspective, not the platform builder.",
+   "tags": [
+    "Wrong Buyer Frame",
+    "Pricing Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEzk1Msgz3Ymg/image-shrink_1280/B56aCMwZNoJAAg-/0/1789067891841/Cross-BordermarketplaceSellersGrowthopportunitypng?e=2147483647&v=beta&t=IKzhxAiQC9kfMLvhM2ZUOR_p3yh3S6yuAymDSU5vMyU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Capital should move at the speed of opportunity",
+   "head": "Growth often creates a timing challenge: businesses need to spend today against ",
+   "score": 6,
+   "verdict": "Aspirational line is clean but generic, and the insight targets SMB end users rather than platform decision-makers.",
+   "tags": [
+    "Generic Hook",
+    "Wrong Buyer Frame",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQHImnibCutLHQ/feedshare-image-high-res/B56aBnihuBIwAU-/0/1788443499646?e=2147483647&v=beta&t=U8DjJnb53cghcJgy6skhPuEUMqBtFK-bjne9fH4N6zc"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer Frame",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Soft CTA",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Clear Category",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "slug": "smartvault.com",
+ "company": "SmartVault",
+ "domain": "smartvault.com",
+ "buyer": "Primary buyers are accounting firm owners, managing partners, and firm administrators at tax and accounting practices of any size (solo practitioners through mid-size firms) who need a purpose-built DMS to replace ad hoc email and file-shar",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 5.9,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Improve Efficiency",
+   "head": "Improve Efficiency",
+   "score": 4,
+   "verdict": "Headline is a generic aspiration and body lists four buzzwords with no specific outcome for the buyer.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15824084873519013633"
+  },
+  {
+   "plat": "Google",
+   "title": "Be First to Experience SmartRequestAI",
+   "head": "SmartVault Corporation",
+   "score": 5,
+   "verdict": "New feature launch angle is clear but gives no reason why SmartRequestAI matters to the buyer.",
+   "tags": [
+    "Vague Launch",
+    "Feature Without Why",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4675147729480663263"
+  },
+  {
+   "plat": "Google",
+   "title": "Customizable File Templates",
+   "head": "Customizable File Templates",
+   "score": 5,
+   "verdict": "Feature headline is relevant but body reverts to the same generic four-buzzword list used in ad 1, wasting the specific hook.",
+   "tags": [
+    "Vague Value",
+    "Generic Body",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12698584635057547379"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 12,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Value",
+   "n": 7
+  },
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "No Outcome",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "slug": "actionstep.com",
+ "company": "Actionstep",
+ "domain": "actionstep.com",
+ "buyer": "The core buyers are Managing Partners, Practice Managers, Firm Administrators, Accounting Managers, and IT Managers at midsize law firms (roughly 10 to 200 attorneys) that operate across one or more practice areas including family law, resi",
+ "to_fix": 12,
+ "scored": 21,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Built for the Way Your Firm Runs",
+   "head": "Built for the way your firm runs",
+   "score": 4,
+   "verdict": "Generic tagline a competitor could run unchanged; weak brand fluency.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQF9uV2IV0Gg_Q/image-shrink_1280/B56Z849_h2IoAc-/0/1783367203151/ASGDDesktop1200x628png?e=2147483647&v=beta&t=t_H7-18EcgWIh6E-POb4GMu7PdVfQI_FYEXzB-Jny8g"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Finding Hidden Silos Webinar",
+   "head": "Join us for the live webinar, register today!",
+   "score": 6,
+   "verdict": "Date and time are clear but the body copy cuts off before delivering a concrete reason to attend.",
+   "tags": [
+    "Good Logistics",
+    "No Teaser Finding"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGcH2PsZVrrTQ/image-shrink_1280/B56aGIVNNHIsAc-/0/1793288623149/Webinar-ILTA_LKPost1png?e=2147483647&v=beta&t=FzaMgo7z-npRIPvJH7QXyL9Ojcil6Dazw5ujYa9CrpQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Find What You Need Without Digging",
+   "head": "Find what you need without the digging",
+   "score": 6,
+   "verdict": "Pain is real and product is named but no proof, no outcome number, and no CTA to act on.",
+   "tags": [
+    "Clear Pain",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFRKHOWTWR8rQ/image-shrink_1280/B56Z841MKNGcAc-/0/1783364895696/ASGDDesktop1200x628png?e=2147483647&v=beta&t=1uBv2mKnIX6h1ltZOSg3Ic-mAusqDLcsE6C4wZmOnLQ"
+  },
+  {
+   "plat": "Google",
+   "title": "Actionstep Legal Accounting rebrand",
+   "head": "Actionstep Legal Accounting rebrand",
+   "score": 5,
+   "verdict": "Rebrand announcement is informational rather than outcome-driven, missing a reason to act now.",
+   "tags": [
+    "Vague Offer",
+    "No Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15411069875598249880"
+  },
+  {
+   "plat": "Google",
+   "title": "Documents Connected to Matters",
+   "head": "Documents Connected to Matters",
+   "score": 5,
+   "verdict": "Feature-level headline with no outcome stated and a cold 'Contact Sales' CTA limits conversion pull.",
+   "tags": [
+    "Feature Not Benefit",
+    "No Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/420663849121477605"
+  },
+  {
+   "plat": "Google",
+   "title": "Actionstep Login",
+   "head": "Actionstep Login",
+   "score": 5,
+   "verdict": "Login page headline wastes high-intent traffic; sitelinks save it with sharp comparison and segment hooks.",
+   "tags": [
+    "Weak Headline",
+    "Strong Sitelinks",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18440770801799169491"
+  },
+  {
+   "plat": "Meta",
+   "title": "Practical Precedents For Estate Planning Lawyers",
+   "head": "Practical Precedents For Estate Planning Lawyers",
+   "score": 5,
+   "verdict": "Niche audience fit but no offer, CTA, or asset gate visible.",
+   "tags": [
+    "Sharp Hook",
+    "No CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://scontent.fsan1-2.fna.fbcdn.net/v/t39.35426-6/820431555_2233824184147872_4921450339473231869_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=8hCis-w6RSQQ7kNvwEOwPnr&_nc_oc=AdosHLLxrKV4Ijbhal0CrcGHoTWpXyvGz0kZxoUcP6kvGZdptcnOmdnkLTUlijzV53taVFSVcS-mTFBKeaSiPSm7&_nc_zt=14&_nc_ht=scontent.fsan1-2.fna&_nc_gid=RDAMMBZVvWaqidmwIMh5nA&_nc_ss=70389&oh=00_AQUXEZN3SzjDDNmyHQ7Lby8mBrYMbfFqmnqMdWa5nnITZw&oe=6B17CDE0"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 6,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 3,
+   "fix": 1,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Outcome",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Clear Pain",
+   "n": 2
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "airbyte.com",
+ "company": "Airbyte",
+ "domain": "airbyte.com",
+ "buyer": "Data engineers, data platform leads, analytics engineers, and AI/ML engineers at companies that operate data warehouses or lakehouses and need reliable, scalable ELT pipelines across many sources. The defining account situation is a team ma",
+ "to_fix": 6,
+ "scored": 17,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Trusted by Thousands, Scale Free",
+   "head": "Airbyte",
+   "score": 4,
+   "verdict": "Generic brand-name headline with no query match and vague social proof fails to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9019440466972472958"
+  },
+  {
+   "plat": "Google",
+   "title": "Airbyte Open Source Data Integration",
+   "head": "Airbyte - Open Source Data Integration",
+   "score": 5,
+   "verdict": "Generic brand headline with vague body copy; sitelinks save it but the hook does not earn the click on its own.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16501044657084198929"
+  },
+  {
+   "plat": "Google",
+   "title": "See How Airbyte Compares",
+   "head": "See How Airbyte Compares",
+   "score": 5,
+   "verdict": "Comparison headline with no named rival and a generic body fails to give the buyer a concrete reason to switch.",
+   "tags": [
+    "Unnamed Rival",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7846686767343757065"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 17,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Off Query",
+   "n": 1
+  },
+  {
+   "t": "Vague Value",
+   "n": 1
+  }
+ ]
+}

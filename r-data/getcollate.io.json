@@ -1,0 +1,127 @@
+{
+ "slug": "getcollate.io",
+ "company": "Collate",
+ "domain": "getcollate.io",
+ "buyer": "The core buyers are data platform leaders, data engineering managers, heads of data governance, and senior data product managers at mid-to-large enterprises (typically 500+ employees, managing thousands to millions of data assets) who opera",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Open Lakehouse & AI Meetup",
+   "head": "Open Lakehouse & AI Meetup · Luma",
+   "score": 5,
+   "verdict": "Brand/event post for a partner meetup, not a demand-gen ad; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "Partner Co-brand",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQE9ydet3gXiJw/image-shrink_800/B56aDTubGMKcAk-/0/1790258557595?e=2147483647&v=beta&t=yUSZrC8nktLfzO04-HQIpbSNNyTDWgwOYQwOZNLKeh8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Collate Solutions: Dremio Integration",
+   "head": "Collate Solutions: Dremio - Collate",
+   "score": 5,
+   "verdict": "Brand/partner content post, not a demand-gen ad; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Partner Content",
+    "No Offer",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGYWFZcRC-mPA/image-shrink_1280/B56aErRZH1GcAc-/0/1791727342439?e=2147483647&v=beta&t=pbnE4BrzomwKP6lHJrSwVcoWN0POFRS3HKsVVBIxU90"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Collate at Big Data LDN",
+   "head": "Two days out from Big Data LDN! Wednesday, 11:20am: Suresh Srinivas joins Mike F",
+   "score": 5,
+   "verdict": "Brand/event post announcing conference presence, not a demand-gen ad; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "No Offer",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQE-rKnfCtH1Sw/image-shrink_1280/B4DaDFnGqRJUAc-/0/1790021758074?e=2147483647&v=beta&t=qXFwhl-bDsJDinPvaa1NEcn5nlru0GNuf_lpr1bpw24"
+  },
+  {
+   "plat": "Google",
+   "title": "Guide to DPDP Compliance",
+   "head": "Download the Guide to DPDP Compliance",
+   "score": 6,
+   "verdict": "Specific compliance angle and clear download CTA, but DPDP is a narrow India-specific regulation that misses most of the global ICP.",
+   "tags": [
+    "Narrow Geo Fit",
+    "Clear CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14421794408749362359"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Event Promo",
+   "n": 4
+  },
+  {
+   "t": "Brand Play",
+   "n": 4
+  },
+  {
+   "t": "No Offer",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Product Offer",
+   "n": 2
+  },
+  {
+   "t": "Partner Co-brand",
+   "n": 1
+  }
+ ]
+}

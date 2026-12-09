@@ -1,0 +1,100 @@
+{
+ "slug": "usergems.com",
+ "company": "UserGems",
+ "domain": "usergems.com",
+ "buyer": "The core buyer is a B2B revenue team leader or practitioner, specifically ABM managers, SDR or BDR managers and their reps, AEs running multi-threaded deals, RevOps and GTM engineering leaders, and marketing ops or demand gen managers, at m",
+ "to_fix": 3,
+ "scored": 14,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "What changed your ABM decision",
+   "head": "thread, ready for a little shameless promotion? A few weeks ago I joined Drew Gi",
+   "score": 6,
+   "verdict": "ABM angle is on-ICP but the hook buries the value behind a podcast promo frame.",
+   "tags": [
+    "Weak Hook",
+    "ABM Signal",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQG5xsvK04P05w/feedshare-image-high-res/B56aBde631JYAU-/0/1788274782177?e=2147483647&v=beta&t=9hxqg7lPz8nb56pbfZuMEEUvL-Mv07Mmp7lfnaj3Sa8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your team's talking with us about automating Outbound + ABM",
+   "head": "Hey GTM Team!",
+   "score": 6,
+   "verdict": "Logo bar adds credibility but the hook is vague and the CTA asks for too much from a cold audience.",
+   "tags": [
+    "Weak Hook",
+    "Weak CTA",
+    "Some Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEwCUUNfjSkFw/image-pad_1200_1200/B4DaEwrfJqKAAM-/0/1791818068786?e=1792789200&v=beta&t=BmA9h1USY8n9LSLSN87xJY62QE9UVMd-_3MQsP7TIVQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Command Center for GTM teams",
+   "head": "UserGems is the AI Command Center for go-to-market teams. Use AI agents to: ✔ Su",
+   "score": 6,
+   "verdict": "Positioning is on-ICP but 'AI Command Center' is a category claim without a proof point or specific outcome to anchor it.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Strong ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGKbQCiND8gPA/videocover-high/B56Z4DDT9lGsBI-/0/1778167664356/CommandCenter1mp4?e=2147483647&v=beta&t=9JwwYU0KUCfPMVWYpctQhOFYiB0ZCkPCbZeUwjePekA"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "ABM Signal",
+   "n": 1
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Some Proof",
+   "n": 1
+  },
+  {
+   "t": "ICP Fit",
+   "n": 1
+  }
+ ]
+}

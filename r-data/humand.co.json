@@ -1,0 +1,168 @@
+{
+ "slug": "humand.co",
+ "company": "Humand",
+ "domain": "humand.co",
+ "buyer": "HR Directors, Chief People Officers, People and Culture Managers, and Operations or Internal Communications leaders at companies with 200 to 10,000+ employees that operate distributed, deskless, or multi-site workforces where reaching front",
+ "to_fix": 12,
+ "scored": 19,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "La gestion potenciada por IA",
+   "head": "La IA que trabaja con tu equipo de RR. HH.",
+   "score": 5,
+   "verdict": "AI claim is broad and the category wheel of modules gives no specific outcome or reason to click over any rival.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEwTfqRXJjveg/image-shrink_1280/B4DaGxnbhAJAAY-/0/1793981266207/2-1080x1080png?e=2147483647&v=beta&t=qvCLY9L7ExGV8htXsIr51qtW8gt94c-HaNp3lOY58RI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Una plataforma para cada etapa",
+   "head": "Todo el recorrido de tu equipo, conectado",
+   "score": 6,
+   "verdict": "Lists every module but offers no specific outcome or proof to earn the click.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEgF76fjXXl4w/image-shrink_1280/B4DaGxkyr8LUAY-/0/1793980574696/3-1080x1080png?e=2147483647&v=beta&t=LXDa1VDCEKXcK0ayN4aqZ7Yc-p2pTJe4KNfSw4Joj2M"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Temporada de evaluacion de desempeno",
+   "head": "Tu próximo ciclo de evaluación, más simple.",
+   "score": 6,
+   "verdict": "Pain framing is relatable but 'agilizas el proceso' is vague and no outcome metric or proof backs the claim.",
+   "tags": [
+    "Relatable Pain",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFL2npAMjtMTw/image-shrink_1280/B4DaGxor2cHIAY-/0/1793981595241/5-1080x1080png?e=2147483647&v=beta&t=izw61mHrt5fXzzy-cBmbK2-jmtl0e8D_BkKRAJaGNG0"
+  },
+  {
+   "plat": "Google",
+   "title": "Sistema de RRHH para empresas",
+   "head": "Sistema de RRHH para empresas",
+   "score": 4,
+   "verdict": "Category-level headline with no specific outcome or proof; feature list is generic and misses the frontline pain.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17052059308168612186"
+  },
+  {
+   "plat": "Google",
+   "title": "La solucion mas completa del mercado",
+   "head": "El Software de RRHH",
+   "score": 4,
+   "verdict": "Superlative claim with no proof or specific outcome makes the 'most complete' hook easy to ignore.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8191331734438902395"
+  },
+  {
+   "plat": "Google",
+   "title": "Plataforma HR Humand App",
+   "head": "Plataforma HR Humand - App Humand - Construye una...",
+   "score": 5,
+   "verdict": "Modular pitch and AI mention add some differentiation.",
+   "tags": [
+    "Vague Value",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8859776230824778228"
+  },
+  {
+   "plat": "Meta",
+   "title": "Agende sua demo gratuita",
+   "head": "Agende sua demo gratuita",
+   "score": 6,
+   "verdict": "Solid ICP fit and clear offer, but 'app #1 de RH' claim is unbacked and value stays category-level.",
+   "tags": [
+    "Clear CTA",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://scontent-lga3-2.xx.fbcdn.net/v/t39.35426-6/731131392_1230636780124500_3367005144615130912_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=4tx_gM8Mlw0Q7kNvwFFM2Vm&_nc_oc=Adp6CHgrEINPqBjcZkF000HKtQB_R653PniDXQCaXG3_h6GP4C51KnwjBGW8pbl2ESF7KophBhLePBzq_MvCa1Hc&_nc_zt=14&_nc_ht=scontent-lga3-2.xx&_nc_gid=yLfRFGWd_OXQFSh82Rx2Zw&_nc_ss=70180&oh=00_AQR2sBZXUvOiFbxeBKJDV7E85s2ZReE0LnuSW9kCm7L4yw&oe=6B03F60B"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 8,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Vague Value",
+   "n": 7
+  },
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 3
+  }
+ ]
+}

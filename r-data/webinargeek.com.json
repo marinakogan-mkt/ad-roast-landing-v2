@@ -1,0 +1,179 @@
+{
+ "slug": "webinargeek.com",
+ "company": "WebinarGeek",
+ "domain": "webinargeek.com",
+ "buyer": "The core buyers are Marketing Managers, Demand Generation Managers, Content Marketers, Sales Enablement Managers, L&D or Training Managers, HR Managers, and Customer Success Managers at companies with 10 to 1,000 employees that rely on webi",
+ "to_fix": 15,
+ "scored": 18,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "A larger audience feels light years away",
+   "head": "A larger audience may feel light years away, but WebinarGeek brings it closer. W",
+   "score": 5,
+   "verdict": "Multistreaming benefit is stated.",
+   "tags": [
+    "Feature Without Why",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFLyZ1VHZTvPw/videocover-high/B4DaAzLQqZGYBI-/0/1787564986568?e=2147483647&v=beta&t=YCahoiZcSrs4zfJQRgcZdWbCxDo0nqBH1DywM-9hPSA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "I'll Start in January",
+   "head": "Get 10% off an annual plan",
+   "score": 5,
+   "verdict": "Seasonal urgency hooks well but the discount lacks a product value anchor for the ICP buyer.",
+   "tags": [
+    "Weak Value",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGMMYJn24bxxw/image-shrink_1280/B4DaGcS9M8KgAc-/0/1793623577753/1080_IllstartinJanuary-Istartnowpng?e=2147483647&v=beta&t=PYgRYCawwkzVpUd4BxkXm8ZxqnQIePA1-OV6yoLVx3Q"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Not a Presenter, The Expert",
+   "head": "Get 10% off an annual plan",
+   "score": 5,
+   "verdict": "Creative reframe is charming but the discount offer floats without a product reason to believe.",
+   "tags": [
+    "Weak Value",
+    "No Proof",
+    "Seasonal Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFdC8nT4Cw3jQ/image-shrink_1280/B4DaGcQ3RTGYAc-/0/1793623029050/Expert?e=2147483647&v=beta&t=PRU_ZKQgnXA0yrd3XGj7CV1f7gc1699x9gdJlUT2bSk"
+  },
+  {
+   "plat": "Google",
+   "title": "Go To WebinarGeek",
+   "head": "Go To WebinarGeek",
+   "score": 4,
+   "verdict": "Audience cap of 5,000 is a concrete spec but the hook and CTA are generic with no differentiator.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1309951161928476887"
+  },
+  {
+   "plat": "Google",
+   "title": "Webinar Software Completely Browser Based",
+   "head": "WebinarGeek - Webinar Software - Completely Browser Based",
+   "score": 5,
+   "verdict": "Browser-based differentiator is relevant but sitelinks are generic feature labels with no outcome or proof.",
+   "tags": [
+    "Vague Offer",
+    "Weak Sitelinks",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4632036028887948837"
+  },
+  {
+   "plat": "Google",
+   "title": "Webinar Software Alternative",
+   "head": "Webinar Software Alternative",
+   "score": 5,
+   "verdict": "Comparison intent is captured but no rival is named and the body repeats a generic capacity claim.",
+   "tags": [
+    "Unnamed Rival",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10740642205372317053"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 11,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 4,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 9
+  },
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Clear Feature",
+   "n": 3
+  }
+ ]
+}

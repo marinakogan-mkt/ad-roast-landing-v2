@@ -1,0 +1,113 @@
+{
+ "slug": "timelines.ai",
+ "company": "TimelinesAI",
+ "domain": "timelines.ai",
+ "buyer": "Sales managers, revenue ops leads, CRM admins, agency owners, and co-founders at SMB to mid-market companies in WhatsApp-heavy markets who operate customer-facing teams using multiple WhatsApp numbers alongside a CRM (HubSpot, Pipedrive, Sa",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "WhatsApp MCP Skills for Real Workflows",
+   "head": "Connecting AI to WhatsApp is the easy part. Giving that AI a clear job, safe bou",
+   "score": 4,
+   "verdict": "Developer-facing MCP/open-source framing loses the sales manager and CRM admin buyer entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "No CRM Pain",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQE7gWdplDxKRg/image_627_1200/B56aDyOHovIMAQ-/0/1790770182864?e=2147483647&v=beta&t=i5iUf0OwheUSXpSLMQFcc7CgsGibLSjHAEn2wrRFXTc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "TimelinesAI in ChatGPT Plugin Marketplace",
+   "head": "TimelinesAI is now available in the ChatGPT plugin marketplace. This means ChatG",
+   "score": 4,
+   "verdict": "ChatGPT plugin angle is a tech novelty story, not a pain-first message for sales or ops buyers.",
+   "tags": [
+    "Wrong Buyer Signal",
+    "No Pain Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGyeVK41Lj23A/feedshare-shrink_1280/B4EaEWTxC4H0AM-/0/1791375643409?e=2147483647&v=beta&t=cwlalRaIkjo0-72lHMRheiqUV4i-7dCuPconliFjM4E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Let Your AI Work Inside WhatsApp MCP",
+   "head": "Most AI assistants can tell you what to do next. The more useful ones can help y",
+   "score": 5,
+   "verdict": "WhatsApp plus AI angle is on-brand but MCP jargon narrows appeal to technical builders, not ops or sales leads.",
+   "tags": [
+    "Niche Jargon",
+    "Partial ICP Fit",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQFmJvnJQwp8GA/feedshare-image-high-res/B4DaDcTJp6JUAU-/0/1790402403491?e=2147483647&v=beta&t=W-QqV0kHxDkOhWdE73_BrnNyUyOQ7GI9RFNEAjRInl0"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 6,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer Signal",
+   "n": 3
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "No CRM Pain",
+   "n": 1
+  },
+  {
+   "t": "No Pain Hook",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  }
+ ]
+}

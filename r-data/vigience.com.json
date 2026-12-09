@@ -1,0 +1,100 @@
+{
+ "slug": "vigience.com",
+ "company": "Vigience",
+ "domain": "vigience.com",
+ "buyer": "The core buyers are Salesforce Architects, IT Directors, CIOs, and VP/Director of Sales or Service Operations at mid-market to large enterprises that have a live SAP ERP deployment (S/4HANA or ECC) alongside a Salesforce org and suffer from",
+ "to_fix": 3,
+ "scored": 12,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Vigience Sessions at Dreamforce 2026",
+   "head": "Less than a week to Dreamforce 2026! Don’t miss our sessions, where we’ll be sha",
+   "score": 5,
+   "verdict": "Event promo with strong partner logos but no product value prop for the cold feed buyer.",
+   "tags": [
+    "Brand Event",
+    "No Offer",
+    "Partner Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEx70moIchwRA/feedshare-shrink_1280/B4EaCB6n2PGoAM-/0/1788886024061?e=2147483647&v=beta&t=Cl_4afHFDZqx5sgeV0tFvpUOBYoPvhIlcllTjYOpYbc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Vigience MCP for SAP",
+   "head": "We are announcing the Vigience MCP for SAP, a pioneering write-capable MCP integ",
+   "score": 6,
+   "verdict": "Pioneering angle is intriguing but 'MCP' jargon lands only with technical architects, not the broader ICP.",
+   "tags": [
+    "Niche Jargon",
+    "No Buyer Pain",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEmTvPdQSB3hw/feedshare-shrink_1280/B4EaCQxRdCJYAQ-/0/1789135231077?e=2147483647&v=beta&t=kHhTO3zNMxpYnCSC59rtw2Kh7VqhKnnvpzVKOv8wESM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Salesforce and SAP a love story",
+   "head": "Ready to transform your workflow",
+   "score": 6,
+   "verdict": "Relatable pain framing but the boxing-gloves visual is clever without delivering a specific outcome or CTA.",
+   "tags": [
+    "Pain Aware",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFllGBbWsuPaA/image-shrink_1280/image-shrink_1280/0/1719296254415/f2jpg?e=2147483647&v=beta&t=LGNTFaaYbcM6r3mH4mT1Lwv39pzxcH3mHkkGyym497Y"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 9,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 0,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Brand Event",
+   "n": 1
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  },
+  {
+   "t": "Partner Proof",
+   "n": 1
+  },
+  {
+   "t": "Niche Jargon",
+   "n": 1
+  },
+  {
+   "t": "No Buyer Pain",
+   "n": 1
+  }
+ ]
+}

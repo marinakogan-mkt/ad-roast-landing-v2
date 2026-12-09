@@ -1,0 +1,100 @@
+{
+ "slug": "qooling.com",
+ "company": "Qooling",
+ "domain": "qooling.com",
+ "buyer": "Unable to determine the advertiser or ICP from this page. If qooling.com is a quality management or compliance software platform, likely buyers would be quality managers, compliance officers, or operations leaders at mid-market manufacturer",
+ "to_fix": 3,
+ "scored": 18,
+ "avg": 7.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Empower your frontline safer smarter",
+   "head": "Built for the people on site, not just the people managing compliance",
+   "score": 6,
+   "verdict": "Generic empowerment line with a product screenshot lacks the specific pain or proof to earn a cold click.",
+   "tags": [
+    "Generic Hook",
+    "No POV",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEsXaxecZyzKg/image-shrink_1280/B4DZs2HkjwH4Ac-/0/1766139513329/Qoolingfocusedad3png?e=2147483647&v=beta&t=fW96zB8mRP6HALAf42FLx_6ejXLBGEqRk9E0VQwqKcU"
+  },
+  {
+   "plat": "Google",
+   "title": "Qooling login, All Tools One Platform",
+   "head": "Qooling login, All Tools One Platform",
+   "score": 5,
+   "verdict": "Generic homepage headline with sitelinks aimed at existing users, not new buyers.",
+   "tags": [
+    "Vague Offer",
+    "Wrong Buyer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11911142021838225521"
+  },
+  {
+   "plat": "Google",
+   "title": "Involve Frontline Workers",
+   "head": "Involve Frontline Workers",
+   "score": 5,
+   "verdict": "Relevant theme but the body is a generic structural claim with no specific outcome or CTA urgency.",
+   "tags": [
+    "Weak Hook",
+    "Vague Outcome",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13857632127440557772"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 1
+  },
+  {
+   "t": "Vague Outcome",
+   "n": 1
+  }
+ ]
+}

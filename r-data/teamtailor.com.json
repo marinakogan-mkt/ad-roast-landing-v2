@@ -1,0 +1,149 @@
+{
+ "slug": "teamtailor.com",
+ "company": "Teamtailor",
+ "domain": "teamtailor.com",
+ "buyer": "Buyers are Heads of Talent Acquisition, HR Directors, Recruiting Managers, and Hiring Managers at companies actively hiring at volume, ranging from growth-stage SMBs to large enterprises processing thousands of hires per year. The defining ",
+ "to_fix": 10,
+ "scored": 17,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Being a Leader is nice",
+   "head": "For hiring people",
+   "score": 6,
+   "verdict": "G2 badges give real third-party proof, but no outcome or CTA pushes the buyer to act.",
+   "tags": [
+    "Clear Proof",
+    "G2 Badges",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGXRZZ9XZuc3g/image-shrink_1280/B4DaHVA_q6HYAY-/0/1794575170772/tt-g2-completepng?e=2147483647&v=beta&t=s9QaKz_rtd3ChRwc5WYqHqABRH23u0vQ7vQWoB5ajcY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "IA mène votre entretien d'embauche",
+   "head": "En 2040, accepteriez-vous qu’une IA mène votre premier entretien d’embauche ? 🤖",
+   "score": 6,
+   "verdict": "Provocative AI-interview question sparks debate but stays candidate-side with no bridge to the TA buyer or product.",
+   "tags": [
+    "Sharp Hook",
+    "No Bridge",
+    "Wrong Buyer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQENE6nr5NMq6A/videocover-high/B4DaHohOl1KsBM-/0/1795704132178?e=2147483647&v=beta&t=7OuSCuVjVZVxs97ntCHeIktO0bgUo5kMXKPYd9x5IuY"
+  },
+  {
+   "plat": "Google",
+   "title": "All-in-One ATS Software",
+   "head": "All-in-One ATS Software - Integrated HR Tools Available",
+   "score": 5,
+   "verdict": "Category-correct but 'best applicant tracking system' is an unbacked superlative with no proof or specific outcome.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15453487007373737639"
+  },
+  {
+   "plat": "Google",
+   "title": "All-in-One Recruiting Software",
+   "head": "All-in-One Recruiting Software",
+   "score": 5,
+   "verdict": "Matches the search query but 'faster than ever' is a vague claim with no proof, number, or CTA to drive the click.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4925126207678550387"
+  },
+  {
+   "plat": "Google",
+   "title": "De complete ATS-oplossing",
+   "head": "De complete ATS-oplossing - Krachtig alles-in-één systeem",
+   "score": 5,
+   "verdict": "Dutch all-in-one ATS claim is category-correct but 'beste ATS' is unsupported and no CTA or proof appears anywhere.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7641665811216490730"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 13,
+   "fix": 8,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Vague Value",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Strong CTA",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Clear Proof",
+   "n": 1
+  }
+ ]
+}

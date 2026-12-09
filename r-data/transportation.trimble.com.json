@@ -1,0 +1,137 @@
+{
+ "slug": "transportation.trimble.com",
+ "company": "Trimble Transportation",
+ "domain": "transportation.trimble.com",
+ "buyer": "Operations, logistics, and technology leaders at trucking carriers (fleet managers, VP of Operations, Director of Transportation), shippers (supply chain directors, logistics managers, transportation procurement leads), 3PLs and freight bro",
+ "to_fix": 13,
+ "scored": 16,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Future-Proof Your Fleet TMS Insights",
+   "head": "Future-Proof Your Fleet: Essential TMS Insights",
+   "score": 3,
+   "verdict": "Generic TMS feature list, no specific finding or position.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGpkW1ShnwAPQ/image_627_1200/B4DZdGXBD3HAAY-/0/1749232128392/3png?e=2147483647&v=beta&t=w1AkqtSazFOQySX1QEjPQRFT9u7XNmQXsPrP162MVis"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Master Your Logistics with Trimble TMS",
+   "head": "From Planning To Profit: Trimble TMS",
+   "score": 4,
+   "verdict": "'Master your logistics' is a category claim with no specific outcome, proof, or reason to click over any TMS competitor.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHvuenY82dOWA/image-shrink_1280/B4EZipZlWOGcAQ-/0/1755188714430/FY25_TMS_2png?e=2147483647&v=beta&t=eYu0Z7BA1bf-5sUKLyy27FRTimq66kKWW7_iIJ98aDo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Power Your Fleet with TruckMate",
+   "head": "Optimize Your Trucking Operation",
+   "score": 4,
+   "verdict": "'Innovative TMS' label and generic performance promise give no specific outcome to justify a demo request.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF5A653I7khig/image-shrink_1280/B4EZYlYwypHkAQ-/0/1744383971606/4jpg?e=2147483647&v=beta&t=EUFBXMtq9n7GmVk_OtMCl4PMyeBx42oIFoGB4LB8ymY"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 13,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Named Customer",
+   "n": 2
+  },
+  {
+   "t": "Niche Proxy",
+   "n": 2
+  }
+ ]
+}

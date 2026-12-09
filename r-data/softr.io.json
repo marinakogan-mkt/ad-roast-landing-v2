@@ -1,0 +1,151 @@
+{
+ "slug": "softr.io",
+ "company": "Softr",
+ "domain": "softr.io",
+ "buyer": "Business operations managers, department heads, and non-technical founders at SMBs and mid-market organizations (10 to 500 employees) across industries including professional services, marketing agencies, HR, sales, education, non-profits, ",
+ "to_fix": 9,
+ "scored": 19,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Security Built In Not AI-Generated",
+   "head": "Security built in, not AI-generated",
+   "score": 5,
+   "verdict": "IT-governance angle misses the ops manager buyer who just wants to ship a tool.",
+   "tags": [
+    "Wrong buyer",
+    "Vague offer",
+    "No differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGEUWM9n_9E7Q/image-shrink_1280/B56aAV8lZpGUAc-/0/1787074598816/it-4png?e=2147483647&v=beta&t=EBoZAZo4sBW-ob2JFY0XvOnIxFBvyAjAiriFh1_S_-o"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "IT Team Watching You Vibe-Code",
+   "head": "Your employees are already building with AI. The only question is whether IT kno",
+   "score": 5,
+   "verdict": "Meme entertains but targets IT anxiety, not the ops buyer who needs to ship a portal today.",
+   "tags": [
+    "Wrong buyer",
+    "No offer",
+    "Generic hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFH2LGCtGJBFA/feedshare-shrink_1280/B4EZ.On_s_KoAQ-/0/1784804277512?e=2147483647&v=beta&t=u-vs1QC7_TmsjWBFSb4LRsuU2Jm8AoFVboOvRayuuFU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Vibecoded Apps Pass Security Review",
+   "head": "Security built in, not AI-generated",
+   "score": 6,
+   "verdict": "Creative lands a specific pain but headline and body still skew toward IT, not the builder.",
+   "tags": [
+    "Partial ICP fit",
+    "Specific pain",
+    "Wrong buyer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHjfBdiZ01LfA/image-shrink_1280/B56aAV8Su_IEAg-/0/1787074522302/it-2png?e=2147483647&v=beta&t=tbhy_WZJpgYdvh-UA1vJ-SFnsZ404O1LrCOJweNrEoI"
+  },
+  {
+   "plat": "Google",
+   "title": "Zapier Automate Workflows Ad",
+   "head": "Zapier Automate Workflows Ad",
+   "score": 2,
+   "verdict": "Ad headline and body describe Zapier, not Softr, creating a confusing and misleading brand mismatch.",
+   "tags": [
+    "Wrong brand",
+    "Confusing copy",
+    "No differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11610310201050162215"
+  },
+  {
+   "plat": "Google",
+   "title": "Predictable SaaS Pricing",
+   "head": "Predictable SaaS Pricing",
+   "score": 6,
+   "verdict": "Pricing angle is relevant but leads with a feature benefit that does not name the buyer pain.",
+   "tags": [
+    "Relevant angle",
+    "Vague hook",
+    "No proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10590603437564525714"
+  },
+  {
+   "plat": "Google",
+   "title": "Build AI Portals Internal Tools",
+   "head": "Build AI Portals Internal Tools",
+   "score": 6,
+   "verdict": "Covers the right use cases but 'Build today' headline is too vague to earn urgency or trust.",
+   "tags": [
+    "Right use cases",
+    "Weak headline",
+    "No proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/60280030966138781"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong buyer",
+   "n": 5
+  },
+  {
+   "t": "No proof",
+   "n": 3
+  },
+  {
+   "t": "No differentiator",
+   "n": 2
+  },
+  {
+   "t": "Generic hook",
+   "n": 2
+  },
+  {
+   "t": "Partial ICP fit",
+   "n": 2
+  },
+  {
+   "t": "Weak headline",
+   "n": 2
+  }
+ ]
+}

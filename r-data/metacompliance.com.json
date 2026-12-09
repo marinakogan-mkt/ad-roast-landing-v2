@@ -1,0 +1,113 @@
+{
+ "slug": "metacompliance.com",
+ "company": "MetaCompliance",
+ "domain": "metacompliance.com",
+ "buyer": "Buyer roles include CISOs, IT Security Managers, Compliance Officers, Data Protection Officers, Heads of People or L&D, and IT Support leads who own security culture and regulatory obligations. The defining account situation is a mid-to-lar",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Cyber Security Training eLearning",
+   "head": "Cyber Security Training eLearning",
+   "score": 5,
+   "verdict": "Describes format well but lacks a differentiator or outcome to beat generic category searches.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2104891026457009803"
+  },
+  {
+   "plat": "Google",
+   "title": "Have You Tried MetaCompliance?",
+   "head": "Have You Tried MetaCompliance?",
+   "score": 5,
+   "verdict": "44-plus languages is a real differentiator but the hook is brand-awareness weak for a high-intent search context.",
+   "tags": [
+    "Weak Hook",
+    "Thin Offer",
+    "Differentiator Present"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8364170866640636473"
+  },
+  {
+   "plat": "Google",
+   "title": "Alternative à KnowBe4",
+   "head": "Alternative à KnowBe4",
+   "score": 5,
+   "verdict": "Names the rival clearly but the differentiator, combining modules with own courses, is thin and unbacked.",
+   "tags": [
+    "Named Rival",
+    "Unbacked Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7512283027502937861"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Named Rival",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  }
+ ]
+}

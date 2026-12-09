@@ -1,0 +1,114 @@
+{
+ "slug": "paydo.com",
+ "company": "PayDo",
+ "domain": "paydo.com",
+ "buyer": "Finance managers, CFOs, business owners, and operations leads at SMEs and mid-market companies that operate cross-border or serve international customers, including ecommerce merchants, marketplaces, SaaS businesses, and service exporters, ",
+ "to_fix": 4,
+ "scored": 9,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Get 2000€ for the Referred Candidate",
+   "head": "Check out our open roles",
+   "score": 5,
+   "verdict": "Brand/talent referral post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Talent Referral",
+    "Brand Play",
+    "No Product Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGqedyf00LuBQ/image_627_1200/B4DaFAOOWeJMAQ-/0/1792078833316/1200x628_52png?e=2147483647&v=beta&t=zywyqteHZk3Yun5R4ac_xcHnFmt3vagmY6rwGnDMK54"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Looking for a Business Account",
+   "head": "Business account for IT companies. Live in 3–5 days",
+   "score": 6,
+   "verdict": "Speed claim is solid but vertical targeting to IT companies is dropped in body copy, not the hook.",
+   "tags": [
+    "Weak Hook",
+    "Narrow Vertical",
+    "Clear Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEAcGuO03XuTg/image_627_1200/B56aDyWVGnIcAQ-/0/1790772336154/1200x627A1png?e=2147483647&v=beta&t=1wBJF5-_TuTY0GsGKdGAsfoX7u9VUMrfO5EkyJP7920"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Need Cards for Your Team",
+   "head": "Business cards for your whole team",
+   "score": 6,
+   "verdict": "Solves a real ops pain but team cards are a secondary feature, not the core cross-border ICP hook.",
+   "tags": [
+    "Adjacent Pain",
+    "No Role Signal",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEX732HKm7IJA/image-shrink_1280/B4DaDyT5KbK8Ag-/0/1790771696556/1200x627C2png?e=2147483647&v=beta&t=Cxgibvq7zXECXpRJNFaLypiE-jo8PVH20QHm6DiB8O0"
+  },
+  {
+   "plat": "Google",
+   "title": "PayDo Merchant Services Business Payment Experts",
+   "head": "PayDo Merchant Services Business Payment Experts",
+   "score": 6,
+   "verdict": "SWIFT and SEPA signals are on-ICP but 'no headaches' is vague and the offer is thin.",
+   "tags": [
+    "Vague Offer",
+    "Relevant Keywords",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5617968421653051239"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Talent Referral",
+   "n": 1
+  },
+  {
+   "t": "Brand Play",
+   "n": 1
+  },
+  {
+   "t": "No Product Offer",
+   "n": 1
+  },
+  {
+   "t": "Narrow Vertical",
+   "n": 1
+  },
+  {
+   "t": "Clear Proof",
+   "n": 1
+  }
+ ]
+}

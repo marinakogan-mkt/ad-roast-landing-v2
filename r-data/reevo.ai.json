@@ -1,0 +1,151 @@
+{
+ "slug": "reevo.ai",
+ "company": "Reevo",
+ "domain": "reevo.ai",
+ "buyer": "Buyers are Sales Leaders (VP of Sales, CRO, Head of Sales), RevOps Managers, and individual contributors (Account Executives, SDRs) at B2B companies running an active outbound or full-cycle sales motion, typically SMB to mid-market but also",
+ "to_fix": 10,
+ "scored": 19,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Loved Talking with the Reevo Team",
+   "head": "I spent time with the Reevo team at their all-hands last Friday. I loved talking",
+   "score": 3,
+   "verdict": "Warm team story, but no distinctive brand idea or buyer moment.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQFNUXULwPwGRg/feedshare-shrink_1280/B56aFqMvD.KwAM-/0/1792783087455?e=2147483647&v=beta&t=3sTeEsABs6SDqJ1-8T4gTpg4pMcZDeS6YjIs3PgN4s4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Two Weeks with Reevo in San Francisco",
+   "head": "I’ve spent the last two weeks with Reevo in San Francisco. Reevo is Mary Technol",
+   "score": 3,
+   "verdict": "Founder-style visit story with no offer; memorable only as a recap.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQHb8VBBo7cxzQ/feedshare-image-high-res/B56aEjaJAxGgAU-/0/1791595418151?e=2147483647&v=beta&t=ECtT97Wxm_LN7qZOnxhIvxCLrtSGpdUbTY0-cJzk3o4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Sell Like the Best",
+   "head": "We’re building Reevo so every sales team can sell like the best, and now we know",
+   "score": 6,
+   "verdict": "Intriguing premise about top-rep behavior but '1X' thumbnail.",
+   "tags": [
+    "Strong POV",
+    "No Preview",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQESeH870rgKlA/videocover-high/B4DaH6Br5tGcBQ-/0/1795581733813?e=2147483647&v=beta&t=J0lEwvFFJ2OAQ3USdDZl-tgTtIq6pLTs7WoDFmntaaE"
+  },
+  {
+   "plat": "Google",
+   "title": "More Functionality, Schedule Demo",
+   "head": "More Functionality, Schedule Demo",
+   "score": 4,
+   "verdict": "'More Functionality' is a weak, generic hook that names no pain and no outcome.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5507579063071300924"
+  },
+  {
+   "plat": "Google",
+   "title": "Modern CRM for Revenue Teams",
+   "head": "Modern CRM for Revenue Teams - Bui...",
+   "score": 5,
+   "verdict": "Category-level copy with no specific outcome; reviewer proof is present but the headline and body are too generic to earn a click over any CRM.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13533989875303367515"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Native Revenue System",
+   "head": "AI-Native Revenue System",
+   "score": 5,
+   "verdict": "Tagline 'Actually Knows' is punchy but value stays category-level with no specific outcome.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4763656047827016358"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 0,
+   "best": 7
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Strong POV",
+   "n": 2
+  },
+  {
+   "t": "Teaser Only",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "slug": "medrio.com",
+ "company": "Medrio",
+ "domain": "medrio.com",
+ "buyer": "The core buyers are Directors and Managers of Clinical Operations, Clinical Data Management, and Biometrics, as well as VP-level eClinical and study leads at small to mid-sized pharma, biotech, MedTech, and animal health sponsors, plus CROs",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.4,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Medrio CDMS/EDC",
+   "head": "Medrio CDMS/EDC",
+   "score": 3,
+   "verdict": "Feature list of generic UX claims delivers no outcome or reason to choose Medrio over any rival.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7792440119152641012"
+  },
+  {
+   "plat": "Google",
+   "title": "Go Beyond Basic Data Mgmt",
+   "head": "Go Beyond Basic Data Mgmt",
+   "score": 4,
+   "verdict": "Vague aspirational hook and a social-proof claim ('thousands of trials') with no specific outcome or CTA give the buyer no reason to click.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9615481688681463123"
+  },
+  {
+   "plat": "Google",
+   "title": "eTMF for Clinical Trials",
+   "head": "eTMF for Clinical Trials - Modern eTMF System",
+   "score": 4,
+   "verdict": "Query match is solid but value stops at category description, no speed or compliance outcome.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4033967487579747676"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 14,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 11
+  },
+  {
+   "t": "Vague Offer",
+   "n": 9
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 3
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  }
+ ]
+}

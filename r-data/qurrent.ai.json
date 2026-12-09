@@ -1,0 +1,109 @@
+{
+ "slug": "qurrent.ai",
+ "company": "Qurrent",
+ "domain": "qurrent.ai",
+ "buyer": "The core buyer is the CFO, VP Finance, Controller, or COO at a mid-market or scaling company (roughly 100 to 2,000 employees) that runs high-volume, multi-entity, or multi-system finance operations and is stuck choosing between expensive he",
+ "to_fix": 5,
+ "scored": 12,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Stop Prompting AI Live Demo",
+   "head": "Stop Prompting AI. Let AI Prompt You. (Live Demo at AI Summit 2025)",
+   "score": 3,
+   "verdict": "AI thought-leadership event recap with no finance ops hook or buyer-relevant offer.",
+   "tags": [
+    "Wrong Buyer",
+    "No Role Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQGm3x5hvonMqw/articleshare-shrink_1280_800/B56Z5_GaRDIEA8-/0/1780248849492?e=2147483647&v=beta&t=W3RG3VJIz9lR5xQXxcKIrUOKMfaUrevyQX8-DVsQwdg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Empower Front Line Evolve Business",
+   "head": "Empower your front line to evolve your business",
+   "score": 3,
+   "verdict": "Generic corporate-speak headline and stock photo signal no finance-ops ICP fit at all.",
+   "tags": [
+    "Corporate Speak",
+    "No Role Signal",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFMoq8KF41cDA/image-shrink_1280/B56ZvmZZ2pHQAc-/0/1769096978295/linkedin_header_imagepng?e=2147483647&v=beta&t=oqvL6FbNENB4yaj5bw0WQ76-AMwcJ0OzeCMXzc2m7wk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "2 Million Missions Milestone Post",
+   "head": "Learn More",
+   "score": 5,
+   "verdict": "Brand milestone post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQEhaandTTT1zQ/articleshare-shrink_1280_800/B56ZomXqRUJoAQ-/0/1761580328707?e=2147483647&v=beta&t=0WObfLsPEzvPcRd6TUX0Xd4t9h8OrSMm_xYvIffKZ6Q"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Role Signal",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "No POV",
+   "n": 1
+  },
+  {
+   "t": "Corporate Speak",
+   "n": 1
+  }
+ ]
+}

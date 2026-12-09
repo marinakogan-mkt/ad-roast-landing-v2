@@ -1,0 +1,113 @@
+{
+ "slug": "roundtreasury.com",
+ "company": "Round Treasury",
+ "domain": "roundtreasury.com",
+ "buyer": "The defining buyer is a CFO, Finance Director, Head of Finance, or founder-operator at a fast-growing UK or EU SME or scale-up (typically venture-backed or high-growth, processing significant cash volumes) who runs treasury, AP, and payroll",
+ "to_fix": 6,
+ "scored": 15,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Round Treasury just landed $6m",
+   "head": "Round Treasury just landed $6m (£4.5m) from Alstin Capital , BACKED VC , Love Ve",
+   "score": 5,
+   "verdict": "Funding news signals momentum but does not speak to the buyer's cash or AP pain.",
+   "tags": [
+    "No Pain Hook",
+    "Brand Signal",
+    "No Buyer Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQEF_vBltAlG6Q/videocover-high/B4EZ2V6k0NHUBY-/0/1776336656716?e=2147483647&v=beta&t=e0RA2FR0c_rjrMviZYl1qBijCqmApR0hP51uD3ozcyY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "How do you earn trust to automate",
+   "head": "How do you earn enough trust to automate consequential financial work? This is t",
+   "score": 5,
+   "verdict": "Thought-leadership framing on trust is intriguing but too abstract to drive a finance buyer to act.",
+   "tags": [
+    "Weak Hook",
+    "No Offer",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQGUkyXHF6nv4Q/videocover-high/B4DZ_TpbeVIoBI-/0/1785962284248?e=2147483647&v=beta&t=fbQg3KA9sXvDmxCNcw81gBnfgeqch8tFTvKUor6Lfx0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Round Treasury raised $6M seed",
+   "head": "Round Treasury raised $6M seed last week 💸 London fintech. AI-powered finance a",
+   "score": 5,
+   "verdict": "Brand / culture post announcing funding round, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Signal",
+    "No Pain Hook",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQF9ejJXMQNnuQ/feedshare-image-high-res/B4DZ2kw0VzKAAc-/0/1776585754330?e=2147483647&v=beta&t=V_RzXXYamyJpJriepHiE6n44pRs9GApyLCXrlMof14k"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 6,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "No Pain Hook",
+   "n": 2
+  },
+  {
+   "t": "Brand Signal",
+   "n": 2
+  },
+  {
+   "t": "No Role Signal",
+   "n": 2
+  },
+  {
+   "t": "No Buyer Outcome",
+   "n": 1
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  }
+ ]
+}

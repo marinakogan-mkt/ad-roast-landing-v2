@@ -1,0 +1,105 @@
+{
+ "slug": "billingplatform.com",
+ "company": "BillingPlatform",
+ "domain": "billingplatform.com",
+ "buyer": "Mid-market to large enterprises operating subscription, usage-based, hybrid, or consumption pricing models that have outgrown legacy or manual billing systems and need an audit-ready, scalable revenue lifecycle platform. Buyer roles include",
+ "to_fix": 5,
+ "scored": 10,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The Flexibility Every Acquisition Needs",
+   "head": "Is your organization positioned for success, post-merger?",
+   "score": 5,
+   "verdict": "Vague flexibility claim with no specifics on what breaks or what is fixed post-acquisition.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFy31M8NQopUw/image-shrink_1280/B4EaEXx6MILIAc-/0/1791400322210?e=2147483647&v=beta&t=I4T223gaX-hL_nRE3VEE0rGCAR2tsrtpYVsDHy1qNDk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Accurately Merge Data for M&A Success",
+   "head": "Download to Find Out How",
+   "score": 6,
+   "verdict": "M&A data angle is relevant but narrow, and the hook buries the billing pain behind a vague question.",
+   "tags": [
+    "Niche Trigger",
+    "Weak Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFkNYFgVxVmhw/image-shrink_1280/B56aBlJLElIMAg-/0/1788403298855/mergers-accurate-squarepng?e=2147483647&v=beta&t=Z9EMuEDIdIJVC07Eh2nm67vM45rnP16vsQBC3owW42U"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Funded for growth? Upgrade revenue management",
+   "head": "Get the Guide: Growth through Monetization",
+   "score": 6,
+   "verdict": "Growth trigger is relevant but 'revenue management systems' is vague and no proof lifts it above generic.",
+   "tags": [
+    "Relevant Trigger",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH9DJvjS9gA5Q/image-shrink_1280/B56aBkUS_4GsAc-/0/1788389437671/recent-funding-verticalpng?e=2147483647&v=beta&t=L6nWBkkltGe5_eLanTQla2qR21JhREW7DAmbue3vojM"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Relevant Trigger",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Niche Trigger",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "slug": "lemlist.com",
+ "company": "lemlist",
+ "domain": "lemlist.com",
+ "buyer": "The core buyer is anyone owning or executing B2B outbound pipeline: SDRs and AEs who need to book meetings, Sales Leaders and RevOps managers who need to scale and systematize outbound motions, and Founders or solo operators running their o",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Roasted SF Edition Event",
+   "head": "Good coffee, smart RevOps & GTM people to meet, and fresh AI workflows to steal.",
+   "score": 5,
+   "verdict": "Brand event post for GTM crowd, not a demand-gen offer; judge on community lift, not buyer conversion.",
+   "tags": [
+    "Brand Event",
+    "No Offer",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGE6t2UJS9waw/feedshare-shrink_800/B4EaD7iS1GKoAc-/0/1790926466678?e=2147483647&v=beta&t=fQ1Gt5WajPIqTPvBZ3jZXm7X0a52aKiIQrm9OT1YyuU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Lemlist SF Run Vlog Teaser",
+   "head": "Painting the town blue or orange or red or whatever LEMLIST IN SF BABY vlog inco",
+   "score": 5,
+   "verdict": "Brand/culture post promoting a city visit vlog, not a demand-gen ad; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Play",
+    "No Offer",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQH9OnXbSyzFDg/feedshare-shrink_1280/B4EaEnM1hEGQAM-/0/1791659039080?e=2147483647&v=beta&t=2OXywKtzF63YO0JzH2JadexoMlPyxezOfauhTqy6ueI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "OpenAI Sales Miss AI Signals",
+   "head": "Book a demo to know more about lemlist",
+   "score": 5,
+   "verdict": "Intriguing hook but the OpenAI-specific framing narrows relevance and the demo CTA feels disconnected from the signal-timing message.",
+   "tags": [
+    "Narrow ICP Frame",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGu2NGIDqwuXw/image-shrink_1280/B4EZ_XHnK5HoAg-/0/1786020525174/Cutyourstack-1A-Square39png?e=2147483647&v=beta&t=h4QTUzC-GuTdZuA3AyqFMjNKC3UNEbPnBRGSoLU12Dc"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 10,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Brand Event",
+   "n": 1
+  },
+  {
+   "t": "ICP Adjacent",
+   "n": 1
+  },
+  {
+   "t": "Brand Play",
+   "n": 1
+  }
+ ]
+}

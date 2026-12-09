@@ -1,0 +1,100 @@
+{
+ "slug": "accuknox.com",
+ "company": "AccuKnox",
+ "domain": "accuknox.com",
+ "buyer": "The core buyers are CISOs, Cloud Security Architects, DevSecOps leads, and Security Engineering Managers at mid-to-large enterprises and public sector organizations that run containerized or Kubernetes-based workloads on AWS, Azure, GCP, or",
+ "to_fix": 3,
+ "scored": 18,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Before RBI Audits Your AI",
+   "head": "The AI Compliance Blueprint for RBI Readiness.",
+   "score": 6,
+   "verdict": "Highly specific to RBI and Indian banking, strong for that narrow segment but misses the broader ICP entirely.",
+   "tags": [
+    "Narrow Segment",
+    "Clear CTA",
+    "Strong Specificity"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFGeeimnWyWAA/image-shrink_1280/B56Z9Za8EwG0Ac-/0/1783911662153/RBI1png?e=2147483647&v=beta&t=PxBiZR0kGWN-h7Kj4tm-I2fXk9CStG_iuIZ96sEt1uY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Hey, Protect Your LLM.",
+   "head": "AccuKnox controls what the model executes.",
+   "score": 6,
+   "verdict": "Casual opener and named LLM logos are attention-grabbing but the prompt-injection angle in the text line conflicts with the generic creative message, weakening focus.",
+   "tags": [
+    "Weak Hook",
+    "Named Models",
+    "Message Conflict"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGa6zpCTjFT9g/image-shrink_1280/B4DZ21D0dgKQAc-/0/1776859170910/ClawArmor1jpg?e=2147483647&v=beta&t=h8LH70GqyhmLSJnUDku8m-z8mBnI2l_yAdmQLZNkxb8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Why AccuKnox Is Unique Out Of 600+ Vendors",
+   "head": "Meet AccuKnox at RSAC and see how we secure AI agents in production.",
+   "score": 6,
+   "verdict": "Vendor count is a number but 'leading the AI wave from the forefront' is pure corporate speak with no specific differentiator.",
+   "tags": [
+    "Weak POV",
+    "Corporate Speak",
+    "No differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEUvXzgl-VkaQ/image-shrink_1280/B56Zz_VwnaKkAc-/0/1773810420427/RSA2026jpg?e=2147483647&v=beta&t=SoPqL3Mq30Sdun5INgbvmjqfkkbv2Z1y5dXvnbdMDzI"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Narrow Segment",
+   "n": 1
+  },
+  {
+   "t": "Clear CTA",
+   "n": 1
+  },
+  {
+   "t": "Strong Specificity",
+   "n": 1
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Named Models",
+   "n": 1
+  }
+ ]
+}

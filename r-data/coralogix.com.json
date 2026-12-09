@@ -1,0 +1,135 @@
+{
+ "slug": "coralogix.com",
+ "company": "Coralogix",
+ "domain": "coralogix.com",
+ "buyer": "The core buyers are engineering leaders and practitioners including VP of Engineering, Director of Platform Engineering, Head of SRE, DevOps Lead, and Staff or Principal Engineers, alongside security counterparts such as CISO, Security Engi",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "You decide what your data is worth",
+   "head": "Take control of your observability spend",
+   "score": 6,
+   "verdict": "Cost-control angle is on-ICP but '40-60% lower TCO' proof lives only in the text line, not the creative, and the CTA 'See what's possible' is vague.",
+   "tags": [
+    "Vague CTA",
+    "Weak Proof",
+    "Good Angle"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQF9fvS2kF59tw/image-shrink_1280/B56aGJCjUEJAAc-/0/1793300510556?e=2147483647&v=beta&t=Yt6c-WqrjF-w9CDz4Vh_b82K68eNc4xhpCl595jMYQM"
+  },
+  {
+   "plat": "Google",
+   "title": "Coralogix",
+   "head": "Coralogix",
+   "score": 4,
+   "verdict": "Pure category description with no hook, no differentiator, and no reason to click over any incumbent.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14265519093128184750"
+  },
+  {
+   "plat": "Google",
+   "title": "Coralogix Brand Search",
+   "head": "Coralogix",
+   "score": 4,
+   "verdict": "Brand-name headline with a category description offers no reason to click over a direct nav.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17553296934988802717"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Observability Platform",
+   "head": "AI Observability Platform",
+   "score": 5,
+   "verdict": "'AI Observability Platform' is a crowded label and 'smarter, safer, scalable' is generic corporate speak with no concrete outcome.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1978134008868989389"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 8,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "No Differentiator",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "High Intent Query",
+   "n": 2
+  },
+  {
+   "t": "No Cost Signal",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "slug": "couchbase.com",
+ "company": "Couchbase",
+ "domain": "couchbase.com",
+ "buyer": "VP of Engineering, Chief Architect, Database Architect, Head of Platform Engineering, or CTO at mid-to-large enterprises (typically 1,000+ employees) operating mission-critical digital applications across financial services, retail, travel,",
+ "to_fix": 9,
+ "scored": 17,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "One Converged Platform, Everywhere",
+   "head": "One Converged Platform, Everywhere You Run",
+   "score": 5,
+   "verdict": "Positioning is clear but no proof, no outcome number, and 'See How' is a soft CTA for a cold enterprise buyer.",
+   "tags": [
+    "No Proof",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHkaMWjAhNMmg/image-shrink_1280/B56aGh7ERYJYAc-/0/1793717978520/EN_PRODUCT_OFRNA_1080x1080_STAT_VAR-COPY_V2_SH_2026_101png?e=2147483647&v=beta&t=S4nRQH9gSvf54JqUdxxo1aUdY098kVASaEi0horZSc4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Help Your Team Ship Edge Apps",
+   "head": "Equip Your Team With Couchbase Agent Skills",
+   "score": 5,
+   "verdict": "Edge-app speed is a real ICP pain but the mechanic is vague and no proof or outcome backs the faster claim.",
+   "tags": [
+    "No Proof",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHrN7HFfxBoiw/image-shrink_1280/B56aGh8YztI0Ac-/0/1793718324745/EN_PRODUCT_IATE_1080x1080_STAT_VAR-COPY_V3_SH_2026_101png?e=2147483647&v=beta&t=i8alahySRsgrzsYH7KXllUYDvUD1GB_jIFbe1USHWVw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Edge AI That Works in Dead Zones",
+   "head": "One Data Platform From Cloud to Edge",
+   "score": 6,
+   "verdict": "Sharp edge-AI hook but no proof or specific outcome to close the gap.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH3D9fSKeAHUw/image-shrink_1280/B56aGh8Pu4JsAc-/0/1793718287536/EN_PRODUCT_IATE_1080x1080_STAT_VAR-COPY_V2_SH_2026_101png?e=2147483647&v=beta&t=WFuHmJTv0-_57rc3sxDtaG-3eWoJgbBq4qzNjun9Vkc"
+  },
+  {
+   "plat": "Google",
+   "title": "Couchbase DBaaS",
+   "head": "Couchbase DBaaS",
+   "score": 5,
+   "verdict": "Low-friction trial angle is clear but value stops at 'no cost', missing speed or scale proof.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11561327202013386012"
+  },
+  {
+   "plat": "Google",
+   "title": "Couchbase DBaaS Low-Latency",
+   "head": "Couchbase DBaaS",
+   "score": 6,
+   "verdict": "Ops-complexity angle fits the ICP pain but stays generic without proof, a number, or a clear next step.",
+   "tags": [
+    "Relevant Pain",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14593756204300170445"
+  },
+  {
+   "plat": "Google",
+   "title": "Couchbase NoSQL Database",
+   "head": "Couchbase NoSQL Database",
+   "score": 6,
+   "verdict": "Low-latency and no complex ops are real benefits but stay generic without a specific outcome.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12261928203221386518"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 6,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Query Match",
+   "n": 2
+  }
+ ]
+}

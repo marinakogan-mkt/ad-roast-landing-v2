@@ -1,0 +1,145 @@
+{
+ "slug": "mikmak.com",
+ "company": "MikMak",
+ "domain": "mikmak.com",
+ "buyer": "VP or Director of Commerce Marketing, Ecommerce, Digital Marketing, or Retail Media at mid-to-large consumer goods brands that sell through third-party retailers and need to connect media investment to omnichannel sales outcomes. Sweet-spot",
+ "to_fix": 15,
+ "scored": 16,
+ "avg": 5.2,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Schedule A MikMak Demo Today",
+   "head": "Schedule A MikMak Demo Today",
+   "score": 3,
+   "verdict": "'See the power of MikMak for your brand' says nothing specific about what the buyer gets or why it matters.",
+   "tags": [
+    "Vague Value",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4460319415704798924"
+  },
+  {
+   "plat": "Google",
+   "title": "Schedule A MikMak Demo Today",
+   "head": "Schedule A MikMak Demo Today",
+   "score": 3,
+   "verdict": "Identical to ad 1, 'see the power of MikMak' gives the buyer no concrete reason to click.",
+   "tags": [
+    "Vague Value",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9007559320200003751"
+  },
+  {
+   "plat": "Google",
+   "title": "E-Commerce-Analytics-Plattform",
+   "head": "E-Commerce-Analytics-Plattform",
+   "score": 4,
+   "verdict": "Bare category label with no outcome, proof, or CTA for the German-market buyer.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13455189021892684347"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 16,
+   "fix": 15,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 10
+  },
+  {
+   "t": "Vague Value",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Strong CTA",
+   "n": 2
+  }
+ ]
+}

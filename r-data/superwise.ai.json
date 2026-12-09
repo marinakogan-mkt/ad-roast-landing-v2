@@ -1,0 +1,117 @@
+{
+ "slug": "superwise.ai",
+ "company": "Superwise",
+ "domain": "superwise.ai",
+ "buyer": "The core buyers are Chief AI Officers, CISOs, Chief Compliance Officers, IT/Security leaders, and AI/ML Engineering leads at mid-market to enterprise organizations that are actively deploying LLMs, AI agents, or AI chat tools across busines",
+ "to_fix": 7,
+ "scored": 11,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "AI Governance Not One Size Fits All",
+   "head": "AI governance isn't one-size-fits-all. That's why SUPERWISE built solutions for ",
+   "score": 5,
+   "verdict": "Role-aware framing is promising, killing the message.",
+   "tags": [
+    "Good Angle",
+    "No Proof",
+    "Weak Creative"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQGKGVUwutZnJw/videocover-high/B56aBZqCvqGUBM-/0/1788210590234?e=2147483647&v=beta&t=PROjiUMq18oYGPReRwuznEh1YvXCjP_bZAAj-LurORU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Managed AI Transformation Post Go-Live",
+   "head": "Managed AI transformation means we don't disappear after go-live. Governance run",
+   "score": 5,
+   "verdict": "Governance continuity angle is real but vague, no specific outcome or buyer role named to earn the click.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQH8GXtwZttu_Q/videocover-high/B56aA.yGhiKkBM-/0/1787759717835?e=2147483647&v=beta&t=SMtJjY7DUWf_ips3YUm66lTknm_C8-WmneNHMLW1BHk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Welcome New Followers Brand Post",
+   "head": "To Every New Follower: Welcome You're Here Because Ungoverned AI Isn't An Option",
+   "score": 5,
+   "verdict": "Brand and community post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQGIqEpugPQ-rg/videocover-high/B56Z_JgENhK0BM-/0/1785792055392?e=2147483647&v=beta&t=mizF4xAR4H6slOXv_tBy5C6GW78mpCZFf4NqDp4yxdM"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 7,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak Creative",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Good Angle",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  }
+ ]
+}

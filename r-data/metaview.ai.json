@@ -1,0 +1,100 @@
+{
+ "slug": "metaview.ai",
+ "company": "Metaview",
+ "domain": "metaview.ai",
+ "buyer": "The core buyers are in-house recruiters, heads of talent acquisition, recruiting operations leaders, and hiring managers at companies actively scaling headcount, from high-growth startups to large enterprises, as well as executive search an",
+ "to_fix": 5,
+ "scored": 16,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Outbound recruiting that runs itself",
+   "head": "Outbound recruiting that runs itself. Literally.",
+   "score": 5,
+   "verdict": "Playful creative grabs attention but the product promise stays vague with no proof or specifics.",
+   "tags": [
+    "Weak Proof",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH9OeLtZH7ARg/image-shrink_1280/B56aCP45XfKwAc-/0/1789120452595/fillmore-Sep26-12png?e=2147483647&v=beta&t=QV9JYF48R1kkwZ-5XmgGTGotz3OTRSy2qCg0Y9aH21M"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "pov: hiremaxxing with metaview",
+   "head": "Outbound recruiting that runs itself. Literally.",
+   "score": 5,
+   "verdict": "Lifestyle creative and slang hook entertain but deliver no specific value or proof to a cold recruiting buyer.",
+   "tags": [
+    "Weak Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQE9d20cmKuhSQ/image-shrink_1280/B56aCP4VIrG0Ac-/0/1789120304151/fillmore-Sep26-9png?e=2147483647&v=beta&t=TOmPYeSlHb3A_4aJ58gyySBaTcodDL8ViA78ytbUdVk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "pov: hiremaxxing with metaview",
+   "head": "Outbound recruiting that runs itself. Literally.",
+   "score": 5,
+   "verdict": "Identical copy and concept to ad 6 with a different model, same absence of specific value for the ICP.",
+   "tags": [
+    "Weak Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFF9hrUPXAX-Q/image-shrink_1280/B56aCP3TUoHIAc-/0/1789120034580/fillmore-Sep26-2png?e=2147483647&v=beta&t=h9mYD01XbK8woffKjyRT-jx9Oj5fet5nn1wWN6Xzd9Y"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Differentiator",
+   "n": 4
+  },
+  {
+   "t": "Weak Hook",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Slang Risk",
+   "n": 3
+  },
+  {
+   "t": "Weak Proof",
+   "n": 1
+  }
+ ]
+}

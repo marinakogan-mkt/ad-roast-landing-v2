@@ -1,0 +1,167 @@
+{
+ "slug": "ciphr.com",
+ "company": "Ciphr",
+ "domain": "ciphr.com",
+ "buyer": "HR Directors, Heads of People, People Managers, and Payroll Managers at UK organisations with roughly 200 to 2,000 employees who currently run disconnected HR and payroll systems, forcing manual rekeying, reconciliation, and error-prone boa",
+ "to_fix": 13,
+ "scored": 18,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Four Dimensions of Personality Profiling",
+   "head": "Understanding why your team communicates the way it does is one of the most usef",
+   "score": 4,
+   "verdict": "Generic personality-profiling teaser with a weak bridge to HR software.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEkValv1aBppA/ads-document-cover-images_480/B4EaFpTbDxHoAw-/0/1792768062796?e=2147483647&v=beta&t=NMsWgFI3Q1Dz_prGCpowvsdnNgWiXHfl8jFAb0C5III"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Why Choose Ciphr Payroll?",
+   "head": "Ciphr Payroll is designed for greater accuracy and control, so you can stop wond",
+   "score": 5,
+   "verdict": "Payroll accuracy angle fits the ICP pain but 'Why choose' framing is generic with no proof or outcome inside.",
+   "tags": [
+    "Relevant Pain",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE64krKBNHeBQ/ads-document-cover-images_480/B4EaGc1XMjKYA4-/0/1793632598240?e=2147483647&v=beta&t=gRsEXW-o8PIxNcl1ImJFxF87CafwKr7ewE5xJMsreec"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "5 Tips for Long-Term HR Success",
+   "head": "Once your new HR software is up and running, the next step is to review how it’s",
+   "score": 5,
+   "verdict": "Post-implementation tips are useful but the asset title is too generic to earn a download.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGjpFciZPAGiA/ads-document-cover-images_480/B4EaGILtQTG0A0-/0/1793286133751?e=2147483647&v=beta&t=_wtyIO9eXT-brRTY6GcqLiWlv7RkK4svsRIS8yXWrck"
+  },
+  {
+   "plat": "Google",
+   "title": "Embrace Neurodiversity At Work",
+   "head": "Embrace Neurodiversity At Work",
+   "score": 3,
+   "verdict": "Aspirational headline with a typo ('Acheive') and no outcome, proof, or conversion CTA for the ICP buyer.",
+   "tags": [
+    "Off ICP",
+    "Typo",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5020379118894197555"
+  },
+  {
+   "plat": "Google",
+   "title": "HR Solutions From Ciphr",
+   "head": "HR Solutions From Ciphr",
+   "score": 5,
+   "verdict": "Category-level claim with no specific outcome or differentiator to win a high-intent search click.",
+   "tags": [
+    "Vague Offer",
+    "Generic Hook",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7574561312092061748"
+  },
+  {
+   "plat": "Google",
+   "title": "Neurodiversity Training Experts",
+   "head": "Neurodiversity Training - Experts in Training Courses",
+   "score": 5,
+   "verdict": "CPA Accredited credential helps but the offer is a training course, not the core HR/payroll suite the ICP buys.",
+   "tags": [
+    "Off ICP",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1440796686365914440"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Off ICP",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Relevant Pain",
+   "n": 2
+  }
+ ]
+}

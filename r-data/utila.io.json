@@ -1,0 +1,114 @@
+{
+ "slug": "utila.io",
+ "company": "Utila",
+ "domain": "utila.io",
+ "buyer": "The core buyers are heads of product, CTOs, heads of treasury, and VP/Director of Payments or Operations at fintechs, payment service providers, neobanks, digital asset trading firms, and banks that are launching or scaling stablecoin payme",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 7.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "One secure wallet platform operations",
+   "head": "One secure wallet platform for all your digital asset operations 👉",
+   "score": 6,
+   "verdict": "Solid category claim but 'enterprise-grade MPC' is table stakes with no specific proof or differentiator for the ICP.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE1u9RNqLd9Cg/image-shrink_1280/B4EZ2RDj.0JUAk-/0/1776255124426/General_ad_1_1280x12803png?e=2147483647&v=beta&t=G_CUAK6OAjj8isKJP5gNtG3XK6u9yQkV4BsNtRcTt6Q"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Things Institutions Get Wrong On-Chain Privacy",
+   "head": "A panel on what privacy actually means onchain",
+   "score": 6,
+   "verdict": "On-chain privacy is a real institutional concern but sits at the edge of the ICP's core custody and stablecoin pain.",
+   "tags": [
+    "Adjacent Topic",
+    "Institutional Signal",
+    "Soft CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHAUN0gvfWs8g/image-shrink_1280/B4EaAZW0zJJwAg-/0/1787131809500/webinar_ad_2_1280x12801png?e=2147483647&v=beta&t=4HgGVKry49-nkQ7I7Gu54b1x7axQ43LRvsf3FTGMfDA"
+  },
+  {
+   "plat": "Google",
+   "title": "Stablecoin Infrastructure",
+   "head": "Stablecoin Infrastructure",
+   "score": 6,
+   "verdict": "Social proof claim is unnamed and generic, weakening the 'trusted by leading institutions' line.",
+   "tags": [
+    "Vague Proof",
+    "Good ICP Fit",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3196576098113432578"
+  },
+  {
+   "plat": "Google",
+   "title": "Safe Crypto Payments Blockchain Payment Platform",
+   "head": "Safe Crypto Payments - Blockchain Payment Platform",
+   "score": 6,
+   "verdict": "'Safe' is a weak differentiator and the body stays generic despite strong sitelinks covering treasury and automation.",
+   "tags": [
+    "Vague Offer",
+    "Good Sitelinks",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13630899211698973699"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 2,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 2,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Weak Proof",
+   "n": 1
+  },
+  {
+   "t": "Clear ICP",
+   "n": 1
+  },
+  {
+   "t": "Adjacent Topic",
+   "n": 1
+  },
+  {
+   "t": "Institutional Signal",
+   "n": 1
+  }
+ ]
+}

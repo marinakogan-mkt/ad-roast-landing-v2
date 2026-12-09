@@ -1,0 +1,100 @@
+{
+ "slug": "pinpointhq.com",
+ "company": "Pinpoint",
+ "domain": "pinpointhq.com",
+ "buyer": "Head of Talent Acquisition, TA Managers, HR Directors, and Resourcing Managers at SMB to enterprise organizations (roughly 200 to 5,000+ employees) that run multi-stream, high-volume, multi-location, or multi-brand hiring and are outgrowing",
+ "to_fix": 3,
+ "scored": 10,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "What Is an MCP in TA",
+   "head": "Pinpoint How-To Series | What is an MCP and how do I use it in TA?",
+   "score": 4,
+   "verdict": "Jargon-heavy topic with no stated outcome or pain hook leaves most ICP buyers unengaged.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQGjCuMiJ2gZew/articleshare-shrink_1280_800/B4EZ8AHeHSKwAg-/0/1782413387059?e=2147483647&v=beta&t=o2HMvfebVUX4C9-uWgIYHYhevXlpO7TfGvUuvXLgoqo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Levande HR Tech Vendor Evaluation",
+   "head": "After demerging from Stockland, Levande needed new HR tech fast. Our Accelerated",
+   "score": 5,
+   "verdict": "HR tech vendor selection story, adjacent to TA but misses hiring complexity pain directly.",
+   "tags": [
+    "Weak ICP Fit",
+    "No Hiring Pain",
+    "Indirect Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHyRDq09CM4Nw/videocover-high/B56aD2dDvDJMBI-/0/1790841210197?e=2147483647&v=beta&t=Nc46ww569tUPIGnm5hTD-8Uk_-DMG_bVaC2KEPSkogc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Do We Really Need Another ATS",
+   "head": "🛠️ Do we really need another ATS… or just to use the one we already have proper",
+   "score": 5,
+   "verdict": "Provocative question engages the right buyer but delivers no proof or outcome to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHCiTfSkYZ8oA/feedshare-shrink_1280/B4EZkpMsaDIsA0-/0/1757332820446?e=2147483647&v=beta&t=n14h6nxUhUN3jfP6oMoy_FBV2j8PttZxQWtSg-rJuTQ"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Weak ICP Fit",
+   "n": 1
+  },
+  {
+   "t": "No Hiring Pain",
+   "n": 1
+  },
+  {
+   "t": "Indirect Offer",
+   "n": 1
+  }
+ ]
+}

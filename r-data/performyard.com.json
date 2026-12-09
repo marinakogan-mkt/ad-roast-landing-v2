@@ -1,0 +1,170 @@
+{
+ "slug": "performyard.com",
+ "company": "PerformYard",
+ "domain": "performyard.com",
+ "buyer": "The core buyer is an HR Director, VP of People, or People Operations Manager at a mid-market company (roughly 50 to 2,000 employees) that has outgrown spreadsheets or a basic HRIS and needs a dedicated, easy-to-administer performance manage",
+ "to_fix": 8,
+ "scored": 25,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Boston HR Happy Hour",
+   "head": "Boston HR Happy Hour",
+   "score": 5,
+   "verdict": "Roadshow creative shows no agenda or reason to attend beyond networking.",
+   "tags": [
+    "No Reason To Meet",
+    "Venue Only",
+    "No Logistics"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D561EAQHquVemv-Tt1g/event-background-image-crop_720_1280/B56aHQHPtvJUAQ-/0/1794492923776?e=2147483647&v=beta&t=f6hZ-kgJv82mtYBAEK2gYKHdnyrEPbkVPQPQKiUuf9k"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Keep Merit Cycles on Budget",
+   "head": "Budget-Aligned Compensation, Every Cycle",
+   "score": 6,
+   "verdict": "Clear pain but no proof, no CTA, and the visual metaphor is generic.",
+   "tags": [
+    "Clear Pain",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGb7NrYluUc4w/image-shrink_800/B4DaDo30ZyHgAk-/0/1790613342236/PYCompMgmt_4_balancedjpg?e=2147483647&v=beta&t=E8LSbVssUdLcGShTZfBN4CbEEZrmx18x8Kjmp7BUeKU"
+  },
+  {
+   "plat": "Google",
+   "title": "Get A Demo",
+   "head": "Get A Demo",
+   "score": 5,
+   "verdict": "Direct CTA is clear but 'easy for everyone' is too generic to earn the click.",
+   "tags": [
+    "Weak Hook",
+    "Vague Value",
+    "Generic Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11035839211627269786"
+  },
+  {
+   "plat": "Google",
+   "title": "Feedback Culture That Sticks",
+   "head": "Feedback Culture That Sticks",
+   "score": 6,
+   "verdict": "3X ROI claim adds punch but 'Top Pick' is unattributed and the hook is vague.",
+   "tags": [
+    "Unbacked Claim",
+    "Vague Hook",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15781214057800036594"
+  },
+  {
+   "plat": "Google",
+   "title": "HR Performance Management #1",
+   "head": "HR Performance Management - #1 Performance Management",
+   "score": 6,
+   "verdict": "'#1' claim needs specificity; sitelinks add good depth.",
+   "tags": [
+    "Vague Proof",
+    "Strong Sitelinks",
+    "On Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2978667514954552973"
+  },
+  {
+   "plat": "Meta",
+   "title": "PerformYard Modern HR Made Easy",
+   "head": "PerformYard: Modern HR Made Easy",
+   "score": 4,
+   "verdict": "Generic headline and thumbs-up creative add no proof or specific outcome for the HR buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://scontent-scl3-1.xx.fbcdn.net/v/t39.35426-6/854930141_1832308728550567_2285126760511779599_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=xonTVj3VnuEQ7kNvwGBGARI&_nc_oc=AdqtC8ApfeJr2kzj7j4u2tJu1mNH8JIcHP10KMmh9Q2uEEP14FidaY4TF_qkSuBJLvpQrquooVEsbJB5501mvD3O&_nc_zt=14&_nc_ht=scontent-scl3-1.xx&_nc_gid=y9OFSo2YEZ0PtcJY7VrgSg&_nc_ss=70389&oh=00_AQXc2EvCxrkKt1tEtnB_MM7mQykQGlSpBYus9l3uk5wibg&oe=6B1E3D1F"
+  },
+  {
+   "plat": "Meta",
+   "title": "All-in-One Platform Align Engage Develop",
+   "head": "End Review Season Chaos",
+   "score": 5,
+   "verdict": "Feature staircase diagram shows breadth but no outcome, proof, or reason to act now.",
+   "tags": [
+    "No Outcome",
+    "No Proof",
+    "Feature List"
+   ],
+   "fix": "",
+   "img": "https://scontent-scl3-1.xx.fbcdn.net/v/t39.35426-6/856127295_1115675657649393_1726520035643548160_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=W4Gh8mYEI-oQ7kNvwFB_3DW&_nc_oc=AdorCicBrfiUuuy_QiHSiN0BTkH1inxG2EGtSvDmh3g-D7a0X6mdJQTZHt3urgaN70rlFOeNt4CdbG-lXZ1aZZ6M&_nc_zt=14&_nc_ht=scontent-scl3-1.xx&_nc_gid=gaQd3tBBS67wyBY3ljXZ-Q&_nc_ss=70389&oh=00_AQWi4SMwCNL2fLRB1VpQJRqWRGP09xlE_JnEdht7-nRQYA&oe=6B1E5033"
+  },
+  {
+   "plat": "Meta",
+   "title": "Managing Employee Reviews on Paper",
+   "head": "PerformYard: Modern HR Made Easy",
+   "score": 6,
+   "verdict": "Product screenshot shows the platform but 'there's a better way' is too vague to convert.",
+   "tags": [
+    "Pain Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent-scl3-1.xx.fbcdn.net/v/t39.35426-6/855242901_29300473292891202_2479204735219628368_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=1BHFR-8dUbcQ7kNvwHV3Q6S&_nc_oc=AdqI6gBbML4BAycHiQfOBBuuIT9kgfNcRLzCMoVvsfM1iSo6gq6BiY3cR2SF5jwRtmJcFbQdcNzYfnk5tiezZO_k&_nc_zt=14&_nc_ht=scontent-scl3-1.xx&_nc_gid=y9OFSo2YEZ0PtcJY7VrgSg&_nc_ss=70389&oh=00_AQVSFJ_jVpBuubBjCx5c3uAiUTSRDg0kZhzy1_UpXNk36A&oe=6B1E347D"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 2,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 7,
+   "fix": 3,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "No Reason To Meet",
+   "n": 1
+  },
+  {
+   "t": "Venue Only",
+   "n": 1
+  }
+ ]
+}

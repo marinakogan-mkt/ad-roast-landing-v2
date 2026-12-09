@@ -1,0 +1,201 @@
+{
+ "slug": "demandbase.com",
+ "company": "Demandbase",
+ "domain": "demandbase.com",
+ "buyer": "The core buyers are B2B marketing leaders (CMO, VP/Director of Demand Generation, VP of Marketing, ABM Manager), sales leaders (VP of Sales, Revenue Operations), and GTM operations roles (Revenue Operations, Marketing Operations) at mid-mar",
+ "to_fix": 14,
+ "scored": 21,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Better B2B Ad Targeting Starts Here",
+   "head": "Reach the right B2B buyers",
+   "score": 4,
+   "verdict": "Category-level claim with no proof, no outcome number, and a cold 'Learn more' CTA does little to convert.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQH583Y3z2THMA/image-shrink_800/B4EaIKQ5EiIUAk-/0/1795468530202/Linkedin_V3_720x900png?e=2147483647&v=beta&t=Sz05POPf9ZZEeGoTQoTLxVGYLhz5ddkf9sQo24lfuy8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Still Running Siloed Campaigns?",
+   "head": "Check out the JourneyIQ Playbook",
+   "score": 5,
+   "verdict": "Strong pain hook but 'Learn more' CTA and no proof leave the conversion case unfinished.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGuep3QpYex-g/image-shrink_800/B4EaIKYtBEKAAk-/0/1795470577975/JourneyIQ720900png?e=2147483647&v=beta&t=QKSbQ2hqbuLBlmmPINXFCaPPbxN7tP7DBdavNXusa-E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The ABM Starter Kit",
+   "head": "ABM Starter Kit",
+   "score": 5,
+   "verdict": "Relevant asset for early-stage ABM buyers but 'foundational elements and best practices' preview is too generic to earn the download.",
+   "tags": [
+    "Generic Asset",
+    "Weak Preview",
+    "Right Audience"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEDsJ0nbAOiOQ/image-shrink_1280/B4EaIKPdqeJwAY-/0/1795468155802/ABMStarterKit120012001png?e=2147483647&v=beta&t=sggXfA0lBQWhknxuqgH6kcabW1Zc3UECOCSCSubIeR4"
+  },
+  {
+   "plat": "Google",
+   "title": "AI In Digital Marketing GTM",
+   "head": "AI In Digital Marketing - AI For Go-to-Market Success",
+   "score": 4,
+   "verdict": "Category-level AI claim with no specific outcome or reason to click.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9021786594488403897"
+  },
+  {
+   "plat": "Google",
+   "title": "Precise Targeting Unlock Actionable Insights",
+   "head": "Precise Targeting - Unlock Actionable Insights - Built For Growth at Scale",
+   "score": 4,
+   "verdict": "Three vague benefit phrases stacked together with no specific outcome or proof.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13053787672217030411"
+  },
+  {
+   "plat": "Google",
+   "title": "Account & Contact Targeting",
+   "head": "Account & Contact Targeting",
+   "score": 5,
+   "verdict": "Names the right category but delivers no specific outcome, proof, or CTA to close the click.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/953874773373318515"
+  },
+  {
+   "plat": "Meta",
+   "title": "IDeaS + Demandbase AI GTM",
+   "head": "Scale B2B Growth: IDeaS + Demandbase",
+   "score": 5,
+   "verdict": "Named customer adds credibility but the teaser lacks a concrete outcome or finding.",
+   "tags": [
+    "Named Customer",
+    "No Outcome",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://scontent.fbwa1-1.fna.fbcdn.net/v/t39.35426-6/845997665_1388554730111409_806109819435600377_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=o5VqLp2PG8QQ7kNvwHGqGmg&_nc_oc=Ado0Gl5Xy6VrXePutyuJbw4_G1b7tRpApRbKtYgTQ9SxCpm0qXwcu3JlBr1C77Znlr4&_nc_zt=14&_nc_ht=scontent.fbwa1-1.fna&_nc_gid=KVcH7LtgTU-wqAloho8mSw&_nc_ss=70389&oh=00_AQXjKinCOQiUojv0MP4gfMhjjtTT1opiVrwUdpcxQG9yLA&oe=6B0EA454"
+  },
+  {
+   "plat": "Meta",
+   "title": "Demandbase AI: Drive More Pipeline",
+   "head": "Demandbase AI: Drive More Pipeline",
+   "score": 6,
+   "verdict": "Pain of data overload is real but the value prop stays vague with no proof or specific outcome.",
+   "tags": [
+    "Relevant Pain",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent.fbwa1-1.fna.fbcdn.net/v/t39.35426-6/892998892_1831335564847442_6556934674815484319_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=n4mFdz0W88sQ7kNvwG-EoDj&_nc_oc=AdroyjeJPWAWWPyY1ZqwNGFvIPcGegY0OjnqrLUsaHrwupKReolOtFuZHTfNtq-kl7A&_nc_zt=14&_nc_ht=scontent.fbwa1-1.fna&_nc_gid=KVcH7LtgTU-wqAloho8mSw&_nc_ss=70389&oh=00_AQWQY3eTH8S-VpnO55a-NMkXC0HynPIpkdZGbN5r7FgThA&oe=6B0EC0CC"
+  },
+  {
+   "plat": "Meta",
+   "title": "Turn B2B Ad Spend Into Pipeline",
+   "head": "Turn B2B ad spend into pipeline",
+   "score": 6,
+   "verdict": "Outcome language is solid but generic, no proof and 'Get started today' is a cold CTA for Meta.",
+   "tags": [
+    "Relevant Outcome",
+    "No Proof",
+    "Cold CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent.fbwa1-1.fna.fbcdn.net/v/t39.35426-6/834130994_2222181304995158_6017899404344313403_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=T8Zji9I0CyMQ7kNvwHs5CZb&_nc_oc=AdqBKil1UqROKR-cTQQ47fROhIe1h3AZ1tBovpgSZGUlpH9bBJCgJVeXfEQ_rm_bcj8&_nc_zt=14&_nc_ht=scontent.fbwa1-1.fna&_nc_gid=KVcH7LtgTU-wqAloho8mSw&_nc_ss=70389&oh=00_AQUNX1gpMRj3zHnmdJ_oChl9rlXYFnlIaENQ_5jowT0LrA&oe=6B0EABEC"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 6,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 4,
+   "fix": 3,
+   "best": 7
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  }
+ ]
+}

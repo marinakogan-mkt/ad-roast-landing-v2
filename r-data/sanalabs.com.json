@@ -1,0 +1,153 @@
+{
+ "slug": "sanalabs.com",
+ "company": "Sana Labs",
+ "domain": "sanalabs.com",
+ "buyer": "Primary buyers are Chief Learning Officers, Heads of Learning and Development, HR Technology leaders, and Chief People Officers at mid-market to large enterprises (500 to 50,000 employees) running complex workforces that require scalable on",
+ "to_fix": 16,
+ "scored": 18,
+ "avg": 5.3,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Sana Helps Organizations Work Faster",
+   "head": "Sana Helps Organizations Work Faster",
+   "score": 3,
+   "verdict": "Headline is just the brand name and body is a generic category claim with no specific value.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10870999622130507331"
+  },
+  {
+   "plat": "Google",
+   "title": "Augmenting human intelligence AI learning",
+   "head": "Augmenting human intelligence - AI enterprise assistant - AI for learning",
+   "score": 4,
+   "verdict": "Three headline fragments dilute focus and the body stays at mission-statement level with no specific outcome.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17550908081424510115"
+  },
+  {
+   "plat": "Google",
+   "title": "Interactive all-in-one learning platform",
+   "head": "Interactive learning platform - All-in-one learning platform",
+   "score": 4,
+   "verdict": "Generic category descriptors and 'scale all learning initiatives' offer no specific outcome or differentiator for an L&D buyer.",
+   "tags": [
+    "Generic Hook",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11214468265085886692"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 16,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 8
+  },
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  }
+ ]
+}

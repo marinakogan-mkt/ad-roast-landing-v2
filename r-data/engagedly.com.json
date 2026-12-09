@@ -1,0 +1,117 @@
+{
+ "slug": "engagedly.com",
+ "company": "Engagedly",
+ "domain": "engagedly.com",
+ "buyer": "HR leaders and people operations executives, including Chief People Officers, HR Directors, HR Business Partners, and L&D Managers, at mid-market to enterprise organizations (roughly 500 to 10,000 employees) across technology, healthcare, f",
+ "to_fix": 8,
+ "scored": 10,
+ "avg": 5.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Better Employee Performance Starts Here",
+   "head": "Better Employee Performance Starts Here",
+   "score": 4,
+   "verdict": "Right buyer, right pain, but no proof, no specific outcome, and no CTA to act on.",
+   "tags": [
+    "No Proof",
+    "Weak CTA",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEzBaRx69Ts7Q/image-shrink_1280/B4EaBC9h2_HwAg-/0/1787829821149/Remove_copy_keep_logo_202608261557jpeg?e=2147483647&v=beta&t=glyqFdEfMB8eFCYP8NWrzTRURvGePvRp6LNtbaYU3N8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make Every Day Count with Engagedly",
+   "head": "Make Every Day Count with Engagedly",
+   "score": 4,
+   "verdict": "Continuous-performance angle is relevant but the hook is brand-generic and no proof or CTA closes the loop.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFMO99Xu9Ti7w/image-shrink_1280/B4EaBC83n6HYAc-/0/1787829648208/Remove_copy_keep_logo_2026082615573jpeg?e=2147483647&v=beta&t=7734W4XpwJKDPxgHmuC2ejXzr7GHlF_Yprt6S3zxqAk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Better People Performance. Better Business Results.",
+   "head": "Better People Performance. Better Business Results.",
+   "score": 4,
+   "verdict": "AI-powered platform claim is right-ICP but the double-tagline headline is generic and no proof or CTA drives action.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEEoe3aPIYXZg/image-shrink_1280/B4EaFV0bE1IQAc-/0/1792441168625/Recreate_for_new_image_size_2K_20261018045400jpg?e=2147483647&v=beta&t=P7fSCupcDhocA8gbHpYKOmPv_3H8jTIYPO6MvnTbx_k"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 8,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Generic Hook",
+   "n": 6
+  },
+  {
+   "t": "Vague Value",
+   "n": 5
+  },
+  {
+   "t": "Corporate Speak",
+   "n": 2
+  },
+  {
+   "t": "Clear Pain",
+   "n": 1
+  }
+ ]
+}

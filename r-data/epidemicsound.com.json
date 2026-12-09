@@ -1,0 +1,147 @@
+{
+ "slug": "epidemicsound.com",
+ "company": "Epidemic Sound",
+ "domain": "epidemicsound.com",
+ "buyer": "Buyers range from individual video creators and podcasters to Social Media Managers, Content Producers, Creative Directors, Brand Managers, and Heads of Content at companies of all sizes who regularly produce video or audio content for YouT",
+ "to_fix": 7,
+ "scored": 19,
+ "avg": 6.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Schluss mit dem Recyceln",
+   "head": "Schluss mit dem Recyceln",
+   "score": 5,
+   "verdict": "Hook is intriguing but the benefit stays vague without explaining what the search feature actually solves.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGPryjJX7Qclg/image-shrink_1280/B4EaFdhfigIAAc-/0/1792570423764/28_GTM_FashionBeauty_LinkedIn_Paid_1200x1200_DEpng?e=2147483647&v=beta&t=iyRLBlQB0_XMRKYP3oppDuueKRzpOX2hOH5_uTPZyVQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Eine Klangsignatur auf allen Plattformen",
+   "head": "Eine Klangsignatur, auf all deinen Plattformen",
+   "score": 5,
+   "verdict": "Sound-identity angle is differentiated.",
+   "tags": [
+    "Differentiated Angle",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEwJJuIDmCvdg/image-shrink_1280/B4EaFdl_RtKsAc-/0/1792571602299/47_GTM_FashionBeauty_LinkedIn_Paid_1200x1200_DEpng?e=2147483647&v=beta&t=qZB_pj78jU425sDSxArC2VKgqSBDSK11Wp8c4F6ywSQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Un son sur lequel bâtir votre marque",
+   "head": "Un son sur lequel bâtir votre marque",
+   "score": 5,
+   "verdict": "Aspirational brand-sound angle lacks proof and a concrete next step.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE1CsVZN-7ysg/image-shrink_1280/B4EaFdfJeyIgAc-/0/1792569809127/46_GTM_FashionBeauty_LinkedIn_Paid_1200x1200_FRpng?e=2147483647&v=beta&t=s8H0Uox4Agao2N77BS5HoihVROBAKNwQJZI9S7YPgks"
+  },
+  {
+   "plat": "Google",
+   "title": "Sleep Music Royalty-Free Download",
+   "head": "Sleep Music Royalty-Free Download",
+   "score": 5,
+   "verdict": "Niche query match but body describes sleep content, not creator licensing value.",
+   "tags": [
+    "Off Query",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/567007788091265753"
+  },
+  {
+   "plat": "Google",
+   "title": "Royalty Free Music for Videos",
+   "head": "Royalty Free Music for Videos",
+   "score": 5,
+   "verdict": "Headline matches query but body only restates the subscription mechanic with no proof or outcome.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12288418911292696553"
+  },
+  {
+   "plat": "Google",
+   "title": "Royalty-Free Music Download",
+   "head": "Royalty-Free Music Download",
+   "score": 6,
+   "verdict": "Sitelinks add useful navigation but body copy is generic.",
+   "tags": [
+    "Vague Offer",
+    "Good Sitelinks",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/892599044867690321"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 0,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  }
+ ]
+}

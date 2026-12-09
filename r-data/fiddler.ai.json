@@ -1,0 +1,141 @@
+{
+ "slug": "fiddler.ai",
+ "company": "Fiddler AI",
+ "domain": "fiddler.ai",
+ "buyer": "The buyer is a combination of AI and platform engineering leaders, data scientists, DevOps and MLOps teams, and security and compliance officers inside large enterprises and Fortune 100 organizations that are actively deploying or scaling a",
+ "to_fix": 13,
+ "scored": 17,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Leader in AI Observability",
+   "head": "The Leader in AI Observability - Toxicity, Safety, and Metrics",
+   "score": 4,
+   "verdict": "Self-declared leadership claim with no named customer or number, and 'Any model, any cloud' is a generic catch-all that dilutes the ICP signal.",
+   "tags": [
+    "Unbacked Claim",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6487127912901815378"
+  },
+  {
+   "plat": "Google",
+   "title": "Best AI Observability Tool",
+   "head": "Best AI Observability Tool",
+   "score": 4,
+   "verdict": "Self-declared 'Best' headline is an unbacked superlative that undermines credibility on a high-intent query.",
+   "tags": [
+    "Unbacked Claim",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15319249983142002448"
+  },
+  {
+   "plat": "Google",
+   "title": "Make AI More Reliable",
+   "head": "Make AI More Reliable",
+   "score": 5,
+   "verdict": "Headline is a generic category claim with no specific outcome or proof to earn the demo ask.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1110720194225624382"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 17,
+   "fix": 13,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 11
+  },
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  }
+ ]
+}

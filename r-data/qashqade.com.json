@@ -1,0 +1,109 @@
+{
+ "slug": "qashqade.com",
+ "company": "qashqade",
+ "domain": "qashqade.com",
+ "buyer": "Buyers are CFOs, COOs, heads of fund operations, fund controllers, and carry/allocation specialists at private equity and private markets firms, as well as fund administrators running tech-enabled services, institutional investors (LPs) see",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 7.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "qashqade launches MCP layer",
+   "head": "For a while now we've been getting one question from clients running AC (Artific",
+   "score": 5,
+   "verdict": "Product-launch announcement with no buyer pain or outcome stated, leaving the ICP to guess why the MCP layer matters to them.",
+   "tags": [
+    "No Buyer Pain",
+    "Weak Hook",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEueu0a_EvlyQ/feedshare-image-high-res/B4EZ75Rl_7KwAU-/0/1782298599661?e=2147483647&v=beta&t=7mJrQFGeTj3B9NRERwtAtGLicMTutAtsq9pwtoXmZ0w"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "qashqade Summer Survey 2026",
+   "head": "qashqade Summer Survey 2026 - Share your thoughts!",
+   "score": 5,
+   "verdict": "Brand and community engagement post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "Engagement Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH3bcmQLhX42g/image-shrink_1280/B4DZ6nVH7IGcAc-/0/1780923793401/SummerSurvey2026?e=2147483647&v=beta&t=I56rUi5VTLbK0-xSmTbHxdOcE36DRDX5EG7rf-gJ1qg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Centralise and communicate stakeholder information",
+   "head": "Centralise and communicate stakeholder information with bulletproof control",
+   "score": 6,
+   "verdict": "Stakeholder portal angle is relevant but 'bulletproof control' is vague where carry accuracy and audit-readiness would land harder.",
+   "tags": [
+    "Vague Differentiator",
+    "Weak Hook",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHZC7ZwPjP1Vg/image-shrink_1280/B4DZ_7KjnHIIAg-/0/1786625276781/Portal-Image1dashboardpng?e=2147483647&v=beta&t=iFH1v9hGcntq0RpHqIn6HVFjF0L_qyIBhANTa4Utwes"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "No POV",
+   "n": 2
+  },
+  {
+   "t": "No Buyer Pain",
+   "n": 1
+  },
+  {
+   "t": "Brand Post",
+   "n": 1
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  },
+  {
+   "t": "Engagement Play",
+   "n": 1
+  }
+ ]
+}

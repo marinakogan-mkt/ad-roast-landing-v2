@@ -1,0 +1,145 @@
+{
+ "slug": "franconnect.com",
+ "company": "FranConnect",
+ "domain": "franconnect.com",
+ "buyer": "The core buyer is a franchisor or multi-location brand operator, typically a VP or Director of Franchise Development, VP of Operations, Chief Development Officer, or Franchise Operations Director, at a brand running anywhere from a handful ",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.4,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Industry-Leading Solutions, See Growth",
+   "head": "Industry-Leading Solutions - See how FranConnect connects growth",
+   "score": 4,
+   "verdict": "Self-declared 'industry-leading' claim with no proof and a body that switches topics from growth to quality control.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Split Promise"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16529211336054223932"
+  },
+  {
+   "plat": "Google",
+   "title": "Run Your Franchise Efficiently",
+   "head": "Run Your Franchise Efficiently",
+   "score": 4,
+   "verdict": "Generic efficiency claim with no specific outcome, proof, or differentiator to earn the click.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11409018689468459413"
+  },
+  {
+   "plat": "Google",
+   "title": "FranConnect Request a Demo",
+   "head": "FranConnect - Request a Demo",
+   "score": 4,
+   "verdict": "Demo CTA is right but copy is brand-name-only with no value hook to earn the click.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6491530711776040266"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 1,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 17,
+   "fix": 14,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 8
+  },
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Weak Value",
+   "n": 2
+  }
+ ]
+}

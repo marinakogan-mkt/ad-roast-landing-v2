@@ -1,0 +1,145 @@
+{
+ "slug": "intigriti.com",
+ "company": "Intigriti",
+ "domain": "intigriti.com",
+ "buyer": "The core buyers are CISOs, heads of application security, security engineering managers, and vulnerability management leads at organizations that operate complex digital assets including web applications, APIs, mobile apps, IoT systems, and",
+ "to_fix": 9,
+ "scored": 17,
+ "avg": 6.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Stop buying security testing one PO",
+   "head": "One sub. No more POs",
+   "score": 6,
+   "verdict": "Procurement pain is real but no proof or outcome makes 'Learn more' easy to skip.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEFCXN0BGS-Gg/image-shrink_1280/B56aG3Ky.IHsAY-/0/1794074423418?e=2147483647&v=beta&t=gSn9qx6JWSxB7Wbm0h4BER5RLnspTDEQWHJCmi-1vyc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Turn hacker recon into actionable insights",
+   "head": "The signal before the report",
+   "score": 6,
+   "verdict": "Intriguing hook on a real gap but 'CrowdRecon' is unnamed jargon with no outcome or proof to earn the click.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFSXnQ7Ik8chA/image-shrink_1280/B56aGulcd0IsAY-/0/1793930414515?e=2147483647&v=beta&t=xUtjYB-beygamXQyPP9CYvRnJZbvv-knH7wQ3Ecw2ws"
+  },
+  {
+   "plat": "Google",
+   "title": "Intigriti Bug Bounty Services",
+   "head": "Intigriti Bug Bounty Services",
+   "score": 5,
+   "verdict": "Clever community angle but no specific outcome or CTA to convert high-intent searcher.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14653513759647428107"
+  },
+  {
+   "plat": "Google",
+   "title": "Bug Bounty Program for AI apps",
+   "head": "Bug Bounty Program for AI apps",
+   "score": 5,
+   "verdict": "Content safety framing misses the security buyer's core vulnerability and breach risk pain, no CTA visible.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6929480647198383168"
+  },
+  {
+   "plat": "Google",
+   "title": "Managed VDP with AI Scope",
+   "head": "Managed VDP with AI Scope",
+   "score": 5,
+   "verdict": "Correct product named but 'bridge the gap between innovation and safety' is vague and no CTA or sitelinks appear.",
+   "tags": [
+    "Vague Value",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7113436243872527443"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 2,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 15,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Off Query",
+   "n": 2
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  }
+ ]
+}

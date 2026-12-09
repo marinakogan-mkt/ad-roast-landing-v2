@@ -1,0 +1,105 @@
+{
+ "slug": "vulncheck.com",
+ "company": "VulnCheck",
+ "domain": "vulncheck.com",
+ "buyer": "Primary buyers are security practitioners and leaders, including Vulnerability Management Engineers, Threat Intelligence Analysts, Detection Engineers, CISOs, and Security Operations leads, at organizations that run formal vulnerability man",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Get a CVE Assigned Free",
+   "head": "Get a CVE Assigned, Free - High-Volume...",
+   "score": 4,
+   "verdict": "CVE assignment targets researchers and vendors, not the vuln-triage and exploit-intel buyers VulnCheck serves.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Query",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/236987378444624070"
+  },
+  {
+   "plat": "Google",
+   "title": "Manage Vulnerability at Scale",
+   "head": "Manage Vulnerability at Scale - From CVE to Real-World Attack",
+   "score": 5,
+   "verdict": "CVE-to-attack framing is on-ICP but 'community tool' undersells exploit-level signal.",
+   "tags": [
+    "Vague Offer",
+    "Weak Differentiator",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3292686733740744104"
+  },
+  {
+   "plat": "Google",
+   "title": "Global CVE Coverage, Free",
+   "head": "Global CVE Coverage, Free",
+   "score": 6,
+   "verdict": "Pipeline redundancy angle is real but undersells the exploit-signal advantage buyers care most about.",
+   "tags": [
+    "Vague Offer",
+    "Weak Differentiator",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1160666389074914006"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "Off Query",
+   "n": 1
+  },
+  {
+   "t": "ICP Adjacent",
+   "n": 1
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  }
+ ]
+}

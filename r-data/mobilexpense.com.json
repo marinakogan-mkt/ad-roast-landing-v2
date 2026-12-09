@@ -1,0 +1,133 @@
+{
+ "slug": "mobilexpense.com",
+ "company": "Mobilexpense",
+ "domain": "mobilexpense.com",
+ "buyer": "Finance leaders and operations managers including CFOs, Finance Directors, Controllers, Finance Managers, HR and Payroll Administrators, and Office Managers at companies ranging from small Nordic businesses to large multinational enterprise",
+ "to_fix": 11,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Uitgavenbeheersysteem",
+   "head": "Uitgavenbeheersysteem",
+   "score": 5,
+   "verdict": "Covers the right pain points but too brief and generic to differentiate or compel a click.",
+   "tags": [
+    "Right Pain",
+    "No Differentiator",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9171025650062678141"
+  },
+  {
+   "plat": "Google",
+   "title": "Block Cards Instantly",
+   "head": "Block cards instantly",
+   "score": 5,
+   "verdict": "Hook is a control feature, not a buyer pain, and 'See more' CTA is too vague for a display ad asking for a click.",
+   "tags": [
+    "Generic Hook",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3206876875455310812"
+  },
+  {
+   "plat": "Google",
+   "title": "Bedrijfscreditcard Geen nieuwe kaarten",
+   "head": "Bedrijfscreditcard - Geen nieuwe kaarten nodig",
+   "score": 5,
+   "verdict": "Consolidation benefit is clear but no proof and no CTA to act on.",
+   "tags": [
+    "Relevant Pain",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6537720948266284191"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 11,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 9
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Query Fit",
+   "n": 2
+  }
+ ]
+}

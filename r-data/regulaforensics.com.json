@@ -1,0 +1,114 @@
+{
+ "slug": "regulaforensics.com",
+ "company": "Regula",
+ "domain": "regulaforensics.com",
+ "buyer": "Buyers are compliance, identity, fraud, and operations leaders including Chief Compliance Officers, KYC and AML managers, Head of Identity and Verification, Border Control Technology directors, and Forensic Lab managers at organizations tha",
+ "to_fix": 4,
+ "scored": 8,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "IDV News Developer Crypto EUDI",
+   "head": "Identity checks are taking on new roles in app distribution, payments, and acces",
+   "score": 5,
+   "verdict": "Newsletter roundup format builds awareness but offers no product hook or clear CTA for the buyer.",
+   "tags": [
+    "No CTA",
+    "Awareness Only",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHo5deQkNKePw/feedshare-image-high-res/B4EaFivvHmIYAY-/0/1792658043606?e=2147483647&v=beta&t=g-kAyI4z3fXh8shGbXTPfEflyJCgSJnsEJrJBXkET8o"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Verify Mobile Driver's License",
+   "head": "What should you verify when a customer presents a mobile driver’s license? An mD",
+   "score": 6,
+   "verdict": "Timely mDL topic lands squarely on KYC and identity verification buyers but reads as blog content, not a product offer.",
+   "tags": [
+    "Strong Topic Fit",
+    "No Product CTA",
+    "Thought Leadership"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFaQ4jN6oV9VQ/feedshare-shrink_1280/B4EaFTednrKgAM-/0/1792401857298?e=2147483647&v=beta&t=CIYB-5yWev2gOJ9FkTsdSmtIqVJAozj-oxRQ7bVijvI"
+  },
+  {
+   "plat": "Google",
+   "title": "Biometric Verification",
+   "head": "Biometric Verification",
+   "score": 5,
+   "verdict": "On-ICP topic but the description is too plain and generic to differentiate or compel a click.",
+   "tags": [
+    "ICP Match",
+    "Vague Offer",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12502723958346317043"
+  },
+  {
+   "plat": "Google",
+   "title": "MRZ ID Reader",
+   "head": "MRZ ID Reader",
+   "score": 6,
+   "verdict": "Technically specific and on-ICP but the 200+ parsers stat is a feature claim, not a buyer outcome.",
+   "tags": [
+    "ICP Match",
+    "Feature Focus",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14994028249234901377"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 3,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "ICP Match",
+   "n": 2
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  },
+  {
+   "t": "Awareness Only",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  }
+ ]
+}

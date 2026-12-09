@@ -1,0 +1,155 @@
+{
+ "slug": "solitics.com",
+ "company": "Solitics",
+ "domain": "solitics.com",
+ "buyer": "Marketing Automation Managers, CRM Managers, Growth Marketers, Heads of Retention, and Product Marketing leads at B2C operators in online trading (brokers, neo-brokers), iGaming (online casinos, sportsbooks), and retail or digital banking w",
+ "to_fix": 9,
+ "scored": 17,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Journeys, Gamification and Predictive AI",
+   "head": "Journeys, omnichannel messaging, gamification and predictive AI, all on one plat",
+   "score": 5,
+   "verdict": "Capability list lands well for the ICP but no proof, no outcome, and the CTA is a vague 'pick your industry' prompt.",
+   "tags": [
+    "Feature List",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFjNELt6sYvEQ/videocover-high/B4DaFOoftpI8BI-/0/1792320605992?e=2147483647&v=beta&t=NTRE7t2RrBYk47rEXDeBzGNepyCIqhxlb3NY9CniM8Y"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Say Hello to Your Team",
+   "head": "Until now, Solitics has provided an AI marketing teammate named Saai. Now Saai i",
+   "score": 5,
+   "verdict": "Teaser creative hides what Saai Agents actually do, leaving the ICP buyer with no outcome to act on.",
+   "tags": [
+    "Vague Launch",
+    "No Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQECVfoSug05Iw/feedshare-shrink_1280/B4EaEpn0b7GQAM-/0/1791699666923?e=2147483647&v=beta&t=5NOOBQnB7vWRu8EvwKG7sY04AJVfYt5n2XV7JDvdRQU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Reach Players Where They Went Quiet",
+   "head": "SMS, email, WhatsApp, push and on-site widgets, all in one journey. Reach player",
+   "score": 6,
+   "verdict": "Strong ICP pain hook but no proof, outcome number, or CTA to act on.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG6ZC2OXkYg6w/videocover-high/B4DaFOofuIIcBM-/0/1792320603809?e=2147483647&v=beta&t=3qQFdYoVxCriL7rT9CCTcAZkjLwg16m9lsLXHnzbmDU"
+  },
+  {
+   "plat": "Google",
+   "title": "One Platform, Full Control",
+   "head": "One Platform, Full Control - Hyper-Personalised Journeys",
+   "score": 5,
+   "verdict": "Tagline is punchy but 'hyper-personalised journeys' is a category claim with no vertical, proof, or CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Vertical Signal",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6024570009491809519"
+  },
+  {
+   "plat": "Google",
+   "title": "Data Simplified Improve User Experience",
+   "head": "Solitics - Data Simplified - Improve User Experience",
+   "score": 5,
+   "verdict": "Vertical fit is clear but headline is generic and value proposition lacks a specific outcome.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1147786561251212658"
+  },
+  {
+   "plat": "Google",
+   "title": "Smart Gamification Features",
+   "head": "Smart Gamification Features",
+   "score": 5,
+   "verdict": "Relevant capability named but no outcome, no proof, and no CTA to act on.",
+   "tags": [
+    "Thin Outcome",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10892435490483924206"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 9
+  },
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "No Outcome",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Good Segment Fit",
+   "n": 2
+  }
+ ]
+}

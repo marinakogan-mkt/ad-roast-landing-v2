@@ -1,0 +1,127 @@
+{
+ "slug": "cresta.com",
+ "company": "Cresta",
+ "domain": "cresta.com",
+ "buyer": "Contact center and customer experience executives at mid-market to Fortune 500 companies, including VP or Director of Contact Center Operations, Chief Customer Officer, VP of Customer Care, VP of Sales Operations, and CIO or CTO, who run hi",
+ "to_fix": 8,
+ "scored": 13,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Craziest Tech Inside Cowboys Stadium",
+   "head": "What stadium upgrade makes the biggest difference to your game-day experience? T",
+   "score": 2,
+   "verdict": "Teaser hook about stadium tech has no bridge to contact center operations or agent coaching.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQE3zgCcqUmwpg/videocover-high/B4EaFFa_qmHIBM-/0/1792184120183?e=2147483647&v=beta&t=2-SLb3A3q9G2Ah9dRDVFBW3DAw3ik0dzmR13lV_1WbY"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Contact Center Automation Autoscore",
+   "head": "AI Contact Center Automation - Autoscore Every Interaction - See…",
+   "score": 5,
+   "verdict": "Query-matched headline but body stays vague with no specific outcome or CTA.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12705257269258078718"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Call Center Autoscore Every Interaction",
+   "head": "AI Call Center Automation - Autoscore Every Interaction - See Cresta in…",
+   "score": 5,
+   "verdict": "Query-matched headline but body stays vague with no specific outcome or CTA.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1312631203655276603"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Contact Center Lead with Confidence",
+   "head": "AI Contact Center Automation - Lead with Confidence - See Cresta in Action",
+   "score": 5,
+   "verdict": "Category headline lands but 'Lead with Confidence' is generic and body adds no proof or metric.",
+   "tags": [
+    "Generic Hook",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10053650357275524643"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "No Role Signal",
+   "n": 1
+  }
+ ]
+}

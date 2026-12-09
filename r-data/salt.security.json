@@ -1,0 +1,105 @@
+{
+ "slug": "salt.security",
+ "company": "Salt Security",
+ "domain": "salt.security",
+ "buyer": "The core buyers are CISOs, VP/Director of Application Security, API Security Engineers, and Cloud Security Architects at mid-to-large enterprises that operate significant API estates and are actively deploying or governing AI agents and age",
+ "to_fix": 4,
+ "scored": 14,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "API Security 101 Best Practices",
+   "head": "API Security 101 Best Practices",
+   "score": 5,
+   "verdict": "Generic best-practices framing misses the agentic AI and MCP angle that defines this ICP's current purchase trigger.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9101749161263649280"
+  },
+  {
+   "plat": "Google",
+   "title": "API Security 101 How to Secure APIs",
+   "head": "API Security 101 - How to Secure Your APIs",
+   "score": 5,
+   "verdict": "Generic 101 framing and stock photo undersell Salt's differentiation to a buyer already past the basics.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12163295038935170985"
+  },
+  {
+   "plat": "Google",
+   "title": "EU AI Act CISO Checklist",
+   "head": "EU AI Act CISO Checklist",
+   "score": 5,
+   "verdict": "Compliance checklist angle is relevant to CISOs but EU-scoped and regulation-framed rather than runtime threat or agentic risk.",
+   "tags": [
+    "Narrow Geo",
+    "Weak CTA",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12124964380312083274"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 0,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  },
+  {
+   "t": "Weak Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Narrow Geo",
+   "n": 1
+  }
+ ]
+}

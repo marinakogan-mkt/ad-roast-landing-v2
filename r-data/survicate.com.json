@@ -1,0 +1,151 @@
+{
+ "slug": "survicate.com",
+ "company": "Survicate",
+ "domain": "survicate.com",
+ "buyer": "Buyers are CX managers, product managers, and marketing managers at digital-first businesses of any size (startup to enterprise) that operate websites, mobile apps, or SaaS products and are overwhelmed by scattered feedback across email, in",
+ "to_fix": 10,
+ "scored": 17,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Create productive feedback loops",
+   "head": "If there's one thing I've always emphasized in my talks and consulting sessions,",
+   "score": 5,
+   "verdict": "Thought-leader POV on feedback loops, but promise splits between talk/consulting and product.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQFmjRjZJUMTFg/videocover-high/B4DaGCfVb.HsBI-/0/1793790649238?e=2147483647&v=beta&t=nDUHwK7uCzUD-h21KPEoP4ubcgEpv9o0vIAdENOehkI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Capture feedback across customer journey",
+   "head": "Join leading teams that take customer feedback seriously",
+   "score": 5,
+   "verdict": "Creative shows the right pain but headline and body stay generic with no proof or CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHOj0hLOQVlyw/image-shrink_1280/B4DZvGBmH8IAAc-/0/1768553866085/retargetingv5squarepng?e=2147483647&v=beta&t=E_QJCLtZBaXFGVAjI7e9ovri621bIcrlq-Vt_l22y-0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Surveys that natively integrate",
+   "head": "Feedback that works with your tech stack",
+   "score": 6,
+   "verdict": "Integration angle hits a real ICP pain but stops at feature listing with no outcome or CTA.",
+   "tags": [
+    "Clear Differentiator",
+    "No Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEfa89eYuQTwQ/image-shrink_1280/B4DZyeQBB8G8Ag-/0/1772181524925/Retargeting2squarepng?e=2147483647&v=beta&t=1m01vfcWpgLNGbgHOWD3aDDPXa1T0yN8qJ3w1lSMVQA"
+  },
+  {
+   "plat": "Google",
+   "title": "Survicate: Modern Alternative",
+   "head": "Survicate: Modern Alternative",
+   "score": 4,
+   "verdict": "Generic alternative claim with no named rival and no specific outcome to justify the switch.",
+   "tags": [
+    "Unnamed Rival",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11534145797686710380"
+  },
+  {
+   "plat": "Google",
+   "title": "Survicate Modern Alternative",
+   "head": "Survicate: Modern Alternative",
+   "score": 5,
+   "verdict": "Broad value prop matches the category but names no rival, no proof, and no specific outcome to earn the switch.",
+   "tags": [
+    "Unnamed Rival",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2750262689428841697"
+  },
+  {
+   "plat": "Google",
+   "title": "Qualtrics Alternatives Guide",
+   "head": "Qualtrics Alternatives",
+   "score": 6,
+   "verdict": "Captures the right query but body is a generic guide tease with no Survicate proof or angle.",
+   "tags": [
+    "On Query",
+    "Generic Body",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2680211402878919615"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Unnamed Rival",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+[
+ {
+  "slug": "apiiro",
+  "name": "Apiiro",
+  "score": 5,
+  "t": "a sharp hook that dies on a CEO blog post",
+  "domain": "apiiro.com",
+  "color": "#6d28d9",
+  "ini": "A"
+ },
+ {
+  "slug": "cato-networks",
+  "name": "Cato Networks",
+  "score": null,
+  "t": "a strong read that never reaches the product",
+  "domain": "catonetworks.com",
+  "color": "#0f766e",
+  "ini": "C"
+ },
+ {
+  "slug": "cyberhaven",
+  "name": "Cyberhaven",
+  "score": null,
+  "t": "a sharp DLP hook, an essay with no next step",
+  "domain": "cyberhaven.com",
+  "color": "#1f4fd8",
+  "ini": "C"
+ },
+ {
+  "slug": "cycode",
+  "name": "Cycode",
+  "score": 6,
+  "t": "analyst proof up front, gone after the click",
+  "domain": "cycode.com",
+  "color": "#6b4ef2",
+  "ini": "C"
+ },
+ {
+  "slug": "databricks",
+  "name": "Databricks",
+  "score": null,
+  "t": "a near-perfect match that ends in a dead end",
+  "domain": "databricks.com",
+  "color": "#ff3621",
+  "ini": "D"
+ },
+ {
+  "slug": "descope",
+  "name": "Descope",
+  "score": null,
+  "t": "six pillars promised, none of them named",
+  "domain": "descope.com",
+  "color": "#3f4b66",
+  "ini": "D"
+ },
+ {
+  "slug": "drata",
+  "name": "Drata",
+  "score": null,
+  "t": "three strong logos, six fields for a replay",
+  "domain": "drata.com",
+  "color": "#2b3a8c",
+  "ini": "D"
+ },
+ {
+  "slug": "endor-labs",
+  "name": "Endor Labs",
+  "score": null,
+  "t": "the strongest AppSec story of the quarter, buried",
+  "domain": "endorlabs.com",
+  "color": "#0f766e",
+  "ini": "E"
+ },
+ {
+  "slug": "hyperproof",
+  "name": "Hyperproof",
+  "score": null,
+  "t": "two hooks in one ad, and the page picks the right one",
+  "domain": "hyperproof.io",
+  "color": "#1f6fd6",
+  "ini": "H"
+ },
+ {
+  "slug": "kanopy-security",
+  "name": "Kanopy Security",
+  "score": null,
+  "t": "a free assessment that turns into a demo",
+  "domain": "kanopysecurity.com",
+  "color": "#14532d",
+  "ini": "K"
+ },
+ {
+  "slug": "orca-security",
+  "name": "Orca Security",
+  "score": null,
+  "t": "a 99.9% stat that disappears after the click",
+  "domain": "orca.security",
+  "color": "#0b6b6f",
+  "ini": "O"
+ },
+ {
+  "slug": "ox-security",
+  "name": "OX Security",
+  "score": null,
+  "t": "the ad promised an incident, the page offers a box",
+  "domain": "ox.security",
+  "color": "#0b6bcb",
+  "ini": "O"
+ },
+ {
+  "slug": "pipedrive",
+  "name": "Pipedrive",
+  "score": null,
+  "t": "a thought-leader quote with no product behind it",
+  "domain": "pipedrive.com",
+  "color": "#017737",
+  "ini": "P"
+ },
+ {
+  "slug": "semgrep",
+  "name": "Semgrep",
+  "score": null,
+  "t": "a sharp question, then a vague “learn how”",
+  "domain": "semgrep.dev",
+  "color": "#12805c",
+  "ini": "S"
+ },
+ {
+  "slug": "silverfort",
+  "name": "Silverfort",
+  "score": null,
+  "t": "the right message, in the wrong order",
+  "domain": "silverfort.com",
+  "color": "#0b4aa2",
+  "ini": "S"
+ },
+ {
+  "slug": "snyk",
+  "name": "Snyk",
+  "score": null,
+  "t": "a six-step guide promised, a homepage delivered",
+  "domain": "snyk.io",
+  "color": "#4c4a73",
+  "ini": "S"
+ },
+ {
+  "slug": "typeform",
+  "name": "Typeform",
+  "score": null,
+  "t": "two people, three stories, one landing page",
+  "domain": "typeform.com",
+  "color": "#262627",
+  "ini": "T"
+ }
+]

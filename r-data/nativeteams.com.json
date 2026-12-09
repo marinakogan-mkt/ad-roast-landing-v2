@@ -1,0 +1,100 @@
+{
+ "slug": "nativeteams.com",
+ "company": "Native Teams",
+ "domain": "nativeteams.com",
+ "buyer": "The core buyers are Founders, CFOs, COOs, Heads of People or HR, and Finance or Payroll Managers at companies that are scaling internationally and need to hire employees or pay contractors, gig workers, or remote teams across multiple count",
+ "to_fix": 3,
+ "scored": 18,
+ "avg": 7.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Your EOR made a mistake",
+   "head": "Meet Native Teams at HR Technologies",
+   "score": 5,
+   "verdict": "Event promo with a sharp hook but the booth CTA limits reach to attendees only.",
+   "tags": [
+    "Sharp hook",
+    "Narrow Reach",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEF1ltBFr0ifg/image-shrink_1280/B4DaERRYXdHcAk-/0/1791291131785/1080x10807png?e=2147483647&v=beta&t=1_9oY7lCJ25471Lom8lhwmNCjTy9tgD0k5a8pger14U"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Employee asks HR, EOR asks their EOR",
+   "head": "Meet Native Teams at HR Technologies",
+   "score": 6,
+   "verdict": "Clever chain-of-blame hook lands the direct-EOR differentiator but event invite limits demand-gen conversion.",
+   "tags": [
+    "Sharp Hook",
+    "Event Gate",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGiONlYJaMXAQ/image-shrink_1280/B4DaERRYjXHcAc-/0/1791291132396/1080x10809png?e=2147483647&v=beta&t=61JfQNKS5UmYFES10JLb1-oQKXM3XcDBR83W903FzQM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your new hire is ready",
+   "head": "Meet Native Teams at HR Technologies",
+   "score": 6,
+   "verdict": "Punchy onboarding-delay hook is on-ICP but event gate replaces a direct conversion offer.",
+   "tags": [
+    "Sharp Hook",
+    "Event Gate",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHND0pYYITaag/image-shrink_1280/B4DaERRYgBIkAo-/0/1791291132162/1080x10806png?e=2147483647&v=beta&t=Tb3k9xYnRVQdeh729YAKm2M3Evd-xcTxNqBZMi99owg"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "Event Gate",
+   "n": 2
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Sharp hook",
+   "n": 1
+  },
+  {
+   "t": "Narrow Reach",
+   "n": 1
+  }
+ ]
+}

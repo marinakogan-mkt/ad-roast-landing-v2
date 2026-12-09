@@ -1,0 +1,129 @@
+{
+ "slug": "autorabit.com",
+ "company": "AutoRABIT",
+ "domain": "autorabit.com",
+ "buyer": "The core buyers are Salesforce engineering and platform leaders, including Salesforce Architects, Salesforce Release Managers, DevOps Engineers, and Platform Engineering Managers, alongside security and compliance stakeholders such as CISOs",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Your API Strategy Has a Governance Problem",
+   "head": "Keep the Business Evolving Without Breaking the Systems Behind It",
+   "score": 5,
+   "verdict": "Governance angle is relevant but API framing drifts from Salesforce DevSecOps core pain.",
+   "tags": [
+    "Weak Salesforce Signal",
+    "Relevant Pain",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHEbjmiXfc7AQ/image-shrink_1280/B56aDaWnLdHYAc-/0/1790369756179/GTMCampaign_GovernAPIs_Linkedin_Direction3_Version1png?e=2147483647&v=beta&t=jHMGx2RNtsUCqXWlCrOVJK3ruZGRRKyseYc1WWAxo3I"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "DevSecOps Platform on AgentExchange",
+   "head": "AutoRABIT’s DevSecOps platform is now available on Salesforce AgentExchange, mak",
+   "score": 5,
+   "verdict": "Announcement framing with no buyer pain or outcome stated; reads as a press release, not a demand-gen hook.",
+   "tags": [
+    "No Pain Hook",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEgTTCBlxxrtg/image-shrink_1280/B4EaFatEMQGwAk-/0/1792523125847?e=2147483647&v=beta&t=g_MQpQT0oRb1MZwoLD0LVacgje03-eTHgVurakQ9WMo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Rework Is Eating Your Growth",
+   "head": "Scale Salesforce Change Into Faster Business Progress",
+   "score": 6,
+   "verdict": "Creative hook is punchy but body drifts to generic efficiency, losing the compliance and security urgency the ICP cares most about.",
+   "tags": [
+    "Decent Hook",
+    "No Proof",
+    "Weak ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQE_QMiKtHiSzA/image-shrink_1280/B56aDaX_xFJ4Ac-/0/1790370119028/GTMCampaign_ScaleDevSecOps_Linkedin_Direction2_Version1png?e=2147483647&v=beta&t=QFAeknmxsTtohMfk7gV_tyoLbzph2qj-bRo1ounxESg"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 10,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 8
+  },
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Relevant Pain",
+   "n": 5
+  },
+  {
+   "t": "No Salesforce Signal",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Decent Hook",
+   "n": 3
+  }
+ ]
+}

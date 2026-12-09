@@ -1,0 +1,141 @@
+{
+ "slug": "whalebone.io",
+ "company": "Whalebone",
+ "domain": "whalebone.io",
+ "buyer": "Buyer roles include product managers, CISOs, IT security leads, and network/infrastructure managers at: telecom operators and communication service providers (CSPs) who want to monetize a branded security service for their B2C, B2B, and B2G",
+ "to_fix": 8,
+ "scored": 16,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "One Extra Click Can Sink Launch",
+   "head": "I once watched a launch underperform for a reason nobody suspected for weeks. Th",
+   "score": 5,
+   "verdict": "Thought-leadership hook about product launches has no DNS security or telco/ISP relevance.",
+   "tags": [
+    "No ICP Signal",
+    "Generic Hook",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHvnXr1BVKHCw/feedshare-shrink_1280/B4EaFSwOhvGsAM-/0/1792389736866?e=2147483647&v=beta&t=Zs1a6eYuCISO90Yo17QOihmGYBYQ-UEhiFQcCX1S6sE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Setting KPIs Across International Teams",
+   "head": "I find setting KPIs across an international team is rarely straightforward. In o",
+   "score": 5,
+   "verdict": "Brand or culture post about international KPI-setting, not a demand-gen ad; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No ICP Signal",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGTvXeOBLOiLw/image-shrink_1280/B56aE9PcjXKsAc-/0/1792028822091?e=2147483647&v=beta&t=LFbBqx_zOrtRyyjnK0V2Ro6MQY7h0JU3b2tZHBJE7Mo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Aura Newsletter Redesigned",
+   "head": "8.5 million scam domains a day. No human can check that many.",
+   "score": 5,
+   "verdict": "Newsletter promotion with a threat-volume stat, no product offer or clear next step for the ICP buyer.",
+   "tags": [
+    "No Offer",
+    "Weak CTA",
+    "Brand Post"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D12AQGHXtGPCx7h9A/article-cover_image-shrink_720_1280/B4DaE5hLOQKoAU-/0/1791966363594?e=2147483647&v=beta&t=rSR-6_5xiGnUkF5qIbo0vlUStGqsTunzdmZdI-UnIxE"
+  },
+  {
+   "plat": "Google",
+   "title": "Sign up for telco business security insights",
+   "head": "Sign up for telco business & security insights",
+   "score": 6,
+   "verdict": "Telco and security framing hits the right audience but offers no specific value beyond a newsletter signup.",
+   "tags": [
+    "ICP Fit",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7506123407199798967"
+  },
+  {
+   "plat": "Google",
+   "title": "Sign up for telco business security insights",
+   "head": "Sign up for telco business & security insights",
+   "score": 6,
+   "verdict": "Telco and security framing hits the right audience but offers no specific value beyond a newsletter signup.",
+   "tags": [
+    "ICP Fit",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5747347630039122643"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 6,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Offer",
+   "n": 5
+  },
+  {
+   "t": "Brand Post",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "No ICP Signal",
+   "n": 2
+  },
+  {
+   "t": "ICP Fit",
+   "n": 2
+  }
+ ]
+}

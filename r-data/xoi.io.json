@@ -1,0 +1,100 @@
+{
+ "slug": "xoi.io",
+ "company": "XOi",
+ "domain": "xoi.io",
+ "buyer": "The primary buyers are Service Operations leaders, Directors of Field Service, VP of Sales, and executive leadership (COO, CEO) at commercial mechanical, HVAC, refrigeration, and broader field service contractors and service organizations t",
+ "to_fix": 3,
+ "scored": 6,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "AI + Field Service Technicians",
+   "head": "AI + Field Service Technicians",
+   "score": 4,
+   "verdict": "Targets techs not ops buyers, and 'packed with AI' is too vague to earn a click.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14160795328738168366"
+  },
+  {
+   "plat": "Google",
+   "title": "Asset Intelligence Platform, Complete Asset Data",
+   "head": "Asset Intelligence Platform - Complete Asset Data, Connected",
+   "score": 5,
+   "verdict": "Category-level headline and generic body copy fail to name a specific outcome or pain.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13530407862815209108"
+  },
+  {
+   "plat": "Google",
+   "title": "Faster, Accurate Diagnostics, Built for Field Service",
+   "head": "XOi - Faster, Accurate Diagnostics - Built for Field Service",
+   "score": 6,
+   "verdict": "Good vertical breadth and feature list, but 'leading' claim is unbacked and no hard CTA.",
+   "tags": [
+    "Vertical Signal",
+    "Feature List",
+    "Unbacked Claim"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1032496739154062303"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Vertical Signal",
+   "n": 1
+  }
+ ]
+}

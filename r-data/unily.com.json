@@ -1,0 +1,119 @@
+{
+ "slug": "unily.com",
+ "company": "Unily",
+ "domain": "unily.com",
+ "buyer": "The core buyers are Internal Communications Directors and VPs, Chief People Officers and HR leaders, and IT/Digital Workplace Directors at enterprises with 1,000 or more employees, including large frontline or deskless workforces spread acr",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "(untitled ad)",
+   "head": "(untitled ad)",
+   "score": 5,
+   "verdict": "No copy to judge; video content determines all value here.",
+   "tags": [
+    "No Copy",
+    "Video Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGXNb9ccr_iqw/videocover-high/B4DaE2xcx2HsBI-/0/1791920306981?e=2147483647&v=beta&t=IH2ddAqzCND7MpsxZPsGJ1K9KzmHFGzKUXYONdeALc4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "(untitled ad)",
+   "head": "(untitled ad)",
+   "score": 5,
+   "verdict": "No copy to judge; video content determines all value here.",
+   "tags": [
+    "No Copy",
+    "Video Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGoAp7aC-4CXw/videocover-high/B4DaE2yJv.JoBI-/0/1791920482787?e=2147483647&v=beta&t=6xR_bY4zO-rZtY-AU1r9WxkNCH2WdhhEoUdZnx9tqqI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Workplace communication has largely worked like this",
+   "head": "For years, workplace communication has largely worked like this... -Write the ar",
+   "score": 6,
+   "verdict": "Relatable problem framing hits the IC buyer but no outcome or proof to close the loop.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQFZX-vKstPuYw/videocover-high/B4EaDsbFfJKIBU-/0/1790672926215?e=2147483647&v=beta&t=2OQjovpmBuCVGw9ZX9zaOZ1uw2iqjsTk9jewdTFde1I"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 8,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 0,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "No Copy",
+   "n": 2
+  },
+  {
+   "t": "Video Only",
+   "n": 2
+  }
+ ]
+}

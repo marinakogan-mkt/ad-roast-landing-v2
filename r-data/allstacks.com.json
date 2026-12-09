@@ -1,0 +1,133 @@
+{
+ "slug": "allstacks.com",
+ "company": "Allstacks",
+ "domain": "allstacks.com",
+ "buyer": "The buyer is a VP or Director of Engineering, CTO, SVP or Director of Product Management, or Accounting Manager or Finance Controller responsible for R&D capitalization, at a mid-market to enterprise software company or technology-intensive",
+ "to_fix": 6,
+ "scored": 9,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "30-Day Plan Stop Paying Tokens",
+   "head": "Your token bill measures how much of your process knowledge nobody ever wrote do",
+   "score": 6,
+   "verdict": "Playbook asset is specific and timely but the hook conflates token cost with process knowledge, muddying the value for the PM or eng leader it needs to reach.",
+   "tags": [
+    "Sharp Asset Title",
+    "Weak Hook",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEpMUZD7dIBYw/ads-document-cover-images_480/B4DaDzDzXzGUAw-/0/1790784257239/AS_TheAgentContextAudit_v3a1pdf?e=2147483647&v=beta&t=wHcJFBAA5NVVznETLg0n2o_bQUf5I2O7V_mH2wdc6hU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Two PMs Building With AI",
+   "head": "Two PMs. Both building with AI. Both had the same three features to define this ",
+   "score": 6,
+   "verdict": "Strong PM pain hook but stops short of a specific outcome or CTA.",
+   "tags": [
+    "Sharp Hook",
+    "No Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGP1XFH15bvsQ/videocover-high/B4DaAbMQAHKsBM-/0/1787162594906?e=2147483647&v=beta&t=O7-RWeXvNkj5h0g1r1Xwpu3UTjBvVqWef5jGrIi6cU8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Allstacks Turns Your Idea Into Spec",
+   "head": "If you're a product manager, Allstacks turns your idea into a spec your engineer",
+   "score": 6,
+   "verdict": "Clear PM value prop with spec-to-build promise.",
+   "tags": [
+    "Clear Role Signal",
+    "Specific Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHzR8NiOLm7qg/videocover-high/B4DaBopRhyK4BI-/0/1788462048674?e=2147483647&v=beta&t=B01pZoYgKxdEXwQXlFstrcvoP8ydmN-cmdSPDTRtQVA"
+  },
+  {
+   "plat": "Google",
+   "title": "Allstacks Official Site",
+   "head": "Allstacks Official Site",
+   "score": 4,
+   "verdict": "Category claim with no specific outcome or proof; 'agentic AI platform' is too generic to win a high-intent query.",
+   "tags": [
+    "Vague Value",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15460020553040900272"
+  },
+  {
+   "plat": "Google",
+   "title": "Your Always-On Product Partner",
+   "head": "Your Always-On Product Partner - Sign Up Free, No Credit Card",
+   "score": 5,
+   "verdict": "Specific body copy hints at value but 'Product Partner' headline is too vague for the ICP pain.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14566434326034171960"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Sharp Asset Title",
+   "n": 1
+  }
+ ]
+}

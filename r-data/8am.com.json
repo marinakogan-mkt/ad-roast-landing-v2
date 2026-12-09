@@ -1,0 +1,157 @@
+{
+ "slug": "8am.com",
+ "company": "8am (AffiniPay)",
+ "domain": "8am.com",
+ "buyer": "Firm owners, managing partners, practice administrators, and operations leads at law firms (solo to mid-size, including personal injury and immigration specialties), accounting firms, and professional associations who run on disconnected or",
+ "to_fix": 17,
+ "scored": 18,
+ "avg": 5.2,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Start Strong with 8am",
+   "head": "Start Strong with 8am",
+   "score": 4,
+   "verdict": "Vague brand promise with no specific value and sitelinks scatter attention across unrelated destinations.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4757244856961533354"
+  },
+  {
+   "plat": "Google",
+   "title": "Run a Smarter Law Firm",
+   "head": "Run a Smarter Law Firm - Built for Law Professionals",
+   "score": 4,
+   "verdict": "Generic aspiration with no specific outcome, proof, or CTA to drive a click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6128276767985108034"
+  },
+  {
+   "plat": "Google",
+   "title": "#1 Legal Software Free Trial",
+   "head": "#1 Legal Software - Start Your Free Trial",
+   "score": 4,
+   "verdict": "Unbacked '#1' claim and generic process language give no real reason to click over rivals.",
+   "tags": [
+    "Unbacked Claim",
+    "Vague Value",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8680800672439108179"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 17,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Value",
+   "n": 11
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 11
+  },
+  {
+   "t": "Weak CTA",
+   "n": 9
+  },
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  }
+ ]
+}

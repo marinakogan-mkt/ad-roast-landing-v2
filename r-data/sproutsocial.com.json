@@ -1,0 +1,163 @@
+{
+ "slug": "sproutsocial.com",
+ "company": "Sprout Social",
+ "domain": "sproutsocial.com",
+ "buyer": "The core buyers are Social Media Managers, Heads of Social, Digital Marketing Directors, Customer Care Managers, and Communications or Brand leads at companies that operate active multi-channel social presences and need to coordinate publis",
+ "to_fix": 13,
+ "scored": 16,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "2X Buying Power Zero Presence",
+   "head": "Your LinkedIn audience has 2x the buying power. Meet them there.",
+   "score": 5,
+   "verdict": "Provocative stat-plus-shame hook but zero preview of what the guide delivers, leaving the click unmotivated.",
+   "tags": [
+    "Sharp Stat",
+    "No Preview",
+    "Vague Asset"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF0x0pQHAwzfA/image-shrink_1280/B4EaEZJSdHJAAc-/0/1791423228193/linkedin-executive-report_2026_paid-refresh-v1_1200x1200-3png?e=2147483647&v=beta&t=YPVtxDVsGcc5mJIi8WoodaMShw1IDdoVhNJQP-k8rxQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "New Rules of Executive Thought Leadership",
+   "head": "Turn your leadership voice into a demand driver",
+   "score": 5,
+   "verdict": "Targets executives, not the social managers who actually buy Sprout, and the content bridge to the product is thin.",
+   "tags": [
+    "Wrong Buyer",
+    "No Bridge",
+    "Weak POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQELiqlo0jIz-w/image-shrink_1280/B4EaCBYdeUHAAc-/0/1788877068615/linkedin-executive-report2026paid-v5-3jpg?e=2147483647&v=beta&t=jGH8xZ0ex6yvdDCWuN8JaInAr7XVUvW_dspYJl31DcY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make a Move, Not a Best Guess",
+   "head": "Get a demo of NewsWhip by Sprout Social",
+   "score": 6,
+   "verdict": "Sharp creative hook but body copy stays vague on what NewsWhip actually does or delivers.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF7zFiFkINfww/image-shrink_1080_1080/B4EaAgvULxH8Ao-/0/1787255669808?e=1796752800&v=beta&t=WmQOQ-M0Aq3WZ3TlWoybE1VNk74Esc0xuq8Z7-UoncI"
+  },
+  {
+   "plat": "Google",
+   "title": "Capture Actionable Insights from Social",
+   "head": "Capture Actionable Insights from Social",
+   "score": 4,
+   "verdict": "Category-level claim with no specific outcome or CTA to convert high-intent searchers.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16062391519393096453"
+  },
+  {
+   "plat": "Google",
+   "title": "Sprout Social Official",
+   "head": "Sprout Social | Official",
+   "score": 5,
+   "verdict": "Four buzzword phrases stack up but no specific outcome lands for the searching buyer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1795868967314389034"
+  },
+  {
+   "plat": "Google",
+   "title": "Identify Insights Accelerate Growth",
+   "head": "Sprout Social | Official",
+   "score": 5,
+   "verdict": "Growth promise is directionally right but too generic to differentiate from any analytics tool.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17845620850944331208"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 9,
+   "fix": 6,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 7,
+   "fix": 7,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "No Preview",
+   "n": 4
+  },
+  {
+   "t": "Sharp Stat",
+   "n": 2
+  },
+  {
+   "t": "Vague Asset",
+   "n": 2
+  }
+ ]
+}

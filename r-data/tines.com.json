@@ -1,0 +1,137 @@
+{
+ "slug": "tines.com",
+ "company": "Tines",
+ "domain": "tines.com",
+ "buyer": "The core buyers are IT leaders (IT Directors, Heads of IT, VP of IT), Security leaders (CISOs, Security Engineering Managers, SOC leads), and operational team leads across Finance, HR, RevOps, and Legal at mid-market to large enterprises, i",
+ "to_fix": 7,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "3 Ways Workflows Reduce Risk",
+   "head": "3 Ways Stronger Workflows Reduce Security Risk 📊",
+   "score": 5,
+   "verdict": "Listicle framing and generic 'improve security operations' body undercut an otherwise relevant topic.",
+   "tags": [
+    "Generic Hook",
+    "No POV",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFOlg1jU0qhgw/image-shrink_1280/B56Z69S5MTGQAg-/0/1781292307458/Blog-DisplaySquare_threewaysintelligentworkflowspng?e=2147483647&v=beta&t=wgMt_BaC1ELC6oNNhw4fAReUPtwgI-lR9T8SVrmK9K4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Policy Template Enterprise Security",
+   "head": "Your Team Is Using AI. Do You Have a Policy For It? 🤔",
+   "score": 6,
+   "verdict": "Relevant topic for the ICP but the hook is a familiar question and the creative has a typo ('enterpise').",
+   "tags": [
+    "Generic Hook",
+    "Relevant Topic",
+    "Typo"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGQl27H8CWO8w/image-shrink_1280/B56Z69R5rRIgAc-/0/1781292047283/blog-display-ai-policypng?e=2147483647&v=beta&t=gVxSp9YNSryVMkjLpUS7tw5ioCyRLfaTuj96S1bUPbc"
+  },
+  {
+   "plat": "Google",
+   "title": "Build Smart Workflows",
+   "head": "Build Smart Workflows",
+   "score": 4,
+   "verdict": "Generic automation tagline with no security or AI angle misses the ICP's core tension entirely.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Wrong Buyer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8876519270114324798"
+  },
+  {
+   "plat": "Google",
+   "title": "Secure DevOps Automation",
+   "head": "Secure DevOps Automation",
+   "score": 5,
+   "verdict": "DevOps framing narrows to a secondary audience and the tagline adds no specific outcome to justify a sign-up.",
+   "tags": [
+    "Narrow Segment",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6297335718358076032"
+  },
+  {
+   "plat": "Google",
+   "title": "Threat Intelligence Tool",
+   "head": "Threat Intelligence Tool",
+   "score": 5,
+   "verdict": "Matches security query well but lacks proof, differentiation, or a hard CTA to pull the click.",
+   "tags": [
+    "Thin Outcome",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9173425516104307079"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 9,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 9,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "No POV",
+   "n": 1
+  }
+ ]
+}

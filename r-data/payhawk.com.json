@@ -1,0 +1,100 @@
+{
+ "slug": "payhawk.com",
+ "company": "Payhawk",
+ "domain": "payhawk.com",
+ "buyer": "The buyer is the CFO, VP Finance, Financial Controller, or Finance Director at a mid-market to enterprise company (roughly 200 to 5,000 employees) operating across multiple countries or legal entities, particularly in software and tech, aut",
+ "to_fix": 3,
+ "scored": 18,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Agent Acts. Finance Moves. Berlin",
+   "head": "What happens when a hawk meets Spanish guitar? 🦅🎸 Finance starts to move on it",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Invite",
+    "Brand Play",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQEfYGWyNElMXw/feedshare-shrink_1280/B4DaE14rU9JsAM-/0/1791905412705?e=2147483647&v=beta&t=zteSuHzgXD8yR76O-PLb4rknJGAn9ybL-zyqw8mHIQU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "DafTech 2026 Payhawk et Pennylane",
+   "head": "DafTech 2026 : Payhawk et Pennylane, la finance des PME connectée | Payhawk",
+   "score": 5,
+   "verdict": "Event recap post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "Event Recap",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQFPjqSltOEWJA/articleshare-shrink_1280_800/B4EaD8f1DXHkAk-/0/1790942598227?e=2147483647&v=beta&t=FC-jhD2UHSgPSSyahGoREH-jczHDsoiraU7oqOvll04"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Masterdata synchronisee dans les deux sens",
+   "head": "Une intégration réussie, ce n’est pas seulement faire circuler les données. C’es",
+   "score": 6,
+   "verdict": "Bidirectional sync benefit is concrete but webinar format and Pennylane niche limit broader ICP pull.",
+   "tags": [
+    "Specific Benefit",
+    "Webinar Offer",
+    "Narrow Audience"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEgijfQ-cxNqw/feedshare-shrink_1280/B4EaD3dE8UJ0AM-/0/1790857990502?e=2147483647&v=beta&t=soy2vKUqJyRda1cQWmaXdZLOMc3pbm0Zuvy7Jmye4ic"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Event Invite",
+   "n": 1
+  },
+  {
+   "t": "Brand Play",
+   "n": 1
+  },
+  {
+   "t": "Brand Post",
+   "n": 1
+  },
+  {
+   "t": "Event Recap",
+   "n": 1
+  },
+  {
+   "t": "Specific Benefit",
+   "n": 1
+  }
+ ]
+}

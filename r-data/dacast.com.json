@@ -1,0 +1,167 @@
+{
+ "slug": "dacast.com",
+ "company": "Dacast",
+ "domain": "dacast.com",
+ "buyer": "Buyers are video or broadcast managers, IT or AV directors, marketing or communications leads, and developer teams at organizations that stream live or on-demand video regularly, including sports organizations, houses of worship, enterprise",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Your Content Your Brand",
+   "head": "Your content. Your audience. Your brand. Take control of your live streams and o",
+   "score": 5,
+   "verdict": "Right buyer, right pain, but no proof, no specific outcome, and no CTA visible.",
+   "tags": [
+    "No Proof",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFI3Uh6KZNuuA/videocover-high/B4DaGDVweVLABQ-/0/1793204882985?e=2147483647&v=beta&t=bZXo7SbidWJ7XX_hmpFu9DGnIVLbHFZDZQSnWAVHXAM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your Next Live Event",
+   "head": "Your next live event deserves a better streaming experience. From corporate even",
+   "score": 5,
+   "verdict": "Segment-relevant hook but stops at category claim with no proof, outcome, or hard CTA.",
+   "tags": [
+    "No Proof",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFoTXbW_BRZdQ/videocover-high/B4DaGDX1aUKkBI-/0/1793205427436?e=2147483647&v=beta&t=xDj7akPVrA6YXXh1V81K9bFh2uPNjoUGwEyBrSmXZCM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your Event Only Happens Once",
+   "head": "Make Every Stream Count",
+   "score": 5,
+   "verdict": "Emotional hook lands but no proof, no specific outcome, and no CTA to act on.",
+   "tags": [
+    "No Proof",
+    "No CTA",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHNxXo7dnA7cA/image-pad_1200_1200/B56aEccpQMIYAI-/0/1791478633650?e=1794823200&v=beta&t=G0wiUHdOfNaJCFfLKMBIZwMguhChoy8oV8GL37GlfUQ"
+  },
+  {
+   "plat": "Google",
+   "title": "Start Streaming Now",
+   "head": "Start Streaming Now",
+   "score": 4,
+   "verdict": "Generic imperative with no differentiator, no proof, and no reason to choose Dacast over any rival.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1168079455822508684"
+  },
+  {
+   "plat": "Google",
+   "title": "How to Create a Video Podcast",
+   "head": "How to Create a Video Podcast",
+   "score": 4,
+   "verdict": "Beginner podcast guide attracts creators far below the ICP, and the body copy pivots abruptly to a business hosting pitch that does not match the headline.",
+   "tags": [
+    "Wrong Buyer",
+    "Split Promise",
+    "Weak Bridge"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3145538915908100361"
+  },
+  {
+   "plat": "Google",
+   "title": "RTMP Streaming Service Power",
+   "head": "RTMP Streaming Service - RTMP Streaming Power",
+   "score": 5,
+   "verdict": "Headline repeats 'RTMP' twice with no outcome, and body adds no proof or differentiator.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5432379054874087172"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 5,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 13,
+   "fix": 9,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 9
+  },
+  {
+   "t": "Generic Hook",
+   "n": 7
+  },
+  {
+   "t": "Vague Value",
+   "n": 7
+  },
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Split Promise",
+   "n": 2
+  }
+ ]
+}

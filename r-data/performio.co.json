@@ -1,0 +1,129 @@
+{
+ "slug": "performio.co",
+ "company": "Performio",
+ "domain": "performio.co",
+ "buyer": "The core buyers are Sales Compensation Managers, Sales Operations leaders, Finance Controllers, and Financial Analysts at organizations with 70 or more commissionable employees whose commission plans have grown too complex for spreadsheets ",
+ "to_fix": 10,
+ "scored": 17,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Automate Sales Commissions Accuracy Visibility",
+   "head": "Find out how Performio handles complex compensation plans",
+   "score": 5,
+   "verdict": "Feature list and generic automation promise land flat with no pain hook or proof to separate Performio from any rival.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG8XrgIJ5qi5w/image-shrink_1280/B4DZ4tUQ_NH4Ac-/0/1778876747973/ABMRefreshAd2A-1200pxpng?e=2147483647&v=beta&t=LcBmEbJVyjHTA_mgSb8jbd2ORjd_ljBAdml2XPs7Vb8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Get the Guide 7 Structures",
+   "head": "The complete guide to sales commission structures.",
+   "score": 5,
+   "verdict": "CTA-first creative with no pain hook makes this feel like a generic content push rather than a targeted offer.",
+   "tags": [
+    "Weak Hook",
+    "No Pain Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQELDDRRwlHYPQ/image-shrink_1280/B4DaB4Lo3GKkAg-/0/1788722712289/7commissionstructuresAd2-1200pxpng?e=2147483647&v=beta&t=fHeDXB0xcCvheqXpqZmzN6MLxM8tWDiOXE16z19-T9M"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Learn 7 Ways Structure Commissions",
+   "head": "Same deal, different payout. Read the guide that explains why.",
+   "score": 6,
+   "verdict": "Creative pushes a generic education guide while the headline copy surfaces a sharp payout-gap scenario that never lands.",
+   "tags": [
+    "Mismatched Creative",
+    "Weak Offer",
+    "Good Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHmd0WeJoVOLg/image-shrink_1280/B4DaB4L.3PHUAg-/0/1788722802565/7commissionstructuresAd3-1200pxpng?e=2147483647&v=beta&t=iKKsELuEp1wErLekfR_gw8SWT0mJ4T6_YvZi2sW3Occ"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 10,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak Hook",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Pain Signal",
+   "n": 2
+  }
+ ]
+}

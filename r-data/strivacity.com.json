@@ -1,0 +1,113 @@
+{
+ "slug": "strivacity.com",
+ "company": "Strivacity",
+ "domain": "strivacity.com",
+ "buyer": "The core buyers are heads of identity, IAM architects, CISOs, CPOs, and digital product leaders at mid-market to enterprise organizations that operate consumer-facing digital products, B2B partner portals, or supplier and distributor networ",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "CIAM vs IAM: key differences",
+   "head": "CIAM vs IAM: key differences",
+   "score": 5,
+   "verdict": "Educational query match but no outcome or offer to pull a buyer deeper.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "Top of Funnel"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7689960790052594736"
+  },
+  {
+   "plat": "Google",
+   "title": "Fraud prevention for retailers",
+   "head": "Fraud prevention for retailers",
+   "score": 5,
+   "verdict": "Fraud angle misaligns with CIAM login friction pain, diluting ICP relevance.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3527055921268114574"
+  },
+  {
+   "plat": "Google",
+   "title": "Customer Identity Management and Access",
+   "head": "Customer identity management - Customer identity & access",
+   "score": 6,
+   "verdict": "Broad CIAM category ad with solid sitelinks but headline is generic and misses the switching pain.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Strong Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8966141712518396981"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 6,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Clear Pain",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  }
+ ]
+}

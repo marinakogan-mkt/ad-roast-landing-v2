@@ -1,0 +1,176 @@
+{
+ "slug": "floqast.com",
+ "company": "FloQast",
+ "domain": "floqast.com",
+ "buyer": "The defining buyer is the corporate accounting and finance leader, specifically Controllers, CFOs, CAOs, Accounting Managers, Internal Audit Managers, and Compliance/Risk Managers, at mid-market to large enterprises that run complex, multi-",
+ "to_fix": 13,
+ "scored": 19,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "CFO's Guide Future-Fit Finance",
+   "head": "The CFO's Guide to a Future-Fit Finance Function",
+   "score": 5,
+   "verdict": "Asset is relevant but no teaser finding or chapter preview gives a CFO reason to download over any other transformation guide.",
+   "tags": [
+    "Right Buyer",
+    "No Preview",
+    "Generic Asset"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGu6qpyxzbG5w/image-shrink_1280/B56Zp5SjSPJYAM-/0/1762971499638/CFOGuideAd_1080x1080_Apng?e=2147483647&v=beta&t=DnYGkSbyzUdHmSf5-Mayfv91Em-QmG2j5Av9tK2kQnk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Transforming Finance and Accounting",
+   "head": "Turn finance transformation into a plan",
+   "score": 6,
+   "verdict": "Credible CFO guide, but the in-feed insight is generic and the bridge stays vague.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHk6jrPwGfDbg/image-shrink_1280/B56Zp5S1UxIYAM-/0/1762971573116/CFOGuideAd_1080x1080_Bpng?e=2147483647&v=beta&t=a1S5nbNlr4e_dlNPHjBj_EQKGKK4C7TPZe2Tmi1KZQM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The Controller's Guidebook",
+   "head": "Measure your close, then speed it up",
+   "score": 6,
+   "verdict": "Controller-specific title and KPI angle are on-point but 'Accounting Excellence in Unprecedented Times' is vague and no teaser finding is shared.",
+   "tags": [
+    "Right Buyer",
+    "No Preview",
+    "Vague Subtitle"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQG3Dm-FHreRJw/image-shrink_1280/B56Zp5j5jJJ4AU-/0/1762976047081/ControllersGuidebook_1080x1080_Bpng?e=2147483647&v=beta&t=WYZ-P_rqusg3EFla7ikXzeN82BfiANvL8rXDVUnG058"
+  },
+  {
+   "plat": "Google",
+   "title": "End-to-End Bank Reconciliation Tech",
+   "head": "End-to-End Reconciliations - Bank Reconciliation Tech",
+   "score": 5,
+   "verdict": "Automatic out-of-balance notifications is a useful differentiator.",
+   "tags": [
+    "Relevant Feature",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6249250921649528899"
+  },
+  {
+   "plat": "Google",
+   "title": "Official Website Transform Accounting AI",
+   "head": "Official Website Transform Accounting AI",
+   "score": 5,
+   "verdict": "Broad homepage ad with vague category claim and no specific outcome to justify a click.",
+   "tags": [
+    "Vague Value",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17072514663477136106"
+  },
+  {
+   "plat": "Google",
+   "title": "Automate Financial Processes FloQast",
+   "head": "Automate Financial Processes - Consolidate Tech with FloQast",
+   "score": 5,
+   "verdict": "Platform breadth message is coherent but generic, no specific outcome, no proof.",
+   "tags": [
+    "Generic Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16843778526199927556"
+  },
+  {
+   "plat": "Meta",
+   "title": "Two Extra Weeks Each Year",
+   "head": "More time saved, less manual work with FloQast.",
+   "score": 5,
+   "verdict": "Relatable time-saving hook but no proof, no named outcome, and no CTA to act on.",
+   "tags": [
+    "No Proof",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://scontent.fmxp5-1.fna.fbcdn.net/v/t39.35426-6/627528129_759826086722005_3749112921570840630_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=hjbK77Ey_wAQ7kNvwHtHaFF&_nc_oc=Adp6Io3YEJ_Q6Qb_asV4H4dCxBPsosc5uYgednIjbe4y9_6PXCzrpQA5b64B_1n68No&_nc_zt=14&_nc_ht=scontent.fmxp5-1.fna&_nc_gid=pdVCVg2c9-18anzEPjqB7Q&_nc_ss=70389&oh=00_AQWbqbQW9rtD6LkMRCm2HKYlEEnIvgYudCWhoa80EhzciA&oe=6B11A705"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 4,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 5
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "No Preview",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Right Buyer",
+   "n": 2
+  }
+ ]
+}

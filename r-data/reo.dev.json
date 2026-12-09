@@ -1,0 +1,117 @@
+{
+ "slug": "reo.dev",
+ "company": "Reo.Dev",
+ "domain": "reo.dev",
+ "buyer": "The core buyers are Sales Development Representatives, Account Executives, Marketing Managers, Demand Generation leads, and RevOps leaders at companies that sell developer tools, data infrastructure, AI infrastructure, security tooling, or ",
+ "to_fix": 7,
+ "scored": 17,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Reon the Co-CEO Mascot",
+   "head": "Woke up this morning to find that Reon has appointed himself as \"Co-CEO, Reo.Dev",
+   "score": 5,
+   "verdict": "Brand/culture post built around a mascot bit, not a demand-gen offer; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Play",
+    "No Offer",
+    "Mascot Humor"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQE6GtgfwBhvVA/feedshare-shrink_1280/B56Z8jDkn_G8AM-/0/1782999567472?e=2147483647&v=beta&t=aJMr3KjMYkMW70-sQyljc3FaKwYIV5atzpgUKQrRTik"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Biggest Launch Yet This Year",
+   "head": "We're almost ready for our biggest launch yet this year!🚀🚀🚀 For 3+ years, we'",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQFBfddl7-6KDw/feedshare-shrink_1280/B56aEMOZn.IcAM-/0/1791206467404?e=2147483647&v=beta&t=BH8rKvuTJVqjYJZRH7_oPscBE-vTg1vcUpqWbT4KpHw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Typesafe AI Spider-Man Meme",
+   "head": "Jev launched on September 15, after 2 yrs of building in stealth! And 2 weeks la",
+   "score": 5,
+   "verdict": "Meme lands the crowded-AI-agent joke but never connects it to Reo.Dev's value for the ICP buyer.",
+   "tags": [
+    "No Product Hook",
+    "No CTA",
+    "Brand Awareness"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQGrh-QMHXd8rw/feedshare-image-high-res/B56aEbufZGG4AY-/0/1791466534795?e=2147483647&v=beta&t=Gwx5fJS97tZtrkaeEwQr2_kZtQuqDp2qExavZ5i0xSo"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 7,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "No CTA",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 2
+  },
+  {
+   "t": "Brand Play",
+   "n": 1
+  }
+ ]
+}

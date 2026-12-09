@@ -1,0 +1,100 @@
+{
+ "slug": "parallel.ai",
+ "company": "Parallel",
+ "domain": "parallel.ai",
+ "buyer": "The defining buyer is an AI engineer, ML engineer, or technical product leader building an AI agent, copilot, assistant, or data pipeline that must answer questions using live web information rather than stale training data. They work at AI",
+ "to_fix": 3,
+ "scored": 16,
+ "avg": 7.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Outside world is new AI infrastructure",
+   "head": "The outside world is the new infrastructure for AI agents",
+   "score": 6,
+   "verdict": "Thought-leadership framing resonates with the ICP but offers no specific product proof or CTA to act on.",
+   "tags": [
+    "Sharp POV",
+    "No Proof",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQHC0uP82GPgTw/articleshare-shrink_1280_800/B56aDpdUCIHQAg-/0/1790623171353?e=2147483647&v=beta&t=uvwe7Wck8EQ_VQKz6FkTgyTy6BPV9NtXO_sfEp0-sKA"
+  },
+  {
+   "plat": "Google",
+   "title": "Free Tier for Parallel",
+   "head": "Free Tier for Parallel",
+   "score": 6,
+   "verdict": "Free credits lower friction but 'What's trending now?' query feels consumer, not developer-grade agent use case.",
+   "tags": [
+    "Free tier offer",
+    "Weak ICP signal",
+    "Vague offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2159410029647046486"
+  },
+  {
+   "plat": "Google",
+   "title": "Parallel Search API Highest Accuracy",
+   "head": "Parallel Search API - Highest Accuracy Search API",
+   "score": 6,
+   "verdict": "Truncated 'Unmatched' claim loses the proof that would justify the superlative.",
+   "tags": [
+    "Vague Offer",
+    "ICP Pain",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3645445932503454007"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 1,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Sharp POV",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Free tier offer",
+   "n": 1
+  },
+  {
+   "t": "Weak ICP signal",
+   "n": 1
+  }
+ ]
+}

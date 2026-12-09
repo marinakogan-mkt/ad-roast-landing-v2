@@ -1,0 +1,125 @@
+{
+ "slug": "invoicecloud.com",
+ "company": "InvoiceCloud",
+ "domain": "invoicecloud.com",
+ "buyer": "Billing, finance, and customer service leaders at utilities (water, electric, gas), property and casualty insurance carriers, municipal and county governments, and county tax offices who operate high-volume recurring billing environments an",
+ "to_fix": 9,
+ "scored": 16,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Women Who SPARK Awards Sponsorship",
+   "head": "We're heading to Milwaukee September 28-30 for the Utility 2030 Leadership Colla",
+   "score": 5,
+   "verdict": "Brand sponsorship post in the right vertical, not a demand-gen offer for billing buyers.",
+   "tags": [
+    "Brand Post",
+    "Right Vertical",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGD5-hcMPXx3w/image-shrink_1280/B56aClk25FHEAc-/0/1789484298508?e=2147483647&v=beta&t=NJeHsL1C8Ohh84s1YiWUZTsLW2xmzcSeIToZEr1-q4s"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "ITC 2026 Insurance Payment Blog",
+   "head": "Our three key takeaways from #ITCVegas 2026 explore the questions insurance lead",
+   "score": 5,
+   "verdict": "Thought-leadership blog post with no offer or outcome hook; reads as content marketing, not a demand-gen click driver.",
+   "tags": [
+    "No Offer",
+    "Weak Hook",
+    "Brand Content"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHcMxa2Z5qqPQ/image-shrink_1280/B4EaEcn0tgI8Ac-/0/1791481564598?e=2147483647&v=beta&t=cJJn1WlsFe0vIzZ3kKhi5JwLMI-FIbPLRtSVWBt8yOE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "See You at ITC Vegas",
+   "head": "We're getting closer to InsureTech Connect #ITCVegas 2026, and we're already loo",
+   "score": 5,
+   "verdict": "Brand event post for the right insurance vertical, no product offer or buyer pain addressed.",
+   "tags": [
+    "Brand Post",
+    "Right Vertical",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE6tD-X64sVvA/image_627_1200/B4DaCwgxD7HcAU-/0/1789667774912?e=2147483647&v=beta&t=RFE3qDK5hacUDDeq3sjIREOZf_A1grVPwIKFOAZ7eYs"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Offer",
+   "n": 4
+  },
+  {
+   "t": "Brand Post",
+   "n": 3
+  },
+  {
+   "t": "Right Vertical",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Brand Content",
+   "n": 1
+  }
+ ]
+}

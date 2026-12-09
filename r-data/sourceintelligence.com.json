@@ -1,0 +1,143 @@
+{
+ "slug": "sourceintelligence.com",
+ "company": "Source Intelligence",
+ "domain": "sourceintelligence.com",
+ "buyer": "The core buyer is a Compliance Manager, Environmental Compliance Manager, Sustainability Manager, Supply Chain Director, or Regulatory Affairs lead at a mid-market to large enterprise manufacturer or retailer that sells products into multip",
+ "to_fix": 12,
+ "scored": 15,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "EU REACH Compliance Solutions",
+   "head": "EU REACH Compliance Solutions",
+   "score": 5,
+   "verdict": "Query match is solid but 'less time and money' is a generic claim with no specific proof or CTA.",
+   "tags": [
+    "On Query",
+    "Generic Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14238037930464909844"
+  },
+  {
+   "plat": "Google",
+   "title": "EPR Compliance Made Easy",
+   "head": "EPR Compliance Made Easy",
+   "score": 5,
+   "verdict": "'Made Easy' is a generic promise and the body adds scope but no outcome or differentiator.",
+   "tags": [
+    "On Query",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13751943195411132947"
+  },
+  {
+   "plat": "Google",
+   "title": "EU PPWR Compliance Software",
+   "head": "EU PPWR Compliance Software",
+   "score": 5,
+   "verdict": "Scope is clear but the body is a feature description with no outcome, proof, or CTA.",
+   "tags": [
+    "On Query",
+    "Feature Description",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5469679401492758754"
+  },
+  {
+   "plat": "Meta",
+   "title": "Built for Complexity, Trusted for Scale",
+   "head": "Software That Evolves With Global Regulations",
+   "score": 5,
+   "verdict": "Category claim and checklist cover the right pillars but no proof, number, or named customer makes 'Trusted' credible.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Right Pillars"
+   ],
+   "fix": "",
+   "img": "https://scontent.fnbo9-1.fna.fbcdn.net/v/t39.35426-6/865795601_1644302703842074_4755624720294191414_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7mL38t0AXloQ7kNvwGtyS7p&_nc_oc=Ado8Vws-n2sGzJGw4CC0TV5ZdEUckHd8Qcm0sPvrZbm8bN_ycbPGUaQzQ09iC9Ip0EA&_nc_zt=14&_nc_ht=scontent.fnbo9-1.fna&_nc_gid=fgVXMb8_Bpc3ISqdhu8Ovw&_nc_ss=70389&oh=00_AQUt0ULbHQ62alPM1kZH6hNkm64dMJZx7uCGE0_Ev21xFQ&oe=6B17B380"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 11,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 5
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 9
+  },
+  {
+   "t": "On Query",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Query Match",
+   "n": 3
+  }
+ ]
+}

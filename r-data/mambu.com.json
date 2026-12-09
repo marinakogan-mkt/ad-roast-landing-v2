@@ -1,0 +1,147 @@
+{
+ "slug": "mambu.com",
+ "company": "Mambu",
+ "domain": "mambu.com",
+ "buyer": "Chief Technology Officers, Chief Product Officers, Heads of Digital Banking, and Heads of Core Banking Transformation at banks, neobanks, lenders, fintechs, credit unions, and non-financial institutions offering embedded finance or banking-",
+ "to_fix": 7,
+ "scored": 17,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "What should Europe's next payments infrastructure look like",
+   "head": "Victor Mithouard",
+   "score": 5,
+   "verdict": "Thought-leadership webinar with no product offer or buyer pain hook; brand play not demand-gen.",
+   "tags": [
+    "Brand Play",
+    "No Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFlN2nvmWxH8g/image-shrink_1280/B4EaD73uGEIsAc-/0/1790932083585?e=2147483647&v=beta&t=wBjJgkvWuQcLU2ek_FSRi-Fe7Ox77k03myRhsGxCM0g"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Money Has No Business Hours",
+   "head": "Ep. 100 - Payments Shed launches 'In Conversation with' Ep. 1: Money Has No Business Hours - How Brazil is re-writing the Payments Playbook Ft. Mambu",
+   "score": 5,
+   "verdict": "Brand and thought-leadership podcast episode, not a demand-gen offer; no product hook or CTA.",
+   "tags": [
+    "Brand Play",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQHyxDMZWeXRHw/article-cover_image-shrink_720_1280/B4EaEdCjlhJ8AQ-/0/1791488575433?e=2147483647&v=beta&t=yybp8cmKqwy31nXTXtCpf5llCYBiA3RmXXxkJBDF_2E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Same Shari'ah principles, better banking experience",
+   "head": "Same Shari'ah principles. Better banking experience. Get access now.",
+   "score": 6,
+   "verdict": "Islamic banking demo is well-targeted but creative copy lacks any speed or differentiation proof.",
+   "tags": [
+    "Vertical Fit",
+    "Weak Differentiator",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGgkq5YHLmwdg/image-shrink_1280/B4EaESBogTKcAc-/0/1791303780810/IslamicBankingAdsHot8png?e=2147483647&v=beta&t=HiSH1mtmYITF2JXcjYoEMQWJSgCINY5ZWRuw6a0E75k"
+  },
+  {
+   "plat": "Google",
+   "title": "Software Empréstimos Empresas",
+   "head": "Software Empréstimos Empresas",
+   "score": 5,
+   "verdict": "Matches lender segment but 'banking experiences your clients will love' is generic with no specific outcome or differentiator.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10042327730392885243"
+  },
+  {
+   "plat": "Google",
+   "title": "API-Driven Banking Software",
+   "head": "API-Driven Banking Software",
+   "score": 6,
+   "verdict": "API-driven headline is relevant but body copy is generic aspiration with no specific outcome or proof.",
+   "tags": [
+    "Relevant Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17341556078682500183"
+  },
+  {
+   "plat": "Google",
+   "title": "Leading Core Banking System - Core Banking Platform",
+   "head": "Leading Core Banking System - Core Banking Platform",
+   "score": 6,
+   "verdict": "Scale proof is solid but 'Leading' claim and generic body miss the modernization pain that drives the click.",
+   "tags": [
+    "Scale Proof",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1700043116710794298"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Brand Play",
+   "n": 2
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Vertical Fit",
+   "n": 2
+  }
+ ]
+}

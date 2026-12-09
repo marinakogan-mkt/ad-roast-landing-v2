@@ -1,0 +1,141 @@
+{
+ "slug": "order.co",
+ "company": "Order.co",
+ "domain": "order.co",
+ "buyer": "Finance and procurement leaders, including CFOs, Controllers, AP Managers, Procurement Managers, and Finance Operations leads, at mid-market and scaling companies (roughly 100 to 2,000 employees) that operate across multiple locations, team",
+ "to_fix": 13,
+ "scored": 18,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Negotiatus Is Now Order.co",
+   "head": "Negotiatus Is Now Order.co",
+   "score": 4,
+   "verdict": "Rebrand announcement with no value proposition; existing users already know, new searchers get nothing.",
+   "tags": [
+    "Vague Value",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10478769742560093084"
+  },
+  {
+   "plat": "Google",
+   "title": "Procurement Platform",
+   "head": "Procurement Platform",
+   "score": 4,
+   "verdict": "Headline is a bare category label and the body restates the obvious without any specific outcome, proof, or CTA.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8635899146447747275"
+  },
+  {
+   "plat": "Google",
+   "title": "Purchasing Software",
+   "head": "Purchasing Software",
+   "score": 5,
+   "verdict": "Matches the query but the value claim is generic with no specifics or proof to separate it from any rival.",
+   "tags": [
+    "Vague Value",
+    "No Differentiator",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5696560350594422042"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 13,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 11
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 8
+  },
+  {
+   "t": "Vague Value",
+   "n": 6
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  }
+ ]
+}

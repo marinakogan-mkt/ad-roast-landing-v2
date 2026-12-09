@@ -1,0 +1,100 @@
+{
+ "slug": "partnertap.com",
+ "company": "PartnerTap",
+ "domain": "partnertap.com",
+ "buyer": "The core buyers are VP or SVP of Partnerships, Head of Alliances, Channel Chief, VP of Channel Sales, Partner Marketing leaders, and Sales Operations or Revenue Operations leaders at mid-to-large enterprises and publicly traded companies th",
+ "to_fix": 3,
+ "scored": 10,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Co-Build Pipeline Unlimited Edition",
+   "head": "PartnerTap Agentic Co-Selling Platform",
+   "score": 5,
+   "verdict": "Generic pipeline framing with no pain, proof, or role signal to stop a VP of Partnerships mid-scroll.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQG-ksnH0x3wAA/image-shrink_1280/B56aB0Lo5MJEAc-/0/1788655603513/Co-build-pipelinepng?e=2147483647&v=beta&t=UhKA-PeckAlOSdx5cJM7E8EPs8rRMOF05oNM1JaUxKA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Drive Better Outcomes With Partners",
+   "head": "PartnerTap Unlimited Editions Drive Stronger Outcomes",
+   "score": 5,
+   "verdict": "Generic outcomes headline with no proof or benchmark leaves the ICP buyer nothing to act on.",
+   "tags": [
+    "No Proof",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEfv9zrgL4bmw/image-shrink_1280/B56aB0LpD0HEAg-/0/1788655604214/Drive-outcomespng?e=2147483647&v=beta&t=F6w433kowKGZw9FVC59Inf7FO-GqpA117gvuoHmF8NU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Unlimited Everything Co-Sell Platform",
+   "head": "PartnerTap Agentic Co-Selling Platform",
+   "score": 6,
+   "verdict": "Pricing angle lands but 'unlimited everything' buries the co-sell pain that drives urgency for this buyer.",
+   "tags": [
+    "Vague Offer",
+    "Weak Hook",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGsQL8WZURt0A/image-shrink_1280/B56aB0LpBAIwAc-/0/1788655604013/Unlimited-everythingpng?e=2147483647&v=beta&t=tf4_U07ikf5fwR83TRzJPDHJbofIQYxTYLGvv2_vOdY"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Role Signal",
+   "n": 1
+  },
+  {
+   "t": "No Pain Signal",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "slug": "basware.com",
+ "company": "Basware",
+ "domain": "basware.com",
+ "buyer": "The core buyer is the CFO, VP of Finance, AP Manager, Controller, or Global Business Services/Shared Services leader at a mid-to-large enterprise or multinational corporation operating across multiple countries, ERPs (especially SAP), and l",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 5.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "New York CFO Community Summit",
+   "head": "New York CFO Community Executive Summit",
+   "score": 6,
+   "verdict": "Clear logistics and right buyer, but no concrete draw or reason to attend beyond presence.",
+   "tags": [
+    "Right Audience",
+    "No Reason To Meet",
+    "Venue Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQFKcHK7hsXEag/articleshare-shrink_800/B56Z_9RfafKYAY-/0/1786660650552?e=2147483647&v=beta&t=kxZ_imD-0IFjv21rDHi4CYmvb1t7MoJatTXoLepWfj0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "One Enterprise. One View.",
+   "head": "Connect Every ERP. Control Every Invoice.",
+   "score": 6,
+   "verdict": "Headline and creative nail the multi-ERP pain, but 'Explore ILM' CTA is jargon that blunts conversion.",
+   "tags": [
+    "Sharp Hook",
+    "ICP Pain",
+    "Jargon CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQG_HtY2osj8EQ/image-shrink_1280/B56aE5IosHGcAc-/0/1791959927784/ILMLinkedinSingleImageAd-EnterpriseControlpng?e=2147483647&v=beta&t=kCt-CIdnlA7aVo67DSwjz7P1tAW6oIxMXdyvJ_iXFuM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Accelerating SAP Cloud ERP Value",
+   "head": "Unlock More Value from SAP Cloud ERP",
+   "score": 6,
+   "verdict": "SAP segment fit is strong but 'Morgan's secret' persona hook is vague and proof is absent.",
+   "tags": [
+    "Right Segment",
+    "Vague Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGZhhutGoVUiA/image-shrink_1280/B56aE6MIjdG4Ag-/0/1791977621958/SapphireMadird-LinkedinBanners4png?e=2147483647&v=beta&t=vwtmrvw0VwvLqAZByRMUVdTY3t-4tcG8GcKIbAqAlIQ"
+  },
+  {
+   "plat": "Google",
+   "title": "E-Procurement and AP Automation",
+   "head": "E-Procurement & AP Automation",
+   "score": 3,
+   "verdict": "Pure category label with no outcome, no differentiator, and a generic CTA that matches every competitor equally.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14839663920310820490"
+  },
+  {
+   "plat": "Google",
+   "title": "Solutions pour entreprises Renseignez-vous",
+   "head": "Basware - Solutions pour entreprises - Renseignez-vous",
+   "score": 3,
+   "verdict": "Entirely generic value claim with no pain, no outcome, and no differentiator for the French enterprise buyer.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6854615040235117639"
+  },
+  {
+   "plat": "Google",
+   "title": "Basware E-Procurement & AP",
+   "head": "Basware - E-Procurement & AP...",
+   "score": 4,
+   "verdict": "Category-level copy lists solutions but offers no specific outcome or reason to click over rivals.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7552800449616845755"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Right Audience",
+   "n": 2
+  }
+ ]
+}

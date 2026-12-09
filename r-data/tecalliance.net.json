@@ -1,0 +1,109 @@
+{
+ "slug": "tecalliance.net",
+ "company": "TecAlliance",
+ "domain": "tecalliance.net",
+ "buyer": "Buyers are data managers, heads of e-commerce, IT and digitalisation directors, category managers, and technical operations leaders at companies that manufacture, distribute, or retail automotive parts, or that operate workshop chains, onli",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Make or Buy Digital Sales Channels",
+   "head": "👉 Download the analysis",
+   "score": 5,
+   "verdict": "Executive quote adds credibility but the Make-or-Buy hook is too abstract to pull a specific aftermarket buyer.",
+   "tags": [
+    "Weak Hook",
+    "No Role Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQG-lB5ajnCESA/image-shrink_1280/B56aClCb8hHkAc-/0/1789475274847/Quote-BryanENpng?e=2147483647&v=beta&t=-DBUfq2U4CnfbWWeJcWJ8wM5_uOURT3yiZK1I_-iteM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make or Buy Digitale Vertriebskanäle",
+   "head": "👉 Whitepaper herunterladen",
+   "score": 5,
+   "verdict": "Same executive-quote creative as the English version; abstract platform argument lacks a concrete aftermarket pain hook.",
+   "tags": [
+    "Weak Hook",
+    "No Role Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH4y6dwcW_t2g/image-shrink_1280/B56aClCV7vGwAc-/0/1789475250134/Quote-BryanDEpng?e=2147483647&v=beta&t=_ilbr_6y_5LWObigl0qBmU1ojkU3TBXdG1eze3Dyymk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make or Buy?",
+   "head": "👉 Read the article and explore the full white paper.",
+   "score": 6,
+   "verdict": "Relevant strategic question for aftermarket leaders but the CTA is a soft content read, not a product offer.",
+   "tags": [
+    "Relevant Topic",
+    "Soft CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHqWn3wkpQXGA/image-shrink_1280/B56aBihUvpHMAc-/0/1788359298325/MakeorBuyPOV3ENpng?e=2147483647&v=beta&t=v3_KYesPM-wiJqLUts_UsifmNJOaNcm5K_NLkXzTcJk"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "No Role Signal",
+   "n": 2
+  },
+  {
+   "t": "Relevant Topic",
+   "n": 1
+  },
+  {
+   "t": "Soft CTA",
+   "n": 1
+  }
+ ]
+}

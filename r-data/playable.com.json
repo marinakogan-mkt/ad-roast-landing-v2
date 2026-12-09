@@ -1,0 +1,97 @@
+{
+ "slug": "playable.com",
+ "company": "Playable",
+ "domain": "playable.com",
+ "buyer": "The core buyer is a senior marketer, typically a Head of Digital Marketing, CRM Manager, Campaign Manager, or Head of Brand, at an enterprise or large mid-market company that runs high-volume consumer campaigns and needs to capture zero-par",
+ "to_fix": 4,
+ "scored": 12,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Playable and Talon.One joining forces",
+   "head": "Playable and Talon.One are joining forces 🤝 A new technology partnership bringi",
+   "score": 3,
+   "verdict": "Partnership announced but buyer benefit unclear, no outcome shown.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEVxG3E2Riv-g/image_627_1200/B56aBrtq.RHMAQ-/0/1788513529984?e=2147483647&v=beta&t=Lc9NH2QZHbdUfClRNKp0Z_aYgSicuRNKSzwuHtgTNnk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Game ideas fail in first 10 seconds",
+   "head": "Most game ideas don't fail in production. They fail in the first 10 seconds, and",
+   "score": 5,
+   "verdict": "Strong POV on game failure timing, weak bridge to product.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQFWgO9g8dHJfQ/videocover-high/B4EaEWFTuXGUBM-/0/1791371855728?e=2147483647&v=beta&t=mTk_p_LkH7owZQ3piqmP9aOVP9STiBmWT-66QpvHNKk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Turn Shoppers into Regulars",
+   "head": "Turn one-off buyers into repeat customers",
+   "score": 6,
+   "verdict": "Retail segment framing is clear and the product demo is visible, but no proof number or named customer to back the claim.",
+   "tags": [
+    "Clear Segment",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGxwlvh0n4wUA/image-shrink_1280/B4EaCqgJ1SHYAc-/0/1789566951048/Ad1RetailloyaltyLoyaltyManagerEcommerceManagerpng?e=2147483647&v=beta&t=RCXzZb1dmOnK4jgoraBD3LFjg45Nyfp_a9ilxTYXGow"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Clear Segment",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "Named Customer",
+   "n": 1
+  },
+  {
+   "t": "No Outcome Number",
+   "n": 1
+  },
+  {
+   "t": "Vague Quote",
+   "n": 1
+  }
+ ]
+}

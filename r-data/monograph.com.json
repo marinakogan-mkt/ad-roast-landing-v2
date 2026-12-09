@@ -1,0 +1,100 @@
+{
+ "slug": "monograph.com",
+ "company": "Monograph",
+ "domain": "monograph.com",
+ "buyer": "Principals, owners, project managers, operations leaders, and accountants or CFOs at US-based architecture and engineering firms with roughly 5 to 50 staff who run project-based practices and need one connected platform to replace spreadshe",
+ "to_fix": 3,
+ "scored": 13,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Free Architecture Gantt Chart Template",
+   "head": "Download the free template",
+   "score": 5,
+   "verdict": "Useful lead magnet for the right audience but offers a spreadsheet tool with no bridge to the platform or buying intent.",
+   "tags": [
+    "Lead Magnet",
+    "ICP Fit",
+    "No Platform Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQExmWiAIHCq9Q/image-shrink_1280/B56Z.RgHEMIMAc-/0/1784852542402/GanttTemplate-Black-ArchitectureGanttProjectVisibility_Square2png?e=2147483647&v=beta&t=utuQtmIdyJ_ZS-WfmXszF6zLdyw-zaUV1p9W5g3tZ-8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "3 Ways Stop Project Time Missing",
+   "head": "Where Does Your Team’s Time Go?",
+   "score": 6,
+   "verdict": "Pain is real and relevant but the framing is nearly identical to ad 1 with no added hook or proof.",
+   "tags": [
+    "Relevant Pain",
+    "No Differentiator",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH3EmLJc_36qQ/image-shrink_1280/B56aDVyMF9I8Ac-/0/1790293099720/StopProjectTimeFromGoingMissingpng?e=2147483647&v=beta&t=MST6m21gTT5En3L3Bklpe1YjX80yJ8XMDQqHTjYOnEg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Free Architecture Staffing Template",
+   "head": "Build your staffing plan faster",
+   "score": 6,
+   "verdict": "Highly relevant lead magnet for the ICP but gives away a spreadsheet fix rather than signaling a platform upgrade.",
+   "tags": [
+    "ICP Fit",
+    "Lead Magnet",
+    "No Platform Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGJiIwBT71ITw/image-shrink_1280/B56Z.RfB5hGcAg-/0/1784852259238/StaffingTemplate-Black-ProjectStaffing-Squarepng?e=2147483647&v=beta&t=1i9BNmuZ53r2YbWt8kHguKydLv4ylL8GCtTcB0S7QMA"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 13,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Lead Magnet",
+   "n": 2
+  },
+  {
+   "t": "ICP Fit",
+   "n": 2
+  },
+  {
+   "t": "No Platform Signal",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Relevant Pain",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  }
+ ]
+}

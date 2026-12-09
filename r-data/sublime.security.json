@@ -1,0 +1,109 @@
+{
+ "slug": "sublime.security",
+ "company": "Sublime Security",
+ "domain": "sublime.security",
+ "buyer": "Security engineers, SOC analysts, CISOs, and IT/security leaders at mid-market to enterprise organizations that rely heavily on email and face advanced phishing, BEC, and malware threats that legacy SEGs or native Microsoft/Google defenses ",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 7.0,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Stop Ransomware and Malware",
+   "head": "Sublime Security",
+   "score": 5,
+   "verdict": "Generic ransomware claim with no differentiator, transparency angle, or detection-flexibility hook for the ICP.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/954285218061254582"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered Email Security",
+   "head": "AI-Powered Email Security",
+   "score": 5,
+   "verdict": "Fewer false positives resonates but headline is category-generic and nothing separates Sublime from any AI SEG.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8776781903824629001"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered Email Security",
+   "head": "AI-Powered Email Security",
+   "score": 5,
+   "verdict": "Correct category and pain points but no differentiator over any rival AI SEG.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11687246813302794011"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "ICP Adjacent",
+   "n": 1
+  }
+ ]
+}

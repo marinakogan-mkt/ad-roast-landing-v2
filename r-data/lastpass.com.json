@@ -1,0 +1,133 @@
+{
+ "slug": "lastpass.com",
+ "company": "LastPass",
+ "domain": "lastpass.com",
+ "buyer": "Primary business buyers are IT administrators, IT security managers, CISOs, and business owners at companies of any size (SMB through enterprise) that have distributed workforces using a growing, often unmanaged mix of SaaS apps and AI tool",
+ "to_fix": 11,
+ "scored": 19,
+ "avg": 5.9,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "LastPass Homepage",
+   "head": "LastPass - Homepage",
+   "score": 3,
+   "verdict": "Homepage headline and generic description waste high-intent search traffic with no specific offer or outcome.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9339194903550490454"
+  },
+  {
+   "plat": "Google",
+   "title": "LastPass Passwort-Frust beenden",
+   "head": "LastPass",
+   "score": 4,
+   "verdict": "Benefit is vague lifestyle fluff, no specific outcome or CTA for a high-intent search.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14381324386130236360"
+  },
+  {
+   "plat": "Google",
+   "title": "About passkeys LastPass",
+   "head": "About passkeys LastPass",
+   "score": 5,
+   "verdict": "Informational headline reads like a help article, not a conversion ad, and the body trails off mid-sentence.",
+   "tags": [
+    "Off Query",
+    "Weak CTA",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11557953285981994175"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 11,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 0,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Off Query",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  }
+ ]
+}

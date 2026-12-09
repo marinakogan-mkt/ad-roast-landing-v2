@@ -1,0 +1,100 @@
+{
+ "slug": "creatoriq.com",
+ "company": "CreatorIQ",
+ "domain": "creatoriq.com",
+ "buyer": "Primary buyers are VP or Director-level roles in Social Media, Influencer Marketing, Brand Marketing, and Paid Media at global enterprises and large DTC brands with active, multi-market creator programs, as well as agency leads managing cre",
+ "to_fix": 3,
+ "scored": 8,
+ "avg": 7.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Centralized Workflows and Measurement",
+   "head": "The most effective creator programs are built on centralized workflows and measu",
+   "score": 6,
+   "verdict": "Correct pain named but copy is generic enterprise positioning with no proof or specific outcome.",
+   "tags": [
+    "Right Pain",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEcyPO2o2Me9w/videocover-high/B56aEwNQFdJYAw-/0/1791810144474?e=2147483647&v=beta&t=lBelKDueHGUL7Y5N9XTibuNr4fbncFKyEZGUxhkCQuA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Not Enough, Build Confidence",
+   "head": "AI alone isn't enough to succeed in today's crowded media landscape. Build confi",
+   "score": 6,
+   "verdict": "Hook challenges AI hype.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQErRG6GLUcKHA/videocover-high/B56aEwNT46HMAo-/0/1791810159491?e=2147483647&v=beta&t=EHeevEtXAofM0FLvJCu0AwKYdey45PIFWfM0voqtK6Y"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Unified Platform Content Insights",
+   "head": "With CreatorIQ’s unified platform, you gain valuable content insights and standa",
+   "score": 6,
+   "verdict": "Platform benefit is clear but 'valuable insights' and 'standardized measurement' are generic without a proof point.",
+   "tags": [
+    "ICP Fit",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHPsGN6ZOmheA/videocover-high/B56aEwNqQFLAAo-/0/1791810252213?e=2147483647&v=beta&t=QrXyjafu03OwkjoHDWLCwOPZAZklbWuOBabKSUU6kRw"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Right Pain",
+   "n": 1
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "ICP Fit",
+   "n": 1
+  }
+ ]
+}

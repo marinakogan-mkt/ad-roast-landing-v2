@@ -1,0 +1,149 @@
+{
+ "slug": "userup.net",
+ "company": "userUP",
+ "domain": "userup.net",
+ "buyer": "Buyers are product owners, UX researchers, UX designers, and tech leads working together on digital product teams at software or tech-enabled companies, typically startups to mid-market, that are building or iterating on a digital product a",
+ "to_fix": 17,
+ "scored": 17,
+ "avg": 4.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Support-Tickets gar nicht erst entstehen lassen",
+   "head": "Support entlasten, bevor das Ticket entsteht.",
+   "score": 3,
+   "verdict": "Support deflection meme targets customer-success teams, the furthest from the product discovery buyer in this set.",
+   "tags": [
+    "Wrong Buyer",
+    "Wrong Pain",
+    "Meme Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFSviObo8BnlQ/image-shrink_1280/B4EZ.fsQwiJ0Ac-/0/1785090608489/meme4png?e=2147483647&v=beta&t=jlpMkH9pd-INEGUXj11deUZZkUvLl-ztPJ70HiXMGIc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The End of Lock-in",
+   "head": "Das kostenlose Whitepaper für Softwareanbieter.",
+   "score": 3,
+   "verdict": "EU Data Act retention angle targets SaaS vendor leadership, not product discovery or UX research buyers.",
+   "tags": [
+    "Wrong Buyer",
+    "Off ICP",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGUBOSECGRWpQ/image-shrink_1280/B4EaBhl9cvH8Ac-/0/1788343736579/UserUpAdBestandskunden-selection1png?e=2147483647&v=beta&t=zRdYLw68oDjq76NZjjfXxQLof44jXvv2ef7wH43sk8s"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "EU Gesetz zerstört euer SaaS Model",
+   "head": "SaaS-Gründer aufgepasst: Euer wertvollster Burggraben wird gerade per Gesetz ges",
+   "score": 4,
+   "verdict": "Regulatory fear hook targets SaaS founders, not the product discovery or UX research buyer.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Topic",
+    "Sharp Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEeyf7iSE_4zQ/videocover-high/B4EZy48VQwGcBk-/0/1772629360578/LV_EU_Data_Act_v2mp4?e=2147483647&v=beta&t=38X-nqUDLy3oHlpCVsOH1lIq9QbG5OmtOfGtuRY88-Q"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 17,
+   "best": 5
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Partial ICP Fit",
+   "n": 7
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 5
+  },
+  {
+   "t": "Wrong Pain",
+   "n": 5
+  },
+  {
+   "t": "No CTA",
+   "n": 5
+  },
+  {
+   "t": "No Role Signal",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 3
+  }
+ ]
+}

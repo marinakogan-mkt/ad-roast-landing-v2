@@ -1,0 +1,105 @@
+{
+ "slug": "iconics.com",
+ "company": "ICONICS (Mitsubishi Electric Iconics Digital Solutions)",
+ "domain": "iconics.com",
+ "buyer": "Buyer roles include Operations Technology (OT) Directors, Plant Managers, SCADA/Controls Engineers, Automation Engineers, Facilities Managers, Building Operations Managers, and IT/OT Integration leads at mid-to-large enterprises and public-",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Weltweit Modernste HMI SCADA",
+   "head": "Bei ICONICS verfugbar",
+   "score": 5,
+   "verdict": "Product screenshots show the platform but 'world's most modern' is an unsubstantiated superlative with no outcome or CTA.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14008098836985780511"
+  },
+  {
+   "plat": "Google",
+   "title": "Industrial Data Analytics No-Code Platform",
+   "head": "ICONICS - Industrial Data Analytics - No-Code Platform",
+   "score": 5,
+   "verdict": "No-code platform claim is relevant but 'Award-Winning' and 'Seamless Operations' are vague; sitelinks add depth without a hard offer.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7804986118834814707"
+  },
+  {
+   "plat": "Google",
+   "title": "Software edifici intelligenti ICONICS",
+   "head": "Software edifici intelligenti ICONICS",
+   "score": 5,
+   "verdict": "Headline names the right segment but body stays generic, with no outcome, proof, or specific CTA beyond contact.",
+   "tags": [
+    "Right Segment",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/458316615578784338"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

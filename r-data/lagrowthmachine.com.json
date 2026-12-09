@@ -1,0 +1,100 @@
+{
+ "slug": "lagrowthmachine.com",
+ "company": "La Growth Machine",
+ "domain": "lagrowthmachine.com",
+ "buyer": "Primary buyers are GTM Engineers, RevOps and SalesOps managers, Heads of Sales, Growth Leads, and SDR team managers at B2B companies running structured outbound, typically 10 to 500 person teams where outreach volume and account safety both",
+ "to_fix": 3,
+ "scored": 6,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "La Growth Machine",
+   "head": "La Growth Machine",
+   "score": 5,
+   "verdict": "Retention-focused brand claim with no product hook or offer for outbound buyers.",
+   "tags": [
+    "Vague Offer",
+    "No Role Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16456717858373497151"
+  },
+  {
+   "plat": "Google",
+   "title": "Alternative Waalaxy",
+   "head": "Alternative Waalaxy",
+   "score": 6,
+   "verdict": "Competitor-switch framing is sharp but offers no specific differentiator for the ICP.",
+   "tags": [
+    "Competitor Targeting",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7306687464170935698"
+  },
+  {
+   "plat": "Google",
+   "title": "Prospection multicanale LGM Site Officiel",
+   "head": "La Growth Machine - Prospection multicanale - LGM Site Officiel",
+   "score": 6,
+   "verdict": "HubSpot integration mention is relevant but headline is generic and the competitor jab is vague.",
+   "tags": [
+    "Generic Hook",
+    "Weak Differentiator",
+    "Relevant Integration"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7665361897521325758"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Role Signal",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Competitor Targeting",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

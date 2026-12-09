@@ -1,0 +1,137 @@
+{
+ "slug": "aqore.com",
+ "company": "Aqore",
+ "domain": "aqore.com",
+ "buyer": "Staffing and recruiting agency owners, CEOs, presidents, directors of operations, and general managers at small to mid-sized staffing firms, including light industrial, professional, IT, medical, day labor, and gig economy agencies, who are",
+ "to_fix": 7,
+ "scored": 15,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Ready to transform staffing 2026",
+   "head": "𝗥𝗲𝗮𝗱𝘆 𝘁𝗼 𝘁𝗿𝗮𝗻𝘀𝗳𝗼𝗿𝗺 𝘀𝘁𝗮𝗳𝗳𝗶𝗻𝗴 𝗶𝗻 𝟐𝟎𝟐𝟔?",
+   "score": 3,
+   "verdict": "Generic transformation hook with no proof, no outcome, and no CTA to act on.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEG010m923pYg/image-shrink_800/B56ZWJbbc2GoAc-/0/1741767481277/NewMobileAppDesign-SocialMotionmp4Revised_1-ezgifcom-optimizegif?e=2147483647&v=beta&t=NVVf0VRTSbXqAILWM43FHo7SVV_U9jXqXUjF8R-JzFQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Aqore All-in-One AI Solution",
+   "head": "𝗔𝗾𝗼𝗿𝗲: 𝗬𝗼𝘂𝗿 𝗔𝗹𝗹-𝗶𝗻-𝗢𝗻𝗲 𝗦𝘁𝗮𝗳𝗳𝗶𝗻𝗴 𝗦𝗼𝗹𝘂𝘁𝗶𝗼𝗻 𝗽𝗼𝘄𝗲𝗿𝗲𝗱 𝗯𝘆 𝗔𝗜",
+   "score": 4,
+   "verdict": "Module-map creative shows breadth but 'most powerful on the market' is an unbacked superlative with no outcome or CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFS2s_DuyoTWw/image-shrink_1280/B56ZWKXBfmGsAM-/0/1741783049627/AllinoneDesignpng31png?e=2147483647&v=beta&t=wDm_JO3wiV5tHf0XDwkAM471UqWEKFc3jU5YLbYdfOA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Search Like You Talk with NLP",
+   "head": "Simplify your Onboarding with Aqore Powered by AI",
+   "score": 4,
+   "verdict": "Feature-first NLP claim with no outcome or proof, and the creative demo area is blank so nothing is actually shown.",
+   "tags": [
+    "Feature Without Why",
+    "Nothing Shown",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFfwaFiS8sq9Q/image-shrink_1280/B56Zq.37KLJYAM-/0/1764138949851/NLPADgif?e=2147483647&v=beta&t=G2UIu2pd_-XJxTunwN-MdN340751HmV-WUSQSmZAEJw"
+  },
+  {
+   "plat": "Google",
+   "title": "Book a Free Demo Easy Platform",
+   "head": "Book a Free Demo Easy Platform",
+   "score": 5,
+   "verdict": "Demo CTA and automation list are on-ICP but 'Easy to Use Platform' is a generic claim with no differentiator or proof.",
+   "tags": [
+    "Vague Offer",
+    "Generic Hook",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14739889096500469841"
+  },
+  {
+   "plat": "Google",
+   "title": "Aqore AI automate payroll invoicing",
+   "head": "Aqore AI automate payroll invoicing",
+   "score": 6,
+   "verdict": "Payroll and invoicing automation hits a real ICP pain, but 'AI software' is generic and the free consultation CTA is low-urgency.",
+   "tags": [
+    "ICP Pain Match",
+    "Generic AI Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14304124166194005306"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 1
+  },
+  {
+   "t": "Feature Without Why",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "slug": "11x.ai",
+ "company": "11x",
+ "domain": "11x.ai",
+ "buyer": "The core buyers are VP of Sales, Head of Sales Development, CRO, VP of Marketing, Head of Demand Generation, and RevOps leaders at B2B companies that run structured outbound and inbound pipeline motions and are constrained by SDR headcount ",
+ "to_fix": 5,
+ "scored": 17,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Expanded vision at 11x",
+   "head": "Introducing our expanded vision at 11x 🧑🚀. What started as a dream a few years",
+   "score": 5,
+   "verdict": "Brand vision announcement with no buyer pain or specific offer to earn a click.",
+   "tags": [
+    "No Proof",
+    "Weak Hook",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQGXI7h1T3OtMw/videocover-high/B56aE4buiyG0BM-/0/1791948157625?e=2147483647&v=beta&t=LaE8gc_Q3S4iEUdSrAyl2ycBzoJCGOI3vbUj_IImgoM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Inside 11x AI operating stack",
+   "head": "Had a fantastic time sitting down with Dani Grant and Andreessen Horowitz to dis",
+   "score": 5,
+   "verdict": "Thought-leadership interview with a16z signals credibility but no buyer pain or offer.",
+   "tags": [
+    "No Offer",
+    "Weak Hook",
+    "Brand Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQGqTRtABaz2Ng/videocover-high/B56Z9s3.UrHIBM-/0/1792519498960?e=2147483647&v=beta&t=nSbALkk3iWE-ZQJd8gYv4hNUY6zh00HxO6NJR-c0hpI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Expanded Vision for 11x",
+   "head": "Today, we’re introducing the expanded vision for 11x. What began as a dream to f",
+   "score": 5,
+   "verdict": "Brand vision announcement with no specific buyer pain or offer to act on.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "Vague Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQENe6p7m1lryw/videocover-high/B56aE4ddsGJEBM-/0/1791948617522?e=2147483647&v=beta&t=fWm-jbNNFzLjaG7uGXxdvtJP1x0aAJKMXpZTmWlcucU"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "No Offer",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "No CTA",
+   "n": 2
+  },
+  {
+   "t": "Brand Signal",
+   "n": 1
+  },
+  {
+   "t": "Brand Post",
+   "n": 1
+  }
+ ]
+}

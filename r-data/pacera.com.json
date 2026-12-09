@@ -1,0 +1,163 @@
+{
+ "slug": "pacera.com",
+ "company": "Pacera",
+ "domain": "pacera.com",
+ "buyer": "The core buyers are CFOs, Business Controllers, Group Financial Controllers, Heads of Accounting, Directors of FP&A, Finance Transformation Managers, and R2R Managers at mid-market to large enterprises operating across multiple entities or ",
+ "to_fix": 13,
+ "scored": 24,
+ "avg": 6.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "How Can AI Support Decision Making",
+   "head": "Watch Our On-Demand Webinar",
+   "score": 5,
+   "verdict": "AI angle is broad and crowded, and none of the three learning points tie AI to a specific finance pain or measurable outcome.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHpmvlzF0VuUw/image-shrink_1280/B4DZ63Ic7zHYAc-/0/1781188907089/WebinarHowcanAIsupportyourdecisionmakingpng?e=2147483647&v=beta&t=v_95WvuV7Mq9tyUuUuAkNYdR5mUSwTpfjRLbd45waj8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Plan Better Perform Better Stock Photo",
+   "head": "Introducing Mercur by Pacera: Book a Demo Today",
+   "score": 6,
+   "verdict": "Same strong stats as the product-UI version but the stock photo replaces the dashboard, losing the most convincing proof element.",
+   "tags": [
+    "Clear Proof",
+    "Strong CTA",
+    "Weak Visual"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH3S7C8BtTbeA/image-shrink_1280/B4DZ885zlsGYAc-/0/1783433214566/Mercursquare3png?e=2147483647&v=beta&t=fUNH1fvKHcDH6MMYFcn6KCEqRfLpPho5Zvy-A7LsNYo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Why Finance Platforms Replace Point Solutions",
+   "head": "Watch Our On-Demand Webinar",
+   "score": 6,
+   "verdict": "Relevant topic for the ICP but the body copy stays high-level and no outcome metric or named customer gives a reason to watch now.",
+   "tags": [
+    "Relevant Topic",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH6Nr3QARaUGw/image-shrink_1280/B4DZ63Ph3EH4Ac-/0/1781190762336/WebinarWhyfinanceplatformsarereplacingpointsolutionspng?e=2147483647&v=beta&t=Hh_kcvFldW1Pa1ZDAEzKrKhIIKI6xiXGeXbgTIHuoXc"
+  },
+  {
+   "plat": "Google",
+   "title": "Close Faster Plan Smarter",
+   "head": "Close Faster Plan Smarter",
+   "score": 5,
+   "verdict": "Broad tagline with no specifics on how the platform unites finance and operations.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15958227030986988044"
+  },
+  {
+   "plat": "Google",
+   "title": "Real-Time BI Dashboards Pacera",
+   "head": "Real-Time BI Dashboards Pacera",
+   "score": 5,
+   "verdict": "BI dashboard angle is adjacent to the ICP pain but misses the close and consolidation buyer directly.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14161541386057812446"
+  },
+  {
+   "plat": "Google",
+   "title": "Close Faster with Aico",
+   "head": "Close Faster with Aico",
+   "score": 6,
+   "verdict": "Hits the core pain but lacks specificity on outcome, proof, or buyer role.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9561823921591875359"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 9
+  },
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  }
+ ]
+}

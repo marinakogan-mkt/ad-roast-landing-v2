@@ -1,0 +1,161 @@
+{
+ "slug": "intercom.com",
+ "company": "Intercom",
+ "domain": "intercom.com",
+ "buyer": "Head of Customer Support, VP of Customer Experience, Support Operations Manager, or Product Support Lead at a technology-forward business (SaaS, fintech, ecommerce, gaming, or consumer tech) that handles significant inbound support volume a",
+ "to_fix": 13,
+ "scored": 18,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "2026 Customer Service Transformation Report",
+   "head": "Download the report",
+   "score": 6,
+   "verdict": "Strong topic and timely hook, but no teaser finding inside to justify the download.",
+   "tags": [
+    "Relevant Topic",
+    "No Preview",
+    "Weak Asset Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH8zEy18ysKfw/image-shrink_1280/B56aGyqemiJoAY-/0/1793998842705?e=2147483647&v=beta&t=5I0XmQlvjQt5OYRloSbO4OfxHX0JbPuJk_0IHZAWEmk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Fin Outperforms Every Time",
+   "head": "Fin outperforms every time",
+   "score": 6,
+   "verdict": "Claims highest resolution rates but offers no named proof or number to back the superlative.",
+   "tags": [
+    "Clear ICP Fit",
+    "No Proof",
+    "Unbacked Claim"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHOcLBssiZ8Bw/image-shrink_1280/B56aGyqVBJH4AY-/0/1793998803237?e=2147483647&v=beta&t=a-yNWoZCnhH8pHhEx7YobUfkcYvvPGuM2YixEMZsxOM"
+  },
+  {
+   "plat": "Google",
+   "title": "Maximieren Sie Ihren CSAT-Wert",
+   "head": "Maximieren Sie Ihren CSAT-Wert",
+   "score": 4,
+   "verdict": "CSAT headline is on-target but the body pivots to sales and marketing messaging, misaligning with a support buyer's pain.",
+   "tags": [
+    "Wrong Buyer Focus",
+    "Split Promise",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12563229289220313533"
+  },
+  {
+   "plat": "Google",
+   "title": "Customer Engagement With AI",
+   "head": "Customer Engagement With AI",
+   "score": 5,
+   "verdict": "Retention and revenue angle misses the support-deflection pain the ICP is actively searching for.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10477488923676031813"
+  },
+  {
+   "plat": "Google",
+   "title": "Customer service chatbot",
+   "head": "Customer service chatbot",
+   "score": 5,
+   "verdict": "Matches the query well but the value prop stays generic with no proof or specific outcome.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5458034306776048257"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 2,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 16,
+   "fix": 11,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 9
+  },
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Off Query",
+   "n": 2
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  }
+ ]
+}

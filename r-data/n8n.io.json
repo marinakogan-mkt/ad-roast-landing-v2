@@ -1,0 +1,113 @@
+{
+ "slug": "n8n.io",
+ "company": "n8n",
+ "domain": "n8n.io",
+ "buyer": "Primary buyers are technically proficient roles including developers, DevOps and platform engineers, IT operations engineers, security operations engineers, and automation architects at companies that need to connect AI models to internal d",
+ "to_fix": 6,
+ "scored": 15,
+ "avg": 6.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "In The Loop 2026 Event Hype",
+   "head": "🚀 n8n 's In The Loop 2026 is going to be AMAZING. The agenda is stacked 🎙️ I'v",
+   "score": 5,
+   "verdict": "Brand/event post promoting a conference agenda, not a demand-gen ad; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "Brand Play",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQHz35c_mltisw/videocover-high/B4EaCu0pktK4BQ-/0/1789639439343?e=2147483647&v=beta&t=15XqT45Q1PAB-xHtpRKKjC9IBuIPPH5m9-M3FwLM2hQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "In The Loop 2026 Berlin Event",
+   "head": "One of my favorite things about building n8n is seeing what people build with it",
+   "score": 5,
+   "verdict": "Brand and community event post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "Brand Play",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQHUUXHJUfNfBw/feedshare-shrink_1280/B4DaClTR0pIAAM-/0/1789479690061?e=2147483647&v=beta&t=-YF3Dw9HTZGgwVirF4xJthkFNYtRphYk_dERfJwOJXA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "In The Loop 2026 Conference",
+   "head": "n8n's first conference · 70% off for 72h",
+   "score": 5,
+   "verdict": "Brand/community event post; no product value prop for the technical buyer.",
+   "tags": [
+    "Brand Event",
+    "No ICP Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEHWeJsw6tSRA/image-shrink_1280/B4EaDsR9gNHoAc-/0/1790670526821/InTheLoop2026_PaidMedia-Portraitjpg?e=2147483647&v=beta&t=onsdPUUsbE8NHSFADQKldR1X0m1d766ud7fQ8ajc9kg"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 13,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 2,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Event Promo",
+   "n": 2
+  },
+  {
+   "t": "Brand Play",
+   "n": 2
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "slug": "joveo.com",
+ "company": "Joveo",
+ "domain": "joveo.com",
+ "buyer": "Buyer roles include Talent Acquisition leaders, Heads of Recruiting, Recruitment Marketing Managers, TA Operations leads, and agency-side RPO or staffing firm directors who run high-volume hiring programs across multiple channels and ATS pl",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Agentic Recruiting Platform",
+   "head": "JOVEO Agentic Recruiting Platform",
+   "score": 4,
+   "verdict": "Category label with no specific outcome or proof; 'orchestrate intelligent agents' is jargon that earns no click.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Corporate Speak"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGjtf6ZucWcaA/image-shrink_1280/B4DZ.opgf.HEAc-/0/1785240881453/ba461c58-c13b-4f1a-a488-53834f08aca71png?e=2147483647&v=beta&t=NrgXvqhEZ9wbtJIIg5EgwxdA2nOAsoctGEdALow433I"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Meet Joveo, Your Recruiting Assistant",
+   "head": "Be the Agentic TA Team That Candidates Adore",
+   "score": 5,
+   "verdict": "Generic AI-copilot framing and a soft 'See us in Action' CTA dilute an otherwise on-ICP message.",
+   "tags": [
+    "Generic Hook",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFEL-5Q_uz2hA/image-shrink_1280/B4EZ9bi2qvKQAg-/0/1783947291682/Advariation1withCTApng?e=2147483647&v=beta&t=wfL4gY7nIhjfFmvruTQPF_4ndO_bgwQ-ntbB8aIYPfQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Recruiting That Runs While You Do",
+   "head": "Recruiting that runs while you do",
+   "score": 5,
+   "verdict": "Capability list is clear but the ad says nothing a competitor could not claim, and there is no CTA.",
+   "tags": [
+    "No Differentiator",
+    "Weak CTA",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHs-HMoHnrZIg/image-shrink_1280/B4EaIWfp5gGkAc-/0/1795673726823/TANDEMAD51png?e=2147483647&v=beta&t=UEBWaA_tsB-7F0F8Z4nzkt8XdoPHYyd9gpXXIo4WFoI"
+  },
+  {
+   "plat": "Google",
+   "title": "Joveo Technologies",
+   "head": "Joveo Technologies",
+   "score": 4,
+   "verdict": "Brand-name headline with a generic category descriptor gives a searching buyer no specific reason to click.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3857581238168933929"
+  },
+  {
+   "plat": "Google",
+   "title": "Request a Demo NOW",
+   "head": "Request a Demo NOW",
+   "score": 5,
+   "verdict": "Strong CTA intent but 'most comprehensive' is an unbacked superlative with no outcome or differentiator for the searcher.",
+   "tags": [
+    "Strong CTA",
+    "Vague Offer",
+    "Unbacked Claim"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8958847854393879201"
+  },
+  {
+   "plat": "Google",
+   "title": "Recruiting Agents, AI Agents",
+   "head": "Recruiting Agents - Joveo Recruiting Agents - AI Agents. Re...",
+   "score": 6,
+   "verdict": "Sitelinks add useful depth.",
+   "tags": [
+    "Relevant Query",
+    "Useful Sitelinks",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5969396107631467719"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "slug": "payabli.com",
+ "company": "Payabli",
+ "domain": "payabli.com",
+ "buyer": "Primary buyers are CTOs, CPOs, VPs of Product, and Heads of Engineering at vertical SaaS platforms, tech-enabled services companies, financial institutions with software offerings, and enterprise merchants operating marketplace or multi-sid",
+ "to_fix": 13,
+ "scored": 13,
+ "avg": 3.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "One Business Account Complete Control",
+   "head": "Switch to payabl. business accounts",
+   "score": 3,
+   "verdict": "Generic business account pitch misses the embedded-payments ICP entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG19Mi0Zwt0KQ/image-pad_1200_1200/B4DaGUZJ38J4AM-/0/1793490984707?e=1794852000&v=beta&t=2OQx_mE8zveJTZBpS8vOs3pE77PlrkXIXYnyw-zlrqk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Move Up or Down Whenever",
+   "head": "Move up or move down whenever you need to with a payabl. business account. Multi",
+   "score": 3,
+   "verdict": "Flexible pricing angle speaks to SMB account shoppers, not embedded-payments platform builders.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGydEglLE05aw/videocover-high/B4DaGUabjNGcBI-/0/1793491320283?e=2147483647&v=beta&t=aLDXyWB6Mgpf72qq_KHFJgJ4tMw0zRamGc3TtN4OqoA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Account That Does More",
+   "head": "Your business growth strategy deserves an account that does more. Open a payabl.",
+   "score": 3,
+   "verdict": "Growth-strategy framing is too vague and still targets the wrong buyer for this ICP.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHzs5b9dCb1fA/videocover-high/B4DaGUbFfEKkBI-/0/1793491492217?e=2147483647&v=beta&t=s97YlPQ8DJuaVzy3nA_fAXpZnmeWC0RtfL4ENA4R9Jc"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 3
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 3
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 3
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 3
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 3
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 3
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 13,
+   "fix": 13,
+   "best": 4
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer",
+   "n": 13
+  },
+  {
+   "t": "Vague Value",
+   "n": 8
+  },
+  {
+   "t": "No Differentiator",
+   "n": 5
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak Hook",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  }
+ ]
+}

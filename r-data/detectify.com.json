@@ -1,0 +1,123 @@
+{
+ "slug": "detectify.com",
+ "company": "Detectify",
+ "domain": "detectify.com",
+ "buyer": "Security engineers, DevSecOps engineers, application security leads, and CISOs at organizations with a meaningful external web presence, including SaaS companies, media and gaming platforms, consumer brands, public sector and government ent",
+ "to_fix": 7,
+ "scored": 17,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "UK Financial Institutions Cyber Hygiene Lead",
+   "head": "UK financial institutions lead on cyber hygiene",
+   "score": 4,
+   "verdict": "Positive sector ranking signals no threat, giving the ICP buyer no reason to click or change behavior.",
+   "tags": [
+    "Geo Narrow",
+    "Wrong Angle",
+    "No Urgency"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFfJoLMl4W9sA/image-shrink_1280/B4EaD8gGvQIwAc-/0/1790942670019/chi-ad-uk-3-sectorspng?e=2147483647&v=beta&t=vIUmLyE9T3PFx8fYSSqkoY425UDZ0jTP_WI32Qd26cc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Nordic Manufacturers Cyber Hygiene Score",
+   "head": "Nordic manufacturers lead on cyber hygiene",
+   "score": 5,
+   "verdict": "Thought-leadership or brand post with no product pitch, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF_EXQd81weQg/image-shrink_1280/B4EaD8iiotKsAc-/0/1790943308587/chi-ad-nordics-3-sectorspng?e=2147483647&v=beta&t=YceCW_dnMlUaqNjAyrVDfwrnvv2f8gbZrp3ctClnpf0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "UK Monitoring vs Resolution Gap",
+   "head": "In the UK, seeing more hasn't meant fixing more",
+   "score": 6,
+   "verdict": "Clever tension between coverage and resolution rate, but geo-specificity limits resonance outside UK buyers.",
+   "tags": [
+    "Sharp Hook",
+    "Strong Proof",
+    "Narrow Geo"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFTUvJeGbvLsQ/image-shrink_1280/B4EaD8f9DFKwAg-/0/1790942630367/chi-ad-uk-2-seeing-vs-fixingpng?e=2147483647&v=beta&t=FHLIPMoxj56So3b-CXwne4GqhE2KlxRFTdlKON21obY"
+  },
+  {
+   "plat": "Google",
+   "title": "Web App Vulnerability Scanning Assessment Tool",
+   "head": "Web App Vulnerability Scanning - Vulnerability Assessment Tool",
+   "score": 5,
+   "verdict": "PCI compliance angle narrows appeal and generic headline lacks differentiation from commodity scanners.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/798270532592196876"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Geo Narrow",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "No Product Bridge",
+   "n": 2
+  },
+  {
+   "t": "Wrong Angle",
+   "n": 1
+  },
+  {
+   "t": "No Urgency",
+   "n": 1
+  }
+ ]
+}

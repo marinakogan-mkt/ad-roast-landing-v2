@@ -1,0 +1,117 @@
+{
+ "slug": "emnify.com",
+ "company": "emnify",
+ "domain": "emnify.com",
+ "buyer": "The core buyer is a product, engineering, or operations leader (IoT Product Manager, Head of Connectivity, CTO, Head of IT, or EFB/Fleet Administrator) at a company that manufactures or deploys connected hardware or IoT devices at scale, ty",
+ "to_fix": 7,
+ "scored": 12,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "What Is LoRaWAN Explained",
+   "head": "What Is LoRaWAN Explained",
+   "score": 3,
+   "verdict": "Educational explainer targeting curious researchers, not buyers ready to deploy cellular IoT at scale.",
+   "tags": [
+    "Wrong Buyer",
+    "No Offer",
+    "Vague Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12917487630985508020"
+  },
+  {
+   "plat": "Google",
+   "title": "Application Token API Authentication Guide",
+   "head": "Application Token API Authentication Guide",
+   "score": 3,
+   "verdict": "Deep technical how-to targets existing users or developers, not decision-makers evaluating a connectivity platform.",
+   "tags": [
+    "Wrong Buyer",
+    "No Offer",
+    "Vague Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15733743097043572770"
+  },
+  {
+   "plat": "Google",
+   "title": "Get Started Easily IoT Connectivity",
+   "head": "Get Started Easily IoT Connectivity",
+   "score": 4,
+   "verdict": "Headline is entirely generic and the body adds no specific proof, scale, or pain-point hook for the ICP buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9171827972085269333"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 2
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Vague Outcome",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  }
+ ]
+}

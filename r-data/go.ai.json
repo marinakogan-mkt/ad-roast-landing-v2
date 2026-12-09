@@ -1,0 +1,105 @@
+{
+ "slug": "go.ai",
+ "company": "Go.AI (Go Abacus Corporation)",
+ "domain": "go.ai",
+ "buyer": "Buyer roles include CIOs, CTOs, Chief Compliance Officers, Chief Risk Officers, BSA/AML Officers, and IT/Infrastructure leaders at regulated institutions, specifically community and regional banks, credit unions, health systems, insurance c",
+ "to_fix": 4,
+ "scored": 11,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Native Kernel AI And Indexer",
+   "head": "Native Kernel AI And Indexer - On Premises AI Infrastructure",
+   "score": 5,
+   "verdict": "Regulated-data angle is right but 'native kernel indexer' is too technical to hook a CIO.",
+   "tags": [
+    "Right Buyer",
+    "Jargon Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12037033929563954364"
+  },
+  {
+   "plat": "Google",
+   "title": "Go1MAX Bigger Makes You Better",
+   "head": "Bigger makes you better.",
+   "score": 5,
+   "verdict": "Scale claim is concrete but tagline is generic and no compliance or vertical signal present.",
+   "tags": [
+    "Generic Hook",
+    "Concrete Scale",
+    "No Vertical"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7489836275079294751"
+  },
+  {
+   "plat": "Google",
+   "title": "AI AML and Trade Platform",
+   "head": "AI AML and Trade Platform",
+   "score": 5,
+   "verdict": "Names the right use case but offers no outcome, proof, or CTA.",
+   "tags": [
+    "Right Segment",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3831824905278872143"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Right Buyer",
+   "n": 1
+  },
+  {
+   "t": "Jargon Hook",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

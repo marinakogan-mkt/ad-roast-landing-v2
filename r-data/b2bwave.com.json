@@ -1,0 +1,175 @@
+{
+ "slug": "b2bwave.com",
+ "company": "B2B Wave",
+ "domain": "b2bwave.com",
+ "buyer": "Founders, heads of sales operations, operations managers, and co-founders at small to mid-market wholesale brands, distributors, manufacturers, and dropshipping businesses that sell physical products to retail or trade buyers. The defining ",
+ "to_fix": 17,
+ "scored": 18,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Simple B2B eCommerce. Finally.",
+   "head": "B2B eCommerce, without the hassle.",
+   "score": 5,
+   "verdict": "'Finally' signals frustration well but the creative stays generic with no feature, proof, or CTA to convert evaluators.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEt8FWxJkhTlQ/image_627_1200/B56Z4HptCgIsAQ-/0/1778244833607/Ad_Green_Text1200x628May2026png?e=2147483647&v=beta&t=3fN_-GXI6TOTlijPN7XlCngrXx7yjfFx7UZJactHapA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Complex B2B Pricing Handled",
+   "head": "B2B eCommerce, without the hassle.",
+   "score": 5,
+   "verdict": "Hits a real ICP pain but no proof, no CTA, and 'handled' is a claim without evidence.",
+   "tags": [
+    "No Proof",
+    "No CTA",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGAmkzaYcO61A/image-shrink_1280/B4DaBrfxpuKkAg-/0/1788509887523/LinkedInRemarketing720x900png?e=2147483647&v=beta&t=nKnztRWsn9KF_tGJyGpZ-F3b9wu7QXR7GHNONbFaQkA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Run wholesale like a system",
+   "head": "Handle more wholesale orders with less admin",
+   "score": 6,
+   "verdict": "Strong pain hook but no proof, no CTA, and no specific outcome to close the deal.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQF3iAMWYSuLbw/image-shrink_800/B56aFE0QGEHUAg-/0/1792155910752/Green_System720x900October2026png?e=2147483647&v=beta&t=i1xr0vf9GNNQ82l4T0rLbubnhOxsvti6TQJLcNSIjqA"
+  },
+  {
+   "plat": "Google",
+   "title": "Wholesale Ecommerce Platform",
+   "head": "Wholesale Ecommerce Platform",
+   "score": 4,
+   "verdict": "Query match is solid but body copy restates the headline with zero specific value.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8129641807452266709"
+  },
+  {
+   "plat": "Google",
+   "title": "Manage B2B and Wholesale Orders",
+   "head": "Manage B2B & Wholesale Orders",
+   "score": 4,
+   "verdict": "Headline and body say the same thing twice with no outcome or CTA.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6665522390206250171"
+  },
+  {
+   "plat": "Google",
+   "title": "Build Your B2B Website",
+   "head": "Build Your B2B Website",
+   "score": 5,
+   "verdict": "Ease-of-launch angle is relevant but 'how easy' is vague and the headline is too generic.",
+   "tags": [
+    "Vague Offer",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8075553112400520526"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 5,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 13,
+   "fix": 12,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 14
+  },
+  {
+   "t": "Vague Value",
+   "n": 10
+  },
+  {
+   "t": "No Proof",
+   "n": 10
+  },
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  }
+ ]
+}

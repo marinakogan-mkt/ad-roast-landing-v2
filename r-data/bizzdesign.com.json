@@ -1,0 +1,137 @@
+{
+ "slug": "bizzdesign.com",
+ "company": "Bizzdesign",
+ "domain": "bizzdesign.com",
+ "buyer": "The core buyers are Enterprise Architects, Chief Architects, IT Strategy leaders, Application Portfolio Managers, Business Architects, and Strategic Portfolio Management leads at large and complex organizations, typically 1,000-plus employe",
+ "to_fix": 13,
+ "scored": 18,
+ "avg": 5.9,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Apm Software",
+   "head": "Apm Software",
+   "score": 5,
+   "verdict": "Correct segment but headline is a bare category label and the body offers no specific outcome or differentiator.",
+   "tags": [
+    "Thin Outcome",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7457801385334474503"
+  },
+  {
+   "plat": "Google",
+   "title": "Bizzdesign Unify AI-Native Collaboration",
+   "head": "Bizzdesign Unify AI-Native Collaboration",
+   "score": 5,
+   "verdict": "Product name and sitelinks are clear but 'AI-native visual collaboration' is a category claim with no specific outcome or proof for the EA buyer.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11288109346036740727"
+  },
+  {
+   "plat": "Google",
+   "title": "Hopex Is Now Bizzdesign",
+   "head": "Hopex Is Now Bizzdesign",
+   "score": 5,
+   "verdict": "Rebrand signal is clear but value stays generic with no specific outcome or proof.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11932851030189319116"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 13,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  }
+ ]
+}

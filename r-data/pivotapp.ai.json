@@ -1,0 +1,137 @@
+{
+ "slug": "pivotapp.ai",
+ "company": "Pivot",
+ "domain": "pivotapp.ai",
+ "buyer": "The buyer is a procurement, finance, or AP leader at a mid-market to enterprise company (typically 200+ employees, multi-entity or multi-market operations) running on an ERP such as NetSuite, SAP, or similar, who is either stuck on a legacy",
+ "to_fix": 7,
+ "scored": 8,
+ "avg": 5.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The agents agreed. Did the people?",
+   "head": "Who gave the agent permission to agree?",
+   "score": 6,
+   "verdict": "Sharp AI governance hook for procurement, but no CTA or next step to capture interest.",
+   "tags": [
+    "Sharp Hook",
+    "Strong POV",
+    "No Next Step"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE57FaAIhkkZg/image-shrink_1280/B4EaHB1G.iGsAY-/0/1794253287969/Screenshot2026-11-09at24114PMpng?e=2147483647&v=beta&t=MZd-PCCD65Su34rRoMcGh2pe4Rv_pXff2_7UrE9aYNk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "There's an agent for every step",
+   "head": "Two agents walk into an RFP.",
+   "score": 6,
+   "verdict": "Witty AI-in-procurement hook raises the right question but leaves the reader with no clear next step.",
+   "tags": [
+    "Sharp Hook",
+    "Strong POV",
+    "No Next Step"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGVQDUsJlNeGA/image-shrink_1280/B4EaHB13MdIgAc-/0/1794253485458/Screenshot2026-11-09at24429PMpng?e=2147483647&v=beta&t=Z5_oUpSGlZERfBgk0WZfeMJllDZHQTb7CgdZ8larvHc"
+  },
+  {
+   "plat": "Google",
+   "title": "Pivot App",
+   "head": "Pivot App",
+   "score": 3,
+   "verdict": "Bare brand name and one-line category claim give the searcher no reason to click.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/807378500719474049"
+  },
+  {
+   "plat": "Google",
+   "title": "Onboard Vendors Easily",
+   "head": "Onboard Vendors Easily",
+   "score": 4,
+   "verdict": "Feature list without a specific outcome or proof fails to differentiate on a high-intent query.",
+   "tags": [
+    "Feature List",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15596754770638184662"
+  },
+  {
+   "plat": "Google",
+   "title": "Pivot for Enterprise Teams",
+   "head": "Pivot for Enterprise Teams",
+   "score": 5,
+   "verdict": "Category claim with no specific outcome or proof to earn the click.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12601667165313446741"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 2,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "Strong POV",
+   "n": 2
+  },
+  {
+   "t": "No Next Step",
+   "n": 2
+  }
+ ]
+}

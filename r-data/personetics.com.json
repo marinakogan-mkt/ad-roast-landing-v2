@@ -1,0 +1,163 @@
+{
+ "slug": "personetics.com",
+ "company": "Personetics",
+ "domain": "personetics.com",
+ "buyer": "Buyer roles include Chief Digital Officers, SVPs and VPs of Digital Banking or Digital Product, Heads of Retail Banking, Chief Marketing Officers, Heads of Customer Experience, and Heads of Data or Analytics at banks and financial instituti",
+ "to_fix": 12,
+ "scored": 16,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Multi-Year Partnership. What Comes Next?",
+   "head": "A Multi-Year Partnership. What’s Next?",
+   "score": 4,
+   "verdict": "Thought-leadership tease about a partnership, with little insight in the ad itself.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHNYQ-dAw0Nmg/image-shrink_1280/B56aGtVW2fHQAY-/0/1793909419657/DBSpng?e=2147483647&v=beta&t=hUNSAJQqrsH_pECdvDsMIK151c89XnWBM0TgSHB1BrM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Who Owns the Conversation When AI Gets There First?",
+   "head": "Gen AI Is Live. Can It Scale?",
+   "score": 5,
+   "verdict": "Provocative brand question on the creative but the Gen AI scaling body copy splits the message and leaves no clear next step.",
+   "tags": [
+    "Split Promise",
+    "No POV",
+    "Intriguing Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEBDcZrklWsVQ/image-shrink_1280/B56aFF0ZyyG0Ac-/0/1792172727684/1200x12005png?e=2147483647&v=beta&t=dHGFE71K069FVRlhfTg_ctvBk24DIE-_AMVkOmQIKoQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Wells Fargo. Personetics. What's Next.",
+   "head": "Wells Fargo. Personetics. What's Next.",
+   "score": 5,
+   "verdict": "Wells Fargo name-drop is strong proof but the ad never says what the opportunity actually is.",
+   "tags": [
+    "Named Proof",
+    "Vague Offer",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHTfltdni50fA/image-shrink_1280/B56aFFsp6QIIAc-/0/1792170696557/1200x12003png?e=2147483647&v=beta&t=MoQA_NOyKyZPK6PSjxz0UA5yeao2ItcEM3tG-5qf2oU"
+  },
+  {
+   "plat": "Google",
+   "title": "Personetics PFM Bank Vendor",
+   "head": "Personetics PFM Bank Vendor",
+   "score": 4,
+   "verdict": "Headline labels the company a vendor rather than solving a problem, and the body lists buzzwords without a concrete outcome.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2281660126687723552"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered Money Management for Banks",
+   "head": "AI-Powered Money Management for Banks",
+   "score": 5,
+   "verdict": "Headline repeats the category twice and the body misspells the product name, weakening an otherwise on-query ad.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Typo"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8012310843195114023"
+  },
+  {
+   "plat": "Google",
+   "title": "Money Management and PFM for Banks",
+   "head": "Money Management and PFM for Banks",
+   "score": 5,
+   "verdict": "Headline covers the query but the body lists three outcomes without proof, making it generic against competitors.",
+   "tags": [
+    "On Query",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18286886056265887424"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 9,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Split Promise",
+   "n": 2
+  },
+  {
+   "t": "Named Proof",
+   "n": 2
+  },
+  {
+   "t": "No Outcome",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  }
+ ]
+}

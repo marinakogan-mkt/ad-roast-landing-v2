@@ -1,0 +1,105 @@
+{
+ "slug": "trustworks.io",
+ "company": "TrustWorks",
+ "domain": "trustworks.io",
+ "buyer": "The core buyers are Chief Privacy Officers, Heads of Privacy, Data Protection Officers, Privacy PMOs, Senior Legal and Compliance Managers, and Information Security or Privacy Engineering leads at tech-forward scale-ups and mid-to-large ent",
+ "to_fix": 4,
+ "scored": 14,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "You Cannot Manage What You Cannot See",
+   "head": "Build a clear personal information inventory",
+   "score": 6,
+   "verdict": "Solid data-inventory hook but no migration angle, no proof, and no CTA to separate it from generic privacy vendor noise.",
+   "tags": [
+    "Relevant Pain",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFXwkf6ImZ90w/image-shrink_1280/B56aD2OBohKAAc-/0/1790837267208/Trustworks360jpg?e=2147483647&v=beta&t=rR8fvrEZRa-f8gTMwcapIWETz0eZwSiZxlM9dS9i7rs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "End of Periodic Governance WP",
+   "head": "Whitepaper | The End of Periodic Governance WP | TrustWorks",
+   "score": 6,
+   "verdict": "Whitepaper hook is on-topic but the teaser copy is too abstract to compel a download.",
+   "tags": [
+    "Relevant Topic",
+    "Vague Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQGCddiw2slvrg/articleshare-shrink_1280_800/B4EaCpGAD.HAAo-/0/1789543322191?e=2147483647&v=beta&t=p8GzKdlKVAX0hLoWXcXpXWZni3dX8BZSqyGCh8fA_0I"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI moves fast. Can your assurance?",
+   "head": "Create the data foundation for safer AI adoption",
+   "score": 6,
+   "verdict": "Punchy creative line but 'discover and classify your data' CTA is too generic to drive urgency.",
+   "tags": [
+    "Decent Hook",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGsLIrdTNuevA/image-shrink_1280/B56aDm34q4IgAc-/0/1790579805127/90png?e=2147483647&v=beta&t=GkpJQbV6oonzQdx4ZYiTK7vfsUOGQWZJyFDj9VkjDcM"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Relevant Pain",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "Relevant Topic",
+   "n": 1
+  },
+  {
+   "t": "Vague Hook",
+   "n": 1
+  }
+ ]
+}

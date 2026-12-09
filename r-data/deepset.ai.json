@@ -1,0 +1,105 @@
+{
+ "slug": "deepset.ai",
+ "company": "deepset",
+ "domain": "deepset.ai",
+ "buyer": "Primary buyers are AI Engineering leads, ML Platform Architects, and Heads of AI or Data at large enterprises and government or defense agencies that are building or scaling production AI agents and RAG pipelines and cannot accept vendor lo",
+ "to_fix": 4,
+ "scored": 17,
+ "avg": 7.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Not every workload flies first class",
+   "head": "Optimize your AI budget with Haystack",
+   "score": 6,
+   "verdict": "Cost-optimization angle is real but secondary to the ICP's sovereignty and governance priorities.",
+   "tags": [
+    "Wrong Priority",
+    "Clear Analogy",
+    "Strong Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEg6BFITOCF8g/image-shrink_1280/B56aCR_gwxLAAc-/0/1789155741681/3C-Director-costcontrolv2png?e=2147483647&v=beta&t=HDVi3ve0cyN9QUydjGgL4PzYXlphLUUBAAqye1AIFpQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Haystack 3.0 open-source AI orchestration",
+   "head": "AI sovereignty has become a mainstream enterprise priority. But the conversation",
+   "score": 6,
+   "verdict": "Production-grade agents framing is relevant.",
+   "tags": [
+    "Relevant framing",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQET-mb7RwuWuQ/feedshare-shrink_1280/B4EZ9_kOiTJkAM-/0/1784551631364?e=2147483647&v=beta&t=Io2CKoDnNeiXAEOYxOp78L8zjs65WTSnlRa-80nBjkA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Reduce the bill, increasing the AI adoption",
+   "head": "Control your AI spend before your CFO complains",
+   "score": 6,
+   "verdict": "ROI and cost framing resonates with budget holders but misses the compliance and sovereignty pain that drives this ICP.",
+   "tags": [
+    "Wrong buyer angle",
+    "Illustrative chart",
+    "No Governance Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHG7b7uTkgwyg/image-shrink_1280/B56aCRVQBgGUAg-/0/1789144662984/3A-Directorcostcontrolpng?e=2147483647&v=beta&t=tdZqopG3FlN8EXIqb_ms5ZzIisZcOqU0ohoXR9BVcG4"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Priority",
+   "n": 1
+  },
+  {
+   "t": "Clear Analogy",
+   "n": 1
+  },
+  {
+   "t": "Strong Proof",
+   "n": 1
+  },
+  {
+   "t": "Weak ICP Fit",
+   "n": 1
+  },
+  {
+   "t": "Relevant framing",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "slug": "salocin-group.com",
+ "company": "Salocin Group",
+ "domain": "salocin-group.com",
+ "buyer": "The core buyers are senior leaders responsible for data, marketing technology, or customer experience: Chief Data Officers, Marketing Directors, CRM Managers, Heads of Digital, and Fundraising or Supporter Engagement Directors who sit insid",
+ "to_fix": 11,
+ "scored": 17,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "We're attending FTT Mutuals",
+   "head": "Meet Salocin Group and Creatio at FTT Mutuals",
+   "score": 4,
+   "verdict": "Logistics are clear, but no concrete reason to meet is given.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFThpI1ysKbtA/image-shrink_1280/B4EaF95ExUGwAc-/0/1793113476411/1080x1080StaticAd1png?e=2147483647&v=beta&t=0DNBXkfog1ynDQ8K9-jOGTrDQB4oPEkG3xfl0Cm9A5o"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "See you at FTT Mutuals",
+   "head": "See you at FTT Mutuals, London",
+   "score": 5,
+   "verdict": "Logistics are complete but no concrete reason to visit the stand is given.",
+   "tags": [
+    "Good Logistics",
+    "No Reason To Meet",
+    "Venue Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHgINpgLIsZfA/image-shrink_1280/B4EaF960V2IgAc-/0/1793113933399/1080x1080StaticAd3png?e=2147483647&v=beta&t=oxIH6cYvHI9ncNskEgNwhMIi-0Z7w6hqDkN9I_lyTVk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "I'm attending FTT Mutuals",
+   "head": "We’re heading to FTT Mutuals 2026",
+   "score": 5,
+   "verdict": "Personal face adds warmth but still no concrete reason to seek out the stand.",
+   "tags": [
+    "No Reason To Meet",
+    "Good Logistics",
+    "Weak Draw"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFqFYl2d7wdHQ/image-shrink_1280/B4EaFYQruwIsAc-/0/1792482131156/1080x1080StaticJoeypng?e=2147483647&v=beta&t=IcNrd-o6Agg-z5JhJPlmvl4H6KBVs-DaKH6XUL2l02g"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 11,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Reason To Meet",
+   "n": 6
+  },
+  {
+   "t": "Segment Fit",
+   "n": 4
+  },
+  {
+   "t": "Weak Draw",
+   "n": 3
+  },
+  {
+   "t": "Clear Logistics",
+   "n": 3
+  },
+  {
+   "t": "Good Logistics",
+   "n": 2
+  },
+  {
+   "t": "Venue Only",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "novee.security",
+ "company": "Novee",
+ "domain": "novee.security",
+ "buyer": "The core buyers are CISOs, Heads of Security, VP of R&D, and Cybersecurity Managers at mid-market to large enterprises that ship web applications, mobile applications, APIs, or AI-powered products and face pressure to prove continuous secur",
+ "to_fix": 3,
+ "scored": 18,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Definitive Buyer's Guide Pentest",
+   "head": "Third-party breach share doubled in a year. SaaS integrations widened the surfac",
+   "score": 6,
+   "verdict": "Solid mid-funnel asset for the right buyer but the third-party breach stat in the body is disconnected from the guide offer.",
+   "tags": [
+    "Clear offer",
+    "Vague hook",
+    "No differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGRJt7IaSCJgg/image-shrink_1280/B4DaCL8OUGKkAc-/0/1789054215975/BuyersGuide-PaidAd6jpg?e=2147483647&v=beta&t=rfjr9OLpfR35ka0j7rI3bUQyimd1XXCo1n9v5_G8wUc"
+  },
+  {
+   "plat": "Google",
+   "title": "Independent Agents Before Ship",
+   "head": "Independent Agents Before Ship",
+   "score": 5,
+   "verdict": "Concept is interesting but 'one validator isn't enough' is cryptic and the benefit is unclear to the buyer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak Hook"
+   ],
+   "fix": "Add one proof metric or customer type to strengthen.",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4308835468123196230"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Hacker Closes Loop Verified",
+   "head": "Closes Loop, Verified",
+   "score": 6,
+   "verdict": "Good sitelinks and competitor framing, but headline phrase 'Closes the Loop' is abstract without context.",
+   "tags": [
+    "Vague Offer",
+    "Strong Sitelinks",
+    "Competitor Frame"
+   ],
+   "fix": "Remove competitor reference, lead with exploit validation as core differentiator.",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13228640258490838047"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Clear offer",
+   "n": 1
+  },
+  {
+   "t": "Vague hook",
+   "n": 1
+  },
+  {
+   "t": "No differentiator",
+   "n": 1
+  }
+ ]
+}

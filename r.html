@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your ads, reviewed | AdRoast</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<style>
+/* Tokens y tipografia copiados de adroast.in (ad-roast-live/index.html :root y body) */
+:root{--ink:#1a1a2e;--ink-light:#3d3d56;--slate:#64648b;--mist:#f4f4f8;--cloud:#e8e8f0;--accent:#0a66c2;--accent-hover:#084d99;--accent-light:#e8f3ff;--accent-faint:#f6f9ff;--success:#16a34a;--success-light:#f0fdf4;--warning:#d97706;--warning-light:#fffbeb;--danger:#dc2626;--danger-light:#fef2f2;--edge:#e8ecf1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-size:16px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ctaGlow{0%,100%{box-shadow:0 2px 10px rgba(10,102,194,.28)}50%{box-shadow:0 4px 22px rgba(10,102,194,.48)}}
+@media(prefers-reduced-motion:reduce){main>*{animation:none!important}.btn{animation:none!important}}
+header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--edge)}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600;color:#1f2937}.logo img{width:32px;height:32px;border-radius:4px}
+.prog{display:flex;gap:6px}.prog span{width:34px;height:4px;border-radius:99px;background:var(--cloud)}.prog span.on{background:var(--accent)}
+.hr{display:flex;justify-content:flex-end}
+.pill{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--cloud);background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
+.pill.p{background:var(--accent);border-color:var(--accent);color:#fff}
+main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:22px 20px 110px}
+main>*{animation:stepIn .35s cubic-bezier(.22,1,.36,1)}
+.eyebrow{text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:10px 0;font-weight:700}
+h1{text-align:center;font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;color:var(--ink)}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{text-align:center;color:var(--slate);max-width:560px;margin:0 auto 26px}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}.two>*{min-width:0}
+.panel{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:18px 20px}
+.panel .meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--slate);margin-bottom:10px}
+.live{margin-left:auto;font-size:12px;font-weight:700;border:1px solid;border-radius:6px;padding:1px 8px;line-height:1.6}
+.s-r{color:#dc2626;background:#fef2f2;border-color:#fecaca}.s-a{color:#d97706;background:#fffbeb;border-color:#fde68a}.s-b{color:#0a66c2;background:#e8f3ff;border-color:#bfdbfe}
+.cr{width:100%;height:150px;border-radius:12px;background:#fff center/contain no-repeat;border:1px solid var(--edge);margin-bottom:12px}
+.panel h3{margin:0 0 8px;font-size:18px;line-height:1.25;color:var(--ink)}
+.panel .why{background:var(--accent-faint);border:1px solid var(--accent-light);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink-light);margin:0 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tag{font-size:12px;background:var(--danger-light);color:var(--danger);border-radius:6px;padding:2px 8px}
+.list{display:grid;gap:8px}
+.row{background:#fff;color:var(--ink);border-radius:12px;padding:11px 14px;display:flex;gap:10px;align-items:center;border:1px solid var(--edge);cursor:pointer;text-align:left;font:inherit;width:100%;transition:transform .18s,box-shadow .18s,border-color .18s}
+.row:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,102,194,.12);border-color:var(--accent)}
+.row.sel{border-color:var(--accent);background:var(--accent-faint)}.row.off{cursor:default;opacity:.6}.row.off:hover{transform:none;box-shadow:none;border-color:var(--edge)}
+.row small{display:block;color:var(--slate);font-size:12px}.row b{font-size:14px;font-weight:600;line-height:1.3}.row .sc{margin-left:auto;flex:none}
+.lockrow{background:#fff;border:1px dashed var(--accent);border-radius:12px;padding:14px;color:var(--ink)}
+.lockrow b{font-size:18px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;filter:blur(4px)}.chips span{border:1px solid;border-radius:6px;padding:0 8px;font-size:12px;font-weight:700}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:12px 16px;font-size:13px;color:var(--slate)}.stat b{display:block;font-size:24px;color:var(--ink)}
+.buyer{max-width:680px;margin:0 auto;background:#fff;border:1px solid var(--edge);border-radius:16px;padding:20px;color:var(--ink-light)}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:620px;margin:0 auto}
+.cell{aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;border:1px solid}
+.legend{text-align:center;font-size:13px;color:var(--slate);margin:14px 0 0}
+.gate{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--edge);border-radius:16px;padding:22px}
+.gate h2{margin:0 0 6px;font-size:22px}.gate p{margin:0 0 14px;color:var(--slate)}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input[type=email]{flex:1 1 220px;font:inherit;padding:13px 14px;border-radius:10px;border:1px solid var(--cloud);background:#fff;color:var(--ink);min-width:0;transition:box-shadow .25s,border-color .2s}
+input[type=email]:focus{outline:0;box-shadow:0 0 0 4px rgba(10,102,194,.12);border-color:var(--accent)}
+.msg{font-size:14px;margin-top:10px;min-height:20px;color:var(--danger)}.msg.ok{color:var(--success)}
+.cal{max-width:640px;margin:18px auto 0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--edge)}.cal iframe{display:block;width:100%;height:640px;border:0}
+footer{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-top:1px solid var(--edge);background:#fff;gap:12px}
+footer .st{font-size:13px;color:var(--slate)}footer .st b{color:var(--ink);font-weight:600}.nav{display:flex;gap:8px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 18px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;animation:ctaGlow 3.2s ease-in-out infinite;transition:transform .15s}
+.btn:hover{background:var(--accent-hover);transform:translateY(-1px)}.btn.g{background:#fff;border:1px solid var(--cloud);color:var(--ink);padding:12px 14px;animation:none}
+@media(max-width:760px){header{grid-template-columns:auto 1fr;padding:12px 14px}.prog{display:none}.hr .pill:first-child{display:none}.two{grid-template-columns:1fr}.cards3{gap:8px}.stat b{font-size:18px}.grid{grid-template-columns:repeat(4,1fr)}footer{padding:12px 14px}.st{display:none}.nav{width:100%}.nav .btn:not(.g){flex:1;text-align:center}main{padding:14px 14px 100px}}
+
+.menu{display:flex;gap:6px;align-items:center}.menu button{font:inherit;border:0;background:transparent;padding:10px 3px;cursor:pointer;position:relative}
+.menu button i{display:block;width:30px;height:4px;border-radius:99px;background:var(--cloud);transition:background .2s}.menu button.on i{background:var(--accent)}.menu button.cur i{background:var(--accent);box-shadow:0 0 0 3px rgba(10,102,194,.18)}
+.menu button:hover::after{content:attr(data-n);position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;z-index:30}
+.gift{position:relative;margin-left:4px}.gift>button{font-size:18px;line-height:1;width:34px;height:34px;border-radius:99px;border:1px solid var(--cloud);background:#fff;cursor:pointer}
+.gift.done>button{background:var(--accent-light);border-color:var(--accent)}
+.pop{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:270px;background:#fff;border:1px solid var(--edge);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.12);padding:14px;z-index:40;font-size:13px;color:var(--slate);text-align:left}
+.pop b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}.pop ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:5px}.pop li:before{content:"○ ";color:var(--cloud)}.pop li.ok{color:var(--ink)}.pop li.ok:before{content:"● ";color:var(--accent)}
+.hr{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.scrim{position:fixed;inset:0;background:rgba(26,26,46,.45);z-index:50;display:flex;justify-content:flex-end}
+.drawer{width:min(420px,100%);background:#fff;height:100%;overflow:auto;padding:20px;animation:stepIn .25s}
+.drawer h2{margin:0 0 4px;font-size:18px}.drawer .sub{color:var(--slate);font-size:13px;margin:0 0 14px}
+.close{float:right;border:1px solid var(--cloud);background:#fff;border-radius:99px;width:32px;height:32px;cursor:pointer;font-size:16px}
+.td{display:block;text-decoration:none;color:var(--ink);border-top:1px solid var(--edge);padding:12px 0}.td b{display:flex;gap:8px;align-items:center;font-size:15px}.td span{display:block;color:var(--slate);font-size:13px;margin-top:2px}
+.modal{align-self:center;margin:0 auto;width:min(680px,94vw);background:#fff;border-radius:16px;padding:16px;animation:stepIn .25s}
+.mst{display:flex;gap:18px;font-size:12px;color:var(--slate);justify-content:center;margin-bottom:10px}.mst .on{color:var(--ink);font-weight:600}.modal input{width:100%;box-sizing:border-box;padding:10px 12px;margin:0 0 8px;border:1px solid var(--cloud);border-radius:10px;font:inherit}.modal iframe{width:100%;height:min(640px,72vh);border:0;display:block}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.three .stat b{font-size:16px;color:var(--ink);margin-bottom:4px}
+.tg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px;margin:0 auto}.tg .tag{font-size:15px;padding:8px 14px;border-radius:99px}.tg .tag b{margin-left:6px}
+.tdgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tdc{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s}.tdc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(10,102,194,.14);border-color:var(--accent)}.tdc b{font-size:16px}.tdc span{display:block;color:var(--slate);font-size:14px;margin-top:6px}
+.plat3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:0 auto 18px}
+@media(max-width:760px){.menu{display:none}.gift{display:none}.three,.tdgrid,.plat3{grid-template-columns:1fr}.hr .pill.hide-m{display:none}}
+
+/* v6: visual, como los boards */
+.chipco{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto 18px;justify-content:center}.chipco img{width:44px;height:44px;border-radius:12px;border:1px solid var(--edge);background:#fff;object-fit:contain;padding:4px}.chipco b{font-size:20px}.chipco small{display:block;color:var(--slate);font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.adc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(26,26,46,.06)}
+.adimg{background:var(--mist);display:flex;align-items:center;justify-content:center;min-height:240px;max-height:380px;padding:14px;border-right:1px solid var(--edge)}.adimg img{max-width:100%;max-height:352px;border-radius:10px;border:1px solid var(--edge);background:#fff;object-fit:contain}
+.adimg.none{color:var(--slate);font-size:13px;text-align:center}
+.adx{padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pm{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-light)}.pm .live{margin-left:auto}
+.adx h3{margin:0;font-size:19px;line-height:1.25}.adx .why{background:var(--accent-faint);border:1px solid var(--accent-light);border-radius:12px;padding:11px 13px;font-size:14.5px;color:var(--ink-light);margin:0}.adx .why:before{content:"Diagnosis";display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:3px}
+.adx .tags{margin:0}.adx .btn{align-self:flex-start;margin-top:auto}
+.pi{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:14px 2px 4px;margin:0 0 18px}.th{flex:none;width:108px;border:2px solid var(--edge);border-radius:14px;background:#fff;padding:0;cursor:pointer;position:relative;overflow:hidden;font:inherit;transition:transform .18s,border-color .18s}.th:hover{transform:translateY(-2px)}.th.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(10,102,194,.14)}
+.th .im{height:88px;background:var(--mist) center/cover no-repeat;display:block}.th .ft2{display:flex;align-items:center;gap:5px;padding:6px 8px;font-size:11px;font-weight:600;color:var(--ink-light)}
+.th .bd{position:absolute;top:6px;right:6px;font-size:11px;font-weight:700;border:1px solid;border-radius:6px;padding:0 6px;background:#fff}
+.th.lk{cursor:pointer;border-style:dashed;border-color:var(--accent)}.th.lk .im{filter:blur(7px) saturate(.6);transform:scale(1.2)}.th.lk .lkb{position:absolute;inset:0 0 28px 0;display:flex;align-items:center;justify-content:center;font-size:22px}
+.th .bar{height:4px}
+.hero{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--edge);border-radius:18px;padding:16px 18px;margin-bottom:14px}.hero img.lg{width:56px;height:56px;border-radius:14px;border:1px solid var(--edge);padding:5px;background:#fff;object-fit:contain}.hero h2{margin:0;font-size:22px}.hero small{color:var(--slate);font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.persona{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px;margin-bottom:14px}.persona .av{width:48px;height:48px;border-radius:99px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}.persona b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}.persona p{margin:0;color:var(--ink-light);font-size:15.5px}
+.pc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.pc{background:#fff;border:1px solid var(--edge);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.pc.bad{border-color:#fecaca}.pc .ph{display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:700}.pc .ph .pill2{margin-left:auto;font-size:12px;border-radius:99px;padding:1px 10px;border:1px solid}
+.pc .pim{height:190px;background:var(--mist);display:flex;align-items:center;justify-content:center;padding:10px}.pc .pim img{max-width:100%;max-height:100%;border-radius:8px;border:1px solid var(--edge);object-fit:contain;background:#fff}.pc .pf{padding:10px 14px;font-size:13px;color:var(--ink-light);border-top:1px solid var(--edge)}
+.rank{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:16px 18px;margin-bottom:16px}.rank small{color:var(--slate);font-size:12px}.track{position:relative;height:10px;border-radius:99px;margin:22px 4px 6px;background:linear-gradient(90deg,#dc2626,#d97706 50%,#0a66c2)}.track i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:99px;background:#fff;border:3px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.25)}.track i.u{border-color:#9ca3af;opacity:.7}.tl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.tcard{background:#fff;border:1px solid var(--edge);border-radius:18px;overflow:hidden}.tcard .tim{height:120px;background:var(--mist);display:flex;align-items:center;justify-content:center;padding:8px}.tcard .tim img{max-width:100%;max-height:100%;border-radius:8px;border:1px solid var(--edge);object-fit:contain}.tcard .tb{padding:12px 14px}.tcard .tb b{display:inline-block;font-size:14px;color:var(--danger);background:var(--danger-light);border-radius:99px;padding:1px 10px;margin-bottom:6px}.tcard .tb em{font-style:normal;color:var(--slate);font-size:12px;margin-left:6px}.tcard .tb p{margin:0;font-size:13.5px;color:var(--ink-light)}
+.tdc2{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--edge);border-radius:18px;padding:14px;text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s}.tdc2:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,102,194,.12);border-color:var(--accent)}.tdc2 .tav{width:48px;height:48px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;position:relative;overflow:hidden}.tdc2 .tav img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}.tdc2 b{display:flex;gap:8px;align-items:center;font-size:15px}.tdc2 span.t{display:block;color:var(--slate);font-size:13px;margin-top:3px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.adc{grid-template-columns:1fr}.adimg{border-right:0;border-bottom:1px solid var(--edge);min-height:200px}.pc3,.tc3,.steps3{grid-template-columns:1fr}.pc .pim{height:160px}.hero{padding:12px}.th{width:96px}}
+</style></head><body>
+<header><div class="logo"><img src="/favicon.png" alt="">AdRoast</div><div class="hr" style="grid-column:2/4;justify-content:flex-end"><nav class="menu" id="menu" aria-label="Steps"></nav><div class="gift" id="gift"></div><button class="pill hide-m" id="tdb">Example teardowns</button><button class="pill p" id="b1">Book a call</button></div></header><div id="ov"></div>
+<main id="m"><p class="lead">Loading…</p></main>
+<footer id="ft"></footer>
+<script>
+const BOOK='https://calendly.com/marina-kogan-adroast/30min';
+const API=(window.LP_API||'')+'/api/lead';
+const STEPS=['verdict','buyer','map','repeat','teardowns','review'];
+const NAMES={verdict:'Your Results',buyer:'We Read Your Buyer',map:'Ads Scored on Every Platform',repeat:'The Same Mistakes Repeat',teardowns:'Results Like Yours',review:'Launch Your Fix Kit'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=u=>u?(window.LP_API||'')+'/api/icp?img='+encodeURIComponent(u):'';
+const slug=()=>{const m=location.pathname.match(/\/r\/([^\/?#]+)/);return m?decodeURIComponent(m[1]).toLowerCase():''};
+const stepFromUrl=()=>{const seg=location.pathname.split('/')[3];const q=new URLSearchParams(location.search).get('step');const c=STEPS.includes(seg)?seg:q;return STEPS.includes(c)?c:'verdict'};
+const urlFor=s=>'/r/'+slug()+'/'+s+(location.search.includes('open=')?'':'');
+const fire=(a,x)=>{try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify(Object.assign({action:a,slug:slug()},x||{}))],{type:'application/json'}))}catch(e){}};
+const sc=s=>s<=3?'s-r':s<=6?'s-a':'s-b';
+const seenKey='lp-seen-'+slug();let seen=[];try{seen=JSON.parse(sessionStorage.getItem(seenKey)||'[]')}catch(e){}
+let D,TD=[],step='verdict',sel=0;
+const BOOKQ=BOOK+'?hide_gdpr_banner=1&embed_type=Inline';
+function go(s,push){step=s;if(push!==false)history.pushState({},'',urlFor(s));if(!seen.includes(s)){seen.push(s);try{sessionStorage.setItem(seenKey,JSON.stringify(seen))}catch(e){}}closeOv();render();window.scrollTo(0,0);fire('lp-step',{what:s})}
+function closeOv(){document.getElementById('ov').innerHTML='';}
+function drawer(){document.getElementById('ov').innerHTML=`<div class="scrim" id="sc"><div class="drawer"><button class="close" id="cx">✕</button><h2>Example teardowns</h2><p class="sub">Ad breakdowns we have published on adroast.in. Same method as this review, on other companies.</p>${TD.map(t=>`<a class="td" href="https://www.adroast.in/teardowns/${esc(t.slug)}" target="_blank" rel="noopener"><b>${esc(t.name)}${t.score!=null?`<span class="live ${sc(t.score)}" style="display:inline;margin:0">${t.score}/10</span>`:''}</b><span>${esc(t.t)}</span></a>`).join('')}<a class="td" href="https://www.adroast.in/teardowns" target="_blank" rel="noopener"><b>See every teardown ↗</b></a></div></div>`;
+  document.getElementById('cx').onclick=closeOv;document.getElementById('sc').onclick=e=>{if(e.target.id==='sc')closeOv()}}
+function bookModal(){fire('lp-click',{what:'book'});const ov=document.getElementById('ov');
+  const shell=(n,inner)=>`<div class="scrim" id="sc"><div class="modal"><button class="close" id="cx">✕</button><div class="mst"><span class="${n==1?'on':''}">● Fill out the form</span><span class="${n==2?'on':''}">● Book your event</span></div>${inner}</div></div>`;
+  ov.innerHTML=shell(1,`<h2 style="margin:0 0 6px;font-size:18px">AdRoast Review of ${esc(D.company)} [Ads + Landing Fix Kit]</h2><p class="sub" style="color:var(--slate);font-size:13px;margin:0 0 6px">On this call, you will receive:</p><ol style="font-size:13px;color:var(--ink-light);margin:0 0 10px 18px;line-height:1.5"><li><b>Full ad scorecard:</b> every ${esc(D.company)} ad scored, with the diagnosis for each</li><li><b>Tailored fix plan:</b> what to change first for your buyer</li><li><b>Ad to landing page match:</b> where the click promise breaks</li></ol><form id="bf"><input name="email" type="email" placeholder="Email *" required><input name="fn" placeholder="First name *" required><input name="ln" placeholder="Last name *" required><button class="btn" style="width:100%">Continue ›</button><p class="sub" style="font-size:11px;color:var(--slate);margin-top:8px">By entering your information, you consent to your data being saved to book this call.</p></form>`);
+  document.getElementById('cx').onclick=closeOv;document.getElementById('sc').onclick=e=>{if(e.target.id==='sc')closeOv()};
+  document.getElementById('bf').onsubmit=e=>{e.preventDefault();const f=e.target;const em=f.email.value,fn=f.fn.value,ln=f.ln.value;fire('lp-lead',{email:em,first:fn,last:ln,ref:'book'});
+    ov.innerHTML=shell(2,`<iframe src="${BOOKQ}&name=${encodeURIComponent(fn+' '+ln)}&email=${encodeURIComponent(em)}" title="Book a call"></iframe>`);document.getElementById('cx').onclick=closeOv;document.getElementById('sc').onclick=e=>{if(e.target.id==='sc')closeOv()}}}
+function chrome(){
+  const i=STEPS.indexOf(step);
+  document.getElementById('menu').innerHTML=STEPS.map((k,n)=>`<button data-n="${n+1}. ${NAMES[k]}" data-go="${k}" aria-label="${NAMES[k]}" class="${seen.includes(k)?'on':''} ${k===step?'cur':''}"><i></i></button>`).join('');
+  const done=STEPS.every(k=>seen.includes(k));
+  document.getElementById('gift').className='gift'+(done?' done':'');
+  document.getElementById('gift').innerHTML=`<button id="gb" aria-label="Full review">🎁</button>`;
+  document.getElementById('gb').onclick=e=>{e.stopPropagation();const g=document.getElementById('gift');let p=g.querySelector('.pop');if(p){p.remove();return}
+    g.insertAdjacentHTML('beforeend',`<div class="pop"><b>The full review of all ${D.to_fix}</b>${done?'You saw every screen. It is yours: leave your email.':'See every screen of this report, then it is yours.'}<ul>${STEPS.map(k=>`<li class="${seen.includes(k)?'ok':''}">${NAMES[k]}</li>`).join('')}</ul><button class="btn" style="width:100%" data-go="review">Send me the full review</button></div>`);
+    g.querySelector('[data-go]').onclick=()=>go('review')};
+  document.querySelectorAll('#menu [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+function foot(n,next,prev,label,to){return `<div class="st"><b>${n} of ${STEPS.length}</b> &nbsp;|&nbsp; ${next?'Next: '+NAMES[next]:'Last step'}</div><div class="nav">${prev?`<button class="btn g" data-go="${prev}">←</button>`:''}${to?`<button class="btn" data-go="${to}">${label}</button>`:`<button class="btn" data-book>Book a call</button>`}</div>`}
+
+const LOGO=d=>(window.__LOGOS&&window.__LOGOS[d])||('https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=128');
+const PI=p=>p==='LinkedIn'?'<svg class="pi" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M7.2 9.6h2.3V17H7.2zM8.35 6.2a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6zM11 9.6h2.2v1c.4-.7 1.2-1.2 2.3-1.2 2.3 0 2.8 1.5 2.8 3.5V17H16v-3.6c0-.9 0-2-1.2-2s-1.4.9-1.4 1.9V17H11z"/></svg>':p==='Google'?'<svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#e8e8f0"/><path fill="#4285f4" d="M20 12.2c0-.6-.1-1.1-.2-1.6H12v3h4.5a3.9 3.9 0 01-1.7 2.6v2h2.7c1.6-1.5 2.5-3.6 2.5-6z"/><path fill="#34a853" d="M12 20.4c2.2 0 4.1-.7 5.5-2l-2.7-2a5 5 0 01-7.5-2.6H4.5v2.1A8.4 8.4 0 0012 20.4z"/><path fill="#fbbc05" d="M7.3 13.8a5 5 0 010-3.2V8.5H4.5a8.4 8.4 0 000 7.5z"/><path fill="#ea4335" d="M12 7.2c1.2 0 2.3.4 3.2 1.2l2.4-2.4A8.4 8.4 0 004.5 8.5l2.8 2.1A5 5 0 0112 7.2z"/></svg>':'<svg class="pi" viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#0866ff"/><path fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" d="M6 14.5c0-3 1.6-6 3.3-6 3 0 3.8 7 6.2 7 1.5 0 2.5-1.800 2.500-3.500 0-2.500-1.200-4.500-2.800-4.500-3 0-3.700 7-6.500 7-1.500 0-2.700-1-2.700-2.600z"/></svg>';
+const phold=(a)=>a.img?`<img src="${esc(img(a.img))}" alt="${esc(a.title)}" loading="lazy" onerror="this.style.display='none'">`:`<span>${PI(a.plat)}<br>${esc(a.plat)} ad<br>(no image captured)</span>`;
+const adCard=(a,cta)=>`<div class="adc"><div class="adimg ${a.img?'':'none'}">${phold(a)}</div><div class="adx"><div class="pm">${PI(a.plat)}${esc(a.plat)}<span class="live ${sc(a.score)}">${a.score}/10</span></div><h3>${esc(a.head||a.title)}</h3><p class="why">${esc(a.verdict)}</p><div class="tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${cta===false?'':`<button class="btn" data-go="review">Get the fix for this one</button>`}</div></div>`;
+const barc=s=>s<=3?'#dc2626':s<=6?'#d97706':'#0a66c2';
+const strip=(selIdx,clickable)=>`<div class="strip">${D.shown.map((x,k)=>`<button class="th ${k===selIdx?'sel':''}" data-sel="${k}"><span class="im" style="background-image:url('${esc(img(x.img))}')"></span><span class="bd ${sc(x.score)}">${x.score}/10</span><span class="ft2">${PI(x.plat)}${esc(x.plat)}</span><span class="bar" style="display:block;background:${barc(x.score)}"></span></button>`).join('')}</div>`;
+function render(){
+  chrome();
+  const i=STEPS.indexOf(step),m=document.getElementById('m'),ft=document.getElementById('ft');let h='';
+  const hero=`<div class="hero"><img class="lg" src="${esc(LOGO(D.domain))}" alt=""><div><h2>${esc(D.company)}</h2><small>${esc(D.domain)}</small></div><span class="live ${sc(D.avg)}" style="margin-left:auto">${D.avg}/10 avg fit</span></div>`;
+  const cur=D.shown[sel]||D.shown[0];
+  if(step==='verdict'){
+    h=`<div class="eyebrow">Your ad review</div><h1>${esc(D.company)} has <em>${D.to_fix} ads</em> that need fixing for its buyer</h1><p class="lead">Real live ads, scored against the person they are written for. Tap any ad to see its diagnosis.</p>
+<div class="chipco"><img src="${esc(LOGO(D.domain))}" alt=""><div><b>${esc(D.company)}</b><small>${esc(D.domain)} · ${D.scored} live ads scored</small></div></div>
+${adCard(cur)}${strip(sel)}`;
+    ft.innerHTML=foot(1,'buyer',null,'See the details →','buyer');
+  }else if(step==='buyer'){
+    const x=D.shown[Math.min(1,D.shown.length-1)];
+    h=`<div class="eyebrow">Step 2 · The buyer</div><h1>The ads are judged against <em>this</em> buyer</h1><p class="lead">We read ${esc(D.company)}'s site first, then look at every live ad as that person would.</p>${hero}
+<div class="persona"><div class="av">🎯</div><div><b>Who ${esc(D.company)} sells to</b><p>${esc(D.buyer)}</p></div></div>${adCard(x)}`;
+    ft.innerHTML=foot(2,'map','verdict','Continue →','map');
+  }else if(step==='map'){
+    const all=D.shown.map(x=>({s:x.score,u:0})).concat(D.hidden.map(x=>({s:x.score,u:1})));
+    const worst=D.shown.slice().sort((p,q)=>p.score-q.score)[0];
+    h=`<div class="eyebrow">Step 3 · Where they miss</div><h1><em>${D.to_fix} of ${D.scored}</em> live ads miss the buyer</h1><p class="lead">Platform by platform: the ad we found, and how many need a fix.</p>
+<div class="pc3">${D.platforms.map(p=>{const top=D.shown.find(x=>x.plat===p.plat);return `<div class="pc ${p.fix?'bad':''}"><div class="ph">${PI(p.plat)}${esc(p.plat)}${p.scored?`<span class="pill2 ${p.fix?'s-r':'s-b'}">${p.fix?p.fix+' to fix':'all good'}</span>`:''}</div><div class="pim">${top&&top.img?`<img src="${esc(img(top.img))}" alt="">`:`<span style="color:var(--slate);font-size:13px;text-align:center">${p.scored?'No ad needs fixing here':'No '+esc(p.plat)+' ads scored for this company'}</span>`}</div><div class="pf">${p.scored?`<b>${p.fix} of ${p.scored}</b> reaching the wrong buyer`:'Nothing to show here'}</div></div>`}).join('')}</div>
+<div class="rank"><b>Every ad, ranked</b> <small>red = furthest from its buyer, blue = on target</small><div class="track">${all.map((o,n)=>`<i class="${o.u?'u':''}" style="left:${Math.min(98,Math.max(2,(o.s-1)/9*100+((n*37)%9-4)*1.1))}%;top:${n%2?'50%':'50%'};margin-top:${-7+((n%3)-1)*5}px"></i>`).join('')}</div><div class="tl"><span style="color:#dc2626">Wrong buyer</span><span style="color:#0a66c2">On target</span></div></div>
+<div class="eyebrow" style="text-align:left;margin:4px 0 8px">Fix first</div>${adCard(worst)}`;
+    ft.innerHTML=foot(3,'repeat','buyer','Continue →','repeat');
+  }else if(step==='repeat'){
+    const tg=(D.tags||[]).slice(0,3);
+    h=`<div class="eyebrow">Step 4 · What repeats</div><h1>The same few problems, <em>across the ads</em></h1><p class="lead">The most common diagnosis on ${esc(D.company)}'s ${D.to_fix} ads to fix, each with an ad that shows it.</p>
+<div class="tc3">${tg.map(t=>{const x=D.shown.find(z=>z.tags.includes(t.t))||D.shown[0];return `<div class="tcard"><div class="tim">${x.img?`<img src="${esc(img(x.img))}" alt="">`:PI(x.plat)}</div><div class="tb"><b>${esc(t.t)}</b><em>on ${t.n} ads</em><p>${esc(x.verdict)}</p></div></div>`}).join('')}</div>
+<div class="steps3"><div class="stat"><b>1. We pull every live ad</b>LinkedIn, Google and Meta, as the buyer sees them.</div><div class="stat"><b>2. We score each one</b>Against the buyer ${esc(D.company)} sells to.</div><div class="stat"><b>3. We write the fix</b>For each ad that misses, in the full review.</div></div>`;
+    ft.innerHTML=foot(4,'teardowns','map','Continue →','teardowns');
+  }else if(step==='teardowns'){
+    h=`<div class="eyebrow">Step 5 · Results like yours</div><h1>The same review, <em>on other companies</em></h1><p class="lead">Ad breakdowns we have published. Open any to see the method end to end.</p><div class="tdgrid">${TD.slice(0,6).map(t=>`<a class="tdc2" href="https://www.adroast.in/teardowns/${esc(t.slug)}" target="_blank" rel="noopener"><span class="tav" style="background:${esc(t.color||'#0a66c2')}">${esc(t.ini||(t.name||'')[0])}${t.domain?`<img src="${esc(LOGO(t.domain))}" alt="" onerror="this.remove()">`:''}</span><span><b>${esc(t.name)}${t.score!=null?`<span class="live ${sc(t.score)}" style="margin:0">${t.score}/10</span>`:''}</b><span class="t">${esc(t.t)}</span></span></a>`).join('')}</div>`;
+    ft.innerHTML=foot(5,'review','repeat','Continue →','review');
+  }else{
+    const x=D.shown[D.shown.length-1];
+    h=`<div class="eyebrow">Step 6 · The full review</div><h1>Get the full review of <em>all ${D.to_fix}</em> ads, each with its fix</h1><p class="lead">Above, the ads we already showed you. The full review adds the rewrite for every one that misses.</p>${strip(-1)}
+<div class="gate"><h2>Send me the full review</h2><p>Leave your work email. No card needed.</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">Send it to me</button></form><div class="msg" id="msg"></div></div>
+<div class="cal"><iframe src="${BOOKQ}" title="Book a call" loading="lazy"></iframe></div>`;
+    ft.innerHTML=foot(6,null,'teardowns');
+  }
+  m.innerHTML=h;
+  document.querySelectorAll('main [data-go],footer [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  m.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{sel=+b.dataset.sel;render()});
+  document.querySelectorAll('[data-book]').forEach(b=>b.onclick=bookModal);
+  const f=document.getElementById('f');
+  if(f)f.onsubmit=async e=>{e.preventDefault();const g=document.getElementById('msg');g.className='msg';g.textContent='Sending…';
+    try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'lp-lead',slug:slug(),email:f.email.value,ref:document.referrer||''})});const j=await r.json();
+      if(!r.ok||!j.ok){g.textContent=j.message||'Please check the email and try again.';return}
+      g.className='msg ok';g.textContent='Thanks. We have your email and will send the full review to '+f.email.value+'.';f.style.display='none'}catch(x){g.textContent='Something failed. Try again in a minute.'}};
+}
+async function main(){
+  document.getElementById('b1').onclick=bookModal;document.getElementById('tdb').onclick=drawer;
+  try{const r=await fetch('/r-data/'+encodeURIComponent(slug())+'.json');if(!r.ok)throw 0;D=await r.json()}catch(e){
+    document.getElementById('m').innerHTML='<h1>We have not reviewed this one yet.</h1><p class="lead">Paste any ad and get the same review free.</p><p style="text-align:center"><a class="btn" href="https://www.adroast.in">Roast an ad</a></p>';return}
+  try{TD=await (await fetch((window.LP_API||'')+'/r-teardowns.json')).json()}catch(e){TD=[]}
+  document.title=D.company+': '+D.to_fix+' ads to fix | AdRoast';
+  step=stepFromUrl();
+  if(!seen.includes(step))seen.push(step);
+  window.onpopstate=()=>{step=stepFromUrl();render()};
+  document.addEventListener('click',e=>{const g=document.getElementById('gift');if(g&&!g.contains(e.target)){const p=g.querySelector('.pop');if(p)p.remove()}});
+  render();fire('lp-view');
+  const o=new URLSearchParams(location.search).get('open');if(o==='gift')document.getElementById('gb').click();if(o==='teardowns')drawer();if(o==='book')bookModal();
+}
+main();
+</script></body></html>

@@ -1,0 +1,155 @@
+{
+ "slug": "tealium.com",
+ "company": "Tealium",
+ "domain": "tealium.com",
+ "buyer": "The core buyers are VP or Director of Marketing Technology, Chief Marketing Officer, Head of Data and Analytics, Chief Data Officer, and AI or ML Engineering leads at mid-market to large enterprises (typically 1,000+ employees) that operate",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Retire The Cookie Playbook",
+   "head": "Why You Should Retire The Cookie Playbook And Embrace The First-Party Future - Tealium",
+   "score": 5,
+   "verdict": "Brand / thought-leadership post, relevant topic but no offer or CTA to drive demand-gen action.",
+   "tags": [
+    "No CTA",
+    "Weak Offer",
+    "Thought Leadership"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4D27AQG9Y7yAAJhHwg/articleshare-shrink_1280_800/B4DZs3WZ6ZKwAQ-/0/1766160179620?e=2147483647&v=beta&t=Hue0bcblJYKHoGtpb1Tl2mOwrm_8OXmSK900rBMvgec"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Turn Gaps Into Growth",
+   "head": "Is Your Customer Data Ready to Drive ROI?",
+   "score": 6,
+   "verdict": "Data maturity quiz with a clear roadmap CTA is relevant but the hook is too generic to stop the scroll.",
+   "tags": [
+    "Generic Hook",
+    "Clear CTA",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEf92y9RcYbYA/image-shrink_1280/B4DaBJ3DkNGYAc-/0/1787945564667/DataQuizlightpng?e=2147483647&v=beta&t=D00rlJPM8TNsPs_WJNvIXuzxQSWf2LfigQu50bSbOYE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Turn Gaps Into Growth",
+   "head": "Is Your Customer Data Ready to Drive ROI?",
+   "score": 6,
+   "verdict": "Same data maturity quiz offer as ad 4 with a slightly darker creative variant but identical generic hook weakness.",
+   "tags": [
+    "Generic Hook",
+    "Clear CTA",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHuQYMIOBlLeg/image-shrink_1280/B4DaBKGbB6JgAc-/0/1787949592948/DataQuizdarkpng?e=2147483647&v=beta&t=m0FW129eElw6WcnFUhoxlNheGOVLo0s3iE-vdRhoFcQ"
+  },
+  {
+   "plat": "Google",
+   "title": "The Definitive CDP Guide",
+   "head": "The Definitive CDP Guide",
+   "score": 5,
+   "verdict": "Free guide offer fits the ICP but 'definitive guide' is a tired label with no specific pain or outcome to pull the click.",
+   "tags": [
+    "Generic Hook",
+    "Weak CTA",
+    "Content Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15784745460336533997"
+  },
+  {
+   "plat": "Google",
+   "title": "Data Strategy For Enterprises",
+   "head": "Data Strategy For Enterprises",
+   "score": 5,
+   "verdict": "First-party data guide is on-topic but 'measurable ROI' is vague and the CTA 'Visit Site' undersells a download offer.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "First-Party Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14285095632166278106"
+  },
+  {
+   "plat": "Google",
+   "title": "The Definitive CDP Guide",
+   "head": "The Definitive CDP Guide",
+   "score": 5,
+   "verdict": "CDP category is right but 'unlock the true power' is generic and the CTA 'Visit Site' wastes the download moment.",
+   "tags": [
+    "Generic Hook",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/295304802726047219"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 6,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Clear CTA",
+   "n": 2
+  },
+  {
+   "t": "ICP Adjacent",
+   "n": 2
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  }
+ ]
+}

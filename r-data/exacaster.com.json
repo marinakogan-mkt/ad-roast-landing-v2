@@ -1,0 +1,105 @@
+{
+ "slug": "exacaster.com",
+ "company": "Exacaster",
+ "domain": "exacaster.com",
+ "buyer": "Buyers are VP or Director-level leaders in Customer Value Management, Customer Base Management, Marketing, Data, and Technology at companies managing large recurring-revenue customer bases, primarily telecoms but also finance, utilities, in",
+ "to_fix": 4,
+ "scored": 10,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Plan your 2027 AI budget",
+   "head": "AI Training for Executives",
+   "score": 5,
+   "verdict": "Exec-level AI budgeting angle is relevant but too generic, no CVM or retention outcome hook.",
+   "tags": [
+    "Vague Offer",
+    "No Role Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEXtb8CQulm6Q/image-pad_1200_1200/B4DaEV7SomGkAI-/0/1791369227014?e=1792663200&v=beta&t=YcJYBioCGyNcP6BqH4q2tTzLW6xNPdW1rNPZvlDevg4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "How much CVMs earn in 2026",
+   "head": "How much CVMs earn in 2026",
+   "score": 5,
+   "verdict": "Salary curiosity bait builds CVM community awareness but misses the buyer pain and product offer entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "No Offer",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D12AQH9nVpLgVp93Q/article-cover_image-shrink_720_1280/B4DaDyPwZFJQAQ-/0/1790770613534?e=2147483647&v=beta&t=tiI2YhkIIUACyYFyUFA8wwNWgNQ26geqXm9FmZOLYb8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Plan your 2027 AI budget",
+   "head": "AI Training for Executives",
+   "score": 6,
+   "verdict": "Founder credibility and budget-planning angle are relevant but too generic to earn a VP CVM click over a platform demo.",
+   "tags": [
+    "Relevant Angle",
+    "Founder Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGxMN9vRkc9Xw/image-pad_1200_1200/B56aEV7EJEHQAI-/0/1791369167601?e=1792663200&v=beta&t=mVokGz8zvVB6rMgf3nfqyx3GhBi8Skp5kM1BzHia7_E"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Role Signal",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  },
+  {
+   "t": "Brand Play",
+   "n": 1
+  }
+ ]
+}

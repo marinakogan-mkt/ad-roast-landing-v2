@@ -1,0 +1,109 @@
+{
+ "slug": "meshiq.com",
+ "company": "meshIQ",
+ "domain": "meshiq.com",
+ "buyer": "Large enterprises operating heterogeneous messaging and streaming middleware stacks (Apache Kafka, IBM MQ, ActiveMQ, RabbitMQ) who face operational blind spots, high manual overhead, mainframe technical debt, and regulatory or transactional",
+ "to_fix": 5,
+ "scored": 12,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "AI Agents Move Fast, Governance Faster",
+   "head": "Meet AgentIQ™",
+   "score": 5,
+   "verdict": "AgentIQ intro lands the governance angle but stays abstract with no middleware or enterprise ops hook.",
+   "tags": [
+    "Generic Hook",
+    "No ICP Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGbzqotwuJ2nw/image-shrink_1280/B4DaDS7XQJGUAg-/0/1790245172525/AgentIQ1920x1080png?e=2147483647&v=beta&t=JlNVtBy2x4YEhHKFXCiWlmLbvJiDEACMDtZgJ4ElbQI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Give AI Agents Autonomy Without Giving Up Control",
+   "head": "Govern Autonomous AI in Real Time",
+   "score": 5,
+   "verdict": "Autonomy-vs-control tension is real but framed for AI governance buyers, not middleware ops or enterprise architects.",
+   "tags": [
+    "Wrong Buyer",
+    "No ICP Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGVxaYWoOML_g/image-shrink_1280/B4DaDS.FI1KkAc-/0/1790245884932/AgentIQ1080x1080png?e=2147483647&v=beta&t=lakMBaUCk0P3Joaki03iu9HH19QAZa3k8zlSR8t0jWM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Meet AgentIQ Real-Time Governance",
+   "head": "meshIQ Launches AgentIQ™ as an Autonomous Trust Layer to Help Enterprises",
+   "score": 5,
+   "verdict": "Newsletter subscribe CTA dilutes demand-gen intent; governance pitch stays too abstract for middleware ops buyers.",
+   "tags": [
+    "Weak CTA",
+    "No ICP Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQHZeV6q9lqV7A/article-cover_image-shrink_720_1280/B4EaDJIn73KEAQ-/0/1790080876588?e=2147483647&v=beta&t=_Y8Y8lvSlTKC7WUkYWEWYzYYL_bP-VKgukEp8q0LuEQ"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No ICP Signal",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

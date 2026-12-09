@@ -1,0 +1,158 @@
+{
+ "slug": "solo.io",
+ "company": "Solo.io",
+ "domain": "solo.io",
+ "buyer": "Primary buyers are Platform Engineers, Infrastructure Architects, Cloud-Native Architects, and DevOps or SRE leads at mid-to-large enterprises (typically 500+ engineers or significant Kubernetes footprint) who are operationalizing AI agents",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Agent Substrate Day Talks",
+   "head": "The talks for Agent Substrate Day came in so strong that we nearly turned them i",
+   "score": 5,
+   "verdict": "Insider enthusiasm about talk volume gives no concrete reason for the ICP to register or attend.",
+   "tags": [
+    "No Reason To Meet",
+    "No Logistics",
+    "Weak Draw"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFWVYkzZl0CHg/videocover-high/B56aFlQeeNGgBI-/0/1792700181959?e=2147483647&v=beta&t=tljJsIULB94jU3hA8ozvfupUv_Ue6-q0S5NnAOyZMtg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Solo.io at Sovereign AI Summit",
+   "head": "Solo.io on stage with Google Cloud at the Sovereign AI Summit Join Google Cloud ",
+   "score": 6,
+   "verdict": "Strong partner signal with Google Cloud, leaving the draw unclear.",
+   "tags": [
+    "Partner Credibility",
+    "No Reason To Meet"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQEECohjB2oc6g/videocover-high/B4EaGyqdIEHABI-/0/1793999343815?e=2147483647&v=beta&t=CqHoKWn1vJErrVB3EEliujSfSVOAF2HOg4p-XxyM3Lw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Agent substrate deep-dive mini-site",
+   "head": "🔥 🙋 Here's a deep-dive on the 𝐚𝐠𝐞𝐧𝐭 𝐬𝐮𝐛𝐬𝐭𝐫𝐚𝐭𝐞 project! I've buil",
+   "score": 6,
+   "verdict": "Architecture diagram rewards the right engineer.",
+   "tags": [
+    "Technical Depth",
+    "Weak Hook",
+    "Strong Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQEWrL3aSRAJWQ/feedshare-shrink_1280/B4DZ65LSznIYAM-/0/1781223206437?e=2147483647&v=beta&t=nocmxSjsBObix4AJc5XUXGcv1Q-DEWNXsTfPC6qswOI"
+  },
+  {
+   "plat": "Google",
+   "title": "Solo is the unified platform",
+   "head": "Solo is the unified platform",
+   "score": 4,
+   "verdict": "Category claim with no specific outcome or CTA gives a high-intent searcher nothing to act on.",
+   "tags": [
+    "Vague Offer",
+    "No CTA",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18007556542136731770"
+  },
+  {
+   "plat": "Google",
+   "title": "Looking for an Alternative?",
+   "head": "Looking for an Alternative?",
+   "score": 4,
+   "verdict": "Unnamed rival and vague hook leave the buyer guessing what they are switching from or to.",
+   "tags": [
+    "Unnamed Rival",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/908227936117246340"
+  },
+  {
+   "plat": "Google",
+   "title": "Open Source API Management",
+   "head": "Open Source API Management",
+   "score": 5,
+   "verdict": "Category claim with no specific outcome or differentiator for the Kubernetes buyer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1552195224562992188"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "No Reason To Meet",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

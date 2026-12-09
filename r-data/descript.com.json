@@ -1,0 +1,119 @@
+{
+ "slug": "descript.com",
+ "company": "Descript",
+ "domain": "descript.com",
+ "buyer": "Buyer roles include Content Marketers, Marketing Managers, CMOs, Sales Enablement Managers, Learning and Development leads, Customer Success and Support team leads, Podcast Producers, and solo creators or YouTubers who produce video regular",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Feed the Algorithm",
+   "head": "See how smart teams feed the algorithm.",
+   "score": 5,
+   "verdict": "Algorithm framing is clever but 'engagement soar' is vague and no proof or CTA specificity closes the gap.",
+   "tags": [
+    "Decent Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHB5EvSmSBX8g/image-shrink_1280/B56Z3Q4gjlIIAg-/0/1777325969154/Brand-digital-v2_audiencepng?e=2147483647&v=beta&t=oSqNa0MCFH-RfApim3S845aLQot9liJobfNGSIf8vyc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Video That Actually Scales",
+   "head": "Video that actually scales. Book a demo.",
+   "score": 6,
+   "verdict": "Pain and CTA land well but zero proof or specific outcome to justify the demo ask.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGZan9hnYGN_A/image-shrink_1280/B56Z3Q4gg9GUAc-/0/1777325967717/Brand-digital-v1_audiencejpg?e=2147483647&v=beta&t=t-GKKe74B5imDs3hBj7H5gNkP_GE7zTc1MyygKBr4BQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Video That Actually Scales",
+   "head": "Video that actually scales. Book a demo.",
+   "score": 6,
+   "verdict": "Pain is real and CTA is clear but no proof or specific outcome separates Descript from any rival.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHpY69O_JkR2A/image-shrink_1280/B56Z3Q4gdxHEAg-/0/1777325967495/Brand-digital-v2_sharespng?e=2147483647&v=beta&t=vzY1sYPVc8YfnUn0R4_UC_ITMl0ufsgwEAcr5Kyk4OY"
+  },
+  {
+   "plat": "Google",
+   "title": "How to Send Video by Email",
+   "head": "How to Send Video by Email",
+   "score": 6,
+   "verdict": "Captures a real search query but the bridge to Descript is thin and the body reads like a generic how-to, not a product hook.",
+   "tags": [
+    "Search Traffic",
+    "Weak Bridge",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/524314300595050686"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 3
+  },
+  {
+   "t": "Decent Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Weak Bridge",
+   "n": 2
+  }
+ ]
+}

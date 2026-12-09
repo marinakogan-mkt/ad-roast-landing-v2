@@ -1,0 +1,105 @@
+{
+ "slug": "fourtly.com",
+ "company": "Fourtly",
+ "domain": "fourtly.com",
+ "buyer": "Marketing Directors, Head of Digital Marketing, Head of Internal Communications, Brand Marketing Managers, and CRM or Campaign Managers at mid-to-large enterprises, sports clubs, and agencies who run high-volume outreach campaigns (email, C",
+ "to_fix": 4,
+ "scored": 15,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Onboarding který nezačíná Vážení zaměstnanci",
+   "head": "Personalizovaná HR komunikace bez zbytečných nákladů",
+   "score": 5,
+   "verdict": "HR onboarding angle targets Internal Comms, not the Marketing or CRM buyer who is the core ICP.",
+   "tags": [
+    "Wrong Buyer",
+    "Weak Proof",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFKKld30o03VQ/image-shrink_1280/B4EaEbgSBfKQAc-/0/1791462810191/3png?e=2147483647&v=beta&t=r3P0LOPTG84tq9lMfBJyfLSBSXG-hFw9jgSNXFZ-ctI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Počet hostů roste, náklady ne",
+   "head": "Personalizovaná interní komunikace bez zbytečných nákladů",
+   "score": 6,
+   "verdict": "Event-organizer angle is on-ICP but no proof numbers or CTA to convert.",
+   "tags": [
+    "Good Segment Fit",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGFT00MEcU7Zg/image-shrink_1280/B4EaEbgSDRJ0As-/0/1791462810337/4png?e=2147483647&v=beta&t=CX9ed_O2Pwv8icADAmD5WkFIeBCsXp6aOKfZIbq3Kxc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Personalizovaná videa pro vaše kampaně",
+   "head": "Jeden nápad, tisíce videí",
+   "score": 6,
+   "verdict": "ROI and lower-cost chips are relevant but healthcare visual mismatches the ICP.",
+   "tags": [
+    "Relevant Outcome",
+    "Wrong Visual",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGZYpVGEv_ERg/image-shrink_1280/B4EaDx_nD2HMAg-/0/1790766379506/2png?e=2147483647&v=beta&t=w5kv151i3FSUNeZFsI4ZtmAYImeOg1EtJnoXXudeSV0"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Proof",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  },
+  {
+   "t": "Good Segment Fit",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  }
+ ]
+}

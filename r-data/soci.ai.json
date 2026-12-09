@@ -1,0 +1,133 @@
+{
+ "slug": "soci.ai",
+ "company": "SOCi",
+ "domain": "soci.ai",
+ "buyer": "Marketing leaders and digital marketing managers at multi-location enterprise brands and franchise systems, typically with 50 to thousands of locations, including CMOs, VPs of Marketing, Directors of Digital Marketing, and local marketing m",
+ "to_fix": 11,
+ "scored": 17,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Property Listings Management",
+   "head": "Property Listings Management",
+   "score": 3,
+   "verdict": "Resident engagement and retention is a leasing ops outcome, not a local marketing pain SOCi owns.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3365202328317381795"
+  },
+  {
+   "plat": "Google",
+   "title": "Redefining Local and AI Search",
+   "head": "SOCi.ai",
+   "score": 4,
+   "verdict": "Category claim with no specific outcome, proof, or CTA to act on.",
+   "tags": [
+    "Vague Offer",
+    "No CTA",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5380258716610527193"
+  },
+  {
+   "plat": "Google",
+   "title": "Try SOCi Instead",
+   "head": "Try SOCi Instead",
+   "score": 4,
+   "verdict": "Comparison framing with no named rival or concrete differentiator weakens the switch argument.",
+   "tags": [
+    "Unnamed Rival",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12307144288203603161"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 17,
+   "fix": 11,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "No CTA",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Unnamed Rival",
+   "n": 3
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 2
+  }
+ ]
+}

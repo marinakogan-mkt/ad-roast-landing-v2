@@ -1,0 +1,139 @@
+{
+ "slug": "campfire.ai",
+ "company": "Campfire",
+ "domain": "campfire.ai",
+ "buyer": "The primary buyers are Controllers, Accounting Managers, VPs of Finance, and CFOs at companies scaling rapidly, typically from Series A through growth stage, who operate lean finance teams and are drowning in manual close work, spreadsheet-",
+ "to_fix": 10,
+ "scored": 14,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The AI-Native ERP for Modern Finance",
+   "head": "More Control. Less Manual Work.",
+   "score": 5,
+   "verdict": "Broad positioning claim with product UI but no role specificity, proof, or outcome to earn a click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Audience"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHo8-OfjYxrog/image-shrink_1280/B56aGcS5XmJYAc-/0/1793623562027/Ads1png?e=2147483647&v=beta&t=QPQZtu22U_JeEhxAQ1XozTnD0oYvFAaKWAhV9NuBLfY"
+  },
+  {
+   "plat": "Google",
+   "title": "Campfire ERP & Next-Gen Accounting",
+   "head": "Campfire ERP & Next-Gen Accounting",
+   "score": 4,
+   "verdict": "Headline stacks two generic labels and body repeats the brand name twice with no specific outcome or differentiator.",
+   "tags": [
+    "Generic Hook",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6874636347067426205"
+  },
+  {
+   "plat": "Google",
+   "title": "General Ledger Software - Best",
+   "head": "General Ledger Software - Best",
+   "score": 5,
+   "verdict": "Headline repeats the query but body stays generic, no specific outcome or proof to pull the click.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2628516582890827569"
+  },
+  {
+   "plat": "Google",
+   "title": "Campfire: The AI-Native GL",
+   "head": "Campfire: The AI-Native GL",
+   "score": 5,
+   "verdict": "Display creative shows a real product UI but the copy stays at category-claim level with no specific outcome or CTA beyond Learn More.",
+   "tags": [
+    "Vague Offer",
+    "Generic Hook",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17978763116389367820"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 9,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Vague Audience",
+   "n": 1
+  }
+ ]
+}

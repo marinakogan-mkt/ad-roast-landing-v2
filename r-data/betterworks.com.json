@@ -1,0 +1,147 @@
+{
+ "slug": "betterworks.com",
+ "company": "Betterworks",
+ "domain": "betterworks.com",
+ "buyer": "Primary buyers are CHROs, Chief People Officers, VP or Director of HR, and Talent Management or People Operations leaders at mid-market to large enterprise organizations (roughly 500 to tens of thousands of employees) across industries incl",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Making AI Too Complicated for Managers",
+   "head": "I think we’re making AI too complicated for managers. We tell managers to use AI",
+   "score": 6,
+   "verdict": "Relatable contrarian hook on manager AI friction.",
+   "tags": [
+    "Sharp Hook",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFJRI2V1darVw/videocover-high/B56aGnSdzrHEAo-/0/1793808002167?e=2147483647&v=beta&t=Hs1ZHGrMNcSkiXJN_71V1kfZTu_C5q3DU_wlhPTSams"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI at Work Flow Problem",
+   "head": "You’re feeling that AI at work has a “flow” problem, right? We keep telling mana",
+   "score": 6,
+   "verdict": "Sharp hook names a real manager pain but copy cuts off before the POV lands.",
+   "tags": [
+    "Strong Hook",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQHD_Svd-XviLQ/videocover-high/B56aGo1Y02KkBM-/0/1794336625021?e=2147483647&v=beta&t=t-2agrfPW3MvmiK3_xOEOYsCAKv_ukBOwZHnEcL8uAQ"
+  },
+  {
+   "plat": "Google",
+   "title": "Align Your Teams Get Started",
+   "head": "Align Your Teams Get Started",
+   "score": 4,
+   "verdict": "Three generic claims stacked with no specific outcome or reason to click now.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6828624840915262105"
+  },
+  {
+   "plat": "Google",
+   "title": "Make Work Better Together",
+   "head": "Make Work Better Together",
+   "score": 4,
+   "verdict": "Tagline headline and generic benefit list give no specific reason to choose Betterworks.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8974699078865021266"
+  },
+  {
+   "plat": "Google",
+   "title": "Betterworks The Performance Solution",
+   "head": "Betterworks - The Performance Solution.",
+   "score": 5,
+   "verdict": "Generic category headline and vague proof claims like 'Top Enterprises' waste high-intent search traffic that deserves a specific outcome or named differentiator.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6908926785667423979"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 8,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Clear CTA",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  }
+ ]
+}

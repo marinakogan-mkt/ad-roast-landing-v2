@@ -1,0 +1,114 @@
+{
+ "slug": "heysid.com",
+ "company": "Hey Sid",
+ "domain": "heysid.com",
+ "buyer": "The core buyer is the head of marketing, VP of marketing, CMO, or founder-led commercial leader at a mid-sized B2B company (roughly 20 to 500 employees) that sells high-value solutions with long sales cycles of 3 to 18 months and multi-stak",
+ "to_fix": 16,
+ "scored": 18,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Nothing Really Moves",
+   "head": "You can have a lot going on and still feel like nothing really moves. Ads are ru",
+   "score": 6,
+   "verdict": "Relatable pain hook lands well.",
+   "tags": [
+    "Strong Hook",
+    "No Bridge",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQH19G5B9dyylA/feedshare-shrink_1280/B4DZ454pwuHIAQ-/0/1779087613358?e=2147483647&v=beta&t=FccApYt4LZw4lL66WgpvCKrrXn1W47KSvQoLgOd1vxE"
+  },
+  {
+   "plat": "Google",
+   "title": "Be seen before you sell.",
+   "head": "Be seen before you sell.",
+   "score": 5,
+   "verdict": "Memorable brand line but no proof, no offer, and no CTA leaves the buyer with nowhere to go.",
+   "tags": [
+    "Catchy Line",
+    "No CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4784257037914451028"
+  },
+  {
+   "plat": "Google",
+   "title": "Be Seen Before You Sell",
+   "head": "Be seen before you sell.",
+   "score": 5,
+   "verdict": "Tagline resonates with the ICP pain but 'allbound B2B growth platform' is a category label with no proof or CTA.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Category",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4420053110185056735"
+  },
+  {
+   "plat": "Google",
+   "title": "Tired of Chasing Cold Leads",
+   "head": "Tired of chasing cold B2B leads?",
+   "score": 5,
+   "verdict": "Pain-hook is sharp and ICP-relevant but the banner stops there with no offer, outcome, or CTA.",
+   "tags": [
+    "Sharp Hook",
+    "No CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5775289244525251129"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 15,
+   "fix": 15,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 0,
+   "best": 7
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 13
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 12
+  },
+  {
+   "t": "No CTA",
+   "n": 11
+  },
+  {
+   "t": "Vague Offer",
+   "n": 10
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Catchy Line",
+   "n": 3
+  }
+ ]
+}

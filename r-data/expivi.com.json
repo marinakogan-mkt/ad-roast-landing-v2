@@ -1,0 +1,100 @@
+{
+ "slug": "expivi.com",
+ "company": "Expivi",
+ "domain": "expivi.com",
+ "buyer": "The core buyers are eCommerce managers, digital commerce directors, sales operations leaders, and IT or ERP managers at mid-market to enterprise manufacturers and retailers who sell configurable or made-to-order products across furniture, s",
+ "to_fix": 4,
+ "scored": 13,
+ "avg": 7.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Boost je verkoop met 3D product configuratie",
+   "head": "Transform your sales process with 3D configuration",
+   "score": 6,
+   "verdict": "Pain and vertical are right but no proof, no outcome metric, and no CTA to act on.",
+   "tags": [
+    "Sharp Vertical",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH8QSy7CQO4ng/image-shrink_1280/B56Zm.U1xkJsAM-/0/1759834760083/LinkedIn_NL_1080x1080_Furniture-05png?e=2147483647&v=beta&t=Lbri2GsQbCBNqHxgh5sslf6BnQ9Kzz8iDlAQGbxADpg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Schedule a video call demo now",
+   "head": "Schedule a video call demo now!",
+   "score": 6,
+   "verdict": "Omnichannel angle is relevant but hook leads with CTA before earning the click.",
+   "tags": [
+    "Weak Hook",
+    "ICP Fit",
+    "Generic CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGtOLG7x5HeIw/image-shrink_1280/B56ZT1djzVGoAM-/0/1739284955429/DeBommel-optie3jpg?e=2147483647&v=beta&t=9vZaaT4_cPEiVSM6TWxjuNLU9S6pR4YLfdcoWBTrits"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Let customers explore every option",
+   "head": "Built for omnichannel commerce. Request your free demo today.",
+   "score": 6,
+   "verdict": "Showroom-to-online angle resonates but stays at benefit level with no proof or urgency.",
+   "tags": [
+    "ICP Fit",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGWWrpq4d0cyA/image-shrink_1280/B4EZ8eesI7K4Ac-/0/1782922789702/ExpiviFurnitureconfigurator-Letcustomersexploreeveryoptionpng?e=2147483647&v=beta&t=KfCNscpRJ5QZmja2GVj6FIzR445BG2zH8la2Pah0V-c"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 13,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "ICP Fit",
+   "n": 2
+  },
+  {
+   "t": "Sharp Vertical",
+   "n": 1
+  },
+  {
+   "t": "No Outcome Metric",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  }
+ ]
+}

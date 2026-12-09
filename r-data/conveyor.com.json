@@ -1,0 +1,121 @@
+{
+ "slug": "conveyor.com",
+ "company": "Conveyor",
+ "domain": "conveyor.com",
+ "buyer": "Primary buyers are Information Security Managers, GRC Program Managers, Compliance leads, Presales Engineers, and Sales teams at B2B SaaS and technology companies that sell into enterprise or regulated markets and routinely receive security",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Conveyor Software Not Belts Try Free",
+   "head": "Conveyor Software, Not Belts - Try Conveyor Platform for free",
+   "score": 4,
+   "verdict": "Brand-name pun wastes the headline and 'most accurate on the market' is an unbacked superlative that erodes trust.",
+   "tags": [
+    "Weak Hook",
+    "Unbacked Claim",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10277388204944255318"
+  },
+  {
+   "plat": "Google",
+   "title": "Conveyor AI Trust Portal",
+   "head": "Conveyor: AI Trust Portal",
+   "score": 5,
+   "verdict": "Buyer-facing benefit framed from the customer's view, not the security team's pain.",
+   "tags": [
+    "Wrong Buyer Angle",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11597600907212718898"
+  },
+  {
+   "plat": "Google",
+   "title": "Conveyor RFP Automation Intelligent AI",
+   "head": "Conveyor RFP Automation - Intelligent AI for RFPs",
+   "score": 5,
+   "verdict": "Feature detail about workbook import is too narrow and technical to carry the headline promise of intelligent RFP automation.",
+   "tags": [
+    "Thin Outcome",
+    "Feature Without Why",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5236842617784880251"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 1
+  },
+  {
+   "t": "Wrong Buyer Angle",
+   "n": 1
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  }
+ ]
+}

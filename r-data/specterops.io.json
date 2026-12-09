@@ -1,0 +1,109 @@
+{
+ "slug": "specterops.io",
+ "company": "SpecterOps",
+ "domain": "specterops.io",
+ "buyer": "Security and identity leaders at mid-to-large enterprises and regulated organizations, including CISOs, VP/Director of Security Engineering, Red Team leads, Identity and Access Management leads, and Security Operations leaders, who operate ",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 7.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Train Your Team at Black Hat",
+   "head": "Training budget, well spent: SpecterOps at Black Hat",
+   "score": 5,
+   "verdict": "Generic training pitch with no topic, outcome, or differentiator to earn the click over any other Black Hat vendor.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFD8V8p1k6C2Q/image-shrink_1280/B4EZ85NXhlIwAc-/0/1783371233633/BlackHatUSA_PAID_Manager_1080x1080jpg?e=2147483647&v=beta&t=LgbOqBCk60yo6ZvbVzZXHruY11Zc-7zDq-xKL0wxAE4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Red Team Operations Full Kill Chain",
+   "head": "Red Team Operations: the full kill chain",
+   "score": 6,
+   "verdict": "Speaks directly to red team leads but is event promotion with no outcome or proof to pull in the CISO buyer.",
+   "tags": [
+    "Narrow Audience",
+    "Event Promo",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF6qY8y8yvo2g/image-pad_1200_1200/B56aA011ugIwAI-/0/1787592924293?e=1792782000&v=beta&t=ijaluvvwDEfGTN8BIA2U8AqKuxPzzngJ-Es__GS9Ubw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI models expanded in cyber capability",
+   "head": "AI models have expanded in cyber capability over the last few years, especially ",
+   "score": 6,
+   "verdict": "Relevant AI-threat angle for the ICP but copy cuts off before delivering a concrete insight or CTA.",
+   "tags": [
+    "Sharp Topic",
+    "No POV",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQFabSIr8pk09g/videocover-high/B56aBeg3aAJYBM-/0/1788292071278?e=2147483647&v=beta&t=ZVkzwiXxEaQjTnjprzxGqkcDk7575aB-zpxNgUGO5Aw"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Community Play",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Practitioner Fit",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  }
+ ]
+}

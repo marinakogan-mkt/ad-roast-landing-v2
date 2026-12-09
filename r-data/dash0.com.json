@@ -1,0 +1,100 @@
+{
+ "slug": "dash0.com",
+ "company": "Dash0",
+ "domain": "dash0.com",
+ "buyer": "The core buyers are software engineers, SREs, platform engineers, DevOps engineers, and engineering leaders (CTOs, VPs of Engineering, Head of Platform) at cloud-native or rapidly scaling tech companies, startups, and digital-native enterpr",
+ "to_fix": 3,
+ "scored": 17,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Polar Signals Joining Dash0",
+   "head": "Today is another big day for Dash0 . We're welcoming Polar Signals to the team. ",
+   "score": 5,
+   "verdict": "Announces the acquisition but gives no buyer reason to care what Polar Signals adds to the platform.",
+   "tags": [
+    "No Why It Matters",
+    "Vague Launch",
+    "Feature Without Why"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEfdJPHrdYv8w/feedshare-shrink_1280/B4EaAP1rP8HYAQ-/0/1786972124613?e=2147483647&v=beta&t=0J3HxgvALTu71WwU1cLlXSVE_oF0JigkuWeBwfU022Y"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Dinner Table Deal, Polar Signals",
+   "head": "🍷 This deal started at a dinner table in Berlin. Frederic Branczyk and I had cr",
+   "score": 6,
+   "verdict": "Personal origin story is a strong thought-leader hook but the buyer benefit of the Polar Signals deal is never stated in the copy.",
+   "tags": [
+    "Human Hook",
+    "No Bridge",
+    "No Buyer Benefit"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQFXhkBbyf1YrA/videocover-high/B4DaAAwlgGKIBQ-/0/1786719143179?e=2147483647&v=beta&t=JK5BnaIUs2xJgeFMwcTyUodWIMgwcE7qMwpplErm-PU"
+  },
+  {
+   "plat": "Google",
+   "title": "#1 Observability Solution",
+   "head": "#1 Observability Solution",
+   "score": 6,
+   "verdict": "Pain-led hook on disconnected logs is sharp but '#1' headline is unbacked and undercuts credibility.",
+   "tags": [
+    "Good Pain Hook",
+    "Unbacked Claim",
+    "Weak Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10585722555057863518"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 2,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Why It Matters",
+   "n": 1
+  },
+  {
+   "t": "Vague Launch",
+   "n": 1
+  },
+  {
+   "t": "Feature Without Why",
+   "n": 1
+  },
+  {
+   "t": "Human Hook",
+   "n": 1
+  },
+  {
+   "t": "No Bridge",
+   "n": 1
+  },
+  {
+   "t": "No Buyer Benefit",
+   "n": 1
+  }
+ ]
+}

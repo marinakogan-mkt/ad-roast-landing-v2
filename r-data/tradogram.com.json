@@ -1,0 +1,100 @@
+{
+ "slug": "tradogram.com",
+ "company": "Tradogram",
+ "domain": "tradogram.com",
+ "buyer": "Procurement Managers, Purchasing Directors, Finance Controllers, CFOs, and Operations Managers at mid-market and growth-stage organizations (roughly 50 to 1,000 employees) that currently run purchasing across spreadsheets, email, and discon",
+ "to_fix": 3,
+ "scored": 10,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Your Purchasing. One Place.",
+   "head": "Make purchasing easier for everyone involved.",
+   "score": 6,
+   "verdict": "Feature orbit visual is clear but the headline is a generic consolidation claim with no pain or proof to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "Price Anchor",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFl6eGp9SllWQ/image-shrink_1280/B4EaEiHrOkGkAc-/0/1791573800297/Ad-OnePlace-selectionpng?e=2147483647&v=beta&t=IuuqKNrB2-mDhmOPt8oAKWR391mg6L2GCvWSyWPUBHY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "A goal you can't measure is only an intention",
+   "head": "Setting the target is the easy part of setting a procurement goal. Most teams ca",
+   "score": 6,
+   "verdict": "Thought-leadership hook is clever but the link to Tradogram's product is buried and the CTA is absent.",
+   "tags": [
+    "Weak CTA",
+    "Indirect Hook",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEOk5dT8l6DxA/image-shrink_1280/B56aBdcQfDG0Ak-/0/1788274084409?e=2147483647&v=beta&t=dQN0jAUO35POe0KBsyY_nxm1aiQBlyY4xNwH0SzPZug"
+  },
+  {
+   "plat": "Google",
+   "title": "Tradogram Procurement Software Try Our Procurement Software",
+   "head": "Tradogram Procurement Software Try Our Procurement Software",
+   "score": 5,
+   "verdict": "Keyword-stuffed headline and generic body copy offer no specific pain hook, though sitelinks add useful navigation.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3822787362307363058"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 9,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 1,
+   "best": 5
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 1
+  },
+  {
+   "t": "Price Anchor",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Weak POV",
+   "n": 1
+  }
+ ]
+}

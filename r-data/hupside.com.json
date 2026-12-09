@@ -1,0 +1,113 @@
+{
+ "slug": "hupside.com",
+ "company": "Hupside",
+ "domain": "hupside.com",
+ "buyer": "The defining buyer is any organizational leader responsible for evaluating people or work quality in an environment where AI-generated output has made traditional proof-of-value signals unreliable. Buyer roles include CHROs, Heads of Talent",
+ "to_fix": 6,
+ "scored": 8,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Resume Fine Feedback Pain",
+   "head": "\"Your resume is fine\" is the most demoralizing feedback in the job search right ",
+   "score": 4,
+   "verdict": "Job-seeker framing pulls away from the organizational evaluator who is the real ICP buyer.",
+   "tags": [
+    "Wrong Buyer",
+    "No Role Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQE_KFHABegs5A/feedshare-image-high-res/B56aB8lmYVKAAU-/0/1788796626762?e=2147483647&v=beta&t=eao8kSq5Z-ZZYubFVQ3JzjyORpFWl8bjOX-PzojpfCk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Book Originality Score Card",
+   "head": "They wrote the book with AI. It says so on the cover. Does it make it AI slop? I",
+   "score": 5,
+   "verdict": "Hook debates AI slop ethics but never lands on the evaluator buyer or their problem.",
+   "tags": [
+    "Wrong Buyer",
+    "No Role Signal",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQEbrGjab2PNCw/feedshare-shrink_800/B4DaCQ3.BDKkAc-/0/1789136986423?e=2147483647&v=beta&t=FamR37zLBcCNYM9OK9IIMAMB5DIXVOCRN00Tl-Y_u9I"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Hupmapper Measures What You Added",
+   "head": "Hupmapper: Everyone's arguing if AI wrote it. We measure what you added | Product Hunt",
+   "score": 6,
+   "verdict": "Reframes the AI debate sharply but Product Hunt context signals individual creator, not organizational evaluator.",
+   "tags": [
+    "Sharp Reframe",
+    "Wrong Buyer",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQGtyufM0Bta1Q/articleshare-shrink_1280_800/B56aCk89h1IQAk-/0/1789473839858?e=2147483647&v=beta&t=vgrwcwjaz-lPovQUXtDfvEcVKnX_q8fFsAc8ftDImn0"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Role Signal",
+   "n": 5
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 3
+  },
+  {
+   "t": "Sharp Reframe",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "slug": "pipedrive.com",
+ "company": "Pipedrive",
+ "domain": "pipedrive.com",
+ "buyer": "Sales managers, founders, managing directors, and sales operations leads at SMBs and mid-market companies (roughly 1 to 500 employees) that run an active outbound or inbound sales process and are either using spreadsheets, a clunky legacy C",
+ "to_fix": 18,
+ "scored": 24,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Turn calls into CRM updates",
+   "head": "Turn calls into CRM updates with Pipedrive’s built-in meeting intelligence.",
+   "score": 6,
+   "verdict": "Feature is clear but no outcome or proof makes it forgettable on a cold feed.",
+   "tags": [
+    "Clear Feature",
+    "No Proof",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEPq_j19VQyGQ/videocover-high/B4DaGhOoL9H8BI-/0/1793706330675?e=2147483647&v=beta&t=69gMDN8_wPSFEuu493NEK-B2r8RbxatoIVttQ_j5q2E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Record calls, capture notes",
+   "head": "Record calls and capture notes with built-in meeting intelligence.",
+   "score": 6,
+   "verdict": "Feature is concrete but 'Meet Pipedrive' thumbnail and no outcome leaves the why-it-matters unanswered.",
+   "tags": [
+    "Clear Feature",
+    "No Outcome",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGJTG12qjXr5g/videocover-high/B4DaGhmNZUIMBI-/0/1793712512032?e=2147483647&v=beta&t=2qCTMJhMV_WllBxxMvIb8qtTIfFiGvWn49FlKnAtozY"
+  },
+  {
+   "plat": "Google",
+   "title": "CRM Example",
+   "head": "CRM Example",
+   "score": 4,
+   "verdict": "'CRM Example' headline is a search-traffic artifact that signals no value and confuses the buyer.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5751764206904741760"
+  },
+  {
+   "plat": "Google",
+   "title": "Perfect Email Marketing",
+   "head": "Perfect Email Marketing",
+   "score": 4,
+   "verdict": "Headline targets email marketing searchers but the body pitches CRM lead capture, creating a split promise.",
+   "tags": [
+    "Off Query",
+    "Split Promise",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11923200239933606228"
+  },
+  {
+   "plat": "Google",
+   "title": "Track Your Sales Pipeline",
+   "head": "Pipedrive",
+   "score": 4,
+   "verdict": "Pure category description with no differentiator, outcome, or reason to click over any rival CRM.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6367025756424733227"
+  },
+  {
+   "plat": "Meta",
+   "title": "Ergebnisse statt Aufgabenchaos",
+   "head": "Ergebnisse statt Aufgabenchaos",
+   "score": 5,
+   "verdict": "Headline contrast is sharp but 'visual Sales-CRM' stays generic with no proof, number, or concrete outcome to earn the click.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://scontent.frec15-1.fna.fbcdn.net/v/t39.35426-6/792717160_1409294877312712_5794091354062041701_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=D7LlrhnpA9AQ7kNvwEJz1sG&_nc_oc=Adq-sG8vQsSiFUHrLnHyKmWjFuBKsKJ5MamkoVnkO1byXBaxACm1O3zyT5frW7cm4LY&_nc_zt=14&_nc_ht=scontent.frec15-1.fna&_nc_gid=I6szqEBr0-BhAysB1jqpyw&_nc_ss=70389&oh=00_AQX-xCs1F-3a2sMXy8PWV7AhJlY90MBzbMERPzuORNF2HQ&oe=6B1A6A1C"
+  },
+  {
+   "plat": "Meta",
+   "title": "Meeting-Intelligence in jedem Deal",
+   "head": "Vorbereiten, zusammenfassen",
+   "score": 6,
+   "verdict": "Feature label headline is less punchy than the problem-first version, but UI proof and free-trial CTA deliver.",
+   "tags": [
+    "Generic Hook",
+    "Product Shown",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent.frec15-1.fna.fbcdn.net/v/t39.35426-6/855436783_2040926339958853_3518996104687656450_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=TDzoVTLjFx0Q7kNvwG2UsbP&_nc_oc=AdphgFsPhWt2jkop3W6CzeTEKPDrMxACReIsndca-frun5nee3_VNwPHCXmZex9YXcU&_nc_zt=14&_nc_ht=scontent.frec15-1.fna&_nc_gid=I6szqEBr0-BhAysB1jqpyw&_nc_ss=70389&oh=00_AQWGQ2ptYVkL0X2-p23td_bgpqfV7JN08Vm7_lJLJNiaNQ&oe=6B1A5B78"
+  },
+  {
+   "plat": "Meta",
+   "title": "Klärheit statt Komplexität",
+   "head": "Bereit für klügere Vertriebsentscheidungen?",
+   "score": 6,
+   "verdict": "Clarity-vs-complexity angle is on-ICP but generic, no specific outcome or proof beyond the tagline.",
+   "tags": [
+    "Weak Proof",
+    "Generic Hook",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://scontent.frec15-1.fna.fbcdn.net/v/t39.35426-6/802120194_2000721820625091_992134532304869795_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=QQXM7JvXeqcQ7kNvwH-OyqS&_nc_oc=AdqKtEpPb3N9V82X9M6MG5mG9WgbCvkMZLNyS0WTehdhUxPorgCPtSrgQyWAslHj6Ks&_nc_zt=14&_nc_ht=scontent.frec15-1.fna&_nc_gid=I6szqEBr0-BhAysB1jqpyw&_nc_ss=70389&oh=00_AQW__z_P7Xze4zycx3sI9_SwTxZ0fC7SqvU3iuswFshkDw&oe=6B1A4553"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 3,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 13,
+   "fix": 13,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 8,
+   "fix": 3,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 12
+  },
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "No Differentiator",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Off Query",
+   "n": 2
+  }
+ ]
+}

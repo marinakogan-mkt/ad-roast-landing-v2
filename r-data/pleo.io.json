@@ -1,0 +1,185 @@
+{
+ "slug": "pleo.io",
+ "company": "Pleo",
+ "domain": "pleo.io",
+ "buyer": "Finance Directors, CFOs, Financial Controllers, and Senior Finance Managers at companies with 10 to 1000+ employees across Europe and North America who operate across multiple teams or legal entities and struggle with manual expense reimbur",
+ "to_fix": 14,
+ "scored": 19,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Varje siffra säger något",
+   "head": "Trygghet är guld värt.",
+   "score": 6,
+   "verdict": "Strong ICP identity hook but no specific outcome or CTA to convert.",
+   "tags": [
+    "Sharp Hook",
+    "No CTA",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG3LBY7sE_mUA/image-shrink_1280/B4EaIyVY37JwAc-/0/1796140797744/LinkedIn_MOFU_Combined_Static_02_SE_1x1png2a?e=2147483647&v=beta&t=NR9dT2eXwgS2oYbvEvu-XWWYXQt-QHnzl5ZSBe0h3gM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "For the craft of finance",
+   "head": "Las finanzas son un arte. Pleo está pensado para los que lo dominan.",
+   "score": 6,
+   "verdict": "Flattering identity play lands emotionally but 'visibility, control, automation' stays generic with no proof or CTA.",
+   "tags": [
+    "Strong Identity",
+    "Generic Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFiRoyvkRAOlQ/image-shrink_1280/B4EaItVtIdHoAg-/0/1796056994752/Meta_TOFU_Static_01_ES_1x1png2a?e=2147483647&v=beta&t=feSarNTeuzoo9PEz-06lZTTYqu21o6flxiWSzpI0_dM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Zekerheid is jouw sterkste valuta",
+   "head": "Zekerheid is jouw sterkste valuta.",
+   "score": 6,
+   "verdict": "Real-time tracking claim lands but no proof or CTA to convert the interested buyer.",
+   "tags": [
+    "No Proof",
+    "No CTA",
+    "Decent Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQH1jSGHI8W11w/image-shrink_1280/B4EaIyGQTJJMAY-/0/1796136830540/LinkedIn_MOFU_Combined_Static_02_NL_1x1png2a?e=2147483647&v=beta&t=0uiGIcSgs51jcclfF2CdsNaTZVvt3RZiG36g1-rKWgE"
+  },
+  {
+   "plat": "Google",
+   "title": "Firmakort fra Pleo",
+   "head": "Firmakort",
+   "score": 5,
+   "verdict": "Social proof number is the only hook; no pain, outcome, or offer beyond a category label.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2429681268095418485"
+  },
+  {
+   "plat": "Google",
+   "title": "Ausgaben Im Griff Rechnungsfreigabe",
+   "head": "Ausgaben Einfach Im Griff - Rechnungsfreigabe-Tool",
+   "score": 5,
+   "verdict": "Query match is solid but value stays generic with no proof or specific outcome.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9371165157983947139"
+  },
+  {
+   "plat": "Google",
+   "title": "Programa de gestión del gasto",
+   "head": "Programa de gestión del gasto - Gestiona tu gasto en un lugar",
+   "score": 5,
+   "verdict": "Category-level headline and identical generic body to ad 2, with no sitelinks or proof to differentiate.",
+   "tags": [
+    "Generic Hook",
+    "Thin Outcome",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3307733982558958121"
+  },
+  {
+   "plat": "Meta",
+   "title": "Otros ven un puzzle, tú ves un plan",
+   "head": "Da el siguiente paso antes que el resto",
+   "score": 5,
+   "verdict": "Aspirational brand line lands well visually but anchors to no specific finance pain or category entry point.",
+   "tags": [
+    "Sharp Imagery",
+    "No Bridge",
+    "Single Idea"
+   ],
+   "fix": "",
+   "img": "https://scontent.fruh4-4.fna.fbcdn.net/v/t39.35426-6/813525940_2236434970534780_2197850247778443998_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=OpoYGuQXa-QQ7kNvwE0Iyxz&_nc_oc=AdpPY-vxNBhgZGBLwydG5gSz_tkYkHB3qNlGvq8axaCOGoodK3iUXdowNY1RCD8qSa0&_nc_zt=14&_nc_ht=scontent.fruh4-4.fna&_nc_gid=luwQItR6S46lJB8Y22V3wQ&_nc_ss=70389&oh=00_AQVuNEKVNJfMjequkUnKQudKCRyOBl1u7dsFgakJAkzf8Q&oe=6B18B896"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 5
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 8
+  },
+  {
+   "t": "No Proof",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "No CTA",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  }
+ ]
+}

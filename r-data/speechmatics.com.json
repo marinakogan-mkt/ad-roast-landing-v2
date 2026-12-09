@@ -1,0 +1,100 @@
+{
+ "slug": "speechmatics.com",
+ "company": "Speechmatics",
+ "domain": "speechmatics.com",
+ "buyer": "The core buyer is a developer, AI/ML engineer, or product leader at a company embedding speech recognition or voice AI into a product or workflow, where poor accuracy on accented speech, multi-speaker audio, or multilingual conversations cr",
+ "to_fix": 3,
+ "scored": 14,
+ "avg": 7.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Voice AI is getting real",
+   "head": "Voice AI is getting real. Not just cool demo on a laptop real. This morning at #",
+   "score": 5,
+   "verdict": "Event vlog copy signals thought leadership, not a product offer for the builder ICP.",
+   "tags": [
+    "Brand Play",
+    "No Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQE2TIJxVixKnQ/videocover-high/B4EaEXPxMPIwBQ-/0/1791391374436?e=2147483647&v=beta&t=ddE5ZkNRmm-_ATTvJka22Mov_WFHVmC1A6jgFYPkRYk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Oak-1 multilingual medical model",
+   "head": "Try Oak free",
+   "score": 6,
+   "verdict": "Clinical imagery and model name land the vertical, but no proof point or privacy claim to close the skeptic.",
+   "tags": [
+    "Clear ICP",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQF4_6UTmnNVyg/image-shrink_1280/B4DaE7ubc8IoAc-/0/1792003389487/oak-1-1200x1200-03png?e=2147483647&v=beta&t=ex-V_zsfgqoq0Sx2pqByOa-A4mFRTHjeGiFR-6x2-xg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "People actually building voice AI",
+   "head": "San Francisco, I want to meet the people actually building voice AI. Not just th",
+   "score": 6,
+   "verdict": "Authentic developer-community tone fits the ICP but carries no product claim, proof, or offer to drive a click.",
+   "tags": [
+    "Strong Role Signal",
+    "No Proof",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQG3yOLXmeo9Gg/videocover-high/B56aEWNELDHABQ-/0/1791373889473?e=2147483647&v=beta&t=94Xy7BclioQcHNIzKByxLuDBLkHgRZlaXLN5lfYCSP0"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 3,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Brand Play",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Clear ICP",
+   "n": 1
+  }
+ ]
+}

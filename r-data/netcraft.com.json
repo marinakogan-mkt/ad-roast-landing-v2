@@ -1,0 +1,163 @@
+{
+ "slug": "netcraft.com",
+ "company": "Netcraft",
+ "domain": "netcraft.com",
+ "buyer": "Security, fraud, and brand protection leaders including CISOs, VP/Director of Cybersecurity, Head of Fraud, Brand Protection Managers, and Threat Intelligence leads at mid-to-large enterprises and government bodies whose recognizable brands",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Best Brand Protection Solution",
+   "head": "Detect and Disrupt Phishing Faster",
+   "score": 4,
+   "verdict": "Anonymous G2 quote is on-ICP but 'best solution on the market' is a generic superlative with no concrete outcome or next step.",
+   "tags": [
+    "Anonymous Customer",
+    "No Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEk01mitzggcA/image-shrink_1280/B4DZze67qIGsAg-/0/1773266516950/G2Quotes01png?e=2147483647&v=beta&t=2_qNSzL7NqUgJPIBbsBHjEYAEj8Uo42ljwj8X3fKavM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "#1 Brand Protection ROI",
+   "head": "Stop Phishing and Brand Abuse",
+   "score": 6,
+   "verdict": "Four G2 badges plus a '#1 in Brand Protection ROI' claim give strong peer proof, but no CTA or next step is visible.",
+   "tags": [
+    "Strong Proof",
+    "Clear ICP",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFBy2EoUonFGg/image-shrink_1280/B4DZze67orIAAk-/0/1773266516823/G2BrandProtectionROIpng?e=2147483647&v=beta&t=0fOtamDAXTN_BCYlkp3TXZPyMUZ8JkGShkbnYfMBeYY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "#1 Brand Protection ROI",
+   "head": "Stop Phishing and Brand Abuse",
+   "score": 6,
+   "verdict": "Same four G2 badges and '#1 ROI' claim land well with the ICP, but no CTA or next step is present to convert interest.",
+   "tags": [
+    "Strong Proof",
+    "Clear ICP",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQE5U-yj7RoVAA/image-shrink_1280/B4DZze98jcG0Ac-/0/1773267306988/G2BrandProtectionROIpng?e=2147483647&v=beta&t=VwtwsTPvJLb9gKOPH13WOZRmob_LCLsBbM4kxaikyaQ"
+  },
+  {
+   "plat": "Google",
+   "title": "Stop Brand Infringement",
+   "head": "Stop Brand Infringement",
+   "score": 5,
+   "verdict": "Right buyer, right pain, but 'detecting, disrupting, removing' is a generic capability list with no speed or outcome proof.",
+   "tags": [
+    "Vague Value",
+    "No Differentiator",
+    "Weak Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14353836669400504162"
+  },
+  {
+   "plat": "Google",
+   "title": "Stop Brand Infringement",
+   "head": "Stop Brand Infringement",
+   "score": 5,
+   "verdict": "Right buyer, right pain, but 'detecting, disrupting, removing' is a generic capability list with no speed or outcome proof.",
+   "tags": [
+    "Vague Value",
+    "No Differentiator",
+    "Weak Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3570680229078189961"
+  },
+  {
+   "plat": "Google",
+   "title": "Stop Brand Infringement",
+   "head": "Stop Brand Infringement",
+   "score": 5,
+   "verdict": "Right buyer, right pain, but 'detecting, disrupting, removing' is a generic capability list with no speed or outcome proof.",
+   "tags": [
+    "Vague Value",
+    "No Differentiator",
+    "Weak Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5510806529133761273"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Value",
+   "n": 6
+  },
+  {
+   "t": "No Differentiator",
+   "n": 5
+  },
+  {
+   "t": "Weak Outcome",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Strong Proof",
+   "n": 2
+  }
+ ]
+}

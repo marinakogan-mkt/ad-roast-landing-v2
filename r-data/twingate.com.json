@@ -1,0 +1,163 @@
+{
+ "slug": "twingate.com",
+ "company": "Twingate",
+ "domain": "twingate.com",
+ "buyer": "Buyer roles include IT Directors, Information Security Officers, CTOs, SRE Managers, DevOps Engineers, and Network Architects at companies operating distributed or remote workforces, cloud-heavy infrastructure (AWS, GCP, Kubernetes), or con",
+ "to_fix": 11,
+ "scored": 16,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "BYOC Panel Aug 19 San Francisco",
+   "head": "BYOC Panel | Aug 19 | San Francisco",
+   "score": 5,
+   "verdict": "Brand event post for a niche BYOC topic, not a demand-gen ad; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "Niche Topic",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFO5oTfuG5sFw/image-shrink_1280/B4DZ_y0uZZHgAc-/0/1786485335898/Li1080x1080D3png?e=2147483647&v=beta&t=Scd-5FJDPNyuHZhiNra00RgVoHS_w7pF05bmT69WarI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Most Expensive Promotion in Engineering",
+   "head": "The most expensive promotion in engineering is the one nobody questioned. An eng",
+   "score": 5,
+   "verdict": "Brand or thought-leadership post about IC career paths, not a demand-gen ad; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No Product Signal",
+    "Wrong Buyer Pain"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQFPUrMCvJNnwg/feedshare-shrink_1280/B56aA6PG2gKkAM-/0/1787683434224?e=2147483647&v=beta&t=tLo1vodgoqwHEa-U2vINoufDNcfG1617HKp4hI9BEI4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "BYOC Panel: Deploying Software in Customer Environments",
+   "head": "BYOC Panel, Aug 19: Can you run this in our environment?",
+   "score": 6,
+   "verdict": "Relevant to SaaS and cloud engineering leaders but the BYOC angle is adjacent to the core VPN-replacement pain, not central to it.",
+   "tags": [
+    "Adjacent ICP",
+    "Named Speakers",
+    "Niche Topic"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEiySs3zzPQNA/image-shrink_1280/B4DZ_y09APHEAg-/0/1786485395964/Li1080x1080D3png?e=2147483647&v=beta&t=aucBppIciRKCBObEXvgKHCPdxi44u5ufTEpGt7lA5ME"
+  },
+  {
+   "plat": "Google",
+   "title": "Business VPN with Zero Trust",
+   "head": "Business VPN with Zero Trust - Business VPN for Mid-Market",
+   "score": 5,
+   "verdict": "Repeating 'Business VPN' twice and stacking generic claims dilutes the Zero Trust differentiation for a high-intent buyer.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14391812973239361468"
+  },
+  {
+   "plat": "Google",
+   "title": "Secure Remote Access Zero Trust",
+   "head": "Secure Remote Access - Zero Trust",
+   "score": 5,
+   "verdict": "Reads like an educational explainer, not a product offer, weakening purchase intent at a high-intent moment.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7542740140137715111"
+  },
+  {
+   "plat": "Google",
+   "title": "Future Proof VPN Replacement Solution",
+   "head": "Future Proof VPN - VPN Replacement Solution",
+   "score": 6,
+   "verdict": "Speed and free-trial sitelinks add value but the headline is vague and the body stays generic on the replacement case.",
+   "tags": [
+    "Vague Offer",
+    "Weak Hook",
+    "Strong Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8631749271575871138"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Niche Topic",
+   "n": 4
+  },
+  {
+   "t": "Adjacent ICP",
+   "n": 3
+  },
+  {
+   "t": "Named Speakers",
+   "n": 3
+  },
+  {
+   "t": "Weak Demand Signal",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  }
+ ]
+}

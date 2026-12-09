@@ -1,0 +1,171 @@
+{
+ "slug": "niural.com",
+ "company": "Niural",
+ "domain": "niural.com",
+ "buyer": "The core buyers are HR leaders, People Ops directors, CFOs, Controllers, and General Counsels at companies that employ or contract workers across multiple countries or employment types, including US W-2, PEO-covered, EOR-hired, and internat",
+ "to_fix": 13,
+ "scored": 24,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Upside Down Payroll Song",
+   "head": "Sometimes a message truly doesn't hit you until you hear it a different way. We'",
+   "score": 5,
+   "verdict": "AI-generated music concept is memorable but delivers no buyer pain or concrete value proposition.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQEOGYp4HMOGpA/videocover-high/B56aDtckt5IcBQ-/0/1790690087849?e=2147483647&v=beta&t=JRbzNcoN-0YDugF-XuJOtPyl9E9HNrbFrcZhy4o5McA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Niural AI Summit 2026 RSVP",
+   "head": "Complimentary access for Finance & HR leaders.",
+   "score": 5,
+   "verdict": "Event invite with credible speakers but zero product value prop for the HR or finance buyer scrolling the feed.",
+   "tags": [
+    "Brand Event",
+    "No Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFKBIMgErsc9Q/image-shrink_800/B56Z5ERJofKsAg-/0/1779261807537/summit-image1jpeg?e=2147483647&v=beta&t=2VMWl9wiNtH6yvnbNOmIOKT4Sh8DNuCYcJTSaoGm8CI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "SF Tech Week Music Video",
+   "head": "We're pumped up for #SFtechweek . So much so, well, we created a music vid. We c",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Play",
+    "No Offer",
+    "Wrong Context"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFj6lnp7hL-qA/videocover-high/B4DaDEqq1pIkBM-/0/1790005923580?e=2147483647&v=beta&t=6HSzE5E1ixUlcYNuAbIzB82qdkzIH0lO2Px96yj7pn8"
+  },
+  {
+   "plat": "Google",
+   "title": "Niural Official Payroll HR Site",
+   "head": "Niural Official Payroll HR Site",
+   "score": 5,
+   "verdict": "Brand homepage ad lists capabilities but offers no specific hook or reason to click over a competitor.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5344301920782183455"
+  },
+  {
+   "plat": "Google",
+   "title": "Employer Of Record Hire Anywhere",
+   "head": "Employer Of Record Hire Anywhere",
+   "score": 6,
+   "verdict": "Headline matches EOR search intent well but body is a single thin line with no proof, specifics, or reason to prefer Niural.",
+   "tags": [
+    "Query Match",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4017936820688449985"
+  },
+  {
+   "plat": "Google",
+   "title": "See Your Rate No Commitment",
+   "head": "See Your Rate No Commitment",
+   "score": 6,
+   "verdict": "Headline and sitelinks are strong but body copy pivots to benefits renewal, misaligning with a payroll comparison query.",
+   "tags": [
+    "Strong Sitelinks",
+    "Off Query",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15980089940747663582"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 9,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "No Offer",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Brand Event",
+   "n": 2
+  }
+ ]
+}

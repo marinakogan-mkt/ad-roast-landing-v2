@@ -1,0 +1,141 @@
+{
+ "slug": "contentful.com",
+ "company": "Contentful",
+ "domain": "contentful.com",
+ "buyer": "Primary buyers are Head of Digital Experience, VP of Engineering, CTO, Head of Content Operations, and Digital Product Managers at mid-market to enterprise organizations that operate content-heavy digital properties across web, mobile, and ",
+ "to_fix": 15,
+ "scored": 18,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Large Support Community",
+   "head": "Contentful - Large Support Community",
+   "score": 4,
+   "verdict": "Support community is a weak headline hook for a high-intent buyer; composable platform value is buried in body.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16889028063310340629"
+  },
+  {
+   "plat": "Google",
+   "title": "New Standard in Content Management",
+   "head": "Contentful",
+   "score": 4,
+   "verdict": "Category claim with no specific outcome or reason to click over rivals.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1226485369913576066"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered Content Delivery",
+   "head": "AI-Powered Content Delivery",
+   "score": 5,
+   "verdict": "Outcome is directionally right but 'faster' and 'scale' are category-level claims with no specificity.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14290398275860159321"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 15,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 12
+  },
+  {
+   "t": "Vague Offer",
+   "n": 8
+  },
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  }
+ ]
+}

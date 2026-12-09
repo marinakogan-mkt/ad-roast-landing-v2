@@ -1,0 +1,103 @@
+{
+ "slug": "fluency.inc",
+ "company": "Fluency",
+ "domain": "fluency.inc",
+ "buyer": "The core buyers are heads of ad operations, group media managers, directors of digital strategy, and senior marketing managers at digital advertising agencies managing 50 or more client accounts, as well as in-house performance marketing an",
+ "to_fix": 4,
+ "scored": 16,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Recharge at Advertising Week",
+   "head": "Somewhere between session four and coffee number three at Advertising Week, you'",
+   "score": 5,
+   "verdict": "Event brand play with no product hook or ICP pain addressed.",
+   "tags": [
+    "Brand Moment",
+    "No Value Prop",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHXcIWY_0PMbQ/videocover-high/B4DaBs2Y2IJYBI-/0/1788532595980?e=2147483647&v=beta&t=Eux9IBNywrCTteJV1ziZzvMBNWuXpBSZiSfZ5rj3S34"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Fluency AdOps Lounge at Advertising Week",
+   "head": "At Advertising Week, the Fluency AdOps Lounge is where the swag comes with a sec",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Recap",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQE-SKBORBz_SA/videocover-high/B4DaBs6lGnKgBM-/0/1788533694778?e=2147483647&v=beta&t=rxNmF4NYcESkFhf5FnlpDZElrIxofUtJdiK6yvYoRGA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Fluency at Advertising Week",
+   "head": "Advertising Week | Oct 05, 2026 | Fluency",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Recap",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQF78IcfR8jsXg/articleshare-shrink_1280_800/B4EaCC5lfEH8Ag-/0/1788902529410?e=2147483647&v=beta&t=CQ3AXrx7gHNDuDIufaoAxg2srIFGS6k3T0pUEVl2gQo"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Event Recap",
+   "n": 2
+  },
+  {
+   "t": "Brand Play",
+   "n": 2
+  },
+  {
+   "t": "Brand Moment",
+   "n": 1
+  },
+  {
+   "t": "No Value Prop",
+   "n": 1
+  },
+  {
+   "t": "No ICP Signal",
+   "n": 1
+  },
+  {
+   "t": "Niche Jargon",
+   "n": 1
+  }
+ ]
+}

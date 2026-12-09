@@ -1,0 +1,133 @@
+{
+ "slug": "probabl.ai",
+ "company": "Probabl (Skore)",
+ "domain": "probabl.ai",
+ "buyer": "Data Scientists, ML Engineers, and Heads of Data Science at mid-to-large enterprises or data-intensive scale-ups that are actively using or evaluating AI coding agents (Cursor, Claude Code, ChatGPT, Pi) to build scikit-learn or gradient-boo",
+ "to_fix": 11,
+ "scored": 18,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Probabl Brand Headline Only",
+   "head": "Probabl",
+   "score": 3,
+   "verdict": "Bare brand name as headline with a generic body gives the searcher no reason to click over any competitor.",
+   "tags": [
+    "No Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14066489571231194761"
+  },
+  {
+   "plat": "Google",
+   "title": "Own your Data Science",
+   "head": "Own your Data Science",
+   "score": 4,
+   "verdict": "Headline is too vague to signal a specific outcome, and the body only restates authority without a concrete offer.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17983637456707825549"
+  },
+  {
+   "plat": "Google",
+   "title": "Own your Data Science",
+   "head": "Own your Data Science",
+   "score": 4,
+   "verdict": "Identical to ad #3, headline is too vague to signal a specific outcome, and the body only restates authority without a concrete offer.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9841707850637012233"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 11,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Mixed Messages",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  }
+ ]
+}

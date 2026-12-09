@@ -1,0 +1,100 @@
+{
+ "slug": "pimberly.com",
+ "company": "Pimberly",
+ "domain": "pimberly.com",
+ "buyer": "The core buyers are eCommerce Managers, Product Managers, Digital or Marketing Directors, IT leaders, and senior operations or commercial management at mid-market to enterprise manufacturers, distributors, and multi-brand retailers managing",
+ "to_fix": 3,
+ "scored": 9,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Meet the founder at Booth D80",
+   "head": "Meet Martin Balaam and the Pimberly team at Booth D80",
+   "score": 5,
+   "verdict": "Brand/event post with proof badges but no buyer pain or offer to act on.",
+   "tags": [
+    "No Offer",
+    "Weak Hook",
+    "Clear Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGtnMJRdJGWpw/image-shrink_1280/B4DaClRTedLAAg-/0/1789479172244/pim15sep1jpg?e=2147483647&v=beta&t=zFBQ5nZwrhLlHG4cjrg_ylIEf-Nr0ZOcmRHHMS9P3ec"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Digital Product Passports sustainability data",
+   "head": "Digital Product Passports making sustainability data hard facts",
+   "score": 6,
+   "verdict": "Timely compliance angle is relevant.",
+   "tags": [
+    "Relevant Topic",
+    "No CTA",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQHlaYJv3DNJXA/articleshare-shrink_1280_800/B4DaBr44hAKAAY-/0/1788516470341?e=2147483647&v=beta&t=yhGpltNVaRbygdfEmQGDq6I7nymZ1e6TDxGuBOxikRA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Pimberly named leading PIM software",
+   "head": "Pimberly named leading PIM software at G2 Awards",
+   "score": 6,
+   "verdict": "Award claim is credible with badges and logos but copy stays self-congratulatory with no buyer outcome.",
+   "tags": [
+    "Clear Proof",
+    "No Pain Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFfKt4JAGsRfA/image_627_1200/B56aCBeIrsIkAQ-/0/1788878556082/pim8sep3jpg?e=2147483647&v=beta&t=-4nkeGdKV6zYrc7Yms6Dw42Gd_Pp0Ts90LZ8SokObYg"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 9,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Clear Proof",
+   "n": 2
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  },
+  {
+   "t": "Relevant Topic",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  },
+  {
+   "t": "No Pain Signal",
+   "n": 1
+  }
+ ]
+}

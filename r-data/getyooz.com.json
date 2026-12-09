@@ -1,0 +1,125 @@
+{
+ "slug": "getyooz.com",
+ "company": "Yooz",
+ "domain": "getyooz.com",
+ "buyer": "The primary buyers are CFOs, Controllers, AP Managers, and Finance Directors at mid-market to enterprise companies that process significant invoice volumes and are still relying on manual, paper-based, or partially automated AP workflows. T",
+ "to_fix": 9,
+ "scored": 17,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Thriving in Transition: A CFO Handbook for 2026",
+   "head": "📘 Download the eBook",
+   "score": 5,
+   "verdict": "CFO role framing is on-ICP but the offer is broad thought leadership with no AP automation pain or proof point.",
+   "tags": [
+    "Right Buyer",
+    "Vague Offer",
+    "No AP Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHWMZgnS7RVjw/image-shrink_800/B56ZyOxxKwHQAg-/0/1771921937312/Sanstitre-174png?e=2147483647&v=beta&t=wX5c-MZUqNGyGeiP3A-Wp1JwMSqTb-SSDL8QMZcS4zI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The 4 types of CFOs shaping finance in 2026",
+   "head": "📘 Download the eBook",
+   "score": 5,
+   "verdict": "Curiosity hook on CFO archetypes is mildly engaging but disconnected from AP pain, no proof or specific outcome.",
+   "tags": [
+    "Right Buyer",
+    "No AP Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEm9DpyNJMBFQ/image-shrink_800/B56Zx69_T6HsAg-/0/1771589596673/Sanstitre-25png?e=2147483647&v=beta&t=K6Pix3x-Yic1oipqItUF0Tz-J2umd_XubZp3xcI0mTE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The 4 types of CFOs",
+   "head": "📘 Download the eBook",
+   "score": 5,
+   "verdict": "CFO audience is right but the ebook topic is strategic identity, not AP pain or automation ROI.",
+   "tags": [
+    "Right Buyer",
+    "Vague Offer",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHEXS-RwQHSDQ/image-shrink_800/B56ZyOyOr1HYAo-/0/1771922058235/Sanstitre-165png?e=2147483647&v=beta&t=zJmuihl7xOdQHKURIQ1S1NEbmTmc7CUmVdmFVXgSUOU"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 9,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Right Buyer",
+   "n": 3
+  },
+  {
+   "t": "No AP Hook",
+   "n": 2
+  },
+  {
+   "t": "No Pain Signal",
+   "n": 2
+  },
+  {
+   "t": "Relevant Topic",
+   "n": 2
+  },
+  {
+   "t": "Compliance Hook",
+   "n": 2
+  }
+ ]
+}

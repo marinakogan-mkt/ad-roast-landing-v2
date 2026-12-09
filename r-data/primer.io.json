@@ -1,0 +1,113 @@
+{
+ "slug": "primer.io",
+ "company": "Primer",
+ "domain": "primer.io",
+ "buyer": "Head of Payments, Payments Product Owner, Director of Product (Payments), Head of Engineering (Platform), VP Finance, or CFO at a mid-market to enterprise merchant that processes high volumes of online transactions across multiple payment p",
+ "to_fix": 6,
+ "scored": 12,
+ "avg": 5.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Primer Impact Promotores Ebook",
+   "head": "Tu campaña de promotores no debería parecer una escena de Misión Imposible. Brie",
+   "score": 1,
+   "verdict": "Wrong brand and wrong category entirely, this is a retail promoter campaign tool, not payments infrastructure.",
+   "tags": [
+    "Wrong Brand",
+    "Wrong Buyer",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGt9lsUt4o8cA/image-shrink_1280/B4DaCQPvgKIoAc-/0/1789126441234/PrimerImpactopng?e=2147483647&v=beta&t=JxMagabtTJbxZF0UzrsoDl3pnpJVgHg9o2bHPm_GLdg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Primer Impact Semaforo Ebook",
+   "head": "Imagina un semáforo para validar tu campaña de promotores: 🟢 Mensaje simple y a",
+   "score": 1,
+   "verdict": "Wrong brand and wrong category, a PDV promoter campaign guide aimed at retail marketers, not payments buyers.",
+   "tags": [
+    "Wrong Brand",
+    "Wrong Buyer",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEywr0LRm6_TQ/image-shrink_1280/B4DaCQX_TfHUAc-/0/1789128603299/PIAnuncio5singleimagev2gif?e=2147483647&v=beta&t=WCa5TFbrSU97tAkj_BFW5VDxyW7iLZ_FOEjwUH1OF9s"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Mi Campana Promotores Funciona",
+   "head": "“Mi campaña de promotores funciona perfectamente.” Pero mientras dices eso está ",
+   "score": 1,
+   "verdict": "Wrong brand and wrong category, a retail promoter campaign ebook with zero relevance to payments infrastructure buyers.",
+   "tags": [
+    "Wrong Brand",
+    "Wrong Buyer",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHcSBSkpScRyg/image-shrink_1280/B4DaCQQnZuK8Ag-/0/1789126670296/PIAnuncio2Singlev3png?e=2147483647&v=beta&t=E7yq1H9BdSfS8f_K88Azr3O8XsKqvCYeIjCy9-nZbZ4"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 1
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 6,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer",
+   "n": 4
+  },
+  {
+   "t": "No ICP Signal",
+   "n": 4
+  },
+  {
+   "t": "Wrong Brand",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Wrong Vertical",
+   "n": 1
+  },
+  {
+   "t": "Vague offer",
+   "n": 1
+  }
+ ]
+}

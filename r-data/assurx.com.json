@@ -1,0 +1,151 @@
+{
+ "slug": "assurx.com",
+ "company": "AssurX",
+ "domain": "assurx.com",
+ "buyer": "Quality Directors, VP of Quality, Regulatory Affairs Managers, Compliance Officers, and EHS or Operations leaders at mid-to-large enterprises in heavily regulated industries including pharma and biotech, medical device and diagnostics, ener",
+ "to_fix": 9,
+ "scored": 11,
+ "avg": 5.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "See Where Document Management Fits",
+   "head": "See where document management fits into your quality program. Watch the overview",
+   "score": 5,
+   "verdict": "Soft 'watch the overview' CTA and no stated outcome make this too passive for a cold LinkedIn feed.",
+   "tags": [
+    "Weak CTA",
+    "No Outcome",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG8OR8zg6W2tA/videocover-high/B4EaH1H6T1IIBQ-/0/1795113856770?e=2147483647&v=beta&t=u9vYnwEegHJtj5bx1AP-47vldGvxA9OZft8pOX7MttE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Build a Stronger Approach to Quality",
+   "head": "Build a Stronger Approach to Quality Management",
+   "score": 5,
+   "verdict": "Dashboard screenshot adds credibility but headline and body are generic category claims with no specific outcome or proof.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFwx0c1osFRWw/image-shrink_1280/B4EaARANVdHYAc-/0/1786991662829/analyticsdashboardpng?e=2147483647&v=beta&t=UvSFVO1RPdIv87i-DO1pNILmDwCfOCoSuVTEaYT6J-M"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Bring Compliance and Operations Together",
+   "head": "Bring Compliance and Operations Together",
+   "score": 6,
+   "verdict": "Integration diagram shows real depth but copy stays generic, no outcome or proof to close the gap.",
+   "tags": [
+    "No Proof",
+    "Vague Value",
+    "Strong Visual"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQH4SL8XmMhGwA/image-shrink_1280/B4EaH1AJ8BHoAY-/0/1795111821754/ECOSUseCaseWorkflowpng?e=2147483647&v=beta&t=aPOzE3vYW03Mtb5-SdLuVA69qCoDE-vRWGO--8ugumg"
+  },
+  {
+   "plat": "Google",
+   "title": "AssurX Enterprise QMS",
+   "head": "AssurX Enterprise QMS",
+   "score": 4,
+   "verdict": "Headline names the product but body copy is a vague aspiration with no outcome tied to the buyer's actual pain.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2064194539005965432"
+  },
+  {
+   "plat": "Google",
+   "title": "NERC Compliance Consultants",
+   "head": "NERC Compliance Consultants",
+   "score": 4,
+   "verdict": "Headline targets consultants, not the software buyer, creating an ICP mismatch for a product-sale search ad.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Query",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12625869859355687395"
+  },
+  {
+   "plat": "Google",
+   "title": "Quality Management Software",
+   "head": "Quality Management Software",
+   "score": 4,
+   "verdict": "Generic category headline and vague body copy deliver no specific outcome for the ICP buyer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4491420768925659659"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 7,
+   "fix": 6,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Off Query",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  }
+ ]
+}

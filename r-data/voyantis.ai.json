@@ -1,0 +1,100 @@
+{
+ "slug": "voyantis.ai",
+ "company": "Voyantis",
+ "domain": "voyantis.ai",
+ "buyer": "Head of Growth, VP of Performance Marketing, Director of User Acquisition, or Growth Marketing Lead at a mid-market to enterprise consumer-facing company that runs significant paid media budgets on Google, Meta, or TikTok and is losing coho",
+ "to_fix": 3,
+ "scored": 10,
+ "avg": 7.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Signal Engineering for Data Professionals",
+   "head": "Looking forward to Barbara Galiza and Timo Dechau 's signal engineering workshop",
+   "score": 5,
+   "verdict": "Brand post promoting a sponsored workshop aimed at data practitioners, not the growth buyer decision-maker.",
+   "tags": [
+    "Wrong Buyer",
+    "Brand Post",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQGmIVr84GD6Xw/feedshare-shrink_1280/B4DZ4htyjcJYAM-/0/1778682112572?e=2147483647&v=beta&t=dl81YwkQBXQ4pLd0-3-PnS3kYGzPK1Y8lvMq1txfb_8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Coinbase at Google ReThink Apps",
+   "head": "Last week, I had the opportunity to take the stage at Google’s ReThink Apps conf",
+   "score": 6,
+   "verdict": "Named fintech proof point lands well but the hook buries the insight behind a personal anecdote opener.",
+   "tags": [
+    "Strong Social Proof",
+    "Weak Hook",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQG4iAQ6-dQ7hA/feedshare-shrink_1280/B56aENKuWXHMAM-/0/1791222278720?e=2147483647&v=beta&t=rwI_mnQbdSqbGIniA3bUG_AOhq-qUojulyXNKKbIoZ8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Signal Engineering for Data Professionals",
+   "head": "Marketers, tag your data team! We’re going to teach them how to make value-based",
+   "score": 6,
+   "verdict": "Webinar targets data teams, not the growth buyer who holds the budget and feels the LTV pain.",
+   "tags": [
+    "Wrong Buyer",
+    "Weak Hook",
+    "Event Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQE9vPju2BkYvA/feedshare-shrink_1280/B4DZ3zdlNOJAAM-/0/1777906111643?e=2147483647&v=beta&t=JevQ39rBMTCSaRVbXhgxSxsv8L0jDcZJ9wtctibLyD4"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 2
+  },
+  {
+   "t": "Brand Post",
+   "n": 1
+  },
+  {
+   "t": "Strong Social Proof",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  },
+  {
+   "t": "Event Offer",
+   "n": 1
+  }
+ ]
+}

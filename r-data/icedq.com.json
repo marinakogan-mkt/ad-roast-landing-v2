@@ -1,0 +1,121 @@
+{
+ "slug": "icedq.com",
+ "company": "iceDQ (Torana Inc.)",
+ "domain": "icedq.com",
+ "buyer": "Buyer roles include Data Engineers, Data Quality Engineers, DataOps Engineers, QA/Test Leads for data platforms, Data Architects, and Heads of Data Engineering or Data Platform at enterprises operating large-scale data pipelines, ETL workfl",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Ranked #1 Data Testing Tool",
+   "head": "Ranked #1 Data Testing Tool",
+   "score": 5,
+   "verdict": "'Ranked #1' claim has no source cited, making the proof feel hollow on a high-intent query.",
+   "tags": [
+    "Unbacked Claim",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3558017989677801305"
+  },
+  {
+   "plat": "Google",
+   "title": "Ranked #1 Data Testing Tool",
+   "head": "Ranked #1 Data Testing Tool",
+   "score": 5,
+   "verdict": "'Ranked #1' claim has no source cited, making the proof feel hollow on a high-intent query.",
+   "tags": [
+    "Unbacked Claim",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13372230521544099550"
+  },
+  {
+   "plat": "Google",
+   "title": "Ranked #1 Data Testing Tool",
+   "head": "Ranked #1 Data Testing Tool",
+   "score": 5,
+   "verdict": "'Ranked #1' claim has no source cited, making the proof feel hollow on a high-intent query.",
+   "tags": [
+    "Unbacked Claim",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16362229140046224642"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 10,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Specific Metric",
+   "n": 1
+  }
+ ]
+}

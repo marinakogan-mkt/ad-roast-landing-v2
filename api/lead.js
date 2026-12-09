@@ -183,6 +183,24 @@ export default async function handler(req, res) {
     } catch (e) { return res.status(200).json({ ok: false, error: e.message }); }
   }
 
+  // ---- Landing por empresa (/r/<dominio>): vistas, clicks y el mail de la pantalla final. Solo guarda; no manda nada ----
+  if (action === 'lp-lead' || action === 'lp-view' || action === 'lp-click' || action === 'lp-step') {
+    const lpSlug = String((req.body && req.body.slug) || '').toLowerCase().replace(/[^a-z0-9.\-]/g, '').slice(0, 80);
+    if (!redis || !lpSlug) return res.status(200).json({ ok: true });
+    try {
+      const lpIp = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
+      const lpN = await redis.incr('lp:rl:' + lpIp + ':' + Math.floor(Date.now() / 3600000));
+      if (lpN === 1) await redis.expire('lp:rl:' + lpIp + ':' + Math.floor(Date.now() / 3600000), 7200);
+      if (lpN > 120) return res.status(200).json({ ok: true });
+      if (action !== 'lp-lead') { await redis.hincrby('lp:stats:' + lpSlug, action, 1); return res.status(200).json({ ok: true }); }
+      const lpEmail = String((req.body && req.body.email) || '').trim().toLowerCase();
+      if (!isValidEmail(lpEmail)) return res.status(400).json({ ok: false, message: 'Please enter a real work email.' });
+      await redis.set('lp:lead:' + lpEmail, { email: lpEmail, slug: lpSlug, first: String(req.body.first || '').slice(0, 60), last: String(req.body.last || '').slice(0, 60), ts: Date.now(), ref: String(req.body.ref || '').slice(0, 200) });
+      await redis.sadd('lp:leads', lpEmail);
+      return res.status(200).json({ ok: true });
+    } catch (e) { return res.status(200).json({ ok: true }); }
+  }
+
   if (action === 'book-intent' || action === 'book-mark') {
     if (!redis) return res.status(200).json({ ok: true, stored: false });
     // Leads are keyed by email (the auto-nudge channel); LinkedIn is stored alongside.

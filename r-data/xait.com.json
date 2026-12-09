@@ -1,0 +1,125 @@
+{
+ "slug": "xait.com",
+ "company": "Xait",
+ "domain": "xait.com",
+ "buyer": "Bid managers, proposal managers, tender managers, sales operations leaders, and heads of sales or commercial teams at mid-to-large enterprises that regularly respond to formal tenders and RFPs or configure and quote complex, interdependent ",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Seamless Salesforce CPQ CRM ERP",
+   "head": "Seamless Salesforce CPQ - Seamless CRM & ERP Integration",
+   "score": 5,
+   "verdict": "Integration hook is on-query but body copy repeats the same generic 'scale without constraints' line across ads.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/571147385222977073"
+  },
+  {
+   "plat": "Google",
+   "title": "Native HubSpot CPQ Custom Products",
+   "head": "Native HubSpot CPQ - Built for Custom Products",
+   "score": 5,
+   "verdict": "Integration angle is clear but 'scale without constraints' is generic filler with no outcome.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14622732113566332626"
+  },
+  {
+   "plat": "Google",
+   "title": "Enterprise CPQ Software Custom Products",
+   "head": "Enterprise CPQ Software - Built for Custom Products",
+   "score": 5,
+   "verdict": "Broad enterprise headline with no vertical anchor or specific outcome; body repeats the same generic capability claim as other ads.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3368727542523519060"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 1,
+   "fix": 0,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 17,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

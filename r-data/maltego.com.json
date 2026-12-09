@@ -1,0 +1,135 @@
+{
+ "slug": "maltego.com",
+ "company": "Maltego",
+ "domain": "maltego.com",
+ "buyer": "Buyer roles include intelligence analysts, OSINT analysts, criminal investigators, cyber threat intelligence analysts, fraud investigators, and security operations professionals, ranging from novice to technical levels. Qualifying accounts ",
+ "to_fix": 9,
+ "scored": 15,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Protect Your Organization from Converging Threats",
+   "head": "A leaked credential becomes an insider incident. A hostile post signals a physic",
+   "score": 6,
+   "verdict": "Threat scenarios hook well but document cover stays generic with no specific outcome or proof.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E1FAQE4CAIy3s7dug/feedshare-document-cover-images_480/B4EaDrqWPjIoBA-/0/1790660143240?e=2147483647&v=beta&t=8B7UQ9aIFj0d3NK0S5WkY_kSjEz-uM8SsBNSqJfkNCw"
+  },
+  {
+   "plat": "Google",
+   "title": "Maltego",
+   "head": "Maltego",
+   "score": 5,
+   "verdict": "Social proof claim is vague and unquantified, giving a searching buyer no specific reason to click.",
+   "tags": [
+    "Weak Outcome",
+    "Vague Offer",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8775018561071613283"
+  },
+  {
+   "plat": "Google",
+   "title": "Maltego Investigative Software Computer Forensic Tool",
+   "head": "Maltego Investigative Software - Computer Forensic Tool Testing",
+   "score": 5,
+   "verdict": "Headline mixes investigative software with computer forensic tool testing, diluting focus and confusing the query match.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Split Promise"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1609018219514371590"
+  },
+  {
+   "plat": "Google",
+   "title": "All-in-One Maltego OSINT Tool",
+   "head": "All-in-One Tool - Maltego OSINT Tool",
+   "score": 5,
+   "verdict": "ICP query match is solid but value stays generic with no specific outcome.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14049021755426932190"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 8,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Split Promise",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "slug": "customaite.ai",
+ "company": "Customaite",
+ "domain": "customaite.ai",
+ "buyer": "Buyers are Customs Managers, Heads of Operations, Business Improvement leads, and CFOs at customs brokers, freight forwarders, and enterprise in-house customs teams that file significant volumes of import/export declarations across multiple",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 7.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Full compliance. Seamless communication.",
+   "head": "Full compliance. Seamless communication. Explore the features built to simplify ",
+   "score": 4,
+   "verdict": "Generic compliance promise with no specific pain, proof, or reason to click over any rival.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHFO9sR5fDXoA/videocover-high/B4EZ1tSRNEIwBk-/0/1775655001503/Fullcompliance--seamlesscommunicationmp4?e=2147483647&v=beta&t=L1JUerC3unFuebZ6WKJn4Wm9rtzj4sMT-7AmKa8Ms94"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "One platform, full visibility",
+   "head": "One platform, full visibility",
+   "score": 5,
+   "verdict": "Audit trail mention is relevant but 'product data and customer follow-up' frames a CRM, not a customs ops tool.",
+   "tags": [
+    "Generic Hook",
+    "Wrong Buyer Signal",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGdi_vHfyY8RA/image-shrink_1080_1080/B4EaCL5cINHMAk-/0/1789053485898?e=1793458800&v=beta&t=GtpwI08A-SnICZZmNrbpGKIVCIqbB3zTxF1i0IaBmXU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Dedicated AI Assistant for Customs",
+   "head": "A dedicated AI assistant in your customs process. Discover the features that sim",
+   "score": 6,
+   "verdict": "Copy names the right buyer and outcome but 'simplify declarations' is too vague to differentiate or compel a click.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGGFWmu8G239w/videocover-high/B4EZ1tSRZRG8Bk-/0/1775655001778/AdedicatedAIassistantinyourcustomsprocess-mp4?e=2147483647&v=beta&t=XTLLvoEl7ss3z_44vyQishrmhu79qjaWHSDafA8Yf4s"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  }
+ ]
+}

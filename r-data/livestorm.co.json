@@ -1,0 +1,105 @@
+{
+ "slug": "livestorm.co",
+ "company": "Livestorm",
+ "domain": "livestorm.co",
+ "buyer": "The core buyers are Marketing Managers, Demand Generation Managers, and Field Marketing leads at B2B and B2C companies who run webinars to generate and nurture pipeline and need CRM-connected engagement data to prove ROI. Secondary buyers i",
+ "to_fix": 5,
+ "scored": 15,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "L'ere post-Google: visible sur ChatGPT",
+   "head": "Vos prospects cherchent sur ChatGPT. Vous n'y êtes pas. Le trafic organique Goog",
+   "score": 5,
+   "verdict": "Timely AI-search hook is compelling but the bridge to Livestorm webinars as the solution is absent.",
+   "tags": [
+    "Strong Hook",
+    "No Bridge",
+    "Off Problem"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQESCGV6N3Ha9g/ads-document-cover-images_480/B4EZ4X5IMHJMAw-/0/1778517316663/EskimozxLivestorm-GlobalSearch-Avril26pdf?e=2147483647&v=beta&t=zt-f7UJRDpTgQDVILDKgLnY8UhyAtiys4AhCKs9iwvY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Content Cascade guide: 1 webinar, 10+ assets",
+   "head": "The Content Cascade guide: turn 1 webinar into 10+ marketing assets. Your teams ",
+   "score": 6,
+   "verdict": "Useful premise for the ICP but the asset title on the creative differs from the headline, splitting the promise.",
+   "tags": [
+    "Relevant Topic",
+    "Split Promise",
+    "No Preview"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGh8veBRRfzTg/ads-document-cover-images_480/B4EaBnyJU4GwA4-/0/1788447599773/ContentRepurposingGuide-LivestormxYouLoveWordspdf?e=2147483647&v=beta&t=6KLKcsoOWdrDmHdKWSYNNfK-muR4wiW0Ka_4IL-h3CI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Guide to ABM Play that Actually Works",
+   "head": "Build a high-impact ABM strategy",
+   "score": 6,
+   "verdict": "Rich content preview and credible co-authors, but ABM strategy is a stretch from Livestorm's core webinar ROI problem.",
+   "tags": [
+    "Strong Preview",
+    "Credible Partners",
+    "Asset Off Problem"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGlQ7znAx95Ng/image-shrink_1280/B4EZuQI5gnIMAc-/0/1767649811373/EN-Ads-ABMV2png?e=2147483647&v=beta&t=psiPq1vFTue2wIiGjet4Zy3ftOZ2ko_okDxm8xqO6QU"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Bridge",
+   "n": 2
+  },
+  {
+   "t": "Strong Hook",
+   "n": 1
+  },
+  {
+   "t": "No Bridge",
+   "n": 1
+  },
+  {
+   "t": "Off Problem",
+   "n": 1
+  },
+  {
+   "t": "Relevant Topic",
+   "n": 1
+  },
+  {
+   "t": "Split Promise",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "slug": "litify.com",
+ "company": "Litify",
+ "domain": "litify.com",
+ "buyer": "Managing Partners, COOs, Legal Operations Directors, IT Directors, and Practice Group Leaders at mid-market to enterprise law firms handling high-volume caseloads (personal injury, insurance defense, immigration) and at corporate legal depa",
+ "to_fix": 12,
+ "scored": 19,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Highest-Caliber Room in Plaintiff Law",
+   "head": "Secure your seat at LitiQuest.com",
+   "score": 6,
+   "verdict": "Aspirational positioning lands the segment but 'game-changing firm strategy' is vague and no speaker or agenda proof backs the claim.",
+   "tags": [
+    "Segment Fit",
+    "Vague Draw",
+    "No Speaker Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHzydj-nDPoEQ/image-shrink_1280/B4DaHy1XaYJcAY-/0/1795075438498/LQ27_CustomerAd21jpg?e=2147483647&v=beta&t=tvgV9BJorDjb2WAUWyHgh6G_MKAIF28M5spABeFRGNg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The Room Is Filling Up",
+   "head": "Secure your seat at LitiQuest.com",
+   "score": 6,
+   "verdict": "Urgency hook is solid and peer-caliber framing resonates, but no named speakers, agenda, or concrete draw beyond FOMO.",
+   "tags": [
+    "Urgency Hook",
+    "Segment Fit",
+    "No Concrete Draw"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHKA_OtgX2q_Q/image-shrink_1280/B4DaHy01ArHkAY-/0/1795075297569/LQ27_CustomerAd1jpg?e=2147483647&v=beta&t=8e9O9zM90eSPnPLH3MSrlMajda_8VBGOmlq-jqvUE9I"
+  },
+  {
+   "plat": "Google",
+   "title": "Litify All-In-One Legal Software",
+   "head": "Litify All-In-One Legal Software",
+   "score": 4,
+   "verdict": "Headline is just the brand name and body is a generic category claim with no outcome, proof, or CTA to act on.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8804106938547994316"
+  },
+  {
+   "plat": "Google",
+   "title": "Full-Service Migration Real-Time Reporting",
+   "head": "Discover Litify - Full-Service Migration - Real-Time Reporting",
+   "score": 4,
+   "verdict": "Too many competing claims dilute the migration and reporting hooks that could resonate with switchers.",
+   "tags": [
+    "Mixed Messages",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3172715916388638670"
+  },
+  {
+   "plat": "Google",
+   "title": "All-In-One Litigation Software",
+   "head": "Litify",
+   "score": 4,
+   "verdict": "Brand-name headline with a generic tagline gives a high-intent searcher no specific reason to click over rivals.",
+   "tags": [
+    "Generic Hook",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7745389566537570693"
+  },
+  {
+   "plat": "Meta",
+   "title": "Every Call Straight to CRM",
+   "head": "Every Call, Straight to CRM",
+   "score": 5,
+   "verdict": "CRM integration angle is relevant but offer stops short with no proof or CTA.",
+   "tags": [
+    "Relevant Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent-lhr6-2.xx.fbcdn.net/v/t39.35426-6/893212111_1686219243020443_3257663668664087812_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=jrmjgdO_sXsQ7kNvwEmZeif&_nc_oc=Adry6n78C4pye7TyPmVvSYKvdyO5Ev_wlwuw56QpP2PkSF33tabtdPX8P4jzKGfDsc7CR6CIMf4xuOnFlGH34rCT&_nc_zt=14&_nc_ht=scontent-lhr6-2.xx&_nc_gid=gSdstPL5eR9TP9b-T_MkYg&_nc_ss=70389&oh=00_AQVLZGPMCuEqUaxHIZF8ZSZChlfjQjwNqbU10RVJkgqN3A&oe=6B1532C1"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 2,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 9,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 5,
+   "fix": 1,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Segment Fit",
+   "n": 2
+  },
+  {
+   "t": "No Speaker Proof",
+   "n": 2
+  },
+  {
+   "t": "Strong Sitelinks",
+   "n": 2
+  }
+ ]
+}

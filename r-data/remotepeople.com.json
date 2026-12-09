@@ -1,0 +1,100 @@
+{
+ "slug": "remotepeople.com",
+ "company": "RemotePeople",
+ "domain": "remotepeople.com",
+ "buyer": "The core buyers are HR leaders, People Ops directors, Heads of Talent Acquisition, CFOs, and founders at growth-stage to mid-market companies (roughly 50 to 2,000 employees) that are expanding internationally or already managing distributed",
+ "to_fix": 3,
+ "scored": 5,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Vacantes remotas, cada semana",
+   "head": "Sigue a RemotePeople: vacantes remotas cada semana",
+   "score": 6,
+   "verdict": "Clear value for job-seekers but the follow CTA builds audience, not pipeline for the B2B buyer.",
+   "tags": [
+    "Wrong Buyer",
+    "Clear Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGl-mpYmMxYnw/image-shrink_1280/B4EaChb7unK0Ag-/0/1789414849705/ES_ff_latam_bjpg?e=2147483647&v=beta&t=MD07yijFzDaJp6fltp_5g9l_hAHjnr_MD-iHi4vhG1Y"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Vagas remotas, toda semana",
+   "head": "Siga a RemotePeople: vagas remotas toda semana",
+   "score": 6,
+   "verdict": "Solid Brazil-specific positioning but no pay-above-market hook leaves the follow ask weaker than sibling ads.",
+   "tags": [
+    "Clear Offer",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGpWM7e2vwciA/image-shrink_1280/B4EaCTLuoVJQAg-/0/1789175720715/PT_ff_brasil_semanajpg?e=2147483647&v=beta&t=pCUTGEbweEfvJOgo1qDtzJ_t5sngKzQcyHxo3Dp4I9E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Hire in 150+ countries, no entity",
+   "head": "Follow Remote People: hire in 150+ countries",
+   "score": 6,
+   "verdict": "Pricing anchor and no-entity hook speak directly to the ICP buyer, but CTA 'Follow Remote People' wastes the conversion moment.",
+   "tags": [
+    "Sharp Hook",
+    "Pricing Anchor",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHnkIFi-hnmdA/image-shrink_1280/B4EaFaXkk6LAAg-/0/1792517491201/RP_UK_A_price_EOR_1200jpg?e=2147483647&v=beta&t=GA3Vj-2x30o3Dseu-9dw_Rh44G_ZHEPX7VupQxWoWDo"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Clear Offer",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 1
+  },
+  {
+   "t": "Pricing Anchor",
+   "n": 1
+  }
+ ]
+}

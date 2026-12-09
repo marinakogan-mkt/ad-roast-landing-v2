@@ -1,0 +1,117 @@
+{
+ "slug": "frisbii.com",
+ "company": "Frisbii",
+ "domain": "frisbii.com",
+ "buyer": "CEOs and founders, Finance Leaders, Revenue Leaders, Technology Leaders, and Media Leaders at SMB-to-mid-market companies in SaaS and tech, media and entertainment (digital and traditional publishers), and retail and ecommerce that operate ",
+ "to_fix": 7,
+ "scored": 18,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Une formule, un prix fixe",
+   "head": "IA et SaaS : pourquoi le prix fixe ne suffit plus",
+   "score": 6,
+   "verdict": "Punchy AI-pricing tension lands well but the report CTA is soft for a cold audience.",
+   "tags": [
+    "Sharp Hook",
+    "Relevant POV",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQH_m9T6mzCfzw/image-shrink_1280/B4EaFTrcBfGoAg-/0/1792405258666?e=2147483647&v=beta&t=JCgwmcEqvcpx_1R0CmmK_urlLHG4GjiZARa7aI2LfTQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Subscription benchmarks from Europe",
+   "head": "Subscription benchmarks built on European data",
+   "score": 6,
+   "verdict": "Clear geo-specific positioning but the value proposition stops at 'benchmarks' with no specific metric to hook curiosity.",
+   "tags": [
+    "Geo Fit",
+    "Vague Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGoSVST4JQMlA/image-shrink_1280/B4EaFT0gO_GQAc-/0/1792407635271?e=2147483647&v=beta&t=p2lzeSnOgJIcvWE6zI5-_8L-_JudG-cLugBNoJkiPwM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Toute entreprise abonnement finit demander",
+   "head": "Avec le temps, j’ai appris une chose : une belle croissance ne signifie pas néce",
+   "score": 6,
+   "verdict": "Relatable founder question lands but the human-face creative adds credibility without adding specificity.",
+   "tags": [
+    "Relatable Hook",
+    "No Proof",
+    "Weak Differentiation"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEHZPEaw2bpNw/feedshare-shrink_1280/B4EaFdgaSPHAAM-/0/1792570140091?e=2147483647&v=beta&t=YKg49mE00hyp4-iwMIrxvdmmhd_5lVBQqgzVXMjGlLo"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Clear Offer",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 1
+  },
+  {
+   "t": "Relevant POV",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Geo Fit",
+   "n": 1
+  }
+ ]
+}

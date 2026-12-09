@@ -1,0 +1,109 @@
+{
+ "slug": "corp.kaltura.com",
+ "company": "Kaltura",
+ "domain": "corp.kaltura.com",
+ "buyer": "Mid-to-large enterprises and institutions that operate significant video programs across marketing, internal communications, employee training, or media distribution, including VP or Director-level buyers in Marketing, Corporate Communicati",
+ "to_fix": 8,
+ "scored": 14,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The New Rules of Buyer Engagement",
+   "head": "Register now →",
+   "score": 5,
+   "verdict": "Bold creative stops the scroll but 'AI, content and context' is too generic to pull the right buyer in.",
+   "tags": [
+    "Strong Visual",
+    "Vague Topic",
+    "No Speaker Draw"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEE7JgMno-lBQ/image-shrink_1280/B56aF3ZJzEJwAc-/0/1793004445139/ad119png?e=2147483647&v=beta&t=hLWai7SarIPSvvKtIVwMCoHvHlyBwUMkbUGmT4opdf0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Marketing at the Speed of Buyer Intent",
+   "head": "Download the guide",
+   "score": 5,
+   "verdict": "Catchy tagline on the creative but the guide's content and payoff are completely opaque.",
+   "tags": [
+    "Generic Hook",
+    "No Asset Preview",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEkC9aFOIxj4A/image-shrink_1280/B56aEp2D7pKQAc-/0/1791703400393/ad320png?e=2147483647&v=beta&t=kXrlOGMler5vXa3cg2K-Dg87lWvS0O9grKiNKTKi_JI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make Every Touchpoint a Revenue Driver",
+   "head": "Book a demo",
+   "score": 5,
+   "verdict": "Revenue-driver claim is generic and no proof or specific outcome backs the demo ask.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFQdTXJnlxnHw/image-shrink_1280/B56aEbKKLFIEAg-/0/1791457010567/600x3001png?e=2147483647&v=beta&t=9apdFOn3_klCmTPtfe4wkdsKMIYEjV76FMoH8rmb6fU"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "No Preview",
+   "n": 2
+  },
+  {
+   "t": "Generic Asset",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Strong Visual",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "slug": "captivateiq.com",
+ "company": "CaptivateIQ",
+ "domain": "captivateiq.com",
+ "buyer": "Primary buyers are Compensation Professionals, Revenue Operations Directors, Sales Finance leaders, and Variable Compensation Analysts at mid-market to enterprise companies with sizable commissioned sales forces, typically 50 or more reps, ",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "15 AI Prompts for Comp Workflows",
+   "head": "15 AI Prompts for Comp and Planning Workflows",
+   "score": 6,
+   "verdict": "Solid ICP relevance but asset feels generic without a teaser finding or sample prompt.",
+   "tags": [
+    "Clear Audience",
+    "No Preview",
+    "Generic Asset"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQF9bWBrlfAxsg/image-shrink_1280/B56Z_8i0C4GcAc-/0/1786648413056/CIQ_15_AI_Prompts_for_RevOps_Teams_Ad_1200x1200_op2png?e=2147483647&v=beta&t=WvxcMF2yfvbTbu_Z8KPFl-x4L7dg10xDEI5m1ETSBFQ"
+  },
+  {
+   "plat": "Google",
+   "title": "CaptivateIQ automates commission processes",
+   "head": "CaptivateIQ™",
+   "score": 4,
+   "verdict": "Generic category claim with no differentiator, no proof, and a bare brand name as the headline.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13532573443340241110"
+  },
+  {
+   "plat": "Google",
+   "title": "Sales Commission Calculator Tracking Software",
+   "head": "Sales Commission Calculator - Commission Tracking Software",
+   "score": 5,
+   "verdict": "Query-matched headline captures intent but 'future-proof' body copy is vague and adds no specific outcome.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16977225974174964836"
+  },
+  {
+   "plat": "Google",
+   "title": "Commission Tracking Software #1 Platform",
+   "head": "Commission Tracking Software - #1 Sales Commission Platform",
+   "score": 5,
+   "verdict": "Unbacked '#1' claim and vague 'future-proof' body miss the chance to convert high-intent searchers.",
+   "tags": [
+    "Unbacked Claim",
+    "Vague Offer",
+    "Query Match"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1563854040852261307"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Query Match",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 2
+  },
+  {
+   "t": "Weak Proof",
+   "n": 2
+  }
+ ]
+}

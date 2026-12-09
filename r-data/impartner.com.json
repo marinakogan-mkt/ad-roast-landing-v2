@@ -1,0 +1,143 @@
+{
+ "slug": "impartner.com",
+ "company": "Impartner",
+ "domain": "impartner.com",
+ "buyer": "The core buyers are VP or Director of Channel Sales, Head of Partner Ecosystems, Channel Marketing Director, and Partner Program Director at mid-market to large enterprise companies that go to market through indirect channels and need to sc",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "From Isolated AI to Connected Intelligence",
+   "head": "Turn AI pilots into measurable partner outcomes",
+   "score": 6,
+   "verdict": "Strong hook and ICP-relevant pain, but asset value is vague with no teaser finding or preview of what the playbook delivers.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Sharp Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHgqw5nyNUZkw/image-shrink_1280/B56aD4KiX1IQAg-/0/1790869907209/AI_Ecosystem_Playbook_png?e=2147483647&v=beta&t=tDrCyqlN2iwFnv5AaaJZQYqXOybUu1rEplz5Fcb7VyE"
+  },
+  {
+   "plat": "Google",
+   "title": "Channel Partner Enablement",
+   "head": "Channel Partner Enablement",
+   "score": 4,
+   "verdict": "Superlative UI claim ('freshest, most modern') is unsubstantiated and skips any outcome.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10816894952489391519"
+  },
+  {
+   "plat": "Google",
+   "title": "Partner Portal Software Find Partner Software",
+   "head": "Partner Portal Software - Find Partner Software",
+   "score": 4,
+   "verdict": "Headline repeats the query keyword.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4554945142878549936"
+  },
+  {
+   "plat": "Google",
+   "title": "What Is a Partner Ecosystem Platform?",
+   "head": "What Is a Partner Ecosystem Platform?",
+   "score": 5,
+   "verdict": "Identical definitional copy to ad 3 targets researchers, not conversion-ready buyers.",
+   "tags": [
+    "Off Query",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13182269821457322139"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 13,
+   "fix": 11,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Off Query",
+   "n": 3
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 1
+  }
+ ]
+}

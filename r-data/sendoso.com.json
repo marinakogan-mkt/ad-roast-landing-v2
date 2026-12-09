@@ -1,0 +1,141 @@
+{
+ "slug": "sendoso.com",
+ "company": "Sendoso",
+ "domain": "sendoso.com",
+ "buyer": "The core buyers are demand generation managers, ABM specialists, field marketing directors, sales development leaders, and HR or people operations leaders at mid-market to enterprise B2B companies, typically running Salesforce and Marketo o",
+ "to_fix": 13,
+ "scored": 18,
+ "avg": 5.9,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Sendoso Streamlined Gifting",
+   "head": "Sendoso: Corporate Gifting - Sendoso: Streamlined Gifting",
+   "score": 4,
+   "verdict": "Headline repeats the brand name twice and body is a generic benefit claim with no outcome, proof, or CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17295948873756149585"
+  },
+  {
+   "plat": "Google",
+   "title": "Sendoso Streamlined Gifting",
+   "head": "Sendoso: Streamlined Gifting",
+   "score": 4,
+   "verdict": "Headline and body are both generic with no proof, no specific outcome, and no CTA to act on.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17966418434943175987"
+  },
+  {
+   "plat": "Google",
+   "title": "Gifting Automation Platform Smart Scale",
+   "head": "Gifting Automation Platform Smart Scale",
+   "score": 5,
+   "verdict": "Headline repeats the category three times with no outcome, and SmartSuite is named but never explained.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12150742309902664443"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 13,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 11
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Generic Body",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "slug": "quidi.ai",
+ "company": "Quidi",
+ "domain": "quidi.ai",
+ "buyer": "Procurement managers, VP of Supply Chain, AP managers, Controllers, and CFOs at mid-market to enterprise manufacturing and distribution companies managing high volumes of supplier catalogs, purchase orders, and invoices across multiple vend",
+ "to_fix": 9,
+ "scored": 16,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Your Blueprint for Streamlined Operations",
+   "head": "LEARN MORE ➡️&#160; https://lnkd.in/eZ8NNyYe Your&#160;Blueprint for Streamlined",
+   "score": 3,
+   "verdict": "Construction imagery and 'Faster Building Execution' bullet signal a wrong vertical, actively mismatching manufacturing and AP buyers.",
+   "tags": [
+    "Wrong Vertical",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFX3y-4xmrUrg/feedshare-image-high-res/B4EZwe3ngQIEAY-/0/1770044422502?e=2147483647&v=beta&t=v4ZXfvt19JPN-YTmqV_f-hMT5NrxExkRllRSAWCf9wI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Time Is Money Quidi Gives You Back Both",
+   "head": "LEARN MORE ➡️&#160; https://lnkd.in/eZ8NNyYe 🛠️ Construction runs on data, but ",
+   "score": 3,
+   "verdict": "Construction-framed creative and 'win more work' language targets a vertical outside the manufacturing and distribution ICP.",
+   "tags": [
+    "Wrong Vertical",
+    "ICP Mismatch",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQF-t-bDyzSNMw/feedshare-shrink_1280/B4EZxDgmkyGcAc-/0/1770659146308?e=2147483647&v=beta&t=Rr_A0M-qlWaQfgjzBMh9k4qPvXRHedRIOWMjVgcDgDU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Quidi Lifts the Burden of Manual Entry",
+   "head": "SCHEDULE YOUR 30min DEMO ➡️ https://lnkd.in/en5iWRXn Quidi lifts the burden of m",
+   "score": 5,
+   "verdict": "Problem framing is right for the ICP but benefit bullets are generic and no specific outcome or proof anchors the demo ask.",
+   "tags": [
+    "Generic Benefits",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGt7L4U6cRyAw/feedshare-shrink_1280/B4EZm6acsBGYAs-/0/1759769120280?e=2147483647&v=beta&t=S4cOL_91yaAw1DNTkXu6hxudHNDHnEoZnjQCrPm1eXw"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 9,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "Wrong Vertical",
+   "n": 2
+  },
+  {
+   "t": "ICP Mismatch",
+   "n": 2
+  },
+  {
+   "t": "Generic Benefits",
+   "n": 2
+  }
+ ]
+}

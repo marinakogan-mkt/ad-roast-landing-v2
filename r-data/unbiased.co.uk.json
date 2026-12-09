@@ -1,0 +1,163 @@
+{
+ "slug": "unbiased.co.uk",
+ "company": "Unbiased",
+ "domain": "unbiased.co.uk",
+ "buyer": "The B2B buyer is a qualified financial professional or the owner or practice manager of a financial services firm, spanning roles such as Independent Financial Adviser (IFA), mortgage broker, insurance broker, equity release specialist, pen",
+ "to_fix": 11,
+ "scored": 13,
+ "avg": 4.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Test Pareto on Real Extraction",
+   "head": "Test Pareto on a week of real extraction work",
+   "score": 3,
+   "verdict": "AI model-routing tool pitched to wrong buyer entirely, IFAs have no extraction traffic.",
+   "tags": [
+    "Wrong Buyer",
+    "No ICP Fit",
+    "Niche Jargon"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFhtNmp843jog/image-shrink_1280/B4EaHMeTxrGwAY-/0/1794431859997/9a577a77abe68a60a5a1737122487188410d988b43d23c5e34e90dde32ec8026png?e=2147483647&v=beta&t=n9kKKf933b3sW7cQV7e4zeL1j6O4X5I2QIOaY9_Q2KY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Frontier AI Without Frontier Prices",
+   "head": "Frontier AI Performance Without Frontier AI Prices",
+   "score": 3,
+   "verdict": "LLM cost-routing pitch is entirely mismatched to IFA and mortgage broker buyers.",
+   "tags": [
+    "Wrong Buyer",
+    "No ICP Fit",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEH_guLAM_rtw/image_627_1200/B56aHMfEarG0Ak-/0/1794432059207/9a577a77abe68a60a5a1737122487188410d988b43d23c5e34e90dde32ec8026png?e=2147483647&v=beta&t=XocCPXiV_hC6_ZysfDWoc0Og9winIhCLfmdvppmr_U4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Exclusive Advice Leads for LPL Advisors",
+   "head": "Exclusive For LPL Financial Advisors: Get Pre-Verified Leads",
+   "score": 6,
+   "verdict": "Clear segment call-out and pipeline UI show the product, but no outcome number and LPL framing misses the UK ICP.",
+   "tags": [
+    "Clear Segment",
+    "Product Shown",
+    "Wrong Market"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEFXjFY-xjSmw/image-shrink_1280/B4EZ9vyzAzKoAc-/0/1784287015707?e=2147483647&v=beta&t=xpZfurEFET8r5VmcPKXnm-JRCO3SIwOq99QVe8SisSM"
+  },
+  {
+   "plat": "Google",
+   "title": "First Time Buyers Free Tips",
+   "head": "First Time Buyers Advice - Free Tips In Just A Few Clicks - Free, Safe & Smart",
+   "score": 2,
+   "verdict": "Ad targets consumers seeking mortgage advice, not IFA or adviser firms needing client leads.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/722184552502252842"
+  },
+  {
+   "plat": "Google",
+   "title": "First Time Buyers Advice",
+   "head": "First Time Buyers Advice - Clear, honest advice",
+   "score": 3,
+   "verdict": "Ad targets consumers seeking mortgage advice, not the adviser or broker who needs leads, so it misses the ICP entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3827333236036226100"
+  },
+  {
+   "plat": "Google",
+   "title": "Independent Finance Adviser Experts",
+   "head": "Independent Finance Adviser - Experts You Can Trust",
+   "score": 3,
+   "verdict": "Targets consumers searching for an adviser, not IFAs or firms seeking a client pipeline solution.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3672231129127130577"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 7,
+   "fix": 7,
+   "best": 4
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer",
+   "n": 9
+  },
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "No ICP Fit",
+   "n": 2
+  },
+  {
+   "t": "Clear Segment",
+   "n": 2
+  },
+  {
+   "t": "Wrong Market",
+   "n": 2
+  }
+ ]
+}

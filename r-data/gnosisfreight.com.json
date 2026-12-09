@@ -1,0 +1,113 @@
+{
+ "slug": "gnosisfreight.com",
+ "company": "Gnosis Freight",
+ "domain": "gnosisfreight.com",
+ "buyer": "Logistics managers, directors of operations, supply chain managers, inbound freight managers, and global logistics associates at mid-to-large importers and exporters (especially in automotive, retail, manufacturing, and consumer goods), fre",
+ "to_fix": 6,
+ "scored": 13,
+ "avg": 6.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "How to prep for Scope 3 now",
+   "head": "Ready for Scope 3?",
+   "score": 5,
+   "verdict": "Scope 3 compliance is adjacent to core ICP pain, not the primary demurrage or tracking trigger.",
+   "tags": [
+    "Adjacent Pain",
+    "Webinar Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEFowtZu-YGAg/image-pad_1200_1200/B4DaAa4e5DJAAI-/0/1787157409737?e=1792785600&v=beta&t=wQ43mcLoEXeiV79-YTKkP0FfKJF_xjOggaHcHe-sFzQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Gnosis Freight Hot Sauce is back",
+   "head": "🌶️ Gnosis Freight Hot Sauce is back, and summer isn't over yet. Whether you've ",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Play",
+    "No ICP Signal",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQHz4Gpu8skOIQ/videocover-high/B4EZ_w4XkLJECI-/0/1786452738440?e=2147483647&v=beta&t=JB-Mglly8Buuu-62FzSdTOCs69ylQGKSy4W4MvseS24"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Comparing options for freight emissions reporting",
+   "head": "Logistics leaders: if you ship globally, do business in California, and clear $1",
+   "score": 5,
+   "verdict": "Emissions reporting buyer guide is adjacent compliance content, not the demurrage or tracking trigger this ICP acts on.",
+   "tags": [
+    "Adjacent Pain",
+    "Narrow Segment",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQF8aumV3Uklgg/ads-document-cover-images_480/B4DaDocIY1KgAw-/0/1790606090029/GnosisFreightCarbonEmissionsComparisonGuidepdf?e=2147483647&v=beta&t=qxHxwvbxvyHViI8KGB64VjS8Lw_lMCB73alSP0Xrebs"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 13,
+   "fix": 6,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Adjacent Pain",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Brand Play",
+   "n": 2
+  },
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "Webinar Offer",
+   "n": 1
+  }
+ ]
+}

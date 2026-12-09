@@ -1,0 +1,114 @@
+{
+ "slug": "veriff.com",
+ "company": "Veriff",
+ "domain": "veriff.com",
+ "buyer": "Chief Compliance Officers, Heads of KYC/AML, VP or Director of Product, Chief Risk Officers, and Heads of Trust and Safety at mid-market to enterprise companies that onboard users digitally at scale, operate in regulated industries or age-g",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "LATAM Risk and Growth Leaders Advice",
+   "head": "Todos los días trabajo con líderes de riesgo y crecimiento (growth) en LATAM, y ",
+   "score": 6,
+   "verdict": "Peer-to-peer framing earns trust but copy cuts off before the actual insight lands.",
+   "tags": [
+    "Strong POV",
+    "LATAM Segment",
+    "Weak Hook Payoff"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQHo50NVShAEYA/videocover-high/B4EaCjFcazH4BQ-/0/1789442510897?e=2147483647&v=beta&t=J1biKPzDrGrzKlKrqYGKlGug3BYulZQ9AqPM6rUeSwE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Romance Fraud Victim Cecilie Story",
+   "head": "\"I don't want it to happen in the first place.\" Cecilie Fjellhøy lost more than ",
+   "score": 6,
+   "verdict": "Victim narrative creates emotional urgency but risks feeling consumer-facing rather than speaking to a B2B compliance buyer.",
+   "tags": [
+    "Emotional Hook",
+    "Wrong Buyer Signal",
+    "No Product Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQHx3Wt-1C2Wrg/videocover-high/B4EaDIVCvVIMBM-/0/1790067358545?e=2147483647&v=beta&t=Svy_z4ALCMENYpaiuzLTTYKCTxHKPsLHQni1CtXL9a0"
+  },
+  {
+   "plat": "Google",
+   "title": "Veriff: AI-Powered IDV",
+   "head": "Veriff: AI-Powered IDV",
+   "score": 6,
+   "verdict": "Live-test CTA is a decent hook but 'most comprehensive' is generic and no specific proof anchors the claim.",
+   "tags": [
+    "Vague Offer",
+    "Weak Differentiator",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12550564317825350687"
+  },
+  {
+   "plat": "Google",
+   "title": "Plataforma de KYC de Veriff",
+   "head": "Plataforma de KYC de Veriff",
+   "score": 6,
+   "verdict": "Conversion and process-speed angle fits product teams well but body copy switches language mid-ad, weakening coherence.",
+   "tags": [
+    "ICP Segment Fit",
+    "Vague Offer",
+    "Weak Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12347200950455674347"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 2,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Strong POV",
+   "n": 1
+  },
+  {
+   "t": "LATAM Segment",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook Payoff",
+   "n": 1
+  },
+  {
+   "t": "Emotional Hook",
+   "n": 1
+  },
+  {
+   "t": "Wrong Buyer Signal",
+   "n": 1
+  }
+ ]
+}

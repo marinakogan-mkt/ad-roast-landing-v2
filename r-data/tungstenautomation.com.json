@@ -1,0 +1,141 @@
+{
+ "slug": "tungstenautomation.com",
+ "company": "Tungsten Automation",
+ "domain": "tungstenautomation.com",
+ "buyer": "Enterprise organizations with high volumes of unstructured documents and complex workflows, typically 1,000+ employees, operating in banking and financial services, insurance, logistics, government and public sector, or any regulated indust",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Most AP Teams Work Twice",
+   "head": "Most AP teams do the work twice. Approve the invoice in one system, then rebuild",
+   "score": 6,
+   "verdict": "Relatable AP double-work pain is real but the thought-leader voice is absent and no POV or finding is delivered beyond the problem statement.",
+   "tags": [
+    "Relatable Pain",
+    "No POV",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQE3FkUywQZQUQ/feedshare-shrink_800/B4EaCdD8jYGoAc-/0/1789341452791?e=2147483647&v=beta&t=cQW1UzA9gntuTEx-SiDWvAYPRSZhSNz0qchNAtko9Fg"
+  },
+  {
+   "plat": "Google",
+   "title": "Kofax Power PDF",
+   "head": "Kofax Power PDF",
+   "score": 4,
+   "verdict": "PDF editing tool targets individual knowledge workers, not enterprise document-automation buyers, and the brand transition copy adds confusion.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Brand Confusion"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3198255268540312673"
+  },
+  {
+   "plat": "Google",
+   "title": "Say Hello to Easy PDF Editing",
+   "head": "Say Hello to Easy PDF Editing",
+   "score": 4,
+   "verdict": "Consumer-grade PDF editing pitch misses the enterprise document-automation ICP entirely, and 'Buy now, own forever' signals a low-ticket individual purchase.",
+   "tags": [
+    "Wrong Buyer",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5168580107086367342"
+  },
+  {
+   "plat": "Google",
+   "title": "Edit PDFs Effortlessly Buy Now",
+   "head": "Edit PDFs. Effortlessly.",
+   "score": 4,
+   "verdict": "Consumer PDF editor pitch misses the enterprise document-automation ICP entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11820038927683451065"
+  },
+  {
+   "plat": "Meta",
+   "title": "Disruption to Durability Supply Chain",
+   "head": "Strengthen Your Supply Chain Data",
+   "score": 4,
+   "verdict": "Clear point of view, but no specific insight beyond the category claim.",
+   "tags": [],
+   "fix": "",
+   "img": "https://scontent-dus1-1.xx.fbcdn.net/v/t39.35426-6/853582547_2304636747003055_6438870910412633731_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=X3No0UJv7moQ7kNvwF8SKQj&_nc_oc=AdppCdThKi4uQZz_hnH7nh8caRm9NHdROxyvVJqPX_7sZXRGyTWkr8i4tIUjhsrNbZurYbV6mnoniTbgDcr3ASoN&_nc_zt=14&_nc_ht=scontent-dus1-1.xx&_nc_gid=a5thMZNJrqnq54le3L1Caw&_nc_ss=70180&oh=00_AQQ3TxHWrH2wCwZxrCtf7XUCPUamtYAC5i3rYYGBLg4CTA&oe=6B02217A"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 13,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 4
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Off Query",
+   "n": 2
+  }
+ ]
+}

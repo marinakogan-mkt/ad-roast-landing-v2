@@ -1,0 +1,113 @@
+{
+ "slug": "storylane.io",
+ "company": "Storylane",
+ "domain": "storylane.io",
+ "buyer": "The core buyers are Product Marketers, Demand Gen and Growth Marketers, Sales Reps and Account Executives, Presales Engineers and Solutions Consultants, and Customer Success Managers at B2B SaaS and software companies, typically with an act",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Introducing RepX",
+   "head": "We spent four months figuring out what to name Storylane 's newest product. Here",
+   "score": 5,
+   "verdict": "Brand / product launch post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Launch",
+    "No Offer",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFzSjCmOSmIpg/feedshare-shrink_1280/B4EZyJdovZJsAc-/0/1771832774059?e=2147483647&v=beta&t=aJ1u6iepBkVbMbejsBu0gqBGA_76VkgnsCGhJ-11whk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Customer took time to send this",
+   "head": "A customer took the time to send me this message. And it made my week. 👇 This c",
+   "score": 5,
+   "verdict": "Brand proof post with strong ICP testimonial but no offer or CTA to act on.",
+   "tags": [
+    "Social Proof",
+    "No CTA",
+    "Brand Post"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEizF0qOlRgtw/feedshare-shrink_1280/B4EaEfhP0dJIAM-/0/1791530171971?e=2147483647&v=beta&t=22g3okFRTLrK6NkBwJkjh9WMQ4E0jloxrKfUzspI4EI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your website has one job",
+   "head": "Your website has one job: answer the question that brought them there. Most site",
+   "score": 6,
+   "verdict": "Website-one-job hook is punchy.",
+   "tags": [
+    "Decent Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQGS3rKfS3jw0g/videocover-high/B4EaBbtQ4YKYBM-/0/1788244993286?e=2147483647&v=beta&t=QlJJyCiIyo3x5Kkhq2LkQydfcYsJxsjMXaQG_abdEjE"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Interactive Demo Software",
+   "head": "AI Interactive Demo Software",
+   "score": 5,
+   "verdict": "Category-level headline matches the query but body copy is vague and misses a specific outcome or proof point.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7757121543772754094"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Brand Launch",
+   "n": 1
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  },
+  {
+   "t": "No Pain Signal",
+   "n": 1
+  },
+  {
+   "t": "Social Proof",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  }
+ ]
+}

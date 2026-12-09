@@ -1,0 +1,169 @@
+{
+ "slug": "surveymonkey.com",
+ "company": "SurveyMonkey",
+ "domain": "surveymonkey.com",
+ "buyer": "Buyer roles include HR managers and People Ops leaders running employee engagement and onboarding programs, Customer Experience and CX ops managers tracking NPS and satisfaction, Marketing and Insights teams conducting market research and c",
+ "to_fix": 10,
+ "scored": 16,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "World's Most Popular Survey Platform",
+   "head": "Stop guessing. Start knowing.",
+   "score": 5,
+   "verdict": "'Most popular' is an unanchored claim and the 14,500 teams stat is buried under a generic headline.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHdR0G8KKqYwA/image-shrink_1280/B4EaE166rCGoAc-/0/1791905999776/SS_GenBiz_US_LI_Consideration_Static_514MostPlatform092026_1200x1200png?e=2147483647&v=beta&t=udG4VOGBJCs-jab_ByNXLSZ5d4_wIsVkNrNWBOR15J8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "#1 Online Forms Builder",
+   "head": "One platform. Every business size.",
+   "score": 6,
+   "verdict": "G2 badges add real proof but 'forms builder' undersells the insights platform to the ICP.",
+   "tags": [
+    "Strong Proof",
+    "Category Mismatch",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGi6NXrFWGCpQ/image-shrink_1280/B4EaE17W58JwAg-/0/1791906115369/SS_GenBiz_US_LI_Consideration_Static_515FormsBuilder092026_1200x628png?e=2147483647&v=beta&t=DyUlmR2l1ptd6FCeUAMlBVX31GJTfT-grJYi856I8iE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "#1 Online Forms Builder",
+   "head": "One platform. Every business size.",
+   "score": 6,
+   "verdict": "Three G2 Leader badges add real proof but 'forms builder' undersells the insights platform to the ICP.",
+   "tags": [
+    "Strong Proof",
+    "Weak Value Prop",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHueX3SS4BZZg/image-shrink_800/B4EaE17W5oGwAk-/0/1791906115381/SS_GenBiz_US_LI_Consideration_Static_515FormsBuilder092026_720x900png?e=2147483647&v=beta&t=ZyWcr41i8oEyzlpLfCk9lj8eSQQgpfPOuFzikDyejGg"
+  },
+  {
+   "plat": "Google",
+   "title": "SurveyMonkey Plans and Pricing",
+   "head": "SurveyMonkey Plans & Pricing - Explore Plans & Pricing",
+   "score": 5,
+   "verdict": "Pricing intent is captured but 'world's most popular' is a generic claim with no specific value or outcome.",
+   "tags": [
+    "High Intent Query",
+    "Generic Claim",
+    "Weak Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5945763996937986208"
+  },
+  {
+   "plat": "Google",
+   "title": "Company Culture Survey Sign Up",
+   "head": "Sign Up Now - Explore Plans & Pricing - Company Culture Survey",
+   "score": 5,
+   "verdict": "HR segment is clear but the body stacks three generic promises.",
+   "tags": [
+    "Segment Fit",
+    "Generic Hook",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4719195968892574474"
+  },
+  {
+   "plat": "Google",
+   "title": "Build Trust With Residents",
+   "head": "Build Trust With Residents - HIPAA & GDPR Compliant",
+   "score": 6,
+   "verdict": "Compliance hook is sharp for healthcare/gov but 'enhance your services' is too vague to close.",
+   "tags": [
+    "Sharp Compliance Hook",
+    "Segment Fit",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11723230664739449839"
+  },
+  {
+   "plat": "Meta",
+   "title": "Humans Still Matter, Listen",
+   "head": "Listen. Learn. Lead.",
+   "score": 5,
+   "verdict": "Emotionally resonant creative but the campaign line stays abstract with no product hook or reason to act now.",
+   "tags": [
+    "Single Idea",
+    "No Bridge",
+    "Forgettable"
+   ],
+   "fix": "",
+   "img": "https://scontent-atl3-1.xx.fbcdn.net/v/t39.35426-6/820195935_1739846370459287_3358431631276217412_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=uulmNuTQuEwQ7kNvwHnXQSz&_nc_oc=Adr1_mKE1N4gPO6mqeA1LGy-fk1l18ZN9H5wyRbGkCVfWJshXyO47DGTun4_yNhU0KPB33iv5OkNQxSC_BvHliub&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=cOhstMtP9co6uyy4canr3g&_nc_ss=70389&oh=00_AQSTPUXBeT9TUZ7mY_f_dN_hwmu_kU18i47yKjUuF9y69g&oe=6B0CF74E"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 5
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Segment Fit",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Strong Proof",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "slug": "zootsolutions.com",
+ "company": "Zoot Solutions",
+ "domain": "zootsolutions.com",
+ "buyer": "Primary buyers are Chief Risk Officers, VP or Director of Credit Risk, Head of Lending or Origination, and Chief Digital or Transformation Officers at mid-to-large financial institutions (banks, credit unions, fintechs, BNPL providers, auto",
+ "to_fix": 4,
+ "scored": 5,
+ "avg": 5.2,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "From Data to Decision",
+   "head": "From Data to Decision",
+   "score": 4,
+   "verdict": "Vague tagline and generic body copy name no buyer, pain, or outcome.",
+   "tags": [
+    "Generic Hook",
+    "No Role Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14769839868640523369"
+  },
+  {
+   "plat": "Google",
+   "title": "From Data to Decision",
+   "head": "Zoot Enterprises - From Data to Decision",
+   "score": 5,
+   "verdict": "Broad data-to-decision pitch is directionally right but too generic to earn a click.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8445761524615801093"
+  },
+  {
+   "plat": "Google",
+   "title": "Seamless Customer Experience credit card origination",
+   "head": "Seamless Customer Experience - Get credit card origination solutions",
+   "score": 5,
+   "verdict": "Credit card origination is on-ICP but 'seamless customer experience' is generic filler with no proof.",
+   "tags": [
+    "On-ICP Use Case",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1125490110759634010"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "No Role Signal",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "On-ICP Use Case",
+   "n": 1
+  }
+ ]
+}

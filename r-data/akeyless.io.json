@@ -1,0 +1,105 @@
+{
+ "slug": "akeyless.io",
+ "company": "Akeyless",
+ "domain": "akeyless.io",
+ "buyer": "Primary buyers are CISOs, VP/Directors of Information Security, Security Architects, DevSecOps leads, and IT Security Engineering managers at mid-to-large enterprises (typically 500+ employees, often 2,000+) running complex hybrid or multi-",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Password Manager, Now in Your Browser",
+   "head": "Password-Manager-Browser-Blog-1080x1080",
+   "score": 3,
+   "verdict": "Browser password manager targets individual users, not enterprise CISOs managing non-human identity sprawl at scale.",
+   "tags": [
+    "Wrong Buyer",
+    "Off ICP",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFNqNGU4FjD6g/image-shrink_1280/B56ZzeujajHoAc-/0/1773263271957?e=2147483647&v=beta&t=UXLy1xRtAtQsFnidC0aEfmZP6lXebAkAABdZHZ1hkv8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Akeyless Claude Compliance API Integration",
+   "head": "Claude-Compliance-API-integration-announcement",
+   "score": 5,
+   "verdict": "Integration announcement with no buyer pain or outcome stated, reads as a press release.",
+   "tags": [
+    "No Pain Hook",
+    "No Differentiator",
+    "Announcement Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHasqubV78SiA/image_627_1200/B56Z.4yTLzHIAQ-/0/1785511621568?e=2147483647&v=beta&t=rI2t4rGXwHR10VeyCT-N_7o6DcOZ3a_ujHJeUKahuoM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Agent Identity Security Federal Agencies",
+   "head": "Lock Down AI Agent Access & Actions",
+   "score": 6,
+   "verdict": "Strong AI agent hook but federal-agency focus narrows appeal away from the core enterprise ICP.",
+   "tags": [
+    "Segment Mismatch",
+    "Named Speakers",
+    "Weak ICP Fit"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH8ZCN4jdUOrQ/image-shrink_1280/B4DaFV3LTnIAAk-/0/1792441890332/1080x1080light18png?e=2147483647&v=beta&t=aH7xfcNfVn7v13jrhDunKS5jR8JiiNXm9ojcOp9OpNg"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 13,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "Off ICP",
+   "n": 1
+  },
+  {
+   "t": "No Role Signal",
+   "n": 1
+  },
+  {
+   "t": "No Pain Hook",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "Announcement Only",
+   "n": 1
+  }
+ ]
+}

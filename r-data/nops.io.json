@@ -1,0 +1,117 @@
+{
+ "slug": "nops.io",
+ "company": "nOps",
+ "domain": "nops.io",
+ "buyer": "The core buyers are FinOps leads, Heads of Engineering, Infrastructure Directors, and CFOs or Finance leaders at companies running significant workloads on AWS, Azure, or GCP, typically $500K or more in annual cloud spend, across SaaS, tech",
+ "to_fix": 7,
+ "scored": 16,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Governance is a zero-day activity",
+   "head": "“Governance is a zero-day activity.” I liked this framing from Omkar Gokhale. AI",
+   "score": 5,
+   "verdict": "Thought-leadership framing with ICP-adjacent topic but no product offer or CTA visible in copy.",
+   "tags": [
+    "Weak Hook",
+    "No CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEVmeLvpSxw-w/videocover-high/B56aBd2paVIwAo-/0/1788281062282?e=2147483647&v=beta&t=M1QexdnOchs6VkOeKZTcq82lQvL5AcV1c906rMxsQRs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Last Week in FinOps September 1",
+   "head": "☁️ Last Week in FinOps — September 1 ☁️ A wave of launches dropped this week — h",
+   "score": 5,
+   "verdict": "Newsletter-style content play reaches the right audience but offers no product hook or reason to click.",
+   "tags": [
+    "Right Audience",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQGc_R96BTnytA/image_350_624/B56aBnsCgFG0AU-/0/1788445993108?e=2147483647&v=beta&t=RL6gEkh4f4qgvtB1kNqxk_wYRKwAvaL3_Br3rxVP834"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Last Week in FinOps September 21",
+   "head": "☁️ Last Week in FinOps — September 21 ☁️ FinOps automation had a moment this wee",
+   "score": 5,
+   "verdict": "FinOps news digest reaches the right audience but is pure content with no product offer or click incentive.",
+   "tags": [
+    "Right Audience",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQHpXc-918R4Sw/feedshare-image-high-res/B4DaDExRomHwAY-/0/1790007647168?e=2147483647&v=beta&t=f352TErUskaks5KVpusGcO7T54mCt72GxaLTK-_Y8J4"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 7,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 0,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 5
+  },
+  {
+   "t": "No CTA",
+   "n": 5
+  },
+  {
+   "t": "No Offer",
+   "n": 4
+  },
+  {
+   "t": "Brand Play",
+   "n": 3
+  },
+  {
+   "t": "Right Buyer",
+   "n": 3
+  },
+  {
+   "t": "Right Audience",
+   "n": 2
+  }
+ ]
+}

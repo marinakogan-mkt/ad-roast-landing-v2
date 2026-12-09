@@ -1,0 +1,129 @@
+{
+ "slug": "blockchain.com",
+ "company": "Blockchain.com",
+ "domain": "blockchain.com",
+ "buyer": "Retail buyers are crypto-curious to crypto-native individuals globally who want a trusted, all-in-one platform for trading, earning yield, and accessing DeFi without sacrificing security or self-custody. Institutional buyers are treasury ma",
+ "to_fix": 10,
+ "scored": 16,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Alternative crypto",
+   "head": "Alternative crypto",
+   "score": 4,
+   "verdict": "Vague headline and thin body offer no hook or reason to choose this platform over any other.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/952229232967241960"
+  },
+  {
+   "plat": "Google",
+   "title": "Your Crypto Wallet and Exchange",
+   "head": "Your Crypto Wallet & Exchange",
+   "score": 5,
+   "verdict": "Category-level headline with no proof, no differentiator, and no reason to pick Blockchain.com over rivals.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10518816723092737336"
+  },
+  {
+   "plat": "Google",
+   "title": "Trade Beyond the Basics",
+   "head": "Trade Beyond the Basics",
+   "score": 5,
+   "verdict": "Generic tagline and vague 'all-in-one' claim waste the product screenshot's specificity.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5846051744536791099"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 16,
+   "fix": 10,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "rgigroup.com",
+ "company": "RGI Group",
+ "domain": "rgigroup.com",
+ "buyer": "Chief Information Officers, Chief Technology Officers, Chief Digital Officers, and Heads of Core Systems or IT Transformation at mid-to-large insurance carriers (P&C and Life), bancassurance divisions of banks, and insurance intermediary ne",
+ "to_fix": 3,
+ "scored": 3,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "True scalability means business freedom",
+   "head": "Growth requires a 𝘀𝗰𝗮𝗹𝗮𝗯𝗹𝗲 𝗽𝗹𝗮𝘁𝗳𝗼𝗿𝗺, but what does this really m",
+   "score": 5,
+   "verdict": "Right industry, right pain, but 'business freedom' stays abstract with no proof or CTA.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQG454Ac1pErCA/feedshare-image-high-res/B4DZwn7nHUKoAU-/0/1770196464372?e=2147483647&v=beta&t=-NEHSLSteGs6mQpjpeDVPX-p_XwvFbzxGR8x8heymuQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "When growth becomes a constraint",
+   "head": "A insurance core platform designed for grow",
+   "score": 6,
+   "verdict": "Strong visual metaphor lands the legacy-constraint pain, but copy never names the solution or next step.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH8h_Cx5SdA2A/image-shrink_1280/B4DZwyI8b4IgAc-/0/1770367731767/02-1_Scalability3jpg?e=2147483647&v=beta&t=6nOtS6i73S1erebQ-w6H7VQ6zj-uVesZchJiB8VClY4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI pilots to AI operations",
+   "head": "AI in Insurance: innovation without governance is noise, governance without innovation is decline.",
+   "score": 6,
+   "verdict": "Punchy POV on AI governance lands well, but no product tie-in or CTA to convert the curious CIO.",
+   "tags": [
+    "Sharp Hook",
+    "Strong POV",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D12AQHElhYwf4M94g/article-cover_image-shrink_720_1280/B4DZ3Ys8gmJsAI-/0/1777457155000?e=2147483647&v=beta&t=BJg-nwVcGn8k8tK2sqPbQVIdPimH2-qQSbA_QM-CIgc"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 3,
+   "fix": 3,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  }
+ ]
+}

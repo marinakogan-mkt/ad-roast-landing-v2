@@ -1,0 +1,114 @@
+{
+ "slug": "introw.io",
+ "company": "Introw",
+ "domain": "introw.io",
+ "buyer": "Channel Partner Managers, Partner Marketing Managers, RevOps leaders, and CROs at B2B technology and technology-adjacent companies that run or are scaling an indirect revenue program through resellers, referral partners, software distributo",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Messages like this stay with us",
+   "head": "Messages like this stay with us! Thank you Clara Arnaud ! And to the whole Intro",
+   "score": 5,
+   "verdict": "Warm customer kudos with no product hook or offer for the partner manager buyer.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHsA0biR8NZpg/image-shrink_1280/B4EaAAXqnVKAAc-/0/1786712600287?e=2147483647&v=beta&t=dwJVgXfYSxHBqBQRzorqT6gwg7uRnOK0Bvp4uDY2pi8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Back in my days registered deals portal",
+   "head": "Meet partners where they already are with Partner Connect",
+   "score": 6,
+   "verdict": "Meme humor signals the right pain but the stock-photo execution feels lower-effort than the Simpsons version and no offer follows.",
+   "tags": [
+    "Generic hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHiMOPPH5K1pw/image-shrink_1280/B4EaDyc7oIKsAc-/0/1790774066157/OkayGrandpa?e=2147483647&v=beta&t=eDH7dxn3IvWhaeKAtUVswOBX93NYQ6wjHHwjBWhlCwU"
+  },
+  {
+   "plat": "Google",
+   "title": "5 use cases Claude partner program",
+   "head": "5 use cases how Claude can scale your partner program",
+   "score": 5,
+   "verdict": "AI whitepaper offer is topical but 'Claude integration' is too abstract to drive urgent clicks.",
+   "tags": [
+    "Vague Offer",
+    "Weak Outcome",
+    "Content Gate"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/929797343845564730"
+  },
+  {
+   "plat": "Google",
+   "title": "Get Started in Minutes",
+   "head": "Get Started in Minutes",
+   "score": 6,
+   "verdict": "Ghosting hook is on-ICP but headline is generic and proof is absent.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10254256538253291245"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 2,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Brand Post",
+   "n": 1
+  },
+  {
+   "t": "No Offer",
+   "n": 1
+  },
+  {
+   "t": "No Role Signal",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  }
+ ]
+}

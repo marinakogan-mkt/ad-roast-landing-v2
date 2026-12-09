@@ -1,0 +1,125 @@
+{
+ "slug": "mention-me.com",
+ "company": "Mention Me",
+ "domain": "mention-me.com",
+ "buyer": "The core buyer is a Head of Growth, Digital Marketing Manager, Retention Specialist, or Ecommerce Director at a mid-market to enterprise DTC or ecommerce brand generating meaningful online revenue, typically operating across multiple market",
+ "to_fix": 9,
+ "scored": 17,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Run Referral UGC Single Platform",
+   "head": "Run Referral UGC Single Platform",
+   "score": 4,
+   "verdict": "Feature list with no outcome or proof gives a cold buyer no reason to click.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3360169265752414537"
+  },
+  {
+   "plat": "Google",
+   "title": "Business Referral Program - Mention Me",
+   "head": "Business Referral Program - Mention Me",
+   "score": 5,
+   "verdict": "Category-level headline and vague 'High-Spending Advocates' body miss a specific outcome for the searching buyer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16199739531191476390"
+  },
+  {
+   "plat": "Google",
+   "title": "A Referral Platform Brands Trust",
+   "head": "Mention Me - A Referral Platform - Referral Marketing Platform",
+   "score": 5,
+   "verdict": "Broad category headline and generic body miss the ICP pain of unattributed acquisition and CPA pressure.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4027815880161494261"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "On-Pain Hook",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

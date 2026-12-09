@@ -1,0 +1,141 @@
+{
+ "slug": "saucelabs.com",
+ "company": "Sauce Labs",
+ "domain": "saucelabs.com",
+ "buyer": "The core buyers are CTOs, Directors of Engineering, QA Directors and Managers, and senior developers or SDET leads at mid-market to large enterprises that ship web and mobile applications at high frequency, especially those already using or",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Sauce Labs Official Site Fast Reliable",
+   "head": "Sauce Labs Official Site Fast Reliable",
+   "score": 4,
+   "verdict": "Generic brand descriptors and no specific outcome leave a high-intent searcher with nothing to act on.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6258420076114258947"
+  },
+  {
+   "plat": "Google",
+   "title": "Run Tests With Real Devices",
+   "head": "Run Tests With Real Devices",
+   "score": 5,
+   "verdict": "Category claim lands fine for high-intent search.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18244404599005198713"
+  },
+  {
+   "plat": "Google",
+   "title": "Software Testing Platform and Products",
+   "head": "Software Testing Platform and Products",
+   "score": 5,
+   "verdict": "Broad category headline with no differentiator; 'Test And Deploy Faster' is a real outcome but unsupported by any proof or specificity.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13596330389075043326"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 14,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 11
+  },
+  {
+   "t": "Vague Offer",
+   "n": 9
+  },
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Generic Hook",
+   "n": 6
+  },
+  {
+   "t": "Strong Query Match",
+   "n": 2
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 1
+  }
+ ]
+}

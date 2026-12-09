@@ -1,0 +1,114 @@
+{
+ "slug": "callminer.com",
+ "company": "CallMiner",
+ "domain": "callminer.com",
+ "buyer": "Enterprise contact center leaders and CX executives, including VP or Director of Contact Center Operations, Chief Customer Officer, VP of Customer Experience, Head of Quality Assurance, Chief Compliance Officer, and Sales Operations leaders",
+ "to_fix": 4,
+ "scored": 18,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "How Analytics Powers Intelligent Automation",
+   "head": "From Customer Signals to Smarter Decisions",
+   "score": 6,
+   "verdict": "Relevant topic for CX leaders but hook stays abstract with no specific pain or outcome named.",
+   "tags": [
+    "Vague Offer",
+    "No Pain Signal",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEW-1wUSrAbOw/image-shrink_1280/B4DaA54jr1GkAc-/0/1787677522958/1024x1024_FromDatatoDecisionspng?e=2147483647&v=beta&t=fkULkGYjwtColCyhh--tjHiMD734Nd9FuGyWpbhPc9A"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Scaling AI in European CX",
+   "head": "How European Organisations Are Scaling AI in CX",
+   "score": 6,
+   "verdict": "Governance and trust angle is relevant but geo-narrowing and no outcome stat limit pull.",
+   "tags": [
+    "Relevant Theme",
+    "No Proof",
+    "Geo Narrow"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFio747s4TVmg/image-shrink_1280/B4DZ7_N6pXI0Ag-/0/1782398298948/1024x1024_ScalingAIinEuropeanCXpng?e=2147483647&v=beta&t=sq8ej-83SZYucmLTg6EOhUcvGIgIhzC1xOt5Np1p6Zw"
+  },
+  {
+   "plat": "Google",
+   "title": "Forrester Names CallMiner a Leader",
+   "head": "Branded",
+   "score": 6,
+   "verdict": "Forrester Leader claim is solid proof.",
+   "tags": [
+    "Strong Proof",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1072954890487666487"
+  },
+  {
+   "plat": "Google",
+   "title": "Seven AI Agent Use Cases",
+   "head": "Seven AI Agent Use Cases - Best Use Cases for AI Agents",
+   "score": 6,
+   "verdict": "Concrete use-case count and cost-cut promise land, but voicebot framing undersells full platform depth.",
+   "tags": [
+    "Specific Number",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5851762747366494759"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No Pain Signal",
+   "n": 1
+  },
+  {
+   "t": "Clear CTA",
+   "n": 1
+  },
+  {
+   "t": "ICP Adjacent",
+   "n": 1
+  },
+  {
+   "t": "Relevant Theme",
+   "n": 1
+  }
+ ]
+}

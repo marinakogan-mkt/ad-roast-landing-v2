@@ -1,0 +1,145 @@
+{
+ "slug": "highspot.com",
+ "company": "Highspot by Seismic",
+ "domain": "highspot.com",
+ "buyer": "The primary buyers are Sales Enablement Managers and Directors, VP or Head of Sales, Chief Revenue Officers, Revenue Operations leaders, and Marketing leaders at mid-market to large enterprise companies across Financial Services, Manufactur",
+ "to_fix": 15,
+ "scored": 18,
+ "avg": 5.4,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Download The Guide",
+   "head": "Download The Guide",
+   "score": 3,
+   "verdict": "No guide title, no topic, no teaser finding, so the asset has zero perceived value before the click.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13934450368771806070"
+  },
+  {
+   "plat": "Google",
+   "title": "Definitive Guide to Sales Enablement",
+   "head": "The Definitive Guide to Sales Enablement",
+   "score": 4,
+   "verdict": "Generic guide title with no teaser finding or specific outcome to earn the click.",
+   "tags": [
+    "Teaser Only",
+    "No POV",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/502883751768452289"
+  },
+  {
+   "plat": "Google",
+   "title": "Sales Enablement Resources, Guides and Templates",
+   "head": "Sales Enablement Resources, Guides and Templates - Highspot",
+   "score": 5,
+   "verdict": "Captures the right query but offers no specific asset or finding to earn the click.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Weak Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5175770682325147626"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 15,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "No Preview",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  }
+ ]
+}

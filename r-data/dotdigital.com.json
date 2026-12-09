@@ -1,0 +1,181 @@
+{
+ "slug": "dotdigital.com",
+ "company": "Dotdigital",
+ "domain": "dotdigital.com",
+ "buyer": "Marketing leaders and CRM practitioners, including Heads of CRM, Email Marketing Managers, Ecommerce Directors, Digital Marketing Managers, and Marketing Automation Managers, at mid-market to enterprise organizations that run high-volume, m",
+ "to_fix": 14,
+ "scored": 19,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "It's given us a lot more control",
+   "head": "Read the switch success story | Dotdigital",
+   "score": 5,
+   "verdict": "Vague quote and unrecognizable brand name leave the outcome too abstract to compel a click.",
+   "tags": [
+    "Anonymous Outcome",
+    "No Metric",
+    "Weak Quote"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEMiI_KX03xoQ/image-shrink_1280/B4EaIYjnXpKAAY-/0/1795708319739/MC_AbbeyEngland_1080x1080png?e=2147483647&v=beta&t=b0yoxn0Nb66uGFUpItHtrQUzASnBks-OAfaiU7tpu9A"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make every interaction more relevant",
+   "head": "Personalize your marketing with Dotdigital",
+   "score": 5,
+   "verdict": "Stat in body copy is a weak hook and the creative headline is generic category language with no specific outcome.",
+   "tags": [
+    "Generic Hook",
+    "Weak Stat",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGCO_w0iTjGGQ/image-shrink_1280/B4EaGDW4y_JoAg-/0/1793205177764/1080x108039png?e=2147483647&v=beta&t=bV0Ay2FBVLbCZBORY-sN1eAyv1CW8OSl3MbvRf_tC4E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Don't let your marketing platform be that awkward pause",
+   "head": "Unify your customer data with Dotdigital",
+   "score": 6,
+   "verdict": "Witty integration pain hook is memorable but the payoff 'Get everything talking' is too vague to drive a click.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHMygXGbvlIQA/image-shrink_1280/B4EaGIGfN1KwAk-/0/1793284764799/1080x108041png?e=2147483647&v=beta&t=N2Q70GdL5fkoJzW4e7fJWIfE3udrMtWoP_e1Kq5cg8s"
+  },
+  {
+   "plat": "Google",
+   "title": "Tap into customer insights",
+   "head": "Dotdigital",
+   "score": 4,
+   "verdict": "Benefit is real but generic, no specific outcome or CTA to act on.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11036126228284739658"
+  },
+  {
+   "plat": "Google",
+   "title": "Dotdigital Cross-Channel Marketing",
+   "head": "Dotdigital Cross-Channel Marketing",
+   "score": 5,
+   "verdict": "Broad category claim with no specific outcome or proof to earn the click.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2434856058873693930"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Assisted Marketing Platform",
+   "head": "AI-Assisted Marketing Platform",
+   "score": 5,
+   "verdict": "AI angle is timely but 'automated, relevant and timely' is category-level copy with no proof or specific outcome.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13138947915966121785"
+  },
+  {
+   "plat": "Meta",
+   "title": "70+ Automations Designed to Convert",
+   "head": "Read the Dotdigital x Ultima Media story",
+   "score": 6,
+   "verdict": "Named customer and a real number land well, but the body copy stays generic and the story payoff is unclear.",
+   "tags": [
+    "Named Customer",
+    "Weak Body",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/844045620_2200593967548191_7963343130807828358_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=pPkMFYy4Dm0Q7kNvwGp_ReT&_nc_oc=AdrozqWYXX6XED6mvf063pCOIXlx3B37RuqXoxBG3QC1dG3Gm9Nalb_nZWOaobjw15rTBLioPqUumN_e4-bKe75V&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=IILf94qG31nbvNqPCdooVw&_nc_ss=70389&oh=00_AQVrZWJmjB6wnrjEBRJJaToV0bIfgJWLKtoB7vEidJ7Rdg&oe=6B1463E2"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 10,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 8
+  },
+  {
+   "t": "Vague Value",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  }
+ ]
+}

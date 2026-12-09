@@ -1,0 +1,113 @@
+{
+ "slug": "whatagraph.com",
+ "company": "Whatagraph",
+ "domain": "whatagraph.com",
+ "buyer": "Primary buyers are agency reporting leads, heads of client services, and digital marketing directors at mid-to-large digital marketing agencies managing 20 or more client accounts, where manual cross-channel reporting is a bottleneck and cl",
+ "to_fix": 4,
+ "scored": 9,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "metrics that tell you where to cut",
+   "head": "The metrics that tell you where to cut or add location budget",
+   "score": 5,
+   "verdict": "Thought-leadership hook for multi-location buyers but no product proof or CTA to convert.",
+   "tags": [
+    "Weak CTA",
+    "No Proof",
+    "Partial ICP Fit"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFdFP3jzH4E_w/image-shrink_1280/B4DZ.VL9xOJQAc-/0/1784914370074/Aware3png?e=2147483647&v=beta&t=L6Mo0psn6mvN0BEQ-6-yMfff2TiyKHb8kwHxwL2LRy0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Build, Buy or Both? AI Agents",
+   "head": "Make AI part of how your whole agency works",
+   "score": 6,
+   "verdict": "Named agency speakers and a concrete event question earn attention but the AI angle dilutes the core reporting pain.",
+   "tags": [
+    "Named Proof",
+    "Agency Fit",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQE6AcZNK_e9dQ/image-shrink_1280/B4DaFDgYzKKgAc-/0/1792133926659/webinarsocialadspng?e=2147483647&v=beta&t=Cx8HP0uitQmNh0OL4CkhtrIWevecM4e09PiFQ14jnBc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "See how agencies set up recurring reporting",
+   "head": "Get the week back for client thinking and strategy",
+   "score": 6,
+   "verdict": "Agency pain is named but 'agents' framing is vague and proof is absent.",
+   "tags": [
+    "Role Signal",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHISRk7dkoS4w/image-shrink_1280/B4DaEvQHVdKcAc-/0/1791794116695/1560png?e=2147483647&v=beta&t=UF75P5ibDfhGbbN7jThDHazZW_1CYd9j_UMufarFK3w"
+  },
+  {
+   "plat": "Google",
+   "title": "Digital Agency Reporting Tool",
+   "head": "Digital Agency Reporting Tool - Organize Your Marketing Data",
+   "score": 6,
+   "verdict": "Agency signal is present but 'organize your marketing data' is generic.",
+   "tags": [
+    "Weak Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17638607653845044420"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Partial ICP Fit",
+   "n": 1
+  },
+  {
+   "t": "Named Proof",
+   "n": 1
+  },
+  {
+   "t": "Agency Fit",
+   "n": 1
+  }
+ ]
+}

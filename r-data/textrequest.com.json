@@ -1,0 +1,159 @@
+{
+ "slug": "textrequest.com",
+ "company": "Text Request",
+ "domain": "textrequest.com",
+ "buyer": "Small to mid-sized business owners, office managers, marketing leads, and operations staff at service-oriented companies, including veterinary clinics, tutoring services, auto services, home services, healthcare and wellness practices, salo",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Texting Software Built for Staffing",
+   "head": "Stop feeling lost trying to place candidates. Use The Texting Software Built for Staffing.",
+   "score": 3,
+   "verdict": "Staffing vertical is outside the ICP, so the core pain and buyer role miss entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Vertical",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH51CHln0HMug/image-shrink_1280/B4DaCHiSpgKcAc-/0/1788980309014/Staffing-General-StopFeelingLostpng?e=2147483647&v=beta&t=qpLg2zASBxM4vgwOsq2yc8YKZEr5OIKDQnThhbIhM7U"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Shortest Path Open Role Filled",
+   "head": "The shortest path from open role → filled. Get the texting platform tailored for staffers.",
+   "score": 3,
+   "verdict": "Staffing-focused outcome and buyer role are outside the ICP's service-business audience.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Vertical",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQE_Fe6Cv65cuQ/image-shrink_1280/B4DaCHhB6PJ4Ac-/0/1788979978418/Staffing-General-TailoredforStaffers?e=2147483647&v=beta&t=jFUup7vNfI7bVFsEqeb3URlFJp_CWx91FYKKq2Ryd70"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Place More Candidates Just Text",
+   "head": "Place more candidates with a platform built for staffing. How? Just Text.",
+   "score": 3,
+   "verdict": "Staffing placement outcome targets a buyer the ICP does not include.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Vertical",
+    "G2 Badge Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQECqBhNGThDRg/image-shrink_1280/B4DaCHh64zKoAg-/0/1788980211758/Staffing-General-TextRequestpng?e=2147483647&v=beta&t=UIlMu0F-9yvM16KjJyiGn_PII66aHnI8Q3EEt105Ojg"
+  },
+  {
+   "plat": "Google",
+   "title": "Create Your Facebook Business Page",
+   "head": "Create Your Facebook Business Page",
+   "score": 3,
+   "verdict": "Headline sends searchers to create a Facebook page, completely mismatched to a business texting platform and the ICP's needs.",
+   "tags": [
+    "Off Query",
+    "Wrong Buyer",
+    "Confusing Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16710946008150667347"
+  },
+  {
+   "plat": "Google",
+   "title": "Resolving Text Conversations Know Who Responded",
+   "head": "Resolving Text Conversations: Know Who Responded and When",
+   "score": 4,
+   "verdict": "Reads like a help-center article headline, not a demand-gen hook; no offer, no CTA, and no pain addressed for the ICP buyer.",
+   "tags": [
+    "Weak CTA",
+    "Vague Offer",
+    "No Pain Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14598556683194320543"
+  },
+  {
+   "plat": "Google",
+   "title": "Text Request Mass Texting Service",
+   "head": "Text Request - Mass Texting Service",
+   "score": 5,
+   "verdict": "Mass texting angle is adjacent but skips the two-way, appointment, and no-show pain points.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8565607841386266754"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 4,
+   "best": 4
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 4
+  },
+  {
+   "t": "Off Vertical",
+   "n": 3
+  },
+  {
+   "t": "Off Query",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No ICP Signal",
+   "n": 2
+  }
+ ]
+}

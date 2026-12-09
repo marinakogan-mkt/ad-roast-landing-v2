@@ -1,0 +1,125 @@
+{
+ "slug": "default.com",
+ "company": "Default",
+ "domain": "default.com",
+ "buyer": "Revenue Operations Managers, Marketing Operations Managers, Heads of Revenue Operations, GTM Operations Directors, and Growth Marketing leads at B2B SaaS, fintech, logistics, and tech-enabled companies, typically mid-market to growth-stage ",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Henry Schein One's reps earn more with Default",
+   "head": "Henry Schein One's reps earn more with Default.",
+   "score": 5,
+   "verdict": "Dental software customer is far outside the B2B SaaS and fintech ICP, weakening relevance for the target buyer.",
+   "tags": [
+    "Named Customer",
+    "Wrong Vertical",
+    "Weak ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGKrfmSDSpxsg/image-shrink_1280/B56aEtLdUZIEAc-/0/1791759341091?e=2147483647&v=beta&t=j1rWzg2qIOkdhKo30wrdWytC44lR9j1ILujFnx4S93c"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Newsela grows readers, Default grows pipeline",
+   "head": "Newsela grows the readers, Default grows the pipeline.",
+   "score": 5,
+   "verdict": "Newsela is an edtech company, a segment outside the B2B SaaS and fintech ICP, weakening the proof point significantly.",
+   "tags": [
+    "Off-ICP Customer",
+    "Generic Outcome",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEVspVxF_UiRQ/image-shrink_1280/B56aEtL1LPIAAg-/0/1791759438979?e=2147483647&v=beta&t=JpMjWnRgW8v3UWCaKrpSJPGck_7BCzVrK26hdxd3a6Q"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "XBOW validates the exploits, Default validates the leads",
+   "head": "XBOW validates the exploits, Default validates the leads.",
+   "score": 6,
+   "verdict": "Clever parallel structure is memorable but XBOW is a cybersecurity niche that dilutes ICP relevance for RevOps buyers.",
+   "tags": [
+    "Named Customer",
+    "Weak ICP Signal",
+    "Sharp Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGvhWnOjSROJQ/image-shrink_1280/B56aEtMT6qHMAc-/0/1791759564974?e=2147483647&v=beta&t=scmJ1AolEFpwK5fvfRYoQY_H9NlH_Yrh60lFjLYYaVc"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 9,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Named Customer",
+   "n": 4
+  },
+  {
+   "t": "Weak ICP Signal",
+   "n": 4
+  },
+  {
+   "t": "Segment Stretch",
+   "n": 4
+  },
+  {
+   "t": "Named Proof",
+   "n": 3
+  },
+  {
+   "t": "Generic Outcome",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  }
+ ]
+}

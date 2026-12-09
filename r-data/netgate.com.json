@@ -1,0 +1,163 @@
+{
+ "slug": "netgate.com",
+ "company": "Netgate",
+ "domain": "netgate.com",
+ "buyer": "Network engineers, IT administrators, infrastructure architects, and security engineers who own or manage network edge security and connectivity, ranging from small business IT generalists to enterprise and service provider network teams ne",
+ "to_fix": 11,
+ "scored": 24,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Netgate Appliances Every Network Size",
+   "head": "Netgate appliances for every network size",
+   "score": 5,
+   "verdict": "Product catalog shot with no pain, no differentiator, and no reason to click beyond brand awareness.",
+   "tags": [
+    "No Differentiator",
+    "Generic Hook",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFMIoWZoMTOhg/image-shrink_1280/B4DaBJder.IEAg-/0/1787938860059/AVADLinkedInAd3png?e=2147483647&v=beta&t=3UfzQ5djCvv94zY64ji5km9r4LtcQzf3XMklkU74gx0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Netgate Hardware No EU Customs",
+   "head": "Become a Netgate reseller with AVAD",
+   "score": 6,
+   "verdict": "Solves a real EU reseller friction point but targets channel partners, not end-buyer network engineers.",
+   "tags": [
+    "Channel Focused",
+    "Reseller Offer",
+    "No Pain Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEP1T_5Ml1AKQ/image-shrink_1280/B4DaBJi4VvJgAg-/0/1787940275858/AVADLinkedInAd4png?e=2147483647&v=beta&t=V1Aonq3RcRD7leNOkFYZ5ujcXxRIicHjh9wKwre2cSY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "TNSR Terabit Router Data Sheet",
+   "head": "Read the Data Sheet",
+   "score": 6,
+   "verdict": "Technical diagram speaks to the right ICP but 'Read the Data Sheet' CTA is cold and the hook buries the value.",
+   "tags": [
+    "Weak CTA",
+    "Right ICP",
+    "Vague Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFAa457-o337A/image-shrink_1280/B4DaAeqfjwI8Ac-/0/1787220851651/tnsr-datasheetpng?e=2147483647&v=beta&t=oIpYEuVJt7kppI8WyehfZPiqpelhUPIfu_jwYmE_bls"
+  },
+  {
+   "plat": "Google",
+   "title": "pfSense Plus Router Firewall VPN Appliances",
+   "head": "pfSense Plus Router Firewall VPN Appliances",
+   "score": 5,
+   "verdict": "Headline covers the right products but body is vague and a home-router sitelink dilutes the B2B signal.",
+   "tags": [
+    "Vague Offer",
+    "Wrong Buyer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4762439824442730498"
+  },
+  {
+   "plat": "Google",
+   "title": "Netgate 8300 Supercharged Firewall VPN",
+   "head": "Netgate 8300 Supercharged Firewall VPN",
+   "score": 6,
+   "verdict": "Model name and category are clear but 'Supercharged' is generic with no throughput or proof claim.",
+   "tags": [
+    "Clear Product",
+    "Vague Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1305380873494508481"
+  },
+  {
+   "plat": "Google",
+   "title": "pfSense Plus Appliance Netgate",
+   "head": "pfSense Plus Appliance Netgate",
+   "score": 6,
+   "verdict": "Query-matched headline lands well but description stays generic without a differentiating proof point.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12836024458314302047"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  }
+ ]
+}

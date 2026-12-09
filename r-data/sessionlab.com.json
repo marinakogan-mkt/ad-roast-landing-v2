@@ -1,0 +1,117 @@
+{
+ "slug": "sessionlab.com",
+ "company": "SessionLab",
+ "domain": "sessionlab.com",
+ "buyer": "Buyer roles include freelance facilitators, senior learning designers, L&D managers, organizational development leads, transformation experts, facilitation team leads, and agency owners who design and deliver workshops, training programs, o",
+ "to_fix": 7,
+ "scored": 11,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "L&D & Facilitation Dinner by SessionLab",
+   "head": "L&D & Facilitation Dinner by SessionLab - Wednesday, October 7",
+   "score": 5,
+   "verdict": "Brand event invite for ICP-right audience, but no product value or demand-gen offer.",
+   "tags": [
+    "Brand Event",
+    "No Product Hook",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGZNvZjs2xp-g/image-shrink_1280/B4EaDzYu4nJkAc-/0/1790789742473/201125_24Stories_FullAlbum-2interior-scaledjpg?e=2147483647&v=beta&t=P4R7vppV3FMASsJzJeRULs5XE3rZkz_T3i2zIsUf3zo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "L&D and Facilitation Dinner",
+   "head": "L&D & Facilitation Dinner by SessionLab - Tuesday, October 6",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Invite",
+    "No Product Hook",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFDcGje0alo2w/image-shrink_1280/B4EaDzXuH.KMAc-/0/1790789477195/ld-dinner-sessionlabjpg?e=2147483647&v=beta&t=XRN8AiHrY9LJNTBsp6Os7Uv5iN1Mq2s_5Yxcs0it7pY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "State of Facilitation Survey",
+   "head": "Add your voice to the State of Facilitation survey",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Community Play",
+    "No Product Offer",
+    "Right Audience"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQETkcwHVKL1AQ/image-shrink_1280/B4EaCm3.FKKcAc-/0/1789506085452/sof-qrpng?e=2147483647&v=beta&t=sHDGju5jyYr6HHV5OGzc-My7lV92aCSlqK6973vcHUo"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Product Hook",
+   "n": 3
+  },
+  {
+   "t": "Brand Play",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Right ICP",
+   "n": 2
+  },
+  {
+   "t": "Brand Event",
+   "n": 1
+  },
+  {
+   "t": "ICP Adjacent",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "slug": "cordial.com",
+ "company": "Cordial",
+ "domain": "cordial.com",
+ "buyer": "Enterprise marketing leaders, including VP or Director of CRM, Retention, Lifecycle, or Digital Marketing, alongside marketing technology or data engineering counterparts, at mid-to-large direct-to-consumer and retail brands (apparel, home ",
+ "to_fix": 8,
+ "scored": 16,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Interviews that feel like Expeditions",
+   "head": "There are INTERVIEWS that feel like CONVERSATIONS. And then there are interviews",
+   "score": 5,
+   "verdict": "Intriguing format hook but no named guest, topic, or buyer pain gives the ICP a reason to watch.",
+   "tags": [
+    "Weak Hook",
+    "No Role Signal",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQFCA4ziS0IkXg/videocover-high/B4DZ4CzlWGJYBM-/0/1778163539124?e=2147483647&v=beta&t=rA9tfLMW68laJhi9OsTeNl4yrf7op3f2V1Xrk0bdsMo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The Customer Marketing Gap",
+   "head": "74% of marketers believe consumers want to hear from brands on social media. Onl",
+   "score": 6,
+   "verdict": "Strong data hook but asset preview stops at the gap, never showing what to do about it.",
+   "tags": [
+    "Sharp Hook",
+    "No Preview",
+    "Gated Research"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQED3968aTF6JQ/ads-document-cover-images_480/B56aFYhzepJ4Aw-/0/1792486621455/TheCustomerMarketingGapWunderkindCordialpdf?e=2147483647&v=beta&t=_buhMusD4louyJIEmrUXqlWjDQNAc2VTcVQhaOzS2Nk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Headless CDP. Customer Data. Connected.",
+   "head": "We launched our Headless CDP at Cordial today. Which raises a fair question: “Wa",
+   "score": 6,
+   "verdict": "'Introducing' signals a launch but 'why it matters' is only a tagline, leaving the buyer without a concrete outcome.",
+   "tags": [
+    "Clear What Changed",
+    "Feature Without Why",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHqqVE4OQR0EQ/feedshare-shrink_1280/B4EaGIOl0YJIAQ-/0/1793286889102?e=2147483647&v=beta&t=WR7WrmDPrKsNdg0ack4_LPI-Hr6oxoHvM0AI_zoE0tk"
+  },
+  {
+   "plat": "Google",
+   "title": "Are You Winning the Attention Battle?",
+   "head": "Are You Winning the Attention Battle?",
+   "score": 5,
+   "verdict": "Retail framing is on-ICP but no teaser finding or specific data point earns the download.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7539801591562235814"
+  },
+  {
+   "plat": "Google",
+   "title": "Free Report: Winning Brand Attention",
+   "head": "Are You Winning the Attention Battle?",
+   "score": 5,
+   "verdict": "Retail-relevant hook but body repeats the title without a single finding to make the download feel worth it.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3928520241744934560"
+  },
+  {
+   "plat": "Google",
+   "title": "See What High Performers Do Differently",
+   "head": "Are You Winning the Attention Battle?",
+   "score": 5,
+   "verdict": "Retail angle lands but 'high performers do differently' is a tease with no data to justify the download.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17353587531956994315"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 9,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 7,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Preview",
+   "n": 4
+  },
+  {
+   "t": "Generic Asset",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 3
+  },
+  {
+   "t": "No Bridge",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  }
+ ]
+}

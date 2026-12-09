@@ -1,0 +1,109 @@
+{
+ "slug": "witness.ai",
+ "company": "WitnessAI",
+ "domain": "witness.ai",
+ "buyer": "The core buyers are CISOs, VPs of Cybersecurity, Chief Compliance Officers, and heads of IT or AI governance at large enterprises (typically regulated industries such as financial services, payments, airlines, healthcare, and any sector wit",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "You Can't Measure What You Can't See",
+   "head": "Start the 5-minute Platform Demo",
+   "score": 6,
+   "verdict": "ROI and visibility hook is relatable but pivots away from the security and compliance pain that actually drives this ICP to buy.",
+   "tags": [
+    "Decent Hook",
+    "Wrong Pain",
+    "Weak ICP Fit"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQG2ouKlWaP82A/image-shrink_1280/B56Z3f7OoBIIAc-/0/1777578339067/WIT-SocialAssets_Interactive_demo_4?e=2147483647&v=beta&t=-VoCC1ktVjbKG4EmsDvCSnHo6i1xRj5b8Onw7gFrNsY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Why AI Pilots Stall at the Same Point",
+   "head": "Only ~5-7% of AI Pilots Reach Production. Here’s What Stops Them.",
+   "score": 6,
+   "verdict": "Pilot-to-production framing is adjacent to ICP pain but buries the security and governance hook.",
+   "tags": [
+    "Weak ICP Signal",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEtrawRN48Mfw/image-shrink_1280/B56Z3acgzUGoAg-/0/1777486401035/WAI-AIROI3?e=2147483647&v=beta&t=9m5fFNDRIW2_qy0l9kTERpczeXpDpZdUv-AtdZWqdOs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Project Glasswing Explained",
+   "head": "Project Glasswing Explained",
+   "score": 6,
+   "verdict": "Anthropic zero-day hook is intriguing but the opaque title and no clear offer lose the busy CISO fast.",
+   "tags": [
+    "Weak Hook",
+    "No Offer",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQENDdkhMLnVcw/articleshare-shrink_1280_800/B56Z1vVqycJ8Ac-/0/1775689445374?e=2147483647&v=beta&t=3b-bO4Y3o8_EkuzE8ehYwIMYeAaMoF7cGRK9ejspqdk"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 18,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 3
+  },
+  {
+   "t": "Decent Hook",
+   "n": 1
+  },
+  {
+   "t": "Wrong Pain",
+   "n": 1
+  },
+  {
+   "t": "Weak ICP Fit",
+   "n": 1
+  },
+  {
+   "t": "Platform Proof",
+   "n": 1
+  }
+ ]
+}

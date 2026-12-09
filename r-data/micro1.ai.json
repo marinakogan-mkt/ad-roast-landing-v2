@@ -1,0 +1,114 @@
+{
+ "slug": "micro1.ai",
+ "company": "micro1",
+ "domain": "micro1.ai",
+ "buyer": "Buyers are AI research leads, ML engineers, and heads of AI infrastructure at frontier AI labs, robotics companies, and enterprise teams building or deploying large language models or agentic AI systems. The defining account situation is a ",
+ "to_fix": 4,
+ "scored": 6,
+ "avg": 4.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "micro1 Retrieval Benchmark Launch",
+   "head": "Can AI retrieval systems find the right document, not just a relevant one? Join ",
+   "score": 6,
+   "verdict": "Retrieval precision question is on-ICP but the event format buries the value for a busy ML engineer.",
+   "tags": [
+    "ICP Aligned",
+    "Named Speakers",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQExwKHsTAoqCQ/feedshare-shrink_1280/B56aE294OdKoAM-/0/1791923553815?e=2147483647&v=beta&t=ILJuK_UzF02pHIy1T7xRyAZfIIl64GhcpC7oh9QuJlo"
+  },
+  {
+   "plat": "Google",
+   "title": "Work from home remote opportunities",
+   "head": "Work from home with mirco1 - Find remote work opportunities",
+   "score": 1,
+   "verdict": "Job-seeker ad targeting workers, not AI infrastructure buyers.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Query",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6548796047654942390"
+  },
+  {
+   "plat": "Google",
+   "title": "Language Translator Work From Home Jobs",
+   "head": "Language Translator Jobs - Work From Home Translator Jobs",
+   "score": 1,
+   "verdict": "Recruits translators as workers, completely misses AI infrastructure buyer.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Query",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10761298415792572512"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Data Annotation Work From Home",
+   "head": "AI Data Annotation Jobs - Work From Home Job",
+   "score": 2,
+   "verdict": "Recruits annotators as job-seekers, not AI leads buying data pipelines.",
+   "tags": [
+    "Wrong Buyer",
+    "Off Query",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17371552426949916984"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 3,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 3,
+   "fix": 3,
+   "best": 2
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Wrong Buyer",
+   "n": 3
+  },
+  {
+   "t": "Off Query",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "No ICP Signal",
+   "n": 1
+  },
+  {
+   "t": "ICP Aligned",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "slug": "rivermate.com",
+ "company": "Rivermate",
+ "domain": "rivermate.com",
+ "buyer": "The buyer is typically a Head of HR, VP People, Chief People Officer, or Finance Director (sometimes a founder or COO at smaller companies) at a growth-stage startup or mid-market company (roughly 50 to 2,000 employees) that is hiring or ha",
+ "to_fix": 11,
+ "scored": 18,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Better in So Many Ways",
+   "head": "Better in So Many Ways - Compare EOR Services - Trusted by Leading Companies",
+   "score": 3,
+   "verdict": "'Better in So Many Ways' is an unbacked superlative that names no rival, no outcome, and no reason to click.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9544904848834642292"
+  },
+  {
+   "plat": "Google",
+   "title": "Rivermate EOR 150 Countries",
+   "head": "Rivermate EOR 150 Countries",
+   "score": 4,
+   "verdict": "Brand-name headline wastes the query match, and 'the Employer of Record that you can trust' is an unbacked generic claim.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7030713427981722734"
+  },
+  {
+   "plat": "Google",
+   "title": "Employer of Record in Latvia",
+   "head": "Employer of Record",
+   "score": 4,
+   "verdict": "Captures a niche geo query but copy is identical to other country ads, no proof or CTA.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17599327062080520996"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 0,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 11,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 9
+  },
+  {
+   "t": "No Differentiator",
+   "n": 8
+  },
+  {
+   "t": "Geo Relevant",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Vague Value",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "slug": "nomentia.com",
+ "company": "Nomentia",
+ "domain": "nomentia.com",
+ "buyer": "The core buyers are Group Treasurers, Treasury Managers, CFOs, and Finance Controllers at mid-market to large enterprises that operate across multiple entities, banks, and geographies, creating complexity in cash visibility, payment control",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 7.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Treasury Bulletin",
+   "head": "Nomentia Treasury Bulletin ✨",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Content",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQEkGnqZPUFbcA/article-cover_image-shrink_720_1280/B4EaD8H7GRGwAQ-/0/1790936337721?e=2147483647&v=beta&t=F68P1_4YTYovmaVg5v3Iek1nG_5REOrfDKPukpG8s_0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Growth Brought More Entities and Complexity",
+   "head": "Growth brought more entities, banks and complexity. See how L - founders of loya",
+   "score": 6,
+   "verdict": "Multi-entity growth hook is on-ICP but the customer name is obscured and the outcome is not stated in visible copy.",
+   "tags": [
+    "Vague Proof",
+    "Weak Outcome",
+    "ICP Fit"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEN2b9oRjoOEA/videocover-high/B4DaBiSa3nGkBI-/0/1788355393196?e=2147483647&v=beta&t=CC_2PdPXvCPVkI6Pc_FMEf6tCScrtUttBtlKgvP64sQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Hedge Accounting Manual Month-End Work",
+   "head": "Why hedge accounting should not depend on manual month-end work",
+   "score": 6,
+   "verdict": "Niche FX hedge accounting angle is highly specific but reads as thought-leadership with no offer or CTA to drive action.",
+   "tags": [
+    "Niche ICP Fit",
+    "No CTA",
+    "Weak Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQHJjju-pdu4Xw/article-cover_image-shrink_720_1280/B4EaE0OTkIKwAY-/0/1791877529653?e=2147483647&v=beta&t=0om-Sb-Gi_TwKHQcwNB3d1bt8UvB8KRkhAWoqajiTlQ"
+  },
+  {
+   "plat": "Google",
+   "title": "TIPCO Treasury and Technology is now Nomentia",
+   "head": "TIPCO Treasury and Technology is now Nomentia",
+   "score": 6,
+   "verdict": "Rebrand announcement with a self-assessment tool is relevant but leads with company news rather than buyer pain.",
+   "tags": [
+    "Rebrand Focus",
+    "Vague Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6374126117322352478"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 17,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Offer",
+   "n": 2
+  },
+  {
+   "t": "No CTA",
+   "n": 2
+  },
+  {
+   "t": "Brand Content",
+   "n": 1
+  },
+  {
+   "t": "Vague Proof",
+   "n": 1
+  },
+  {
+   "t": "Weak Outcome",
+   "n": 1
+  },
+  {
+   "t": "ICP Fit",
+   "n": 1
+  }
+ ]
+}

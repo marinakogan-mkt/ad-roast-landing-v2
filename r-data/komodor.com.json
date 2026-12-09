@@ -1,0 +1,100 @@
+{
+ "slug": "komodor.com",
+ "company": "Komodor",
+ "domain": "komodor.com",
+ "buyer": "The core buyers are Site Reliability Engineers, Platform Engineers, DevOps Engineers, and their managers (VP Engineering, Head of Platform, Director of SRE) at mid-to-large engineering organizations running Kubernetes-based production infra",
+ "to_fix": 3,
+ "scored": 18,
+ "avg": 7.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Context engineering advice, one agent's window",
+   "head": "Most context engineering advice is about one agent's context window. In producti",
+   "score": 6,
+   "verdict": "Intriguing POV for an AI-ops buyer.",
+   "tags": [
+    "Strong POV",
+    "No Proof",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQEGoNmDYl2IpQ/image_627_1200/B56aEW0wLVKYAQ-/0/1791384290185?e=2147483647&v=beta&t=M1zD-sX1txVQ3YZAqkxSpoh4dXFdK8GmNP7SD1aXWdg"
+  },
+  {
+   "plat": "Google",
+   "title": "Komodor, Autonomous AI SRE Platform",
+   "head": "Komodor - Autonomous AI SRE Platform",
+   "score": 6,
+   "verdict": "Broad branded query matched but 'resolves incidents across complex cloud environments' is generic with no specific outcome or proof.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13234032074407438555"
+  },
+  {
+   "plat": "Google",
+   "title": "Better than Cast",
+   "head": "Better than Cast",
+   "score": 6,
+   "verdict": "Competitor headline is direct but the body is generic K8s management with no proof or specific edge over Cast.",
+   "tags": [
+    "Competitor Intercept",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3534565975446711215"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 2,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Strong POV",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "No CTA",
+   "n": 1
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  }
+ ]
+}

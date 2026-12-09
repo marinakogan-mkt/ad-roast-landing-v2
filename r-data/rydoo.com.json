@@ -1,0 +1,121 @@
+{
+ "slug": "rydoo.com",
+ "company": "Rydoo",
+ "domain": "rydoo.com",
+ "buyer": "The buyer is a finance leader, typically a CFO, VP Finance, Finance Director, Head of Finance Operations, or AP/Expense Manager, at a multinational or multi-country company with a significant employee base and high volumes of employee expen",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.5,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Dépenses IA pour vos dépenses",
+   "head": "Dépenses IA - IA pour vos dépenses",
+   "score": 4,
+   "verdict": "Headline repeats itself with no specific outcome.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/272172907991661790"
+  },
+  {
+   "plat": "Google",
+   "title": "Rydoo Mobile App #1 Globally",
+   "head": "Rydoo Mobile App - The #1 Expense App Globally",
+   "score": 5,
+   "verdict": "'#1 Expense App Globally' is an unbacked superlative and the copy targets employees, not the finance buyer.",
+   "tags": [
+    "Wrong Buyer",
+    "Unbacked Claim",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6572342217683793785"
+  },
+  {
+   "plat": "Google",
+   "title": "Rydoo Smart Audit Transform Expenses",
+   "head": "Discover Rydoo Smart Audit - Transform Expense Management - Get Smart with Rydoo Today",
+   "score": 5,
+   "verdict": "AI and integration claims are category-level with no specific outcome, number, or proof to differentiate Smart Audit.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9074083484009516177"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 0,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 5
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 1
+  }
+ ]
+}

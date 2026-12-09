@@ -1,0 +1,171 @@
+{
+ "slug": "omniconvert.com",
+ "company": "Omniconvert",
+ "domain": "omniconvert.com",
+ "buyer": "The core buyers are Heads of Marketing, VPs of Growth, CRO Managers, Performance Marketers, and ecommerce Digital Directors at direct-to-consumer and omnichannel retail brands running on Shopify (primary), BigCommerce, or Magento, typically",
+ "to_fix": 15,
+ "scored": 23,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "David Beckham Billion Dollar Supplement",
+   "head": "member logo",
+   "score": 4,
+   "verdict": "Celebrity finance hook is engaging content but has no visible connection to the advertiser's product or the buyer's pain.",
+   "tags": [
+    "Wrong Buyer",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQEatB_-LQe7OQ/videocover-high/B4DZ.jk_DKLABM-/0/1785155824814?e=2147483647&v=beta&t=XLjLDvaOgIJte8ABSrZC59VC98UlbmSdXarAqHqZgYQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "This Isn't An Old Problem",
+   "head": "member logo",
+   "score": 5,
+   "verdict": "Fashion review pain is vivid but the offer and next step are completely absent.",
+   "tags": [
+    "No CTA",
+    "Vague Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEforVtZXnbGA/image-shrink_1280/B4EZ_hCKzWG8Ac-/0/1786186870269?e=2147483647&v=beta&t=eWszJ6-1N5ionqbqxIPaUmMTUc4Dmt96rPwmGhXCLgQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Ranking Number One Is Obsolete",
+   "head": "member logo",
+   "score": 5,
+   "verdict": "Provocative SEO-is-dead angle is thought-leadership, not a demand-gen offer, and the creative is nearly empty.",
+   "tags": [
+    "Weak Creative",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFycTV5dTvXYA/videocover-high/B4DZ.9cx3sIIAw-/0/1785589868161?e=2147483647&v=beta&t=CM6VZ2lRMUYGA0HxyujED6-Opc7lUVe7q3HOgsSiLbM"
+  },
+  {
+   "plat": "Google",
+   "title": "One AB Test To Rule All",
+   "head": "One AB Test To Rule All",
+   "score": 4,
+   "verdict": "Pop-culture gag with no buyer pain, no outcome, and no reason to click beyond novelty.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15526793841655925233"
+  },
+  {
+   "plat": "Google",
+   "title": "Highway To Conversions AB CD",
+   "head": "Highway To Conversions AB CD",
+   "score": 5,
+   "verdict": "Clever pop-culture riff gets attention but delivers no buyer pain or outcome beyond the free CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Pain Signal",
+    "Weak POV"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3797272119777213438"
+  },
+  {
+   "plat": "Google",
+   "title": "Show Us Your B.S.",
+   "head": "Show Us Your B.S.",
+   "score": 5,
+   "verdict": "Edgy wordplay is memorable but the hook explains nothing about why this buyer should care.",
+   "tags": [
+    "Generic Hook",
+    "No Pain Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17346233260510741539"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 11,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 10,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "No CTA",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No Pain Signal",
+   "n": 3
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "slug": "rev-ai.io",
+ "company": "Rev-AI Studio",
+ "domain": "rev-ai.io",
+ "buyer": "Revenue managers, pricing managers, general managers, and VP-level operations leaders at car rental companies who manage multi-station or multi-market fleets, typically 100 or more vehicles, and are losing margin because pricing is set reac",
+ "to_fix": 4,
+ "scored": 8,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Smart Car Booking Software",
+   "head": "Smart Car Booking Software",
+   "score": 5,
+   "verdict": "Pricing automation angle is right but 'booking software' framing misses revenue manager pain.",
+   "tags": [
+    "Vague Offer",
+    "Weak ICP Signal",
+    "Right Vertical"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10750691767247961889"
+  },
+  {
+   "plat": "Google",
+   "title": "Maximize Car Rental Revenue",
+   "head": "Maximize Car Rental Revenue",
+   "score": 5,
+   "verdict": "Headline is on-vertical but body copy's 'booking software' label undersells the pricing automation value.",
+   "tags": [
+    "Generic Body",
+    "Right Vertical",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16627641142219074586"
+  },
+  {
+   "plat": "Google",
+   "title": "Car Rental Revenue Management",
+   "head": "Car Rental Revenue Management",
+   "score": 5,
+   "verdict": "Pricing and utilization are right levers but the body is generic with no proof or specific outcome.",
+   "tags": [
+    "Right Vertical",
+    "No Proof",
+    "Generic Body"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6703444345284594072"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Right Vertical",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Generic Body",
+   "n": 2
+  },
+  {
+   "t": "Weak ICP Signal",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Strong Headline",
+   "n": 1
+  }
+ ]
+}

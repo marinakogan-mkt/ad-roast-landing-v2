@@ -1,0 +1,131 @@
+{
+ "slug": "tuxcare.com",
+ "company": "TuxCare",
+ "domain": "tuxcare.com",
+ "buyer": "The core buyers are CISOs and security leadership, software engineering leaders, platform and DevEx engineering teams, and GRC or compliance officers at mid-to-large enterprises and regulated organizations that run Linux environments and sh",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Nearly 1 in 2 Developers Use Node.js",
+   "head": "🟢 Nearly one in two professional developers used Node.js in the past year. Acco",
+   "score": 4,
+   "verdict": "Stat-led awareness post; weak bridge from Node.js usage stat to patch risk.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEnqt0vq3YZrA/image-shrink_1280/B56aGjArXQHsAg-/0/1793736226473?e=2147483647&v=beta&t=LeXZz25TFjbfKaDYRXRvmg27-ZFPziSQol967xBLslY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Meet TuxCare at W-JAX 2026",
+   "head": "Meet Us at W-JAX Munich for Open Source Security and EOL Risk",
+   "score": 6,
+   "verdict": "Logistics are clear but no concrete reason to visit the booth beyond a generic topic mention.",
+   "tags": [
+    "No Reason To Meet",
+    "Clear Logistics",
+    "Weak Draw"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGbYnwTSLfvTw/image-shrink_1280/B56aGLUeHfJYAc-/0/1793338761911/WJaxpng?e=2147483647&v=beta&t=XVhYtKiR07yM7DXMsyasRz38nkqI811wkxkoVnCoky8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "OpenSSH Login Bypass CVSS 8.1",
+   "head": "🚨 A newly disclosed OpenSSH vulnerability could allow attackers to bypass SSH a",
+   "score": 6,
+   "verdict": "Strong threat hook and specific CVE, but no bridge to TuxCare's fix or a next step.",
+   "tags": [
+    "Sharp Hook",
+    "Clear Threat",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEreoPXWcJS7g/image-shrink_1280/B56aGtlDKmG0AY-/0/1793913534258?e=2147483647&v=beta&t=8Y5PgVY_BgkWg3ypaK8PHp340DiWfziKnovmtXkjHFk"
+  },
+  {
+   "plat": "Google",
+   "title": "Avoid npm Supply Chain Attacks",
+   "head": "Avoid npm Supply Chain Attacks",
+   "score": 5,
+   "verdict": "Headline repetition ('Avoid npm Supply Chain Attacks - Stop npm Supply Chain Attacks') reads like a dynamic-rotation artifact and undercuts credibility despite a real pain point.",
+   "tags": [
+    "On-ICP Topic",
+    "Repeated Headline",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14588682652824311322"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 14,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 4
+  },
+  {
+   "t": "No Bridge",
+   "n": 3
+  },
+  {
+   "t": "On-ICP Topic",
+   "n": 2
+  },
+  {
+   "t": "Repeated Headline",
+   "n": 1
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  }
+ ]
+}

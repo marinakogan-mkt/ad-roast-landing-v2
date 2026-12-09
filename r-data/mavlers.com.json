@@ -1,0 +1,125 @@
+{
+ "slug": "mavlers.com",
+ "company": "Mavlers",
+ "domain": "mavlers.com",
+ "buyer": "The core buyer is a VP of Marketing, Director of CRM, Head of Lifecycle Marketing, or Marketing Operations Manager at an enterprise or high-growth brand (100+ employees, significant existing martech investment) that runs email, SMS, and CRM",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "HubSpot Solutions Provider Partner",
+   "head": "Hubspot Solutions Provider - HubSpot Solutions Partner",
+   "score": 4,
+   "verdict": "Headline promises HubSpot but body pivots to SFMC, splitting the message and confusing the buyer.",
+   "tags": [
+    "Split Promise",
+    "Generic Hook",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10308867882175235633"
+  },
+  {
+   "plat": "Google",
+   "title": "Email Marketing Agency",
+   "head": "Email Marketing Agency",
+   "score": 5,
+   "verdict": "Broad service claim with no outcome or proof to separate from any other agency.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11279911936606840350"
+  },
+  {
+   "plat": "Google",
+   "title": "Full-Service Marketo Partner",
+   "head": "Full-Service Marketo Partner",
+   "score": 5,
+   "verdict": "Headline and body repeat the same claim with no proof, no outcome, and no CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6753763809004752259"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 1,
+   "fix": 0,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 17,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Split Promise",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "slug": "hyperline.co",
+ "company": "Hyperline",
+ "domain": "hyperline.co",
+ "buyer": "Primary buyers are finance leaders (CFO, Head of Finance, Controller, Revenue Operations Manager) and RevOps or GTM operations leads at B2B SaaS and AI companies, from well-funded startups to global software scale-ups, that sell on subscrip",
+ "to_fix": 3,
+ "scored": 15,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "All-in-one SaaS billing for scale",
+   "head": "Hyperline",
+   "score": 4,
+   "verdict": "Generic category description with no differentiator, no proof, and no CTA gives the buyer no reason to click.",
+   "tags": [
+    "No Differentiator",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7137455703766695965"
+  },
+  {
+   "plat": "Google",
+   "title": "All-in-one SaaS billing platform",
+   "head": "Hyperline",
+   "score": 5,
+   "verdict": "Covers the right categories but no proof, no differentiator, and no reason to click over rivals.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13550219348790716427"
+  },
+  {
+   "plat": "Google",
+   "title": "Beyond Stripe Billing",
+   "head": "Beyond Stripe Billing",
+   "score": 6,
+   "verdict": "Good scope contrast but no proof, no CTA, and no reason to prefer Hyperline over other Stripe alternatives.",
+   "tags": [
+    "Competitor Intent",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16132457556165237672"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
+  },
+  {
+   "t": "Competitor Intent",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "slug": "versaterm.com",
+ "company": "Versaterm",
+ "domain": "versaterm.com",
+ "buyer": "Buyers are public safety agency leaders and technology decision-makers including Police Chiefs, Sheriffs, Fire Chiefs, EMS Directors, 911 Center Directors and PSAPs Managers, Crime Lab Directors, School Safety Directors, and Court Administr",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Police CAD RMS System",
+   "head": "Police CAD RMS System",
+   "score": 4,
+   "verdict": "Headline mirrors the query but 'Efficient and Coordinated Response' is a generic category claim with no differentiator.",
+   "tags": [
+    "Query Match",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16751559125472880066"
+  },
+  {
+   "plat": "Google",
+   "title": "911 Dispatch CAD Systems",
+   "head": "911 Dispatch CAD Systems",
+   "score": 4,
+   "verdict": "Headline echoes the search query but body copy is identical boilerplate repeated across ads, offering no specific value.",
+   "tags": [
+    "Query Match",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9162309528543895525"
+  },
+  {
+   "plat": "Google",
+   "title": "Designed For Public Safety",
+   "head": "Designed For Public Safety - Innovation Meets Public Safety",
+   "score": 4,
+   "verdict": "Generic brand headline and vague 'future-proof' body deliver no specific reason to click.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5428642292358844196"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 10,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 8
+  },
+  {
+   "t": "Query Match",
+   "n": 5
+  },
+  {
+   "t": "Vague Value",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  }
+ ]
+}

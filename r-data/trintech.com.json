@@ -1,0 +1,177 @@
+{
+ "slug": "trintech.com",
+ "company": "Trintech",
+ "domain": "trintech.com",
+ "buyer": "The core buyers are CFOs, CAOs, Controllers, Finance and Accounting Professionals, GBS and Shared Service Leads, Heads of Financial Transformation, and CIOs evaluating finance technology, at mid-enterprise to large, complex, or global organ",
+ "to_fix": 13,
+ "scored": 20,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The Ultimate Audiobook for AI in Accounting",
+   "head": "Download the Audiobook",
+   "score": 3,
+   "verdict": "Generic audiobook promise with no specific finding or point of view.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEfeBvCSkEd7g/image-shrink_1280/B4EaBj4HNNH0Ac-/0/1788382049399/UpskillAudiobook_Lightpng?e=2147483647&v=beta&t=ravVaz5U0-hheJGyoenfSwR5r3WmgRBiX42utFtHgwQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Moves Fast Audiobook",
+   "head": "Download the Audiobook",
+   "score": 5,
+   "verdict": "Audiobook format is novel but the ad gives no reason to choose it over reading.",
+   "tags": [
+    "Weak Hook",
+    "No Preview",
+    "Format Novelty"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFFWznOfuuVog/image-shrink_1280/B4EaJCTFWFKMAg-/0/1796408628867/AIMovesFastAB_v11200x1200png?e=2147483647&v=beta&t=ugR7Lx0bDd6xRVKoUZGH__HGUl5oGSrswWYi_m4ukCc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Agentic AI for the Financial Close",
+   "head": "Download the content now",
+   "score": 5,
+   "verdict": "Asset sounds important but no teaser finding or chapter preview to earn the download.",
+   "tags": [
+    "No Preview",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGMX3pjDL6z-Q/image-shrink_1280/B4EaHPVm5_HwAc-/0/1794479910806/AgenticAIforthefinancialclose?e=2147483647&v=beta&t=LEOTCcsrFuGqwUlGgH24ukWDV0k-M2CWzOeh9XLsqZk"
+  },
+  {
+   "plat": "Google",
+   "title": "Automate Accounting with Adra",
+   "head": "Adra Company - Automate Accounting with Adra - Financial Close Automation",
+   "score": 5,
+   "verdict": "Query-matched but outcome is generic; no specific metric or differentiator to beat competing results.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10513994445406681092"
+  },
+  {
+   "plat": "Google",
+   "title": "Free KPI Tracking eBook",
+   "head": "Get the Free eBook - KPI Tracking eBook",
+   "score": 5,
+   "verdict": "Free asset offer is clear but KPI Tracking title is too generic and no preview of what KPIs are inside.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3680648528264864383"
+  },
+  {
+   "plat": "Google",
+   "title": "Accounting AI Tools for Accountants",
+   "head": "Accounting AI - AI Tools for Accountants",
+   "score": 5,
+   "verdict": "Captures AI-in-accounting query but 'fundamentals' framing is too introductory for senior finance buyers.",
+   "tags": [
+    "Off Query",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6896973663445499360"
+  },
+  {
+   "plat": "Meta",
+   "title": "Agentic AI for the Financial Close",
+   "head": "AI-ready finance starts here",
+   "score": 6,
+   "verdict": "Strong topic hook but asset preview is thin, no teaser finding or chapter outline.",
+   "tags": [
+    "Relevant Topic",
+    "No Preview",
+    "Generic Asset"
+   ],
+   "fix": "",
+   "img": "https://scontent-arn2-1.xx.fbcdn.net/v/t39.35426-6/901072961_3559918040862981_3499471252533327153_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=OIG0lmn8EG4Q7kNvwFIEMd8&_nc_oc=AdrFaaR53lGyAmsgSCjfzj9krhBmemsedRBU_Dl10yw5A1MFFHw021DDFCtRpk7HY8w&_nc_zt=14&_nc_ht=scontent-arn2-1.xx&_nc_gid=A3BNTx7JR0ViOomjk8St1g&_nc_ss=70389&oh=00_AQUnlnyqggfCoWktr9tzXdtcLnCYTxM3UwIkScfuY0AaKg&oe=6B1E52BC"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 2,
+   "fix": 1,
+   "best": 7
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Preview",
+   "n": 8
+  },
+  {
+   "t": "Vague Offer",
+   "n": 8
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  }
+ ]
+}

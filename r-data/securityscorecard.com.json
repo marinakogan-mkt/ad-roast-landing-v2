@@ -1,0 +1,123 @@
+{
+ "slug": "securityscorecard.com",
+ "company": "SecurityScorecard",
+ "domain": "securityscorecard.com",
+ "buyer": "The core buyers are Chief Risk Officers, Chief Information Security Officers, Third-Party Risk Managers, and GRC leaders at mid-to-large enterprises and regulated organizations that operate extended vendor ecosystems and face real consequen",
+ "to_fix": 7,
+ "scored": 7,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "World's First AI TPRM Benchmark",
+   "head": "SecurityScorecard Launches the World’s First TPRM Benchmark to Test Whether AI Can Defend the Supply Chain and Withstand an Attack - SecurityScorecard",
+   "score": 6,
+   "verdict": "Strong hook on a real category question.",
+   "tags": [
+    "Sharp Hook",
+    "No Bridge",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQHrKsKeLaUtjQ/articleshare-shrink_1280_800/B4EaGHw6H1H4Ag-/0/1793279108104?e=2147483647&v=beta&t=v_b6hExXxUftnwNTwj34lBnoicb801hOhFXJP8Nybgs"
+  },
+  {
+   "plat": "Google",
+   "title": "SecurityScorecard Modernizes TPRM",
+   "head": "SecurityScorecard modernizes TPRM with AI-driven supply chain",
+   "score": 4,
+   "verdict": "TPRM and AI signal are on-ICP but the value claim is a generic mission statement with no proof or outcome.",
+   "tags": [
+    "On-ICP Topic",
+    "Generic Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10745919137723770490"
+  },
+  {
+   "plat": "Google",
+   "title": "A Proxy-for-Hire Network",
+   "head": "A Proxy-for-Hire Network - SecurityScorecard",
+   "score": 5,
+   "verdict": "Concrete finding (633 servers) is intriguing but the CTA and buyer connection to TPRM are missing.",
+   "tags": [
+    "Specific Finding",
+    "No Bridge",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7770441280866314699"
+  },
+  {
+   "plat": "Google",
+   "title": "633-Server Proxy Network",
+   "head": "633-Server Proxy Network",
+   "score": 6,
+   "verdict": "Vivid threat research hook lands well but no bridge to vendor risk or a clear next step.",
+   "tags": [
+    "Sharp Hook",
+    "No Bridge",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6996864677777734092"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 1,
+   "fix": 1,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 6,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Bridge",
+   "n": 4
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Specific Finding",
+   "n": 2
+  },
+  {
+   "t": "No CTA",
+   "n": 2
+  },
+  {
+   "t": "On-ICP Topic",
+   "n": 1
+  }
+ ]
+}

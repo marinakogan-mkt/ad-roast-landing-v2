@@ -1,0 +1,145 @@
+{
+ "slug": "6sense.com",
+ "company": "6sense",
+ "domain": "6sense.com",
+ "buyer": "The primary buyers are VP or Director of Marketing, CMO, Head of Demand Generation, ABM Manager, VP of Sales, Head of Sales Development, and Revenue Operations leaders at B2B technology, software, manufacturing, financial services, and prof",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.4,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Conversational AI & B2B Sales",
+   "head": "Conversational AI & B2B Sales",
+   "score": 4,
+   "verdict": "Guide topic drifts to email marketing, weak bridge to 6sense intent data value.",
+   "tags": [
+    "No Bridge",
+    "Off Problem",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1443097790418014745"
+  },
+  {
+   "plat": "Google",
+   "title": "#1 Company Email Finder",
+   "head": "#1 Company Email Finder",
+   "score": 4,
+   "verdict": "Email finder framing undersells 6sense and misses the intent-signal buyer pain entirely.",
+   "tags": [
+    "Off Query",
+    "Thin Outcome",
+    "Wrong Buyer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8897989735178691240"
+  },
+  {
+   "plat": "Google",
+   "title": "Go To Market Strategy",
+   "head": "Go To Market Strategy",
+   "score": 4,
+   "verdict": "Headline matches the query but 'AI insights make it easy' is a category claim with no specific outcome.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16268546080142281114"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 14,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 8
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 7
+  },
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "No Bridge",
+   "n": 2
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 2
+  }
+ ]
+}

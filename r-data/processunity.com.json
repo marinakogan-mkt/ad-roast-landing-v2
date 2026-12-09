@@ -1,0 +1,149 @@
+{
+ "slug": "processunity.com",
+ "company": "ProcessUnity",
+ "domain": "processunity.com",
+ "buyer": "Buyers are Third-Party Risk Executives, Third-Party Risk Analysts, Chief Procurement Officers and Procurement Teams, CISOs and Information Security Teams, and Risk and Compliance Teams at organizations with large or growing vendor ecosystem",
+ "to_fix": 10,
+ "scored": 18,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The TPRM Advantage: How ProcessUnity Stacks Up",
+   "head": "See how ProcessUnity helps teams automate assessments, validate evidence with AI",
+   "score": 6,
+   "verdict": "Detailed comparison table is compelling proof but the creative is text-dense and the hook buries the buyer pain.",
+   "tags": [
+    "Strong Proof",
+    "Weak Hook",
+    "Dense Creative"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEpF5CMgsfHAA/ads-document-cover-images_480/B4EZyuHLkBGcAw-/0/1772447648465/The-TPRM-Advantage-How-ProcessUnity-Stacks-Up-Against-Other-Platformspdf?e=2147483647&v=beta&t=rM1DeygZEL7-tyBl085Pg30kP4eW6AI_e7amaerFkDA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Prove the ROI of Your TPRM Program",
+   "head": "Build a Strong Business Case with ProcessUnity's TPRM ROI Calculator",
+   "score": 6,
+   "verdict": "Business-case angle is well-targeted but a typo on the CTA button and no cost anchor weaken credibility.",
+   "tags": [
+    "Sharp Hook",
+    "Typo",
+    "No Anchor Number"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHtK_wczwBPYw/image-shrink_1280/B4EZz_uZ.SGkAc-/0/1773816881288/LI-Event-ROICalculator-Benefit1080x1080jpg?e=2147483647&v=beta&t=Vx8X-ealXebIEFme4qggrwucQweiv-emL9UsuCNfxbk"
+  },
+  {
+   "plat": "Google",
+   "title": "TPRM Framework Guide Download",
+   "head": "TPRM Framework Guide Download",
+   "score": 5,
+   "verdict": "Headline repeats itself and 'four keys' teaser is too vague to earn the download.",
+   "tags": [
+    "Generic Asset",
+    "Weak Hook",
+    "No Preview"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1087722712549875950"
+  },
+  {
+   "plat": "Google",
+   "title": "TPRM Program Framework Best Practices",
+   "head": "TPRM Program Framework Best Practices",
+   "score": 5,
+   "verdict": "Relevant topic but 'methodology, risk scoring, monitoring' preview is generic with no standout finding.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "On Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14142750430459075946"
+  },
+  {
+   "plat": "Google",
+   "title": "See ProcessUnity in Practice",
+   "head": "See ProcessUnity in Practice",
+   "score": 5,
+   "verdict": "Generic 'see it in practice' hook misses the buyer pain and wastes the dashboard visual.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13470490322234678886"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak Hook",
+   "n": 4
+  },
+  {
+   "t": "Generic Asset",
+   "n": 3
+  },
+  {
+   "t": "No Preview",
+   "n": 3
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 3
+  }
+ ]
+}

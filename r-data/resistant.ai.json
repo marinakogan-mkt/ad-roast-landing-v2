@@ -1,0 +1,135 @@
+{
+ "slug": "resistant.ai",
+ "company": "Resistant AI",
+ "domain": "resistant.ai",
+ "buyer": "The core buyers are Heads of Fraud, Chief Risk Officers, AML Compliance Officers, Fraud Operations Managers, and Underwriting or Onboarding Product Managers at mid-market to enterprise financial institutions and platforms that process docum",
+ "to_fix": 9,
+ "scored": 16,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Scale Document Review Studio Setup",
+   "head": "Scale Document Review Without Increasing Fraud Exposure",
+   "score": 5,
+   "verdict": "Creative shows a broadcast studio with no fraud or product copy visible, leaving the ICP buyer with nothing to act on.",
+   "tags": [
+    "No Proof",
+    "Vague offer",
+    "Wrong Creative"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE5G9hBqz2brA/image-shrink_1280/B4EaBq7h6QIcAc-/0/1788500386748/webinarstudiopng?e=2147483647&v=beta&t=S8tUJ9Lu9sTO9GtDXlLkVPYx0nXqM4Uuk6aOIoTpyTI"
+  },
+  {
+   "plat": "Google",
+   "title": "Fraud Detection System Catch Fraud AI",
+   "head": "Fraud Detection System Catch Fraud AI",
+   "score": 5,
+   "verdict": "Headline is broad and generic, body copy repeats the same boilerplate as other ads with no specific outcome for the buyer.",
+   "tags": [
+    "Vague Offer",
+    "Off Query",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8855593074269546107"
+  },
+  {
+   "plat": "Google",
+   "title": "Compliance Trust Safety Document Verification",
+   "head": "Compliance Trust Safety Document Verification",
+   "score": 5,
+   "verdict": "Broad headline clusters three abstract nouns before landing on the actual offer.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13692267021031489791"
+  },
+  {
+   "plat": "Google",
+   "title": "Fraudulent Document Detection Seller IDs",
+   "head": "Fraudulent Document Detection Seller IDs",
+   "score": 6,
+   "verdict": "Query-relevant headline but 'seller identities' narrows to one segment and body copy is choppy with a missing punctuation break.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7857391548711081024"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 7
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 5
+  },
+  {
+   "t": "Query Match",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Vague offer",
+   "n": 1
+  }
+ ]
+}

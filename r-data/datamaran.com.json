@@ -1,0 +1,131 @@
+{
+ "slug": "datamaran.com",
+ "company": "Datamaran",
+ "domain": "datamaran.com",
+ "buyer": "Chief Sustainability Officers, Chief Legal Officers, Chief Risk Officers, VP or Head of Compliance, Head of ESG, and Corporate Affairs leaders inside large global enterprises, typically operating across multiple jurisdictions with complex m",
+ "to_fix": 8,
+ "scored": 14,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Just 24% Ready for Reporting",
+   "head": "Find clarity in the noise with Datamaran",
+   "score": 6,
+   "verdict": "Punchy stat creates urgency but 'Are you?' leads nowhere without a CTA or offer to act on.",
+   "tags": [
+    "Sharp Stat",
+    "Weak CTA",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFNSNkfloOvzA/image-shrink_1280/B4DaB7HdLXHUAc-/0/1788771947454/DemGen12jpg?e=2147483647&v=beta&t=mcwBc0vhSKiKtSrrDHH36IZ1GBldsOJGjDByhi1w4-k"
+  },
+  {
+   "plat": "Google",
+   "title": "ESG Intelligence Platform",
+   "head": "ESG Intelligence Platform",
+   "score": 4,
+   "verdict": "Category label headline with a generic body delivers no specific outcome or reason to click.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6601703066106978302"
+  },
+  {
+   "plat": "Google",
+   "title": "ESG Management Software",
+   "head": "ESG Management Software",
+   "score": 4,
+   "verdict": "Headline is a bare category label and body adds only a process descriptor with no outcome or CTA.",
+   "tags": [
+    "Generic Hook",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16326568740273594247"
+  },
+  {
+   "plat": "Google",
+   "title": "Datamaran Measure What Matters",
+   "head": "Datamaran Measure What Matters",
+   "score": 5,
+   "verdict": "Tagline is catchy but body lists features without a specific outcome for the ICP buyer.",
+   "tags": [
+    "Generic Hook",
+    "Feature List",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/379400480328934920"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 4,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Feature List",
+   "n": 1
+  },
+  {
+   "t": "Sharp Stat",
+   "n": 1
+  }
+ ]
+}

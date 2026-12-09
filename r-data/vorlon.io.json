@@ -1,0 +1,123 @@
+{
+ "slug": "vorlon.io",
+ "company": "Vorlon",
+ "domain": "vorlon.io",
+ "buyer": "Enterprise security leaders, specifically CISOs, VP/Head of Security, SOC Directors, and SVP Engineering with security ownership, at mid-to-large enterprises that are actively deploying AI agents and have complex SaaS ecosystems with many t",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "The Great Convergence Market Shift",
+   "head": "Let me share how I see this market evolving. The distinction between SaaS securi",
+   "score": 6,
+   "verdict": "Thought-leadership framing is on-topic but stays abstract, with no urgency or proof to earn a click.",
+   "tags": [
+    "No Proof",
+    "Weak CTA",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGl-gMr4DDTGQ/image-shrink_1280/B56Z0rNvhxJgAc-/0/1774546516680?e=2147483647&v=beta&t=Q-hE5GhN87gMlRbIe-g3RfBuOa48-A_fFxZZB-mLyds"
+  },
+  {
+   "plat": "Google",
+   "title": "Vorlon SaaS Security Platform",
+   "head": "Vorlon SaaS Security Platform",
+   "score": 5,
+   "verdict": "Relevant category but generic outcome copy with no differentiator or urgency for a high-intent query.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5509136681234067856"
+  },
+  {
+   "plat": "Google",
+   "title": "Vorlon SaaS Security Platform",
+   "head": "Vorlon SaaS Security Platform",
+   "score": 5,
+   "verdict": "'Leading SSPM Solution' is generic self-praise with no specific pain or differentiator for the ICP.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14191749776633726490"
+  },
+  {
+   "plat": "Google",
+   "title": "Salesforce Breach Detection Blog",
+   "head": "Salesforce Breach Detection Blog",
+   "score": 6,
+   "verdict": "Timely breach-response angle fits the ICP pain but lands on a blog, not a product offer or demo.",
+   "tags": [
+    "Relevant Pain",
+    "Weak CTA",
+    "No Product Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/902763387442657532"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 1,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Relevant Pain",
+   "n": 3
+  },
+  {
+   "t": "No Product Offer",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  }
+ ]
+}

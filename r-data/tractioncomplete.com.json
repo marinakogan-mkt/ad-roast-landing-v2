@@ -1,0 +1,131 @@
+{
+ "slug": "tractioncomplete.com",
+ "company": "Traction Complete",
+ "domain": "tractioncomplete.com",
+ "buyer": "The core buyers are RevOps leaders, Sales Operations managers, Marketing Operations managers, and Salesforce Admins at mid-market to enterprise B2B companies that run Salesforce as their CRM and go-to-market system of record. The defining a",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Do All The Things at Bolt",
+   "head": "Well, at bolt we apparently heard, Do All The Things! Here’s our current project",
+   "score": 5,
+   "verdict": "Relatable chaos hook but no bridge to the product or ICP pain.",
+   "tags": [
+    "No Bridge",
+    "Weak Hook",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQGixe3gw2zOtA/feedshare-shrink_1280/B56Z.2Az5UKoAM-/0/1785465093987?e=2147483647&v=beta&t=mOfOUyFal7Fx1VPsj00CiL94JA8F3-lBfEDmYb7xbro"
+  },
+  {
+   "plat": "Google",
+   "title": "Ehh You Can Do Much Better",
+   "head": "Ehh You Can Do Much Better - The Best Alternative",
+   "score": 5,
+   "verdict": "Unnamed rival and vague social proof undercut an otherwise punchy comparison hook.",
+   "tags": [
+    "Unnamed Rival",
+    "Vague Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4692772745435217504"
+  },
+  {
+   "plat": "Google",
+   "title": "RevOps Data Management Suite",
+   "head": "Traction Complete® Official - RevOps Data Management Suite",
+   "score": 5,
+   "verdict": "Category label and generic benefit copy give the ICP buyer no specific reason to click.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5928266162629693"
+  },
+  {
+   "plat": "Google",
+   "title": "Clean, Connect and Orchestrate",
+   "head": "Traction Complete® Official - Clean, Connect & Orchestrate",
+   "score": 5,
+   "verdict": "Tagline headline and scattered sitelinks dilute focus, though the stat sitelink adds a flash of proof.",
+   "tags": [
+    "Generic Hook",
+    "Mixed Messages",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16013738386246000041"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 8,
+   "fix": 1,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Value",
+   "n": 5
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak Proof",
+   "n": 2
+  }
+ ]
+}

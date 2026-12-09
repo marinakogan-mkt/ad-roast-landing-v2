@@ -1,0 +1,155 @@
+{
+ "slug": "documo.com",
+ "company": "Documo",
+ "domain": "documo.com",
+ "buyer": "Buyer roles include COOs, CIOs, CAOs, IT leaders, administrators, and product managers at healthcare provider organizations (multi-location practices, hospitals, eye care, telehealth, and similar), as well as CTOs and developers at healthte",
+ "to_fix": 9,
+ "scored": 17,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Be part of the fax revolution",
+   "head": "Legacy fax could be impacting your patient care",
+   "score": 4,
+   "verdict": "'Fax revolution' is vague aspiration with no concrete outcome, proof, or CTA, making it forgettable despite a real pain hook.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEvcv54xsgzag/image-shrink_1280/B56Z5IQEDJGYAc-/0/1779328631240/Documo-Retargeting-Refresh4png?e=2147483647&v=beta&t=I4Grsp0Ba-CVCninuC_DUOobo0HXc6pWFM0hVxrozWE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Admin bottlenecks, IT hand-holding, missing faxes",
+   "head": "Outdated fax systems can be exhausting",
+   "score": 5,
+   "verdict": "Creative names three real pains well but stops there, no outcome, no proof, no CTA visible to close the loop.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEqQ1n18hdNhQ/image-shrink_1280/B56Z5IQYshG0Ac-/0/1779328715789/Documo-Retargeting-Refresh3png?e=2147483647&v=beta&t=LU0-OqJPvj6mSkKKFU6uRJsoAnu_gVCATVcHtu_zB38"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Encrypted, reliable fax and document parsing",
+   "head": "The secure document workflow platform with easy API integration",
+   "score": 5,
+   "verdict": "Feature list with light proof badges but no outcome or CTA to act on.",
+   "tags": [
+    "Vague Value",
+    "No CTA",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGRCvaYL2PVnA/image-shrink_1280/B56ZoCF_FeIsAM-/0/1760971716388/Documo-retargeting-static2png?e=2147483647&v=beta&t=vFpv4rYHX00GZosfM7-qbgE5kUYst3rviwI1Md3Kju0"
+  },
+  {
+   "plat": "Google",
+   "title": "Documo Fax, Fax From Any Device",
+   "head": "Documo Fax, Fax From Any Device",
+   "score": 6,
+   "verdict": "Compliance credentials are solid but no EHR integration or workflow outcome in the headline to separate it from commodity cloud fax.",
+   "tags": [
+    "Compliance Signal",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14310812264462511878"
+  },
+  {
+   "plat": "Google",
+   "title": "HIPAA Cloud Fax 99.9% Uptime",
+   "head": "HIPAA-Compliant Cloud Fax - 99.9% Uptime, 99.8% Sent",
+   "score": 6,
+   "verdict": "Reliability numbers are solid proof but no EHR names or CTA visible to close the click.",
+   "tags": [
+    "Clear Proof",
+    "Weak CTA",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14591928221463931615"
+  },
+  {
+   "plat": "Google",
+   "title": "HIPAA-Compliant Fax Services",
+   "head": "HIPAA-Compliant Fax Services - 99.9% Uptime, 99.8% Sent",
+   "score": 6,
+   "verdict": "Reliability numbers and compliance stack are credible but no EHR names or outcome beyond uptime to differentiate.",
+   "tags": [
+    "Clear Proof",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7696054235052059241"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 5,
+   "fix": 5,
+   "best": 6
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 4,
+   "best": 9
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "Sharp Hook",
+   "n": 2
+  }
+ ]
+}

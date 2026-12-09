@@ -1,0 +1,151 @@
+{
+ "slug": "elasticpath.com",
+ "company": "Elastic Path",
+ "domain": "elasticpath.com",
+ "buyer": "The core buyer is a VP or Director of eCommerce, Head of Digital Commerce, or Chief Digital Officer at a mid-market to enterprise manufacturer, distributor, or B2B brand that sells directly to business buyers online and needs features like ",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 5.7,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Fantastic Week at B2B eCommerce World",
+   "head": "What a fantastic week at B2B eCommerce World 2026 in Indianapolis! One of the hi",
+   "score": 3,
+   "verdict": "Recap of an event, lacks a memorable idea or distinct brand cues.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQHZr0zGZVucoQ/feedshare-image-high-res/B56aGk0Zn.G4AY-/0/1793766562580?e=2147483647&v=beta&t=3MUdojhd9-p3sPG5dxBIkVwoZkyHOp7nn0_eAtcB4U0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Ask 10 people about AI",
+   "head": "Ask 10 people what AI looks like inside their company and most of them will desc",
+   "score": 4,
+   "verdict": "Contrarian AI hook, but copy is truncated and never bridges to commerce.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQHp_rhEsxQs1g/feedshare-shrink_1280/B56aDVKJ3LI8AM-/0/1790282604273?e=2147483647&v=beta&t=GAwId5DSsMvVxGuV8s1bBqweD9wLHvZf5cH8dOWw_zI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Product Data Is a Supply Chain Problem",
+   "head": "Product Data Is Now a Supply Chain Problem",
+   "score": 6,
+   "verdict": "Headline stakes a sharp claim for distributors but the body teases without delivering any finding or insight.",
+   "tags": [
+    "Segment Fit",
+    "Strong POV",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQGCydEtFoMNSw/articleshare-shrink_1280_800/B4DaGtbhS2JMAc-/0/1793911037552?e=2147483647&v=beta&t=iwabfOqFoj_zQrDJVbK8Z3PVlhjbuW2Vm32Vj9EBHS4"
+  },
+  {
+   "plat": "Google",
+   "title": "Request a Personalized Demo",
+   "head": "Request a Personalized Demo",
+   "score": 4,
+   "verdict": "Demo CTA is right but 'exceptional customer experiences' is too generic to earn the click.",
+   "tags": [
+    "Vague Value",
+    "Weak Hook",
+    "Generic Body"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14595464783856097870"
+  },
+  {
+   "plat": "Google",
+   "title": "Elastic Path Commerce Platform",
+   "head": "Elastic Path Commerce Platform",
+   "score": 4,
+   "verdict": "Pure brand-name headline with a generic body offers no reason to click over any rival.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17195906410389881088"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Ready B2B Commerce Solution",
+   "head": "AI-Ready B2B Commerce Solution",
+   "score": 4,
+   "verdict": "Generic platform descriptors with no specific B2B outcome and no CTA to act on.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1495843553840453265"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 8,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Generic Body",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  }
+ ]
+}

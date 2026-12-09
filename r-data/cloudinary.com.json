@@ -1,0 +1,177 @@
+{
+ "slug": "cloudinary.com",
+ "company": "Cloudinary",
+ "domain": "cloudinary.com",
+ "buyer": "The core buyers are developers and engineering leads who need powerful media APIs to ship fast, alongside DAM managers, content operations leads, and digital marketers who must organize, govern, and distribute visual assets at scale, plus e",
+ "to_fix": 13,
+ "scored": 18,
+ "avg": 4.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Duns 100 Ranked #12",
+   "head": "We made it to Duns 100! 🎉 Cloudinary is ranked #12 on Dunstech 2026, the Duns 1",
+   "score": 4,
+   "verdict": "Company award celebration, memorable only as a rank announcement, not a brand moment.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHmOh9nEZX4Vg/feedshare-image-high-res/B4EaGh6ErKGUAU-/0/1793717718035?e=2147483647&v=beta&t=dmNs-BFyF9rbGcEyN2oAh6gSTvqq9StFySFLp5cfPEY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Visual Media Assets in One Library",
+   "head": "Visual Media Assets in One Library",
+   "score": 5,
+   "verdict": "Clear DAM pitch with product UI shown, but no proof or outcome number to earn the click.",
+   "tags": [
+    "No Proof",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHMzybeNaeL0w/image-shrink_1280/B56aGj0MVAHsAc-/0/1793749730874/Fast_Win_adLinkedin01png?e=2147483647&v=beta&t=56V2J7jOXxjMjNADBJNuHSgeX8tTwimf90dGGCe-gQ4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Engaging Visuals Without the Heavy Lift",
+   "head": "Engaging Visuals Without the Heavy Lift",
+   "score": 6,
+   "verdict": "Developer pain is real but 'give engineers back time' stays vague without a time or cost number.",
+   "tags": [
+    "Right Buyer",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHOmU4SYDRgYg/image-shrink_1280/B56aGhyji6JcAc-/0/1793715747300/Fast_Win_adLinkedin03png?e=2147483647&v=beta&t=4kct5mQGRyuwn2HoBbyUPS7dMRK997amyPDYCDc8u7E"
+  },
+  {
+   "plat": "Google",
+   "title": "Free AI Cartoon Generator",
+   "head": "Free AI Cartoon Generator - Try It Free Online",
+   "score": 2,
+   "verdict": "Consumer cartoon tool for class projects has no overlap with enterprise visual asset buyers.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14860920639878249254"
+  },
+  {
+   "plat": "Google",
+   "title": "Ad-Free Image Uploads",
+   "head": "No Credit Card Required - Ad-Free Image Uploads",
+   "score": 2,
+   "verdict": "Forum image-link hosting targets individual users, not enterprise asset management buyers.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11583376264164728985"
+  },
+  {
+   "plat": "Google",
+   "title": "Upload Images Get Links",
+   "head": "Upload Images, Get Links - Free Image Hosting",
+   "score": 3,
+   "verdict": "Free image hosting for developers is adjacent but misses the enterprise scale and transformation value prop.",
+   "tags": [
+    "Wrong Buyer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1262356551827312514"
+  },
+  {
+   "plat": "Meta",
+   "title": "Four Million Build with Cloudinary",
+   "head": "🎉 Four million of you now build with Cloudinary. Thank you. 💙",
+   "score": 5,
+   "verdict": "Milestone celebration lands as brand but the abstract blue grid kills scroll-stop power on Meta.",
+   "tags": [
+    "Clear Proof",
+    "Thumb-stop Fail",
+    "Single Idea"
+   ],
+   "fix": "",
+   "img": "https://scontent-lhr11-1.xx.fbcdn.net/v/t39.35426-6/850210772_1773102521488649_4787894903335029836_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=9twV6L32ZIEQ7kNvwGx23h_&_nc_oc=AdrbkX_OlUrlj29x-r2HE9TUkMUNTTsl02RYK1zwGadmeTuK8aAh347I87OgYMOoPBkiv_ICQhHP-uyjta7vF7lH&_nc_zt=14&_nc_ht=scontent-lhr11-1.xx&_nc_gid=OxBQEc0WZbchZSIgGzK1JA&_nc_ss=70389&oh=00_AQWIaLp96rUUNoR8-Vju-O-f-L4KmAIWTaRAmLHG2t02Ug&oe=6B1438A6"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 3
+  },
+  {
+   "plat": "Google",
+   "score": 3
+  },
+  {
+   "plat": "Google",
+   "score": 3
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 10,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 1,
+   "fix": 1,
+   "best": 5
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 9
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 7
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "No Bridge",
+   "n": 2
+  }
+ ]
+}

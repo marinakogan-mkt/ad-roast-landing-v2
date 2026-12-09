@@ -1,0 +1,121 @@
+{
+ "slug": "planful.com",
+ "company": "Planful",
+ "domain": "planful.com",
+ "buyer": "Primary buyers are CFOs, VP Finance, FP&A Directors and Managers, Controllers, and Accounting Managers at mid-market to enterprise companies (roughly 200 to 5000 employees) that operate multiple entities, departments, or reporting structure",
+ "to_fix": 9,
+ "scored": 17,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Unlock Financial Agility",
+   "head": "Unlock Financial Agility and Achieve Peak Financial Performance",
+   "score": 5,
+   "verdict": "Generic aspirational headline and vague platform claim give no specific reason to click.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17683956608338654117"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Financial Planning eBook",
+   "head": "AI Financial Planning eBook",
+   "score": 5,
+   "verdict": "Right audience, but 'do more with less' is too vague to earn a click over competitors.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7265724518228041730"
+  },
+  {
+   "plat": "Google",
+   "title": "Tips to Increase Collaboration",
+   "head": "Tips to Increase Collaboration",
+   "score": 5,
+   "verdict": "Relevant theme but vague hook and missing creative make it forgettable to a finance buyer.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17592709083573002063"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 17,
+   "fix": 9,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "ICP Adjacent",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak Proof",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "slug": "sievo.com",
+ "company": "Sievo",
+ "domain": "sievo.com",
+ "buyer": "Primary buyers are VP or Head of Procurement, Chief Procurement Officer, Procurement Finance leaders, CFO or VP Finance, Sustainability or ESG leaders, and IT or Data leaders at large enterprises and global mid-market companies with $500M+ ",
+ "to_fix": 5,
+ "scored": 18,
+ "avg": 7.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "State of Spend 2027: Financial & Professional Services",
+   "head": "Find out where your procurement performance really stands in the Financial & Pro",
+   "score": 5,
+   "verdict": "Financial services is a lighter ICP fit; benchmark angle is solid but vertical is off sweet-spot.",
+   "tags": [
+    "Weak Vertical Fit",
+    "Peer Benchmark",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFUukueWG7h_w/ads-document-cover-images_480/B56aFlRPWPJkAw-/0/1792700398101/State-of-Spend-2027_Financial-and-Professional-Servicespdf?e=2147483647&v=beta&t=kIH-3zs85fUNMPYM_IAwUYciFkOBBjBNQxzrc4lyL9c"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "State of Spend 2027: Transport Logistics",
+   "head": "Find out where your procurement performance really stands in the Transport, Logi",
+   "score": 6,
+   "verdict": "Relevant vertical but transport and logistics is a softer ICP fit than manufacturing or healthcare.",
+   "tags": [
+    "Peer Benchmark",
+    "Moderate Vertical Fit",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGVI5_SRv_llw/ads-document-cover-images_480/B56aFlNH9RGQAw-/0/1792699326532/State-of-Spend-2027_Transport-Logistics-and-Servicespdf?e=2147483647&v=beta&t=833mr5g94L-Y2ctbM5viEwp-9eEyL6vAwRUbLmsZOOU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Ultimate Guide to Procurement Cost Savings",
+   "head": "Relax your grip on Procurement’s wheel. Breathe in. Let that breath out. Apply t",
+   "score": 6,
+   "verdict": "Relevant topic for the ICP but the hook is a mindfulness gimmick that buries the real offer, a cost savings guide.",
+   "tags": [
+    "Relevant Offer",
+    "Weak Hook",
+    "Generic CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHCSILIVvYmwQ/ads-document-cover-images_480/B56Z0c0RmuJkA4-/0/1774304960037/UltimateGuidetoProcurementCostSavingspdf?e=2147483647&v=beta&t=XcDn9jJjw_w5ee4j78o3-Vg2zXVMFEoB0yC6H_etrIE"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 16,
+   "fix": 5,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 2,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Peer Benchmark",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  },
+  {
+   "t": "Weak Vertical Fit",
+   "n": 1
+  },
+  {
+   "t": "Moderate Vertical Fit",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  }
+ ]
+}

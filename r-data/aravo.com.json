@@ -1,0 +1,147 @@
+{
+ "slug": "aravo.com",
+ "company": "Aravo",
+ "domain": "aravo.com",
+ "buyer": "Buyer roles include Chief Risk Officers, Chief Compliance Officers, VP or Head of Third-Party Risk Management, Procurement Risk leaders, Supplier Risk Managers, and GRC program owners at large global enterprises, typically Fortune 500 or eq",
+ "to_fix": 7,
+ "scored": 18,
+ "avg": 6.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Vendor risk program backed by leadership",
+   "head": "A practical look at proving your vendor risk program's value",
+   "score": 6,
+   "verdict": "Addresses a real internal-buy-in pain but the creative message diverges from the text line, diluting focus.",
+   "tags": [
+    "Relevant Pain",
+    "Mixed Message",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHu_k065F4FIA/image-shrink_1280/B56aDteeIPHYAg-/0/1790690583599/ABXFinServV2Ad4png?e=2147483647&v=beta&t=x1swSaA8wuGmSPMBQcnSbPW4Lwj7YB2MQytQ8hQqqjM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI-built Expert-curated Purpose-built TPRM",
+   "head": "First Look: AI-Engineered Applications for TPRM",
+   "score": 6,
+   "verdict": "Positioning language is on-ICP but purely descriptive with no outcome, proof, or pain hook to earn the click.",
+   "tags": [
+    "No Proof",
+    "No Pain Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGmVJRTXyh4yw/image-shrink_1280/B56aFE711eJEAc-/0/1792157900508/ad3png?e=2147483647&v=beta&t=_rw2XIdk41XHuYFrL4IK7RItzN1jv7HWGgkJyQLQurI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Trust isn't a compliance box",
+   "head": "Turn trust into a competitive advantage",
+   "score": 6,
+   "verdict": "Provocative reframe is memorable but too abstract, with no specifics to connect it to the buyer's actual program pain.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQG0nuisX73LdQ/image-shrink_1280/B56aDteOSoJUAc-/0/1790690518769/ABXFinSerV2Ad3png?e=2147483647&v=beta&t=74YTB3l0-5oqzYtoHqjmULHe-9h9TQcOticOhryCwUY"
+  },
+  {
+   "plat": "Google",
+   "title": "Aravo Risk Management Streamline Risk",
+   "head": "Aravo Risk Management - Streamline Risk Management",
+   "score": 5,
+   "verdict": "Generic headline and body repeat category words without a specific enterprise outcome or differentiator.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1614722761374648670"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Native TPRM Intelligence First Platform",
+   "head": "AI-Native TPRM - Intelligence First Platform TM",
+   "score": 6,
+   "verdict": "AI angle is relevant but 'hidden exposure patterns' is vague with no scale or outcome proof.",
+   "tags": [
+    "Vague Offer",
+    "Weak Sitelinks",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15876911537322543490"
+  },
+  {
+   "plat": "Google",
+   "title": "Find Hidden Risk Faster Risk Has No Borders",
+   "head": "Find Hidden Risk Faster - Risk Has No Borders",
+   "score": 6,
+   "verdict": "Catchy headline but body is generic; sitelinks add ICP-relevant angles without enough specificity in the main copy.",
+   "tags": [
+    "Vague Offer",
+    "Weak Sitelinks",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12501377803077031507"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 6
+  },
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 2
+  },
+  {
+   "t": "Relevant Pain",
+   "n": 1
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "slug": "5app.com",
+ "company": "5app",
+ "domain": "5app.com",
+ "buyer": "Primary buyers are Head of L&D, L&D Director, HR Director, Chief People Officer, and Talent Development leaders inside mid-market to enterprise organisations that run formal leadership development programmes and face pressure from senior st",
+ "to_fix": 10,
+ "scored": 15,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Measure sales effectiveness with Helix",
+   "head": "Measure sales effectiveness with Helix from 5app",
+   "score": 4,
+   "verdict": "Sales-team angle misses L&D and HR buyers who own leadership development ROI.",
+   "tags": [
+    "Wrong Buyer",
+    "Narrow Vertical",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQETdzQcIUhubw/image-shrink_1280/B4EaA5iOdVK0Ak-/0/1787671669626/Sales-MeasureTest1gif?e=2147483647&v=beta&t=goNFyYBGYxnGsiy3sDpk7nNMmdam4okyyj8nWF_9jFw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Most Organisations Only Get",
+   "head": "We talk a lot about improving training quality, but there's a pretty fundamental",
+   "score": 5,
+   "verdict": "Truncated copy leaves the core insight undelivered, killing any chance of earning the click.",
+   "tags": [
+    "Weak Hook",
+    "No POV",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFuOnKu6eogwQ/image_627_1200/B56aEbMnPbK8AQ-/0/1791457654955?e=2147483647&v=beta&t=PB1aullZuNFX2WGKAKkFXy872WIcWO44sv4oqf8wC54"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Can't Sit In On Every Session",
+   "head": "When speaking to customers about training quality, one of the common themes we h",
+   "score": 5,
+   "verdict": "Relatable hook but the blurred creative reveals nothing and the copy cuts off before any payoff or offer.",
+   "tags": [
+    "Weak Hook",
+    "No Proof",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEok9-OLyK40w/feedshare-shrink_1280/B4EaDS0DX_HAAU-/0/1790243256913?e=2147483647&v=beta&t=_nvbRPoJgpxzT_psXOlHPorkactJ3TqtgVNjcqyoYzk"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 15,
+   "fix": 10,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 8
+  },
+  {
+   "t": "Weak Hook",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No CTA",
+   "n": 2
+  },
+  {
+   "t": "Relevant Pain",
+   "n": 2
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "slug": "sumologic.com",
+ "company": "Sumo Logic",
+ "domain": "sumologic.com",
+ "buyer": "Security and engineering leaders at mid-market to enterprise organizations running cloud or hybrid infrastructure who are drowning in log data, struggling with slow threat detection and incident response, and paying too much for legacy SIEM",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 5.9,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Modern Security Get a Demo",
+   "head": "Sumo Logic - Modern Security - Get a Demo",
+   "score": 4,
+   "verdict": "Repeats 'smarter' and 'faster' without any specific outcome or proof, making the value proposition forgettable.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15320071251722582400"
+  },
+  {
+   "plat": "Google",
+   "title": "Cloud Log Management Cloud Security",
+   "head": "Cloud Log Management Cloud Security",
+   "score": 4,
+   "verdict": "Headline is a raw system artifact repeating 'Download' twice, undermining credibility despite solid body copy.",
+   "tags": [
+    "Broken Headline",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13622341082384831105"
+  },
+  {
+   "plat": "Google",
+   "title": "Security Log Management - Security Logs",
+   "head": "Security Log Management - Security Logs",
+   "score": 5,
+   "verdict": "Query match is solid but body copy stays generic with no outcome or differentiator.",
+   "tags": [
+    "Query Match",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/648789090537109833"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 12,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "No CTA",
+   "n": 2
+  }
+ ]
+}

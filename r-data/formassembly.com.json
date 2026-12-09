@@ -1,0 +1,175 @@
+{
+ "slug": "formassembly.com",
+ "company": "FormAssembly",
+ "domain": "formassembly.com",
+ "buyer": "Buyer roles include Salesforce Admins, Salesforce Architects, RevOps and Marketing Ops leads who build and maintain data collection processes, plus IT Directors, CISOs, and Compliance Officers who need visibility and governance over every c",
+ "to_fix": 14,
+ "scored": 18,
+ "avg": 5.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Ready to Get Data Collection Right",
+   "head": "Ready to get data collection right?",
+   "score": 4,
+   "verdict": "Generic platform claim, no specific pain or proof for the ICP buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGKrU3kGQRnug/image-shrink_1280/B4DaGcg9WpH4Ac-/0/1793627248352/Basic-plan-page-graphic-1-1png?e=2147483647&v=beta&t=_n9lDThJyTqrw3XgrrreLQiNv2b2ikO9_HW3CrA6AFw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Still Creating Manual Workarounds for Salesforce",
+   "head": "Try FormAssembly for Free",
+   "score": 6,
+   "verdict": "Strong Salesforce pain hook on creative, but free trial CTA undersells enterprise compliance buyers.",
+   "tags": [
+    "Sharp Hook",
+    "Salesforce Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGEJGV8Ym5KAA/image-shrink_1280/B4DZ5lTUvJH4Ag-/0/1779816068527/PaidLinkedInProspectAds-SFDCBuilder-FreeTrial-1200x1200png?e=2147483647&v=beta&t=PoDpdGKzQr5-5TXcXQAugF2BMOZejk4fX97wXY3N8Aw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Data Process Automation Built for Speed",
+   "head": "Build Forms That Build Your Business",
+   "score": 6,
+   "verdict": "Speed-to-value claim is concrete but security and compliance angle is absent for regulated-industry ICP.",
+   "tags": [
+    "Concrete Claim",
+    "Missing Compliance",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHhy4e_e8nPmg/image-shrink_1280/B4DZ_Ofhr3JsAc-/0/1785875799104/fa_dpa_linkedin-ads-r2-1200x1200-1jpg?e=2147483647&v=beta&t=JWWFfTHHduEm_BpdVef-d3ur-CCvLO5ffgyDgI_BaAs"
+  },
+  {
+   "plat": "Google",
+   "title": "Create Forms Easily Getting Started",
+   "head": "Create Forms Easily - Getting Started with Web Forms",
+   "score": 3,
+   "verdict": "Beginner-level framing actively mismatches enterprise admins and compliance buyers.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5523438056843384052"
+  },
+  {
+   "plat": "Google",
+   "title": "Online Form Builder Process Payments",
+   "head": "Online Form Builder - Process Payments within Forms",
+   "score": 4,
+   "verdict": "Feature list targets generic form-builder queries, missing Salesforce and compliance signals the ICP searches for.",
+   "tags": [
+    "Off Query",
+    "Feature List",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11050083158579923867"
+  },
+  {
+   "plat": "Google",
+   "title": "Online Form Builder Mobile Forms",
+   "head": "Online Form Builder - Mobile Forms For Business",
+   "score": 4,
+   "verdict": "Feature list with no enterprise or Salesforce angle misses the ICP trigger.",
+   "tags": [
+    "Vague Offer",
+    "Off Query",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8942307143926083264"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 11,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 8
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Off Query",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  }
+ ]
+}

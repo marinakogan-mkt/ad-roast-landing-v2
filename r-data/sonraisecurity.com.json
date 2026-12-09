@@ -1,0 +1,100 @@
+{
+ "slug": "sonraisecurity.com",
+ "company": "Sonrai Security",
+ "domain": "sonraisecurity.com",
+ "buyer": "The core buyers are CISOs, Directors of Cloud Security, Security Operations leads, DevOps Directors, and CloudOps engineers at mid-to-large enterprises operating workloads on AWS, Azure, or GCP, especially those running or adopting AI agent",
+ "to_fix": 3,
+ "scored": 17,
+ "avg": 7.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "5 AWS AI Controls Every Security Team",
+   "head": "5 AWS AI Controls Every Security Team Should Have",
+   "score": 6,
+   "verdict": "Useful list format targets the right buyer but blog CTA and generic framing limit conversion pull.",
+   "tags": [
+    "ICP Fit",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQE11f2erSGp5w/articleshare-shrink_1280_800/B4EZ5rutp4K0AY-/0/1779923870377?e=2147483647&v=beta&t=QX4MfFf8lXEo_9Q9yMN0P1LTOJDdbJqacPN7UKuC5AY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Control Is a Choice",
+   "head": "Azure RBAC rightsized, de-risked, and protected with JIT",
+   "score": 6,
+   "verdict": "Evocative creative but the headline is too abstract to stop a CISO scrolling past without a specific pain or proof point.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHz_BM39bfzbQ/image-shrink_1280/B4DaBEcTsGIQAc-/0/1787854667006/Controlisachoicelinkedinazureimagepng?e=2147483647&v=beta&t=TJAZFfHyyINXZyndzkrv17ee2N4y28MvYLKnmnMDb2M"
+  },
+  {
+   "plat": "Google",
+   "title": "Simplify Cloud Security Free 14 Day Trial",
+   "head": "Sonrai Security - Simplify Cloud Security - Get a Free 14 Day Trial",
+   "score": 6,
+   "verdict": "Free trial offer and one-click claim are accessible but 'Simplify Cloud Security' is too generic for a CISO searching for a PAM-replacement.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7793986830369703122"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 2,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 7,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "ICP Fit",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  },
+  {
+   "t": "No Proof",
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  }
+ ]
+}
