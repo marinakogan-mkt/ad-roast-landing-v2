@@ -15,11 +15,14 @@ export const WATCH_INDEX = 'watch:optins';
 
 // El copy de la franja, igual que en index.html (WatchStrip). Si cambia alla, cambia aca.
 export const WATCH_COPY = {
-  title: (co) => "Catch " + co + "'s new ads while they're fresh",
-  button: 'Email me when they change their ads',
-  fine: 'One email a week, only if something changed. Unsubscribe anytime.'
+  title: (co) => co + "'s next ad, roasted",
+  sub: 'When they launch one, you get the roast. Free.',
+  check: (co) => 'Email me when ' + co + ' launches a new ad', // la casilla: lo que acepta quien la marca
+  button: 'Show me their next roast',
+  fine: 'Only on new ads. Unsubscribe anytime.'
 };
-export const watchFrase = (co) => WATCH_COPY.title(co) + ' | ' + WATCH_COPY.button + ' | ' + WATCH_COPY.fine;
+// La frase guardada es lo que la persona acepto: la casilla, mas el boton y la letra chica que vio.
+export const watchFrase = (co) => WATCH_COPY.check(co) + ' | ' + WATCH_COPY.button + ' | ' + WATCH_COPY.fine;
 
 // Slug del board = dominio normalizado (avoma.com), el mismo que usa el board para su URL canonica.
 export function watchSlug(raw) {

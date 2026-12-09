@@ -179,6 +179,8 @@ export default async function handler(req, res) {
     if (b.hp) return res.status(200).json({ ok: true });
     const email = String(b.email || '').trim().toLowerCase();
     if (!isValidEmail(email)) return res.status(400).json({ ok: false, error: 'invalid email', field: 'email', message: 'Please enter a valid work email.' });
+    // Sin la casilla marcada no hay alta: lo que se guarda es lo que la persona acepto.
+    if (b.consent !== true) return res.status(400).json({ ok: false, error: 'consent required', field: 'consent', message: 'Tick the box so we know you want these emails.' });
     const slug = watchSlug(b.slug);
     if (!slug) return res.status(400).json({ ok: false, error: 'invalid board' });
     const company = watchCompany(b.company, slug);

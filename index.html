@@ -1869,16 +1869,20 @@
       const [state, setState] = useState('idle'); // idle | sending | done
       const [already, setAlready] = useState(false); // true si ese mail ya estaba confirmado
       const [err, setErr] = useState('');
-      const title = 'Catch ' + company + "'s new ads while they're fresh";
-      const btn = 'Email me when they change their ads';
-      const fine = 'One email a week, only if something changed. Unsubscribe anytime.';
+      const title = company + "'s next ad, roasted";
+      const btn = 'Show me their next roast';
+      const sub = 'When they launch one, you get the roast. Free.';
+      const check = 'Email me when ' + company + ' launches a new ad';
+      const [ok, setOk] = useState(false); // casilla de consentimiento, siempre arranca sin marcar
+      const fine = 'Only on new ads. Unsubscribe anytime.';
       const submit = async (e) => {
         e.preventDefault();
         if (state === 'sending') return;
         const em = email.trim().toLowerCase();
         if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(em)) { setErr('That email does not look right. Check it and try again.'); return; }
+        if (!ok) { setErr('Tick the box so we know you want these emails.'); return; }
         setErr(''); setState('sending');
-        const payload = { action: 'watch-optin', email: em, slug: slug, company: company, frase: title + ' | ' + btn + ' | ' + fine, hp: hp };
+        const payload = { action: 'watch-optin', email: em, slug: slug, company: company, consent: true, frase: check + ' | ' + btn + ' | ' + fine, hp: hp };
         let r = null;
         try {
           r = WATCH_MOCK
@@ -1903,16 +1907,22 @@
       return (
         <form className="rounded-2xl border" style={box} onSubmit={submit} noValidate>
           <div className="font-extrabold text-gray-900" style={{ fontSize: 'clamp(16px,4.2vw,18px)', lineHeight: 1.3, letterSpacing: '-0.01em', overflowWrap: 'anywhere' }}>{title}</div>
-          <div className="text-gray-600" style={{ fontSize: 13.5, marginTop: 4, lineHeight: 1.45 }}>Each one with what works, what doesn't, and why. Free.</div>
-          <div className="flex flex-col sm:flex-row gap-2" style={{ marginTop: 12 }}>
+          <div className="text-gray-600" style={{ fontSize: 13.5, marginTop: 4, lineHeight: 1.45 }}>{sub}</div>
+          <div style={{ marginTop: 12 }}>
             <input type="email" inputMode="email" autoComplete="email" placeholder="Work email" aria-label="Work email" value={email}
               onChange={(e) => { setEmail(e.target.value); if (err) setErr(''); }}
               aria-invalid={err ? 'true' : 'false'}
-              className="w-full sm:flex-1 bg-white rounded-lg text-gray-900 focus:outline-none"
+              className="w-full bg-white rounded-lg text-gray-900 focus:outline-none"
               style={{ minWidth: 0, fontSize: 16, padding: '10px 12px', border: '1px solid ' + (err ? '#dc2626' : '#d1d5db') }} />
             <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} name="company_site" style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />
-            <button type="submit" disabled={state === 'sending'} className="w-full sm:w-auto flex-none font-bold text-white rounded-lg hover:opacity-90 transition-opacity"
-              style={{ fontSize: 14, padding: '10px 16px', background: '#0a66c2', border: 'none', cursor: state === 'sending' ? 'default' : 'pointer', opacity: state === 'sending' ? 0.7 : 1, lineHeight: 1.3 }}>{btn}</button>
+          </div>
+          <label className="flex items-center gap-2 text-gray-700 cursor-pointer" style={{ fontSize: 13.5, marginTop: 10, lineHeight: 1.3 }}>
+            <input type="checkbox" checked={ok} onChange={(e) => { setOk(e.target.checked); if (err) setErr(''); }} style={{ width: 18, height: 18, flex: 'none', accentColor: '#0a66c2' }} />
+            <span>{check}</span>
+          </label>
+          <div>
+            <button type="submit" disabled={state === 'sending'} className="w-full font-bold text-white rounded-lg hover:opacity-90 transition-opacity"
+              style={{ fontSize: 14, padding: '10px 16px', background: '#0a66c2', border: 'none', cursor: state === 'sending' ? 'default' : 'pointer', opacity: state === 'sending' ? 0.7 : 1, lineHeight: 1.3, marginTop: 10 }}>{btn}</button>
           </div>
           {err && <div className="font-semibold" role="alert" style={{ fontSize: 12.5, color: '#dc2626', marginTop: 7 }}>{err}</div>}
           <div className="text-gray-400" style={{ fontSize: 11.5, marginTop: 8 }}>{fine}</div>
