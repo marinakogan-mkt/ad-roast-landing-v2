@@ -27,7 +27,7 @@ const MODEL = process.env.ANTHROPIC_ICP_MODEL || 'claude-sonnet-4-6';
    (hashed): each distinct ad link gets its own entry, and re-detecting the exact same link
    still hits cache. Pass { refresh: true } to force a fresh inference. Redis is optional:
    if it's unavailable we just skip the cache and infer. */
-import { withUsage, setUsageBoard } from './_usage.js';
+import { withUsage, setUsageBoard, origenDelPedido } from './_usage.js';
 import { anotarJina } from './_jinauso.js';
 import { Redis } from '@upstash/redis';
 import crypto from 'crypto';
@@ -1818,8 +1818,15 @@ ${items}
     } else {
       // Mismo arreglo del 28 nov: el slice de 18 sobre una lista con los pagos primero dejaba a
       // LinkedIn afuera cuando Google ya tenia 18 pagos. Cada plataforma entra con sus dos filas.
-      const [_dentro, _fuera] = _dosFilas(_notMetaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), SCORE_CAP, true);
-      const [_mDentro, _mFuera] = _dosFilas(_metaRanked, Math.min(CAP_POR_PLAT, SCORE_CAP), SCORE_CAP, true);
+      /* Boards que piden los chats de Marina por el MCP con su clave (origen mcp-marina): hasta 3 por
+         plataforma, no 18 (Marina, bandeja costos-1209-1, "3 x plataforma"). Como en el recorte, el cap
+         limita lo que se COMPRA: los ya pagos entran igual hasta 18 (completar=false solo suma pagos).
+         El motor, la clave de clientes, el MCP de clientes y las cuentas con plan siguen igual. */
+      let _mcpMarina = false;
+      try { _mcpMarina = !adminRescore && !prescoreAdmin && (await origenDelPedido(req)) === 'mcp-marina'; } catch (e) {}
+      const _capPlat = _mcpMarina ? 3 : Math.min(CAP_POR_PLAT, SCORE_CAP);
+      const [_dentro, _fuera] = _dosFilas(_notMetaRanked, _capPlat, SCORE_CAP, !_mcpMarina);
+      const [_mDentro, _mFuera] = _dosFilas(_metaRanked, _capPlat, SCORE_CAP, !_mcpMarina);
       _toRank = [..._dentro, ..._mDentro];
       _extras = [..._fuera, ..._mFuera];
     }

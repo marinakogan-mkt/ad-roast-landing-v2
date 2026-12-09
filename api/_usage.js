@@ -31,6 +31,10 @@ const tag = s => String(s || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slic
 
 // Re-puntuadas del lapiz (adroast-1206-varios-icp): el board manda X-Adroast-Lapiz cuando la persona
 // cambio el comprador, y el origen web* pasa a web*-lapiz para que Costos lea ese gasto aparte.
+/* El origen del pedido (mcp-marina, motor:<script>, web...) para decidir algo en el handler, no solo para
+   contar. icp.js lo usa para el cap de 3 por plataforma de los boards que piden los chats de Marina. */
+export async function origenDelPedido(req) { return originOf(req); }
+
 async function originOf(req) {
   const o = await originBase(req);
   try {
