@@ -445,6 +445,44 @@
       );
     };
 
+    /* "Want these fixed?" al final de cada board (Marina, 9 dic 2026, neg2027-1209-10 punto 1). Mismo
+       texto y mismo bloque que la pagina por empresa (spec: gtm reports/2026-12-09-canales/bloque-want-these-fixed.md).
+       La franja de presupuesto se guarda como evento del embudo con el slug (sin datos personales) y no
+       bloquea a nadie: el calendario se ve igual. Cero funciones nuevas. */
+    const WANT_FIX_PRICE = '[price]'; // precio "desde" que elige Marina
+    const WantFixed = ({ slug, src }) => {
+      const [budget, setBudget] = useState('');
+      const send = (ev) => { try { fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ action: 'funnel', ev, slug: slug || '', wd: !!navigator.webdriver }) }); } catch (e) {} };
+      const pick = (k) => { setBudget(k); send('budget_' + k); };
+      const book = 'https://calendly.com/marina-kogan-adroast/30min?utm_source=' + encodeURIComponent(src || 'board') + '&utm_medium=want-fixed&utm_content=' + encodeURIComponent(slug || '');
+      const opts = [['lt5k', 'Under $5K'], ['5k20k', '$5K to $20K'], ['20k', '$20K+']];
+      return (
+        <section className="rounded-2xl border bg-white mt-10" style={{ borderColor: '#cfe0f5', padding: 'clamp(20px, 4vw, 32px)', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 22px rgba(11,15,26,.05)' }}>
+          <h2 className="text-gray-900" style={{ fontSize: 'clamp(24px, 5vw, 32px)', fontWeight: 600, letterSpacing: '-0.3px', lineHeight: 1.15, margin: 0 }}>Want these fixed?</h2>
+          <p className="text-gray-600 mt-3" style={{ fontSize: 15.5, lineHeight: 1.6, maxWidth: '62ch' }}>In two weeks I'd rewrite the ads that are talking to the wrong buyer and line up the landing page they send people to, so the click and the page tell one story.</p>
+          <ul className="mt-3 text-gray-700" style={{ fontSize: 14.5, lineHeight: 1.6, paddingLeft: 18, margin: '12px 0 0' }}>
+            <li><strong>Week 1:</strong> a diagnosis of every live ad and the page behind it.</li>
+            <li><strong>Week 2:</strong> rewritten copy for 3 ads and the landing page, as a wireframe, ready to ship.</li>
+          </ul>
+          <p className="text-gray-900 font-semibold mt-4" style={{ fontSize: 15 }}>From {WANT_FIX_PRICE} USD, fixed price.</p>
+          <div className="mt-4">
+            <div className="text-gray-700 font-semibold" style={{ fontSize: 14 }}>What's your monthly ad budget?</div>
+            <div className="flex flex-wrap gap-2 mt-2" role="radiogroup" aria-label="Monthly ad budget">
+              {opts.map(([k, l]) => (
+                <button key={k} type="button" role="radio" aria-checked={budget === k} onClick={() => pick(k)}
+                  className="rounded-full font-semibold cursor-pointer" style={{ fontSize: 13.5, padding: '8px 16px', border: '1.5px solid ' + (budget === k ? '#0a66c2' : '#d1d5db'), background: budget === k ? '#eef4fb' : '#fff', color: budget === k ? '#0a66c2' : '#374151' }}>{l}</button>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-6">
+            <a href={book} target="_blank" rel="noopener" onClick={() => send('fix_book')} className="inline-flex items-center gap-1.5 rounded-full font-semibold text-white no-underline hover:opacity-90" style={{ fontSize: 15, padding: '12px 24px', background: '#0a66c2' }}>Book 20 minutes <span>&rarr;</span></a>
+            <a href="/teardowns" className="font-semibold no-underline" style={{ fontSize: 14, color: '#0a66c2' }}>See a full teardown &rarr;</a>
+          </div>
+          <div className="text-gray-400 mt-3" style={{ fontSize: 12.5 }}>Marina Kogan, Positioning for paid media</div>
+        </section>
+      );
+    };
+
     /* Social-proof marquee: solo empresas conocidas con su teardown publicado (Marina, 9 dic 2026,
        neg2027-1209-4: "no poner 300 empresas... las que ya tengamos hechas las paginas, los case
        studies"). Antes se llenaba sola con hasta 300 boards y armaba el nombre con el primer pedazo del
@@ -3337,6 +3375,8 @@
             )}
             </>)}
             </>)}
+
+            {usingReal && real && real.co && real.co.domain && (WATCH_MOCK || /^\/(b|board)\/./.test(window.location.pathname)) && <WantFixed slug={real.co.domain} src="board" />}
 
             {(usingReal || !attemptedReal) && <p className="text-gray-400 mt-8" style={{ fontSize: 12.5, maxWidth: '70ch' }}>{usingReal ? (() => { const NM = { LinkedIn: 'the LinkedIn Ad Library', Google: 'the Google Ads Transparency Center', Meta: 'the Meta Ad Library' }; const pr = ['LinkedIn', 'Google', 'Meta'].filter(p => ads.some(a => a.plat === p)).map(p => NM[p]); const s = pr.length ? pr : [NM.LinkedIn, NM.Google, NM.Meta]; const j = s.length === 1 ? s[0] : s.slice(0, -1).join(', ') + ' and ' + s[s.length - 1]; return 'Real live ads pulled from ' + j + '.'; })() : 'Sample data for the preview. Enter a website above to pull that company’s real live ads.'}</p>}
           </main>
