@@ -2307,9 +2307,10 @@
       /* Landing por empresa (Marina, 9 dic 2026): quien escribe su sitio en el formulario ve primero el overview
          (/r/<dominio>) si ya lo tenemos; el mail se pide al llegar al board. Sin pagina para ese sitio, o con sesion
          abierta, sigue el camino de siempre (loadReal). Los links /b/<slug> no pasan por aca. */
+      const LP_ENTRY_ON = false; // Marina (9 dic): conectar Add Roast a /r/<dominio> solo cuando ella diga que la pagina funciona bien
       const entryGo = async (v) => {
         try {
-          if (!acct.signedIn) {
+          if (LP_ENTRY_ON && !acct.signedIn) {
             const dom = String(hostOf(String(v || '').trim()) || '').replace(/^www\./, '').toLowerCase();
             if (dom && /^[a-z0-9.\-]+$/.test(dom)) {
               const r = await fetch('/r-data/' + encodeURIComponent(dom) + '.json', { method: 'HEAD' });
