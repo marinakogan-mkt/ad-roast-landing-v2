@@ -392,7 +392,7 @@ function ogByPlat(scoredAll) {
   for (const p of Object.keys(groups)) {
     const list = groups[p];
     const cnt = list.length;
-    const off = list.filter(a => a.score <= 6).length;
+    const off = list.filter(a => a.score <= 5).length; // ads to fix (9 dic 2026: 5 o menos)
     const crit = list.filter(a => a.score <= 4).length;
     const avg = Math.round((list.reduce((s, a) => s + a.score, 0) / cnt) * 10) / 10;
     // The two most urgent, conversion ads first, never the same ad twice (boards repeat a creative).
@@ -1913,9 +1913,9 @@ ${items}
             if (worst2.length === 2) break;
           }
           // Same numbers the board overview cards show, so the link preview mirrors them exactly:
-          // off = ads reaching the wrong buyer (score <= 6, "ads to fix"), crit = badly off (<= 4).
+          // off = "ads to fix" (score <= 5, desde 9 dic 2026), crit = wrong buyer (<= 4).
           const cnt = scoredAll.length;
-          const off = cnt - scoredAll.filter(a => a.score > 6).length;
+          const off = scoredAll.filter(a => a.score <= 5).length;
           const crit = scoredAll.filter(a => a.score <= 4).length;
           const og = {
             count: cnt,

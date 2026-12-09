@@ -2550,9 +2550,8 @@
           .finally(() => { if (!cancelled) setLandingResolving(false); });
         return () => { cancelled = true; };
       }, [sel]);
-      // How many ads are off-target for the ICP (score <= 6). This is the headline number a
-      // first-timer actually cares about: how many ads are working against them right now.
-      const offTarget = scored.filter(a => a.score <= 6).length;
+      // Ads to fix (score <= 5). Bands since 9 dic 2026 (neg2027-1209-5): 1-4 wrong buyer, 5-6 needs work, 7+ on target.
+      const offTarget = scored.filter(a => a.score <= 5).length;
       // AD TAXONOMY (2026-10-29): the "fix first" / free roast is the worst CONVERSION ad (direct
       // conversion, lead magnet, comparison), the ads the Conversion Roadmap fixes. A brand or content
       // ad can score low for its own reasons and is shown with its own label, but never leads the board.
@@ -2580,7 +2579,7 @@
       const _paidView = !!(acct && acct.signedIn && acct.plan && acct.plan !== 'free');
       const avg = scored.length ? (scored.reduce((s, a) => s + a.score, 0) / scored.length).toFixed(1) : null;
       const plats = [...new Set(ads.map(a => a.plat))];
-      const scoreCol = (s) => s == null ? '#94a3b8' : s <= 3 ? '#dc2626' : s <= 6 ? '#d97706' : '#0a66c2';
+      const scoreCol = (s) => s == null ? '#94a3b8' : s <= 4 ? '#dc2626' : s <= 6 ? '#d97706' : '#0a66c2';
 
       // The ad spectrum: every scored ad as a node on a red->blue line by buyer fit. Hover (or
       // tap) a node and its REAL creative previews up top, so "start here" and the actual ad read
@@ -2602,17 +2601,22 @@
         sc.forEach((a, i) => { if (_hasConv && a.conversion === false) return; if (worstIdx < 0 || a.score < sc[worstIdx].score) worstIdx = i; });
         if (worstIdx < 0) worstIdx = 0;
         // Negative, urgent framing (Marina: "dame metricas de negatividad para que quiera corregirlas").
-        const onT = sc.filter(a => a.score > 6).length;
-        const off = sc.length - onT;                       // ads reaching the wrong buyer
-        const offPct = Math.round(off / sc.length * 100);  // share of their LIVE ADS off-target (we don't know their spend, so never claim it)
-        const crit = sc.filter(a => a.score <= 4).length;  // badly off
+        /* Tres franjas (Marina, 9 dic 2026, neg2027-1209-5): "comprador equivocado" solo con 4 o menos,
+           5 y 6 = "necesita trabajo", 7 o mas = bien. Antes todo 6 o menos decia "wrong buyer" y un board
+           con promedio 6,2 salia "80% off-target": un CMO no le cree. El numero grande es "ads to fix" (5 o menos). */
+        const onT = sc.filter(a => a.score >= 7).length;
+        const crit = sc.filter(a => a.score <= 4).length;  // reaching the wrong buyer
+        const needs = sc.length - onT - crit;              // 5-6: needs work
+        const off = sc.filter(a => a.score <= 5).length;   // ads to fix
+        const six = sc.filter(a => a.score > 5 && a.score < 7).length;
+        const critPct = Math.round(crit / sc.length * 100);
         const strong = sc.filter(a => a.score >= 9).length;       // best-in-class (9-10)
-        const strengthen = sc.length - strong - off;              // solid (7-8), not best-in-class yet
+        const strengthen = onT - strong;                          // solid (7-8), not best-in-class yet
         const avgFit = Math.round(sc.reduce((s, a) => s + a.score, 0) / sc.length * 10) / 10; // mean score /10
         const fitSev = SEV(Math.round(avgFit));            // colour + label for the average fit
-        const sev = (offPct >= 30 || crit >= 2) ? { t: 'Losing the buyer', c: '#dc2626' }
-          : (offPct >= 10 || crit >= 1) ? { t: 'Missing the buyer', c: '#b45309' }
-          : off > 0 ? { t: 'Minor misses', c: '#b45309' }
+        const sev = (critPct >= 30 || crit >= 2) ? { t: 'Losing the buyer', c: '#dc2626' }
+          : crit >= 1 ? { t: 'Missing the buyer', c: '#b45309' }
+          : off > 0 ? { t: 'Needs work', c: '#b45309' }
           : { t: 'On target', c: '#15803d' };
         // Each metric card carries a GRAVITY chip (like the avg-fit "Solid"/"Needs work" one) so the
         // colour reads as severity, not decoration (Marina: "transformarlo en gravedad... mas urgencia").
@@ -2622,15 +2626,17 @@
         // reaching the wrong buyer it pivots to how many are solid-but-not-best-in-class, so there
         // is always an honest next move (Marina: a 7-avg board is NOT "0 to fix").
         const c1 = off > 0
-          ? { num: off, unit: off === 1 ? 'ad to fix' : 'ads to fix', chip: gravAds, cap: 'reaching the wrong buyer' + (crit > 0 ? ', ' + crit + ' badly off' : '') }
+          ? { num: off, unit: off === 1 ? 'ad to fix' : 'ads to fix', chip: gravAds, cap: [crit > 0 ? crit + ' reaching the wrong buyer' : '', off - crit > 0 ? (off - crit) + ' ' + (off - crit === 1 ? 'needs' : 'need') + ' work' : ''].filter(Boolean).join(', ') }
+          : six > 0
+            ? { num: six, unit: six === 1 ? 'ad to tighten' : 'ads to tighten', chip: chipOf('Needs work', '#b45309'), cap: 'close to the buyer, not landing yet' }
           : strengthen > 0
             ? { num: strengthen, unit: strengthen === 1 ? 'ad to strengthen' : 'ads to strengthen', chip: chipOf('Room to grow', '#0a66c2'), cap: 'solid, but not best-in-class yet' }
             : { num: 0, unit: 'ads to fix', chip: chipOf('Best-in-class', '#15803d'), cap: 'every ad is best-in-class' };
-        const gravOff = offPct >= 30 ? chipOf('Mostly off target', '#dc2626')
-          : offPct >= 15 ? chipOf('Off target', '#dc2626')
-          : offPct >= 5 ? chipOf('Some off target', '#b45309')
-          : offPct > 0 ? chipOf('A few off target', '#b45309')
+        const gravOff = crit >= 2 || critPct >= 30 ? chipOf('Wrong buyer', '#dc2626')
+          : crit === 1 ? chipOf('One misses the buyer', '#b45309')
+          : needs > 0 ? chipOf('Needs work', '#b45309')
           : chipOf('All on target', '#15803d');
+        const _pc = (k) => Math.round(k / sc.length * 1000) / 10;
         const active = (specHi != null && sc[specHi]) ? sc[specHi] : sc[worstIdx];
         const aFree = isVFree(active);
         // Score-based positions: each dot sits where its ACTUAL buyer-fit score falls on the line, so
@@ -2670,13 +2676,16 @@
               <div className="card-lift bg-white border rounded-2xl" style={{ borderColor: gravOff.bd, padding: '14px 18px 16px', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 22px rgba(11,15,26,.05)' }}>
                 <div style={{ marginBottom: 9 }}><span className="inline-flex items-center gap-1.5 rounded-full font-bold" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.03em', color: gravOff.c, background: gravOff.bg, border: '1px solid ' + gravOff.bd, padding: '2px 8px' }}><span style={{ width: 5, height: 5, borderRadius: 99, background: gravOff.c, display: 'inline-block' }} />{gravOff.label}</span></div>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-extrabold" style={{ fontSize: 'clamp(26px,5vw,34px)', color: gravOff.c, lineHeight: 1, letterSpacing: '-0.02em' }}>{offPct}<span style={{ fontSize: '0.5em', fontWeight: 700 }}>%</span></span>
-                  <span className="font-bold text-gray-900" style={{ fontSize: 13.5 }}>off-target</span>
+                  <span className="font-extrabold" style={{ fontSize: 'clamp(26px,5vw,34px)', color: gravOff.c, lineHeight: 1, letterSpacing: '-0.02em' }}>{crit}</span>
+                  <span className="font-bold text-gray-900" style={{ fontSize: 13.5 }}>{crit === 1 ? 'ad reaches' : 'ads reach'} the wrong buyer</span>
                 </div>
-                <div className="rounded-full mt-3" style={{ height: 6, background: '#eef1f5', overflow: 'hidden' }}>
-                  <div style={{ height: '100%', width: (barReady ? offPct : 0) + '%', borderRadius: 99, background: gravOff.c, transition: 'width 1s cubic-bezier(.22,1,.36,1)' }} />
+                {/* Stacked bar: wrong buyer (1-4) / needs work (5-6) / on target (7+). Counts, never a % of spend. */}
+                <div className="rounded-full mt-3 flex" style={{ height: 6, background: '#eef1f5', overflow: 'hidden' }}>
+                  <div style={{ height: '100%', width: (barReady ? _pc(crit) : 0) + '%', background: '#dc2626', transition: 'width 1s cubic-bezier(.22,1,.36,1)' }} />
+                  <div style={{ height: '100%', width: (barReady ? _pc(needs) : 0) + '%', background: '#d97706', transition: 'width 1s cubic-bezier(.22,1,.36,1)' }} />
+                  <div style={{ height: '100%', width: (barReady ? _pc(onT) : 0) + '%', background: '#0a66c2', transition: 'width 1s cubic-bezier(.22,1,.36,1)' }} />
                 </div>
-                <div className="text-gray-500" style={{ fontSize: 11.5, marginTop: 7 }}>{off + ' of ' + sc.length + ' scored ' + (sc.length === 1 ? 'ad reaches' : 'ads reach') + ' the wrong buyer'}</div>
+                <div className="text-gray-500" style={{ fontSize: 11.5, marginTop: 7 }}>{crit + ' wrong buyer · ' + needs + ' need' + (needs === 1 ? 's' : '') + ' work · ' + onT + ' on target'}</div>
               </div>
               <div className="card-lift bg-white border rounded-2xl" style={{ borderColor: fitSev.bd, padding: '14px 18px 16px', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 22px rgba(11,15,26,.05)' }}>
                 <div style={{ marginBottom: 9 }}><span className="inline-flex items-center gap-1.5 rounded-full font-bold" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.03em', color: fitSev.c, background: fitSev.bg, border: '1px solid ' + fitSev.bd, padding: '2px 8px' }}><span style={{ width: 5, height: 5, borderRadius: 99, background: fitSev.c, display: 'inline-block' }} />{fitSev.label}</span></div>
@@ -3060,13 +3069,15 @@
                     const rep = sc.length ? sc.reduce((m, a) => a.score < m.score ? a : m, sc[0]) : list[0];
                     const pAvg = sc.length ? (sc.reduce((s, a) => s + a.score, 0) / sc.length).toFixed(1) : null;
                     const repSev = rep && typeof rep.score === 'number' ? SEV(rep.score) : null;
-                    const platOff = sc.filter(a => a.score <= 6).length; // ads reaching the wrong buyer
-                    const platCrit = sc.filter(a => a.score <= 4).length; // badly off
-                    const platC = platCrit >= 1 ? '#dc2626' : platOff > 0 ? '#b45309' : '#0a66c2';
+                    const platOff = sc.filter(a => a.score <= 5).length; // ads to fix (9 dic: 5 o menos)
+                    const platCrit = sc.filter(a => a.score <= 4).length; // reaching the wrong buyer (4 o menos)
+                    const platNeeds = sc.filter(a => a.score > 4 && a.score < 7).length; // 5-6: needs work
+                    const platC = platCrit >= 1 ? '#dc2626' : platNeeds > 0 ? '#b45309' : '#0a66c2';
                     // Count-based verdict so it can't contradict itself and ranks urgency by how many are off.
                     const pv = !sc.length ? null
-                      : platOff === 0 ? { t: 'All reaching the right buyer', c: '#0a66c2' }
-                      : { t: platOff + ' of ' + sc.length + ' reaching the wrong buyer', c: platC };
+                      : platCrit + platNeeds === 0 ? { t: 'All reaching the right buyer', c: '#0a66c2' }
+                      : platCrit > 0 ? { t: platCrit + ' of ' + sc.length + ' reaching the wrong buyer', c: platC }
+                      : { t: platNeeds + ' of ' + sc.length + ' need work', c: platC };
                     // Why is this platform empty? 'ok' = has ads, 'no_ads' = genuinely none running,
                     // anything else = the fetch failed (e.g. LinkedIn Jina rate-limit) and we should
                     // offer a retry instead of falsely claiming they run nothing there.
@@ -3138,13 +3149,13 @@
 
                     /* State A - running: real creative framed with margin + colour-coded average. */
                     return (
-                      <button key={p} onClick={() => openGrid(p)} className="group bg-white rounded-2xl border overflow-hidden flex flex-col text-left cursor-pointer p-0 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl" style={{ borderColor: platOff > 0 ? platC + '55' : '#e5e7eb', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 24px rgba(11,15,26,.05)' }}>
+                      <button key={p} onClick={() => openGrid(p)} className="group bg-white rounded-2xl border overflow-hidden flex flex-col text-left cursor-pointer p-0 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl" style={{ borderColor: platCrit + platNeeds > 0 ? platC + '55' : '#e5e7eb', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 24px rgba(11,15,26,.05)' }}>
                         <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-100">
                           <PlatLogo plat={p} size={18} />
                           <span className="font-bold text-gray-900" style={{ fontSize: 15 }}>{p}</span>
                           <span className="text-gray-400 font-semibold" style={{ fontSize: 12 }}>{list.length} live</span>
                           {p === 'Meta' && list.some(a => a.region === 'EU/UK') && <span className="inline-flex items-center font-semibold uppercase tracking-wider" style={{ fontSize: 8.5, letterSpacing: '0.05em', color: '#475569', background: '#f1f5f9', border: '1px solid #e2e8f0', padding: '2px 6px', borderRadius: 5 }} title="Meta only exposes EU/UK-delivered ads via its official Ad Library API">EU/UK</span>}
-                          {sc.length > 0 && <span className="ml-auto inline-flex items-center gap-1.5 font-bold rounded-full" style={{ fontSize: 11, padding: '3px 10px', color: platC, background: platC + '18', border: '1px solid ' + platC + '44' }}><span style={{ width: 6, height: 6, borderRadius: 99, background: platC }} />{platOff > 0 ? platOff + ' to fix' : 'On target'}</span>}
+                          {sc.length > 0 && <span className="ml-auto inline-flex items-center gap-1.5 font-bold rounded-full" style={{ fontSize: 11, padding: '3px 10px', color: platC, background: platC + '18', border: '1px solid ' + platC + '44' }}><span style={{ width: 6, height: 6, borderRadius: 99, background: platC }} />{platOff > 0 ? platOff + ' to fix' : platNeeds > 0 ? 'Needs work' : 'On target'}</span>}
                         </div>
                         <div className="flex items-center justify-center" style={{ background: '#f8fafc', height: 250, padding: 14, borderBottom: '1px solid #eef1f5', overflow: 'hidden' }}>
                           {rep && rep.img
@@ -3155,9 +3166,11 @@
                         </div>
                         <div className="px-4 py-3 flex items-center justify-between gap-2">
                           {pv
-                            ? (platOff === 0
+                            ? (platCrit + platNeeds === 0
                                 ? <span className="font-bold" style={{ fontSize: 12.5, color: '#15803d' }}>All reaching the right buyer</span>
-                                : <span style={{ fontSize: 12.5, color: '#4b5563' }}><span className="font-extrabold" style={{ color: platC, fontSize: 15 }}>{platOff}</span> of {sc.length} reaching the wrong buyer</span>)
+                                : platCrit === 0
+                                ? <span style={{ fontSize: 12.5, color: '#4b5563' }}><span className="font-extrabold" style={{ color: platC, fontSize: 15 }}>{platNeeds}</span> of {sc.length} need work</span>
+                                : <span style={{ fontSize: 12.5, color: '#4b5563' }}><span className="font-extrabold" style={{ color: platC, fontSize: 15 }}>{platCrit}</span> of {sc.length} reaching the wrong buyer</span>)
                             : <span className="text-gray-400" style={{ fontSize: 12 }}>Live ads</span>}
                           <span className="font-bold flex-none inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5" style={{ fontSize: 13, color: '#0a66c2' }}>See all {list.length} <Icon name="arrowRight" className="w-3.5 h-3.5" /></span>
                         </div>

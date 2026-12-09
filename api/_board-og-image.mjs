@@ -90,8 +90,8 @@ function boardStats(ads) {
   const scored = (ads || []).filter(a => typeof a.score === 'number' && !isJunk(a));
   if (!scored.length) return null;
   const cnt = scored.length;
-  const off = cnt - scored.filter(a => a.score > 6).length; // reaching the wrong buyer (score <= 6)
-  const crit = scored.filter(a => a.score <= 4).length;      // badly off (<= 4)
+  const off = scored.filter(a => a.score <= 5).length;      // ads to fix (score <= 5, since 9 dec 2026)
+  const crit = scored.filter(a => a.score <= 4).length;      // wrong buyer (<= 4)
   const avg = Math.round((scored.reduce((s, a) => s + a.score, 0) / cnt) * 10) / 10;
   return { count: cnt, avg, off, crit, offPct: Math.round(off / cnt * 100) };
 }
@@ -429,7 +429,7 @@ export async function boardOgImageHandler(req, res) {
             const sorted = pl.slice().sort((a, b) => a.score - b.score);
             const t = sorted.slice(0, 2).map(a => ({ score: a.score, head: a.head || '', img: null }));
             if (t[0] && worstImg && String(worstPlat || '').toLowerCase() === plat) t[0].img = worstImg;
-            const off = pl.filter(a => a.score <= 6).length;
+            const off = pl.filter(a => a.score <= 5).length;
             platStats = { count: pl.length, off, top: t };
           }
         } catch (e) {}
