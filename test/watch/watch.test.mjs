@@ -47,7 +47,7 @@ test('alta valida guarda registro e indice', async () => {
   assert.equal(rec.email, 'jordan.lee@northwind-saas.io');
   assert.equal(rec.slug, 'avoma.com');
   assert.equal(rec.company, 'Avoma');
-  assert.equal(rec.frase, 'Email me when Avoma launches a new ad | Show me their next roast | Only on new ads. Unsubscribe anytime.');
+  assert.equal(rec.frase, "Email me when Avoma launches a new ad | Email me their next roast | We'll email you when they launch a new ad.");
   assert.ok(!('frase_cliente' in rec));
   assert.match(rec.ts, /^\d{4}-\d{2}-\d{2}T/);
   assert.ok(STORE.get(WATCH_INDEX).has('jordan.lee@northwind-saas.io|avoma.com'));

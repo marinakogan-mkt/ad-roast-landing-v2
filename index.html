@@ -1870,11 +1870,11 @@
       const [already, setAlready] = useState(false); // true si ese mail ya estaba confirmado
       const [err, setErr] = useState('');
       const title = company + "'s next ad, roasted";
-      const btn = 'Show me their next roast';
+      const btn = 'Email me their next roast';
       const sub = 'When they launch one, you get the roast. Free.';
       const check = 'Email me when ' + company + ' launches a new ad';
       const [ok, setOk] = useState(false); // casilla de consentimiento, siempre arranca sin marcar
-      const fine = 'Only on new ads. Unsubscribe anytime.';
+      const fine = "We'll email you when they launch a new ad.";
       const submit = async (e) => {
         e.preventDefault();
         if (state === 'sending') return;

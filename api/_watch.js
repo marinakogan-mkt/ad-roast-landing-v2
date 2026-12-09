@@ -18,8 +18,8 @@ export const WATCH_COPY = {
   title: (co) => co + "'s next ad, roasted",
   sub: 'When they launch one, you get the roast. Free.',
   check: (co) => 'Email me when ' + co + ' launches a new ad', // la casilla: lo que acepta quien la marca
-  button: 'Show me their next roast',
-  fine: 'Only on new ads. Unsubscribe anytime.'
+  button: 'Email me their next roast',
+  fine: "We'll email you when they launch a new ad."
 };
 // La frase guardada es lo que la persona acepto: la casilla, mas el boton y la letra chica que vio.
 export const watchFrase = (co) => WATCH_COPY.check(co) + ' | ' + WATCH_COPY.button + ' | ' + WATCH_COPY.fine;
