@@ -12,10 +12,10 @@
 // Nunca tira error ni demora la respuesta de quien la llama.
 import { PORTAL_ROLES } from './auth/_allowlist.js';
 
-export const FUNNEL_EVENTS = ['board_open', 'cta_click', 'calendly_open', 'calendly_booked', 'signup', 'checkout_start', 'checkout_paid', 'budget_lt5k', 'budget_5k20k', 'budget_20k', 'fix_book'];
+export const FUNNEL_EVENTS = ['board_open', 'cta_click', 'calendly_open', 'calendly_booked', 'signup', 'checkout_start', 'checkout_paid', 'budget_u5', 'budget_5_20', 'budget_20p', 'fix_book'];
 // budget_* y fix_book: bloque "Want these fixed?" al final del board (9 dic 2026), con el slug en funnel:log.
 // Los que puede mandar el navegador. Los demas los cuenta solo el servidor, donde no se pueden inventar.
-export const FUNNEL_CLIENT_EVENTS = ['cta_click', 'calendly_open', 'calendly_booked', 'budget_lt5k', 'budget_5k20k', 'budget_20k', 'fix_book'];
+export const FUNNEL_CLIENT_EVENTS = ['cta_click', 'calendly_open', 'calendly_booked', 'budget_u5', 'budget_5_20', 'budget_20p', 'fix_book'];
 
 const ADMIN = new Set(((PORTAL_ROLES.find(r => r.mode === 'master') || {}).emails || []).map(e => String(e).toLowerCase()));
 const cut = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
