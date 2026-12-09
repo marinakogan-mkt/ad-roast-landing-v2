@@ -469,8 +469,8 @@ export async function servicesOgHandler(req, res) {
     if (!html && !bot) { res.setHeader('Location', '/'); res.status(302).end(); return; }
     const url = 'https://www.adroast.in/services';
     const docTitle = 'Reposition your paid campaigns around the buyer | AdRoast';
-    const desc = 'For B2B SaaS spending on paid: we find where your campaign loses the right buyers and reposition the whole ad-to-page journey. 10-day Campaign Repositioning Sprint.';
-    const ogTitle = "Spending on ads but the right buyers aren't booking?";
+    const desc = 'For B2B software teams running paid campaigns: I find where your campaign loses the right buyer and reposition it around them. 10-business-day Campaign Repositioning Sprint.';
+    const ogTitle = "Your ads get clicks. The right buyers aren't booking.";
 
     html = replaceTag(html, /<title>[^<]*<\/title>/, `<title>${attr(docTitle)}</title>`);
     html = replaceTag(html, /(<meta name="description" content=")[^"]*(">)/, `$1${attr(desc)}$2`);
@@ -483,19 +483,18 @@ export async function servicesOgHandler(req, res) {
 
     const h2 = 'font-size:18px;font-weight:600;margin-top:26px';
     const content = '<main style="max-width:720px;margin:0 auto;padding:40px 20px;font-family:system-ui,-apple-system,sans-serif;color:#1f2937;line-height:1.65">'
-      + '<h1 style="font-size:26px;font-weight:600;letter-spacing:-.3px">Spending on ads but the right buyers aren&rsquo;t booking?</h1>'
-      + '<p>AdRoast&rsquo;s positioning services are built for B2B SaaS teams spending on paid. We find where your campaign loses the right buyers and reposition the whole ad-to-page journey around them, so the demos your ads earn actually show up.</p>'
+      + '<h1 style="font-size:26px;font-weight:600;letter-spacing:-.3px">Your ads get clicks. The right buyers aren&rsquo;t booking.</h1>'
+      + '<p>For B2B software teams running paid campaigns. I find where your campaign loses the right buyer, then reposition it around them.</p>'
       + `<h2 style="${h2}">Message Drift: why the click never becomes a booked demo</h2>`
-      + '<p>In B2B campaigns the ad creates one expectation while the landing page introduces another. Our positioning sprints identify and repair that break across the ad, the landing page and the sales narrative.</p>'
+      + '<p>In B2B campaigns the ad creates one expectation while the landing page introduces another. That is a positioning problem, not a copy problem: I fix the positioning the ad and the landing page both have to carry.</p>'
       + `<h2 style="${h2}">What you get</h2>`
       + '<ul>'
-      + '<li><strong>Campaign Repositioning Sprint</strong> (one-time, 10 days): a campaign teardown, a new positioning direction, messaging angles ranked by upside, a rewritten ad-to-page journey and a ranked action plan. About 3 hours of your time.</li>'
+      + '<li><strong>Campaign Repositioning Sprint</strong> (10 business days): a campaign teardown, a new positioning direction, messaging angles ranked by upside, ad and landing-page messaging built on the new positioning and a ranked action plan. About 3 hours of your time.</li>'
       + '<li><strong>Done-For-You Rebuild</strong> (3-month): the same diagnosis, then our team builds it, launches it and optimizes it live.</li>'
       + '</ul>'
       + `<h2 style="${h2}">Proof: public ad teardowns of SaaS you know</h2>`
       + '<ul><li><a href="/teardowns/kanopy-security">Kanopy Security ad teardown</a></li><li><a href="/teardowns/cyberhaven">Cyberhaven ad teardown</a></li><li><a href="/teardowns/drata">Drata ad teardown</a></li><li><a href="/teardowns/cato-networks">Cato Networks ad teardown</a></li><li><a href="/teardowns/databricks">Databricks ad teardown</a></li><li><a href="/teardowns/typeform">Typeform ad teardown</a></li><li><a href="/teardowns/orca-security">Orca Security ad teardown</a></li><li><a href="/teardowns/snyk">Snyk ad teardown</a></li><li><a href="/teardowns/monday">monday.com ad teardown</a></li><li><a href="/teardowns/klaviyo">Klaviyo ad teardown</a></li><li><a href="/teardowns/webflow">Webflow ad teardown</a></li><li><a href="/teardowns/clickup">ClickUp ad teardown</a></li><li><a href="/teardowns/silverfort">Silverfort ad teardown</a></li><li><a href="/teardowns/semgrep">Semgrep ad teardown</a></li><li><a href="/teardowns/descope">Descope ad teardown</a></li><li><a href="/teardowns/cycode">Cycode ad teardown</a></li></ul>'
       + '<p><a href="/teardowns">See every ad teardown</a>.</p>'
-      + '<p>Across 50+ B2B teams we have repositioned paid campaigns to earn up to 3x more demos from the same ad spend.</p>'
       + '<p><a href="https://calendly.com/marina-kogan-adroast/30min">Book a 30-minute call</a> to see if it is a fit, or <a href="/">roast one ad free</a> first.</p>'
       + '<p>Learn the method: the AdRoast <a href="/guides">guides</a> cover how to <a href="/guides/audit-linkedin-ads-icp">audit your ads against your ICP</a> and why <a href="/guides/clicks-no-pipeline">clicks do not turn into pipeline</a>.</p>'
       + '</main>';
