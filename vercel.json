@@ -16,7 +16,9 @@
   },
   "headers": [
     { "source": "/r/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }] },
-    { "source": "/r-data/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    { "source": "/r-data/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }] },
+    { "source": "/r-teardowns.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }] },
+    { "source": "/(favicon.png|favicon.ico|apple-touch-icon.png|og-card.png|og-hero.png|og-image.png)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, s-maxage=2592000" }] }
   ],
   "rewrites": [
     { "source": "/r/(.*)", "destination": "/r.html" },

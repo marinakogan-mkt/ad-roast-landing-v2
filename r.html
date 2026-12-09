@@ -117,8 +117,9 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const img=u=>u?(window.LP_API||'')+'/api/icp?img='+encodeURIComponent(u):'';
 const slug=()=>{const m=location.pathname.match(/\/r\/([^\/?#]+)/);return m?decodeURIComponent(m[1]).toLowerCase():''};
 const stepFromUrl=()=>{const seg=location.pathname.split('/')[3];const q=new URLSearchParams(location.search).get('step');const c=STEPS.includes(seg)?seg:q;return STEPS.includes(c)?c:'verdict'};
+const boardUrl=()=>'/b/'+encodeURIComponent(slug().replace(/\.com$/,''));
 const urlFor=s=>'/r/'+slug()+'/'+s+(location.search.includes('open=')?'':'');
-const fire=(a,x)=>{try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify(Object.assign({action:a,slug:slug()},x||{}))],{type:'application/json'}))}catch(e){}};
+const fire=(a,x)=>{if(a!=='lp-lead'&&a!=='lp-view')return;if(a==='lp-view'){try{if(sessionStorage.getItem('lpv-'+slug()))return;sessionStorage.setItem('lpv-'+slug(),'1')}catch(e){}}try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify(Object.assign({action:a,slug:slug()},x||{}))],{type:'application/json'}))}catch(e){}};
 const sc=s=>s<=3?'s-r':s<=6?'s-a':'s-b';
 const seenKey='lp-seen-'+slug();let seen=[];try{seen=JSON.parse(sessionStorage.getItem(seenKey)||'[]')}catch(e){}
 let D,TD=[],step='verdict',sel=0;
@@ -187,7 +188,7 @@ ${adCard(cur)}${strip(sel)}`;
   }else{
     const x=D.shown[D.shown.length-1];
     h=`<div class="eyebrow">Step 6 · The full review</div><h1>Get the full review of <em>all ${D.to_fix}</em> ads, each with its fix</h1><p class="lead">Above, the ads we already showed you. The full review adds the rewrite for every one that misses.</p>${strip(-1)}
-<div class="gate"><h2>Send me the full review</h2><p>Leave your work email. No card needed.</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">Send it to me</button></form><div class="msg" id="msg"></div></div>
+<div class="gate"><h2>Send me the full review</h2><p>Leave your work email. No card needed.</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">Send it to me</button></form><div class="msg" id="msg"></div><p style="margin:12px 0 0;font-size:14px"><a href="${boardUrl()}" style="color:var(--accent);font-weight:600">Skip and open the full board →</a></p></div>
 <div class="cal"><iframe src="${BOOKQ}" title="Book a call" loading="lazy"></iframe></div>`;
     ft.innerHTML=foot(6,null,'teardowns');
   }
@@ -199,7 +200,7 @@ ${adCard(cur)}${strip(sel)}`;
   if(f)f.onsubmit=async e=>{e.preventDefault();const g=document.getElementById('msg');g.className='msg';g.textContent='Sending…';
     try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'lp-lead',slug:slug(),email:f.email.value,ref:document.referrer||''})});const j=await r.json();
       if(!r.ok||!j.ok){g.textContent=j.message||'Please check the email and try again.';return}
-      g.className='msg ok';g.textContent='Thanks. We have your email and will send the full review to '+f.email.value+'.';f.style.display='none'}catch(x){g.textContent='Something failed. Try again in a minute.'}};
+      g.className='msg ok';g.textContent='Thanks. We have your email and will send the full review to '+f.email.value+'.';f.style.display='none';g.insertAdjacentHTML('afterend','<p style="margin:12px 0 0"><a class="btn" href="'+boardUrl()+'">Open your full board →</a></p>')}catch(x){g.textContent='Something failed. Try again in a minute.'}};
 }
 async function main(){
   document.getElementById('b1').onclick=bookModal;document.getElementById('tdb').onclick=drawer;

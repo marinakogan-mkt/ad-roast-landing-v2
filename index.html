@@ -2232,6 +2232,21 @@
       // Pull the advertiser's Meta ads on demand, by the Facebook page we read off their own site
       // (numeric id, or a vanity handle the server resolves). A pasted Ad Library link is only the
       // last resort when their site exposes no Facebook page at all. One targeted, cached Apify run.
+      /* Landing por empresa (Marina, 9 dic 2026): quien escribe su sitio en el formulario ve primero el overview
+         (/r/<dominio>) si ya lo tenemos; el mail se pide al llegar al board. Sin pagina para ese sitio, o con sesion
+         abierta, sigue el camino de siempre (loadReal). Los links /b/<slug> no pasan por aca. */
+      const entryGo = async (v) => {
+        try {
+          if (!acct.signedIn) {
+            const dom = String(hostOf(String(v || '').trim()) || '').replace(/^www\./, '').toLowerCase();
+            if (dom && /^[a-z0-9.\-]+$/.test(dom)) {
+              const r = await fetch('/r-data/' + encodeURIComponent(dom) + '.json', { method: 'HEAD' });
+              if (r && r.ok) { window.location.href = '/r/' + encodeURIComponent(dom); return; }
+            }
+          }
+        } catch (e) {}
+        return loadReal(v);
+      };
       const loadReal = async (s, opts = {}) => {
         const siteRaw = (s || '').trim();
         if (!siteRaw) return;
@@ -2822,10 +2837,10 @@
                 <label className="block font-semibold text-gray-700 mb-1.5" style={{ fontSize: 13 }}>Your website</label>
                 <div className="flex gap-2" style={{ maxWidth: 480 }}>
                   <input value={siteInput} onChange={(e) => setSiteInput(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); loadReal(siteInput); } }}
+                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); entryGo(siteInput); } }}
                     placeholder="e.g. semgrep.dev" disabled={phase === 'loading'}
                     className="flex-1 px-3 py-2.5 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-gray-900" />
-                  <button onClick={() => loadReal(siteInput)} disabled={phase === 'loading' || !siteInput.trim()}
+                  <button onClick={() => entryGo(siteInput)} disabled={phase === 'loading' || !siteInput.trim()}
                     style={{ backgroundColor: '#0a66c2' }} className="px-4 py-2.5 rounded-lg font-semibold text-sm text-white hover:opacity-90 transition-opacity disabled:opacity-50 flex-none">
                     {phase === 'loading' ? 'Finding…' : 'Find my ads'}
                   </button>
