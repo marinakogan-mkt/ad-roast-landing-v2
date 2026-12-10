@@ -5454,15 +5454,54 @@
         { name: 'Cyberhaven', landing: 'cyberhaven-landing.jpg' },
         { name: 'Endor Labs', landing: 'endor-landing.jpg' },
       ];
+      /* Zoom al titular de las landings (Marina, 10 dic): recortes [x, y, ancho, alto] en px sobre la imagen de 1920x651. */
+      const WWU_ZOOM = {
+        'descope-landing.jpg': { b: [60, 172, 480, 100], a: [1000, 172, 480, 100] },
+        'drata-landing.jpg': { b: [95, 285, 640, 150], a: [1035, 285, 640, 150] },
+        'kanopy-landing.jpg': { b: [70, 140, 480, 110], a: [1010, 140, 480, 110] },
+        'cyberhaven-landing.jpg': { b: [125, 215, 480, 115], a: [1065, 215, 480, 115] },
+        'endor-landing.jpg': { b: [75, 190, 540, 115], a: [1015, 190, 540, 115] },
+      };
+      const WWUZoomPanel = ({ file, box, label, color }) => {
+        const [x, y, w, h] = box;
+        return (
+          <div className="flex-1 min-w-0">
+            <div className="text-xs font-bold uppercase tracking-wide mb-1.5" style={{ color }}>{label}</div>
+            <div className="rounded-lg border" style={{ borderColor: '#e8ecf3', aspectRatio: w + ' / ' + h, backgroundImage: 'url(/wwu-cases/' + file + ')', backgroundRepeat: 'no-repeat', backgroundSize: (1920 / w * 100) + '% auto', backgroundPosition: (x / (1920 - w) * 100) + '% ' + (y / (651 - h) * 100) + '%' }} />
+          </div>
+        );
+      };
+      const WWUZoomView = ({ file, zc }) => {
+        const [on, setOn] = React.useState(false);
+        React.useEffect(() => { const r = requestAnimationFrame(() => setOn(true)); return () => cancelAnimationFrame(r); }, []);
+        return (
+          <div className="flex flex-col sm:flex-row gap-4 p-4 bg-white" style={{ cursor: 'zoom-out', transition: 'opacity .6s ease, transform .6s ease', opacity: on ? 1 : 0, transform: on ? 'scale(1)' : 'scale(.9)' }}>
+            <WWUZoomPanel file={file} box={zc.b} label="Before" color="#8a2c1f" />
+            <WWUZoomPanel file={file} box={zc.a} label="After" color="#0b7a4b" />
+          </div>
+        );
+      };
       const WWUCaseBlock = ({ label, files }) => {
         const [i, setI] = React.useState(0);
+        const zc = label === 'Landing page' ? WWU_ZOOM[files[0]] : null;
+        const [zoom, setZoom] = React.useState(false);
+        const boxRef = React.useRef(null);
+        React.useEffect(() => {
+          if (!zc || typeof IntersectionObserver === 'undefined') return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          let t = null;
+          const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { t = setTimeout(() => setZoom(true), 900); io.disconnect(); } }); }, { threshold: 0.7 });
+          if (boxRef.current) io.observe(boxRef.current);
+          return () => { io.disconnect(); if (t) clearTimeout(t); };
+        }, []);
         const n = files.length;
         const go = (d) => setI((x) => (x + d + n) % n);
         return (
           <div className="mb-4">
             <div className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: '#64748b' }}>{label}</div>
-            <div className="relative rounded-xl border bg-white overflow-hidden" style={{ borderColor: '#e8ecf3' }}>
-              <img src={'/wwu-cases/' + files[i]} alt={label + ' before and after'} loading="lazy" className="block w-full h-auto" />
+            <div ref={boxRef} className="relative rounded-xl border bg-white overflow-hidden" style={{ borderColor: '#e8ecf3', cursor: zc ? 'zoom-in' : 'default' }} onClick={zc ? () => setZoom((z) => !z) : undefined}>
+              <img src={'/wwu-cases/' + files[i]} alt={label + ' before and after'} loading="lazy" className="block w-full h-auto" style={{ display: zoom && zc ? 'none' : 'block' }} />
+              {zc && zoom && <WWUZoomView file={files[0]} zc={zc} />}
               {n > 1 && (
                 <>
                   <button type="button" aria-label="Previous option" onClick={() => go(-1)} className="absolute top-1/2 left-2 grid place-items-center rounded-full bg-white border cursor-pointer" style={{ width: 36, height: 36, marginTop: -18, borderColor: '#cbd5e1', boxShadow: '0 3px 10px rgba(0,0,0,.15)', fontSize: 18 }}>&larr;</button>
@@ -5470,6 +5509,7 @@
                 </>
               )}
             </div>
+            {zc && <button type="button" onClick={() => setZoom((z) => !z)} className="mt-2 bg-transparent border-0 p-0 cursor-pointer font-semibold" style={{ color: '#0a66c2', fontSize: 13 }}>{zoom ? '\u2190 Back to the full page' : 'Zoom in on the headline \u2192'}</button>}
             {n > 1 && <p className="text-gray-500 mt-2" style={{ fontSize: 13 }}>{'Option ' + (i + 1) + ' of ' + n + ' \u00b7 tap the arrow to see the other approved copies'}</p>}
           </div>
         );
