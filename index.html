@@ -5442,7 +5442,7 @@
         );
       };
 
-      /* Case studies: cada imagen es un ANTES / DESPUES lado a lado. Varios ads = carrusel con flecha. */
+      /* Case studies: cada imagen es un ANTES / DESPUES lado a lado. Varias copies del mismo ad = carrusel con flecha (Marina, 10 dic). */
       const WWU_CASES = [
         { name: 'Databricks', ads: ['databricks-ad.jpg'] },
         { name: 'Descope', ads: ['descope-ad1.jpg', 'descope-ad2.jpg'], landing: 'descope-landing.jpg' },
@@ -5465,12 +5465,12 @@
               <img src={'/wwu-cases/' + files[i]} alt={label + ' before and after'} loading="lazy" className="block w-full h-auto" />
               {n > 1 && (
                 <>
-                  <button type="button" aria-label="Previous ad" onClick={() => go(-1)} className="absolute top-1/2 left-2 grid place-items-center rounded-full bg-white border cursor-pointer" style={{ width: 36, height: 36, marginTop: -18, borderColor: '#cbd5e1', boxShadow: '0 3px 10px rgba(0,0,0,.15)', fontSize: 18 }}>&larr;</button>
-                  <button type="button" aria-label="Next ad" onClick={() => go(1)} className="absolute top-1/2 right-2 grid place-items-center rounded-full bg-white border cursor-pointer" style={{ width: 36, height: 36, marginTop: -18, borderColor: '#cbd5e1', boxShadow: '0 3px 10px rgba(0,0,0,.15)', fontSize: 18 }}>&rarr;</button>
+                  <button type="button" aria-label="Previous option" onClick={() => go(-1)} className="absolute top-1/2 left-2 grid place-items-center rounded-full bg-white border cursor-pointer" style={{ width: 36, height: 36, marginTop: -18, borderColor: '#cbd5e1', boxShadow: '0 3px 10px rgba(0,0,0,.15)', fontSize: 18 }}>&larr;</button>
+                  <button type="button" aria-label="Next option" onClick={() => go(1)} className="absolute top-1/2 right-2 grid place-items-center rounded-full bg-white border cursor-pointer" style={{ width: 36, height: 36, marginTop: -18, borderColor: '#cbd5e1', boxShadow: '0 3px 10px rgba(0,0,0,.15)', fontSize: 18 }}>&rarr;</button>
                 </>
               )}
             </div>
-            {n > 1 && <p className="text-gray-500 mt-2" style={{ fontSize: 13 }}>{'Ad ' + (i + 1) + ' of ' + n + ' \u00b7 tap the arrow to see the other approved ads'}</p>}
+            {n > 1 && <p className="text-gray-500 mt-2" style={{ fontSize: 13 }}>{'Option ' + (i + 1) + ' of ' + n + ' \u00b7 tap the arrow to see the other approved copies'}</p>}
           </div>
         );
       };
