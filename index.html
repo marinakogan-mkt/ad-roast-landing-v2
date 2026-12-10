@@ -177,6 +177,9 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes caretblink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
+    .quote-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+    .quote-marquee:hover .quote-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .quote-marquee { overflow-x: auto !important; -webkit-mask-image: none !important; mask-image: none !important; } .quote-track { animation: none !important; } .quote-track > [aria-hidden] { display: none; } }
     @media (prefers-reduced-motion: reduce) {
       .reveal > *, .reveal-up { opacity: 1 !important; animation: none !important; }
       .spec-dot { animation: none !important; opacity: 1 !important; }
@@ -6158,14 +6161,17 @@
           {/* TESTIMONIALS */}
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What Founders Say</div>
-            <h2 className="text-gray-900 mb-8" style={{ fontSize: 'clamp(36px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Words from clients.</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {CLIENT_QUOTES.map((t, i) => (
-                <div key={i} className="rounded-xl border border-gray-200 bg-white p-4 flex flex-col justify-between">
-                  <p className="text-gray-700 text-xs italic mb-3" style={{ lineHeight: 1.6 }}>{`\u201c${t.quote}\u201d`}</p>
-                  <div><p className="text-xs font-semibold text-gray-900">{t.name}</p><p className="text-[11px] text-gray-400">{t.role}</p></div>
-                </div>
-              ))}
+            <h2 className="text-gray-900 mb-3" style={{ fontSize: 'clamp(36px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>They stopped guessing too.</h2>
+            <p className="text-gray-500 mb-8" style={{ fontSize: 16, lineHeight: 1.5 }}>Founders and marketers I've worked with on positioning.</p>
+            <div className="quote-marquee" style={{ overflow: 'hidden', position: 'relative', WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent)', maskImage: 'linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent)' }}>
+              <div className="quote-track">
+                {[0, 1].map((copy) => CLIENT_QUOTES.map((t, i) => (
+                  <div key={copy + '-' + i} aria-hidden={copy === 1 ? 'true' : undefined} className="rounded-xl border border-gray-200 bg-white p-4 flex flex-col justify-between flex-shrink-0" style={{ width: 300, marginRight: 16 }}>
+                    <p className="text-gray-700 text-xs italic mb-3" style={{ lineHeight: 1.6 }}>{`\u201c${t.quote}\u201d`}</p>
+                    <div><p className="text-xs font-semibold text-gray-900">{t.name}</p><p className="text-[11px] text-gray-400">{t.role}</p></div>
+                  </div>
+                )))}
+              </div>
             </div>
           </section>
 
