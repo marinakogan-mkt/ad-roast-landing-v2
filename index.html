@@ -5442,6 +5442,54 @@
         );
       };
 
+      /* Case studies: cada imagen es un ANTES / DESPUES lado a lado. Varios ads = carrusel con flecha. */
+      const WWU_CASES = [
+        { name: 'Databricks', ads: ['databricks-ad.jpg'] },
+        { name: 'Descope', ads: ['descope-ad1.jpg', 'descope-ad2.jpg'], landing: 'descope-landing.jpg' },
+        { name: 'Drata', ads: ['drata-ad.jpg'], landing: 'drata-landing.jpg' },
+        { name: 'Semgrep', ads: ['semgrep-ad.jpg'] },
+        { name: 'Kanopy', ads: ['kanopy-ad1.jpg', 'kanopy-ad2.jpg', 'kanopy-ad3.jpg'], landing: 'kanopy-landing.jpg' },
+        { name: 'OX Security', ads: ['ox-ad1.jpg', 'ox-ad2.jpg', 'ox-ad3.jpg'] },
+        { name: 'Typeform', ads: ['typeform-ad.jpg'] },
+        { name: 'Cyberhaven', landing: 'cyberhaven-landing.jpg' },
+        { name: 'Endor Labs', landing: 'endor-landing.jpg' },
+      ];
+      const WWUCaseBlock = ({ label, files }) => {
+        const [i, setI] = React.useState(0);
+        const n = files.length;
+        const go = (d) => setI((x) => (x + d + n) % n);
+        return (
+          <div className="mb-4">
+            <div className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: '#64748b' }}>{label}</div>
+            <div className="relative rounded-xl border bg-white overflow-hidden" style={{ borderColor: '#e8ecf3' }}>
+              <img src={'/wwu-cases/' + files[i]} alt={label + ' before and after'} loading="lazy" className="block w-full h-auto" />
+              {n > 1 && (
+                <>
+                  <button type="button" aria-label="Previous ad" onClick={() => go(-1)} className="absolute top-1/2 left-2 grid place-items-center rounded-full bg-white border cursor-pointer" style={{ width: 36, height: 36, marginTop: -18, borderColor: '#cbd5e1', boxShadow: '0 3px 10px rgba(0,0,0,.15)', fontSize: 18 }}>&larr;</button>
+                  <button type="button" aria-label="Next ad" onClick={() => go(1)} className="absolute top-1/2 right-2 grid place-items-center rounded-full bg-white border cursor-pointer" style={{ width: 36, height: 36, marginTop: -18, borderColor: '#cbd5e1', boxShadow: '0 3px 10px rgba(0,0,0,.15)', fontSize: 18 }}>&rarr;</button>
+                </>
+              )}
+            </div>
+            {n > 1 && <p className="text-gray-500 mt-2" style={{ fontSize: 13 }}>{'Ad ' + (i + 1) + ' of ' + n + ' \u00b7 tap the arrow to see the other approved ads'}</p>}
+          </div>
+        );
+      };
+      const WWUCaseStudies = () => (
+        <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Case studies</div>
+          <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Before and after, on ads and pages you know.</h2>
+          <p className="text-gray-400 mb-7" style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 600 }}>Same ad and same page, repositioned for the buyer they were written for. Left is what is live, right is the proposed direction.</p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-2">
+            {WWU_CASES.map((c) => (
+              <div key={c.name} className="rounded-2xl border bg-white p-5" style={{ borderColor: '#e8ecf3' }}>
+                <div className="font-bold text-gray-900 mb-3" style={{ fontSize: 17 }}>{c.name}</div>
+                {c.ads && <WWUCaseBlock label="Ad" files={c.ads} />}
+                {c.landing && <WWUCaseBlock label="Landing page" files={[c.landing]} />}
+              </div>
+            ))}
+          </div>
+        </section>
+      );
       const ServiceDeliverables = () => {
         const toggle = (i) => setOpenDeliv(prev => prev.includes(i) ? prev.filter(x => x !== i) : [...prev, i]);
         const items = [
@@ -6071,41 +6119,8 @@
             <p className="text-gray-500 mt-5 max-w-2xl" style={{ fontSize: 16, lineHeight: 1.7 }}>That's a positioning problem, not a copy problem. Most teams fix the ad or the page. I fix the positioning both have to carry: who it's for, what you promise, why you.</p>
           </section>
 
-          {/* TEARDOWNS - one section: 4 cards with logo; hover reveals BUYER FIT + score (same hover as the old logo wall); each opens its teardown */}
-          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Their ads look great. Their buyers still leave.</h2>
-            <p className="text-gray-400 mb-7" style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 600 }}>Big budgets, great designers, and the same leak you have: the ad promises one thing, the page sells another. Hover a teardown to see its buyer fit.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                { slug: 'monday', name: 'monday.com', domain: 'monday.com', color: '#ff3d57', initial: 'm', fit: 6.2, hook: 'The ad promised a demo. The page opened a signup.' },
-                { slug: 'klaviyo', name: 'Klaviyo', domain: 'klaviyo.com', color: '#1a1a1a', initial: 'K', fit: null, hook: 'The pun landed. The reason to switch did not.' },
-                { slug: 'webflow', name: 'Webflow', domain: 'webflow.com', color: '#146ef5', initial: 'W', fit: 5.9, hook: 'A sharp ad, then a vague "Learn more."' },
-                { slug: 'clickup', name: 'ClickUp', domain: 'clickup.com', color: '#7b68ee', initial: 'C', fit: 6.3, hook: 'The headline named the pain. The creative changed the subject.' },
-              ].map((t) => {
-                const fc = t.fit == null ? '#94a3b8' : t.fit <= 3 ? '#dc2626' : t.fit <= 6 ? '#d97706' : '#0a66c2';
-                return (
-                  <a key={t.slug} href={"/teardowns/" + t.slug} className="group relative block rounded-2xl border bg-white no-underline p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg" style={{ borderColor: '#e8ecf3' }}>
-                    <div className="flex items-center gap-3 mb-3">
-                      <BrandLogo domain={t.domain} name={t.name} initial={t.initial} color={t.color} size={36} radius={9} />
-                      <span className="font-bold text-gray-900 flex-1" style={{ fontSize: 15 }}>{t.name}</span>
-                    </div>
-                    <p className="text-gray-700 mb-4" style={{ fontSize: 16, lineHeight: 1.45, fontWeight: 500 }}>{t.hook}</p>
-                    <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: '#0a66c2', fontSize: 13.5 }}>Read the teardown <span className="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span></span>
-                    {t.fit != null && (
-                      <span className="absolute inline-flex items-center gap-1 rounded-full bg-white transition-all duration-200 opacity-0 -translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0" style={{ top: -10, right: -8, padding: '3px 5px 3px 8px', border: '1px solid ' + fc + '55', boxShadow: '0 5px 14px -4px rgba(11,15,26,.3)', pointerEvents: 'none' }}>
-                        <span style={{ fontSize: 8, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: fc }}>Buyer fit</span>
-                        <span className="grid place-items-center text-white" style={{ minWidth: 26, height: 16, borderRadius: 5, background: fc, fontSize: 10.5, fontWeight: 800, padding: '0 5px' }}>{t.fit}</span>
-                      </span>
-                    )}
-                  </a>
-                );
-              })}
-            </div>
-            <div className="mt-6">
-              <a href="/teardowns" className="inline-flex items-center gap-1.5 font-semibold no-underline" style={{ color: '#0a66c2', fontSize: 14 }}>See all teardowns <span>&rarr;</span></a>
-            </div>
-          </section>
+          {/* CASE STUDIES (Marina, 10 dic 2026): antes/despues aprobados, un solo bloque por empresa. Donde hay varios ads: UN antes/despues con flecha clicable y contador. Semgrep: solo el ad (su landing espera titular). */}
+          {WWUCaseStudies()}
 
           {/* More about the service on the main page (deliverables + sprint) */}
           <section className="max-w-5xl mx-auto px-4 pb-6 w-full">
