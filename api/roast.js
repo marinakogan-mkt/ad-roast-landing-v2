@@ -164,6 +164,9 @@ const OUTPUT_CONTRACT = `OUTPUT CONTRACT — return ONLY this JSON object (all f
     "ctas": ["string", "string"],
     "button_cta": "string (the single best pre-set CTA button label for the current platform, copied VERBATIM from that platform's fixed list below — LinkedIn, Meta, and Google each have their own list. Never invent a label)",
     "button_cta_reason": "string (one short sentence on why that button beats the alternatives for this offer)",
+    "bar_headline": "string (the headline for the bar under the creative, the text next to the button, rewritten; it must differ from the creative headline wording and from today's bar headline)",
+    "landing_page_headlines": ["string", "string", "string"],
+    "landing_page_subheads": ["string", "string", "string"],
     "landing_page_headline": "string",
     "landing_page_subhead": "string",
     "rationale": "string"
@@ -354,6 +357,7 @@ async function handler(req, res) {
     return res.status(200).json({ ok: true, warmed: sb ? 1 : 0, ad: { adId: target.adId || null, score: (typeof target.score === 'number' ? target.score : null), head: (target.head || '').slice(0, 80) } });
   }
 
+  const { adHeadline: _adHeadlineIn, adCta: _adCtaIn } = req.body || {};
   const { platform, offerType, offerDetail, icpDescription, landingUrl, adCopy, visualDescription, hasImage, landingCopy, variants, isAdvancedAudit, adScreenshot, adScreenshotType, adImageUrl, company, website, adUrl, forceFresh, isVideo: isVideoIn } = body;
   let isVideo = isVideoIn;
 
@@ -587,6 +591,13 @@ async function handler(req, res) {
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 3000);
+      // Full ad: the public ad page already in hand exposes the bar headline (h2 of
+      // .sponsored-content-headline) and the button label (data-tracking-control-name
+      // ad_library_ad_detail_cta). Saved with the roast so the creative is never stored alone.
+      const _barH = (html.match(/sponsored-content-headline[\s\S]{0,600}?<h2[^>]*>\s*([^<]{3,220}?)\s*<\/h2>/i) || [])[1];
+      const _barC = (html.match(/ad_library_ad_detail_cta"[^>]*>\s*([^<]{2,40}?)\s*<\/button>/i) || [])[1];
+      if (_barH) meta.adHeadlineFound = _barH.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").trim();
+      if (_barC) meta.adCtaFound = _barC.replace(/&amp;/g, '&').trim();
       const parts = [];
       const title = ogTitle || pageTitle;
       const description = ogDesc || metaDesc;
@@ -808,6 +819,8 @@ CTA RULES — three separate CTA surfaces, never blur them:
 - Google (Display/Demand Gen/YouTube) pre-set button options, choose ONLY from: Apply Now, Book Now, Buy Now, Contact Us, Download, Get Quote, Install, Learn More, Order Now, Shop Now, Sign Up, Subscribe, Visit Site, See More, Start Now, Watch Now, Get the App, Donate Now.
 - button_cta MUST be copied verbatim from the option list for the current platform — same spelling and capitalization. NEVER invent a label. "Book a Demo", "Book a Call", "Get Demo", "Try Now", "Start Free Trial" are NOT valid buttons — map the intent to the nearest allowed option (book-a-demo -> "Request Demo" on LinkedIn, "Book Now" on Meta/Google; self-serve trial -> "Sign Up"/"Start Now"; top-of-funnel content -> "Learn More"/"Download").
 - Platform linkedin, meta, or google: set fix_kit.button_cta to the single best label from THAT platform's list above, and fix_kit.button_cta_reason to one sentence on why it beats "Learn More" (the lazy default). fix_kit.ctas are SEPARATE free-text copy/creative CTAs; the LP CTA is landing_page_headline/subhead. Keep all three consistent but distinct.
+
+LANDING OPTIONS — fix_kit.landing_page_headlines holds 3 DIFFERENT landing hero headlines (different angles: buyer pain, concrete outcome, proof from the page) and landing_page_subheads the matching 3 subheads in the same order; landing_page_headline/landing_page_subhead repeat option 1. BAR — fix_kit.bar_headline is the rewritten headline for the bar next to the button; the button stays fix_kit.button_cta. Never invent numbers or customers.
 
 CASE — write ALL generated ad copy in SENTENCE CASE, never Title Case. Capitalize only the first letter of each sentence plus genuine proper nouns and acronyms (company/brand names, AI, API, SaaS, CI/CD, CISO, etc.). This applies to fix_kit.headlines, fix_kit.body, fix_kit.ctas (the written CTAs), fix_kit.landing_page_headline, fix_kit.landing_page_subhead, and experiments[].title. Example: write "Shift left is dead. Here's what replaces it." NOT "Shift Left Is Dead. Here's What Replaces It." The ONLY exception is fix_kit.button_cta, a fixed platform label copied verbatim (keep its native casing, e.g. "Learn More").
 
@@ -1197,7 +1210,20 @@ Return the JSON object defined in the output contract. All fields required.`;
             parsed._reportId = reportId;
             const { _entitlement, _meta, ...cleanResult } = parsed; // don't persist per-request entitlement/debug
             const ts = Date.now();
-            const record = { result: cleanResult, icp: icpDescription || '', platform: platform || '', offerType: offerType || '', offerDetail: offerDetail || '', company: company || '', website: website || '', landingUrl: landingUrl || '', adUrl: adUrl || '', adCopy: adCopy || '', visualDescription: visualDescription || '', email: acctEmail, ts, landingStatus, isVideo: !!isVideo };
+            // Full ad for board roasts: adUrl is the ad-library detail page; one small GET (~15 KB)
+            // gives the bar headline and the button. Skipped when the client or the URL scrape already had them.
+            let _hdr = '', _cta = '';
+            if (!(_adHeadlineIn || meta.adHeadlineFound) && typeof adUrl === 'string' && /linkedin\.com\/ad-library\/detail\/\d+/.test(adUrl)) {
+              try {
+                const _c = new AbortController(); const _t = setTimeout(() => _c.abort(), 4000);
+                const _r = await fetch(adUrl.trim(), { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', 'Accept-Language': 'en-US,en;q=0.9' }, signal: _c.signal });
+                clearTimeout(_t);
+                const _h = await _r.text();
+                _hdr = ((_h.match(/sponsored-content-headline[\s\S]{0,600}?<h2[^>]*>\s*([^<]{3,220}?)\s*<\/h2>/i) || [])[1] || '').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").trim();
+                _cta = ((_h.match(/ad_library_ad_detail_cta"[^>]*>\s*([^<]{2,40}?)\s*<\/button>/i) || [])[1] || '').replace(/&amp;/g, '&').trim();
+              } catch (e) { /* best effort: the roast never fails for this */ }
+            }
+            const record = { result: cleanResult, icp: icpDescription || '', platform: platform || '', offerType: offerType || '', offerDetail: offerDetail || '', company: company || '', website: website || '', landingUrl: landingUrl || '', adUrl: adUrl || '', adCopy: adCopy || '', adHeadline: String(_adHeadlineIn || meta.adHeadlineFound || _hdr || '').slice(0, 220), adCta: String(_adCtaIn || meta.adCtaFound || _cta || '').slice(0, 40), visualDescription: visualDescription || '', email: acctEmail, ts, landingStatus, isVideo: !!isVideo };
             /* FROZEN SNAPSHOT for a rules-version re-roast (api/roast-view.js). ver stamps the
                prompt+rules the roast was scored under; a later mismatch triggers an in-place
                re-roast of THIS saved content (never a live re-fetch). adText is the resolved ad

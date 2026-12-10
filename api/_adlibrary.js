@@ -1225,7 +1225,7 @@ async function fetchLinkedInAdsViaApify({ company, limit = 12 } = {}) {
       const adId = pick(it, ['adId', 'id', 'adLibraryId']) || (it.url ? (String(it.url).match(/(\d{6,})/) || [])[1] : null);
       const detailUrl = pick(it, ['url', 'adUrl', 'detailUrl', 'sourceUrl']) || (adId ? 'https://www.linkedin.com/ad-library/detail/' + adId : null);
       const advertiser = pick(it, ['advertiserName', 'advertiser', 'payerName', 'accountName']) || null;
-      return { plat: 'LinkedIn', head: (head || (body || '').slice(0, 80) || '(untitled ad)'), body: body || '', img, cta: null, ctaUrl: null, dom: null, advertiser, detailUrl, adId, doc: /document-cover-images/.test(String(img || '')) };
+      return { plat: 'LinkedIn', head: (head || (body || '').slice(0, 80) || '(untitled ad)'), body: body || '', img, cta: pick(it, ['ctaText', 'cta', 'callToAction', 'buttonText', 'ctaLabel']) || pick(cr, ['ctaText', 'cta', 'callToAction', 'buttonText']) || null, ctaUrl: null, dom: null, advertiser, detailUrl, adId, doc: /document-cover-images/.test(String(img || '')) };
     }).filter(a => a.img && /^https?:\/\//i.test(String(a.img)));
     // Same ad often repeats across countries — keep one per creative/id.
     const seen = new Set();
