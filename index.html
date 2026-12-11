@@ -1132,9 +1132,36 @@
       );
     };
 
+    /* The fix kit's two headline families, from any roast: v2 ({angle, text} in bar_headlines /
+       creative_headlines, Google headlines + headline_angles) or older ones (plain headlines,
+       one bar_headline, creative_fix.headline_after). text = the ad's text headline (LinkedIn/Meta:
+       the bar under the image, next to the button); creative = the words ON the image. */
+    const fixKitFamilies = (fk, platform) => {
+      const items = (v) => (Array.isArray(v) ? v : []).map(x => typeof x === 'string' ? { angle: '', text: x } : (x && typeof x === 'object' ? { angle: String(x.angle || ''), text: String(x.text || '') } : null)).filter(x => x && x.text.trim());
+      const google = /google/i.test(platform || '');
+      let text = google
+        ? items((fk && fk.headlines) || []).map((h, i) => ({ ...h, angle: h.angle || ((fk.headline_angles || [])[i] || '') }))
+        : items(fk && fk.bar_headlines);
+      if (!text.length && !google && fk) {
+        const legacy = [];
+        if (typeof fk.bar_headline === 'string' && fk.bar_headline.trim()) legacy.push({ angle: '', text: fk.bar_headline });
+        items(fk.headlines).forEach(h => { if (!legacy.some(x => x.text === h.text)) legacy.push(h); });
+        text = legacy.slice(0, 3);
+      }
+      let creative = items(fk && fk.creative_headlines);
+      if (!creative.length && fk && fk.creative_fix && fk.creative_fix.headline_after) creative = [{ angle: '', text: fk.creative_fix.headline_after }];
+      return { text, creative, google };
+    };
+
+    /* Angle tag in front of a headline option (pain, proof, offer...). */
+    const AngleTag = ({ angle }) => angle ? (
+      <span className="inline-block mb-1 text-[10px] font-bold uppercase tracking-wide rounded px-1.5 py-0.5" style={{ color: '#0a66c2', background: '#eff6ff' }}>{angle}</span>
+    ) : null;
+
     /* Mock sponsored-ad card that renders the rewritten ad the way it would
-       actually appear in-feed (intro text, creative, headline bar + CTA). */
-    const AdMockup = ({ headline, body, cta, brand = 'Your brand' }) => (
+       actually appear in-feed: intro text, the creative with ITS headline (imageText, plus an
+       optional imageSub line), then the bar under it with the text headline + CTA. */
+    const AdMockup = ({ headline, imageText, imageSub, body, cta, brand = 'Your brand', noImage = false }) => (
       <div className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm select-none" style={{ cursor: 'default' }}>
         <div className="p-3 flex items-center gap-2">
           <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style={{ background: 'linear-gradient(135deg,#0a66c2,#3b82f6)' }}>{(brand || 'Y').charAt(0)}</div>
@@ -1145,11 +1172,19 @@
           <span className="ml-auto text-[9px] font-bold uppercase tracking-wide text-gray-400 bg-gray-100 rounded px-1.5 py-0.5">Preview</span>
         </div>
         {body && <div className="px-3 pb-3 text-sm text-gray-700" style={{ lineHeight: 1.5 }}>{body}</div>}
-        <div className="min-h-[96px] flex items-center justify-center px-5 py-6 text-center" style={{ background: 'linear-gradient(135deg,#eff6ff,#dbeafe)' }}>
-          <span className="text-base font-bold text-gray-800" style={{ lineHeight: 1.35 }}>{headline}</span>
-        </div>
+        {!noImage && (
+          <div className="min-h-[96px] flex flex-col items-center justify-center gap-1 px-5 py-6 text-center" style={{ background: 'linear-gradient(135deg,#eff6ff,#dbeafe)' }}>
+            {imageText
+              ? <span className="text-base font-bold text-gray-800" style={{ lineHeight: 1.35 }}>{imageText}</span>
+              : <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Your creative</span>}
+            {imageSub && <span className="text-xs text-gray-600" style={{ lineHeight: 1.4 }}>{imageSub}</span>}
+          </div>
+        )}
         <div className="p-3 flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50">
-          <span className="text-xs text-gray-400 truncate">yourcompany.com</span>
+          <div className="min-w-0">
+            {headline && <div className="text-sm font-semibold text-gray-900" style={{ lineHeight: 1.3 }}>{headline}</div>}
+            <div className="text-xs text-gray-400 truncate">yourcompany.com</div>
+          </div>
           {cta && <span className="flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold text-gray-500 border border-dashed border-gray-300 bg-white" style={{ cursor: 'default' }}>{cta}</span>}
         </div>
       </div>
@@ -3916,6 +3951,7 @@
             adScreenshot: null, adScreenshotType: null,
             adImageUrl: a.img || null,
             isVideo: !!a.isVideo, // a video ad: roast.js only gets a still thumbnail, so it must not judge it as logo-only
+            adFormat: a.format || '', // 'search' for Google text creatives: the fix kit then follows Search limits (30/90, no button)
 
             company: co.name || '', website: co.domain || '',
             adUrl: a.detailUrl || (a.adId && /linkedin/i.test(a.plat || '') ? 'https://www.linkedin.com/ad-library/detail/' + a.adId : ''),
@@ -7989,7 +8025,11 @@
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="sparkles" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your rewritten ad</h3>
-                      <AdMockup headline={result.fix_kit.headlines[0]} body={result.fix_kit.body} cta={result.fix_kit.button_cta || result.fix_kit.ctas[0]} />
+                      {(() => {
+                        const fam = fixKitFamilies(result.fix_kit, platform);
+                        const cf = result.fix_kit.creative_fix || {};
+                        return <AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]} />;
+                      })()}
                     </div>
                     {result.fix_kit.landing_page_headline && (
                       <div>
@@ -8014,23 +8054,82 @@
                     </div>
                   )}
 
+                  {/* Compliance pass had to drop lines that broke the platform's limits or named another company */}
+                  {result.fix_kit.needs_rewrite && (
+                    <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800" style={{ lineHeight: 1.5 }}>
+                      Some suggested lines broke this platform's limits or named another company, so they were removed. Use the lines that remain, or run the roast again for a full set.
+                    </div>
+                  )}
+
+                  {/* Creative family: the words ON the image, today vs 3 options with their angle (LinkedIn, Meta, Google Display) */}
+                  {(() => {
+                    const fam = fixKitFamilies(result.fix_kit, platform);
+                    const cf = result.fix_kit.creative_fix || {};
+                    if (!fam.creative.length && !cf.overlay_after) return null;
+                    return (
+                      <div className="mt-5 rounded-xl border border-gray-200 p-4">
+                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">On the image {showFull && <span className="font-normal text-gray-400 normal-case">· headline inside the creative</span>}</h3>
+                        <div className="grid sm:grid-cols-2 gap-3">
+                          <div>
+                            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1">Today</div>
+                            <p className="text-sm text-gray-500" style={{ lineHeight: 1.5 }}>{cf.headline_before || 'No headline on the image'}</p>
+                          </div>
+                          <div className="space-y-2">
+                            <div className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: '#0a66c2' }}>Options</div>
+                            {fam.creative.map((h, i) => (
+                              <div key={i}>
+                                <AngleTag angle={h.angle} />
+                                <CopyLine text={h.text} />
+                              </div>
+                            ))}
+                            {cf.overlay_after && (
+                              <div>
+                                <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400 mb-1">Supporting line</div>
+                                <CopyLine text={cf.overlay_after} muted />
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        {cf.why && <p className="mt-2 text-xs text-gray-500" style={{ lineHeight: 1.5 }}>{cf.why}</p>}
+                      </div>
+                    );
+                  })()}
+
                   {/* Copy-ready rewrites */}
                   <div className="mt-5 grid sm:grid-cols-2 gap-5">
                     <div>
-                      <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Headline options {showFull && <span className="font-normal text-gray-400 normal-case">· tap to copy</span>}</h3>
-                      <div className="space-y-2">
-                        {result.fix_kit.headlines.map((h, i) => (<CopyLine key={i} text={h} />))}
-                      </div>
+                      {(() => {
+                        const fam = fixKitFamilies(result.fix_kit, platform);
+                        return (<>
+                          <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">{fam.google ? 'Headline options' : 'Headline under the image'} {showFull && <span className="font-normal text-gray-400 normal-case">· tap to copy</span>}</h3>
+                          <div className="space-y-2">
+                            {fam.text.map((h, i) => (
+                              <div key={i}>
+                                <AngleTag angle={h.angle} />
+                                <CopyLine text={h.text} />
+                              </div>
+                            ))}
+                          </div>
+                        </>);
+                      })()}
                     </div>
                     <div className="space-y-4">
                       <div>
                         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Ad body</h3>
                         <CopyLine text={result.fix_kit.body} muted />
                       </div>
+                      {Array.isArray(result.fix_kit.descriptions) && result.fix_kit.descriptions.length > 0 && (
+                        <div>
+                          <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">More descriptions</h3>
+                          <div className="space-y-2">
+                            {result.fix_kit.descriptions.map((d, i) => (<CopyLine key={i} text={d} />))}
+                          </div>
+                        </div>
+                      )}
                       <div>
                         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">{result.fix_kit.button_cta ? 'Written CTAs (copy & creative)' : 'CTAs'}</h3>
                         <div className="space-y-2">
-                          {result.fix_kit.ctas.map((cta, i) => (<CopyLine key={i} text={cta} />))}
+                          {(result.fix_kit.ctas || []).map((cta, i) => (<CopyLine key={i} text={cta} />))}
                         </div>
                       </div>
                     </div>

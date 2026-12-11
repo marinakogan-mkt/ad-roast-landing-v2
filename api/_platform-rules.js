@@ -9,14 +9,16 @@
    last_checked is the day the limits were last confirmed against the pages (the script bumps
    both when it applies a change). */
 const RULES = /*RULES-JSON-START*/{
-  "version": "2026-10-30",
+  "version": "2026-12-11",
   "last_checked": "2026-10-31",
   "source_urls": {
     "google-rsa": "https://support.google.com/google-ads/answer/7684791?hl=en",
     "google-editorial": "https://support.google.com/adspolicy/answer/6021546?hl=en",
     "google-trademarks": "https://support.google.com/adspolicy/answer/6118?hl=en",
     "linkedin-single-image": "https://www.linkedin.com/help/lms/answer/a426534",
-    "linkedin-ads-policy": "https://www.linkedin.com/legal/ads-policy"
+    "linkedin-ads-policy": "https://www.linkedin.com/legal/ads-policy",
+    "meta-ads-guide": "https://www.facebook.com/business/ads-guide",
+    "meta-ads-policy": "https://transparency.meta.com/policies/ad-standards/"
   },
   "limits": {
     "google": {
@@ -32,6 +34,60 @@ const RULES = /*RULES-JSON-START*/{
       "headline_truncate": 70,
       "description_truncate": 100,
       "emoji_max": 10
+    },
+    "meta": {
+      "primary_truncate": 125,
+      "headline_truncate": 40,
+      "description_truncate": 30
+    },
+    "fix_kit": {
+      "google_search": {
+        "headline": "google.headline",
+        "body": "google.description",
+        "description": "google.description",
+        "cta": "google.headline",
+        "button": false,
+        "bar": false,
+        "creative": false,
+        "descriptions": true,
+        "hard": true
+      },
+      "google_display": {
+        "headline": "google.headline",
+        "body": "google.description",
+        "cta": "google.headline",
+        "button": true,
+        "bar": false,
+        "creative": true,
+        "creative_headline": 40,
+        "creative_overlay": 40,
+        "descriptions": false,
+        "hard": true
+      },
+      "linkedin": {
+        "headline": "linkedin.headline_truncate",
+        "body": "linkedin.intro_truncate",
+        "cta": "linkedin.headline_truncate",
+        "button": true,
+        "bar": true,
+        "creative": true,
+        "creative_headline": 40,
+        "creative_overlay": 40,
+        "descriptions": false,
+        "hard": false
+      },
+      "meta": {
+        "headline": 40,
+        "body": "meta.primary_truncate",
+        "cta": "@headline",
+        "button": true,
+        "bar": true,
+        "creative": true,
+        "creative_headline": 40,
+        "creative_overlay": 40,
+        "descriptions": false,
+        "hard": false
+      }
     }
   },
   "prompt": [
@@ -39,9 +95,16 @@ const RULES = /*RULES-JSON-START*/{
     "- GOOGLE SEARCH (RSA): HARD char limits = a headline over {google.headline} chars, a description over {google.description}, or a display path over {google.display_path} (rejected / will not save; spaces, punctuation and symbols all count, and CJK double-width characters count as 2). HARD editorial (disapproval risk): gimmicky or ALL-CAPS / MiXeD-case capitalization (allowed: trademarks, accepted abbreviations like ASAP); punctuation or symbol misuse, repeated \"!\", invalid characters; omitted, extra or gimmicky spacing (s p a c e d-out letters); gimmicky repetition of a word or phrase (including the same text repeated across the ad's assets); a phone number in the ad text (belongs in a call extension); non-standard spelling or grammar, or copy that does not make sense; not naming the business or product promoted.",
     "- LINKEDIN SINGLE IMAGE: HARD char limits = intro over {linkedin.intro_max}, headline over {linkedin.headline_max}, or description over {linkedin.description_max} (hard-cut). SOFT (truncation, the buyer never sees the tail) = intro over {linkedin.intro_truncate} (\"see more\" cutoff), headline over {linkedin.headline_truncate}, or description over {linkedin.description_truncate}. HARD policy: breaking the Professional Community Policies or a prohibited category (illegal products, drugs, adult, counterfeit, gambling or sweepstakes, political, affiliate, weapons, misleading health or weight-loss, unsafe behavior); misinformation or an unsupported claim; implied affiliation or endorsement without permission; a shortened or vanity URL in the link; a third-party trademark without authorization; non-standard formatting (excessive emojis beyond ~{linkedin.emoji_max}, excessive capitalization except valid acronyms, unrelated hashtags); clickbait or aggressive sales language (LinkedIn enforces a professional tone strictly).",
     "- TRADEMARK (both platforms): a DIRECT COMPETITOR using a rival's registered name in the ad TEXT is restricted (complaint-triggered disapproval): flag it, type trademark. NEVER a fault, never flag: the rival as a keyword, in the display-URL domain, or anywhere on the landing page. Exception: a reseller, an informational or comparison site, or a maker/seller of compatible components MAY name the mark in ad text when the landing page is primarily about those products, so weigh the advertiser type and the LP before flagging.",
+    "- META (Facebook / Instagram): in-feed truncation, keep primary text to about {meta.primary_truncate} chars, the headline to about {meta.headline_truncate}, the link description to about {meta.description_truncate} (soft, recommended lengths). HARD policy: prohibited or restricted categories; personal attributes (asserting or implying the viewer's race, religion, age, health, sexual orientation or finances); fake UI (play buttons, fake notifications) in the creative; sensational or misleading before/after; unsupported claims; a third-party trademark or implied endorsement.",
+    "- GENERATED COPY (fix_kit, creative_fix, experiments): everything AdRoast WRITES must pass these same rules for the CURRENT platform, plus two AdRoast rules that are stricter than scoring. (1) NO THIRD-PARTY BRANDS: a fix never names another company, product or list (competitor, partner, integration, customer, analyst firm, ranking such as a Fortune or Forbes list), in text or logo; write a generic descriptor instead (\"your CRM\", \"the AI tools your team already uses\", \"enterprise teams\"). The advertiser's own brand and its own products are fine. A real ad MAY name a brand and you must not dock it for that; only what AdRoast proposes stays brand-free. (2) HARD LENGTHS: the per-platform lengths in FIX KIT LIMITS (user message) are maximums; count every character, spaces and punctuation included. A fix that would be rejected, cut off or disapproved is not a fix.",
     "- FORMAT FACTS, never score as a fault and never put in policy_flags: a Google RSA serving with as few as 1 headline + 1 description, or assets not showing or copy trimmed (normal, never \"missing headline / CTA\"); a Google search ad having no image; a LinkedIn description showing only in some placements; a LinkedIn in-text URL over 23 chars auto-converting to a LinkedIn short link (the platform does this, it is NOT a shortened-URL violation); a LinkedIn image serving as a thumbnail under 401px.",
     "- VISUAL-COPY MATCH on Google: for a Google SEARCH ad this dimension is headline-to-description-to-path coherence, never a visual. It stays that way EVEN when the ad arrives as a text-rendered search-result CARD image (a screenshot of the search result): that card IS the text ad, not a visual creative, so never score it \"no product shot\", \"just text\", or \"static card\", and never dock it for lacking imagery. Only a true Google Display or Demand Gen banner (real photography, illustration or product imagery) has a visual creative to score."
-  ]
+  ],
+  "limits_status": {
+    "meta": "Meta 125/40/30 are the recommended lengths from Meta's ads guide (soft, in-feed truncation, not a rejection). PENDING: confirm against the official page before treating them as final; the Nov 2026 branch used 27/27.",
+    "fix_kit": "Lengths AdRoast's OWN generated copy must fit, per platform. String values point at limits.<platform>.<key> so a spec-page update reaches the fix kit too; \"@key\" points at another key of the same profile; numbers are AdRoast rules (creative_headline/creative_overlay 40 = legibility on the image, not a platform limit). headline is also the limit of bar_headlines (LinkedIn, Meta).",
+    "fix_kit_meta_headline": "TODO Marina decide 27 oficial vs 40 en la tarjeta adroast-1211-fixkit-meta-limite. limits.fix_kit.meta.headline is the ONLY place the Meta headline limit of generated copy lives (bar_headlines, headlines mirror, ctas via @headline); 40 for now."
+  }
 }/*RULES-JSON-END*/;
 
 export const RULES_VERSION = RULES.version;
@@ -69,4 +132,452 @@ export function mechanicalPolicyFlags({ platform, adText, visualDescription } = 
     }
   }
   return flags;
+}
+
+/* ===== FIX KIT COMPLIANCE (2026-12-11) =====
+   The rules above used to be applied only to the ad being roasted. Everything below applies them
+   to the copy AdRoast WRITES (fix_kit), with the lengths as data (limits.fix_kit) so the prompt and
+   the validator read the same numbers. Pure functions, no I/O: api/roast.js runs the cheap repair
+   call; this file only measures and trims (zero tokens). */
+
+/* Which fix_kit profile applies. Google is SEARCH unless the caller says 'display' explicitly:
+   the board renders many search ads as images, so an image is no proof of a display banner, and
+   the stricter search profile (30/90, no button) is the safe default. */
+export function fixKitKey(platform, format) {
+  const p = String(platform || '').toLowerCase();
+  if (/meta|facebook|instagram/.test(p)) return 'meta';
+  if (/google|youtube/.test(p)) return String(format || '').toLowerCase() === 'display' ? 'google_display' : 'google_search';
+  return 'linkedin';
+}
+
+/* limits.fix_kit[key] with every "platform.key" reference resolved to its number, and every
+   "@key" reference to another key of the same profile.
+   TODO Marina decide 27 oficial vs 40 en la tarjeta adroast-1211-fixkit-meta-limite: the Meta
+   headline limit of generated copy is limits.fix_kit.meta.headline (40 today) and nothing else
+   (bar_headlines, the headlines mirror and, through "@headline", the written CTAs all read it).
+   limits.meta.headline_truncate is the Meta guide number used to SCORE the roasted ad. */
+export function fixKitLimits(platform, format) {
+  const key = fixKitKey(platform, format);
+  const raw = RULES.limits.fix_kit[key] || RULES.limits.fix_kit.linkedin;
+  const out = { key };
+  const resolve = (v, depth = 0) => {
+    if (typeof v !== 'string' || depth > 3) return v;
+    if (v.startsWith('@')) return resolve(raw[v.slice(1)], depth + 1);
+    if (/^\w+\.\w+$/.test(v)) {
+      const [plat, field] = v.split('.');
+      return RULES.limits[plat] ? RULES.limits[plat][field] : undefined;
+    }
+    return v;
+  };
+  for (const [k, v] of Object.entries(raw)) out[k] = resolve(v);
+  return out;
+}
+
+/* Does this roast owe a creative rewrite? The profile allows it (LinkedIn, Meta, Google Display)
+   and there is a still image to rewrite: Google Display always is one; LinkedIn and Meta only when
+   the roast got an image (a text-only paste has no creative); a video is a storyboard, not one
+   image, so it is never required there. */
+export function creativeRequired(l, { hasImage = false, isVideo = false } = {}) {
+  if (!l || !l.creative || isVideo) return false;
+  return l.key === 'google_display' || !!hasImage;
+}
+
+/* The short per-request block for the USER message (the system prompt stays byte-identical, so
+   the prompt cache is not broken). ~110-150 tokens. */
+export function fixKitLimitsPrompt(platform, format, opts = {}) {
+  const l = fixKitLimits(platform, format);
+  const name = { google_search: 'Google SEARCH ad (RSA)', google_display: 'Google DISPLAY / Demand Gen ad', linkedin: 'LinkedIn single image ad', meta: 'Meta (Facebook / Instagram) feed ad' }[l.key];
+  const google = l.key.startsWith('google');
+  const needCreative = creativeRequired(l, opts);
+  const parts = [
+    google
+      ? `fix_kit.headlines = 3 {angle, text}, text <= ${l.headline} chars (the ad's text headlines); fix_kit.bar_headlines = null`
+      : `fix_kit.bar_headlines = 3 {angle, text}, text <= ${l.headline} chars (the headline under the image, next to the button); omit fix_kit.headlines`,
+    l.key === 'google_search'
+      ? `fix_kit.body <= ${l.body} (it is ONE Google description, one sentence), fix_kit.descriptions = 2 more descriptions <= ${l.description} each`
+      : `fix_kit.body <= ${l.body}`,
+    `fix_kit.ctas <= ${l.cta} each`,
+    l.button ? 'fix_kit.button_cta from this platform\'s pre-set list' : 'fix_kit.button_cta and button_cta_reason = null (this ad type has NO button)',
+    needCreative
+      ? `fix_kit.creative_headlines = 3 {angle, text}, text <= ${l.creative_headline} (the words ON the image), REQUIRED; fix_kit.creative_fix REQUIRED with overlay_after <= ${l.creative_overlay}`
+      : l.creative && opts.isVideo
+        ? `fix_kit.creative_headlines = 3 {angle, text}, text <= ${l.creative_headline}, OPTIONAL (video: the words on the opening frame), with creative_fix; or both null`
+      : l.creative
+        ? 'fix_kit.creative_headlines and fix_kit.creative_fix = null (no still image to rewrite)'
+        : 'fix_kit.creative_headlines and fix_kit.creative_fix = null (no visual creative)',
+  ];
+  const fam = google ? (needCreative ? 'headlines and creative_headlines' : 'headlines') : (needCreative ? 'bar_headlines and creative_headlines' : 'bar_headlines');
+  return `FIX KIT LIMITS (${name}${l.hard ? ', hard limits: over = rejected' : ', over = cut off in the feed'}): ${parts.join('; ')}. ANGLES: ${fam.includes(' and ') ? `inside ${fam} each family uses` : `${fam} use`} 3 DIFFERENT named angles, and no option repeats or nearly repeats (same key words) any other option of either family or landing_page_headline. No third-party brand, customer, partner, competitor or ranking list in any fix field, rationale or experiment.`;
+}
+
+/* Third-party names a generated fix might use. Marina's rule (23 nov 2026, kept 11 dec): an
+   AdRoast fix never names another company, product or list. This is a NET, not a registry: the
+   per-roast list the model fills (named_third_parties) covers the long tail (customers, niche
+   competitors). Dictionary-word brands (Box, Teams, Monday, Wiz, Ramp, Cursor, Sheets) stay out
+   on purpose; they only count when the roast itself lists them. Matched case-sensitively with
+   word boundaries: generated copy is sentence case, so a brand keeps its capital. */
+const THIRD_PARTY_BRANDS = [
+  'ChatGPT', 'OpenAI', 'Claude', 'Anthropic', 'Gemini', 'Copilot', 'Perplexity', 'Mistral', 'Midjourney',
+  'Salesforce', 'HubSpot', 'Marketo', 'Pardot', 'Slack', 'Notion', 'Zapier', 'Microsoft', 'Google', 'Gmail', 'Outlook',
+  'SharePoint', 'Confluence', 'Jira', 'Atlassian', 'ServiceNow', 'Workday', 'UiPath', 'Oracle', 'NetSuite', 'SAP', 'Adobe',
+  'Azure', 'AWS', 'Amazon', 'Apple', 'IBM', 'Cisco', 'Zoom', 'Asana', 'Airtable', 'Figma', 'Canva', 'GitHub', 'GitLab',
+  'Okta', 'Snowflake', 'Databricks', 'Stripe', 'Shopify', 'Zendesk', 'Intercom', 'Datadog', 'Splunk', 'Twilio',
+  'Mailchimp', 'Dropbox', 'Vanta', 'Drata', 'Secureframe', 'CrowdStrike', 'Palo Alto Networks', 'Zscaler', 'Snyk',
+  'SentinelOne', 'Cloudflare', 'Auth0', 'Rippling', 'Gusto', 'Deel', 'QuickBooks', 'Xero',
+  'Uber', 'Coinbase', 'Toyota', 'Revolut', 'Netflix', 'Airbnb', 'Spotify', 'Nike', 'Walmart', 'Tesla',
+  'Gartner', 'Forrester', 'IDC', 'GigaOm', 'Frost & Sullivan', 'Capterra', 'TrustRadius', 'Forbes', 'Fortune',
+];
+/* Rankings and review sites written as lists ("Fortune 500", "Forbes Cloud 100", "Inc. 5000", "G2"). */
+const RANKING_RE = /\b(?:Fortune|Forbes(?: Cloud)?|Inc\.?|Deloitte Fast)\s*\d{2,4}\b|\bG2\b/g;
+
+const _esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const _norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/* Is this name the advertiser's own (company "Atlassian (Jira)" owns Jira; "Intuit Mailchimp" owns
+   Mailchimp; a "Snyk" ad may say Snyk)? Token overlap on the normalized names. */
+function _ownName(name, company) {
+  const n = _norm(name), c = _norm(company);
+  if (!n || !c) return false;
+  if (c === n || c.includes(n) || n.includes(c)) return true;
+  const ct = c.split(' ').filter((t) => t.length >= 3);
+  return n.split(' ').some((t) => t.length >= 3 && ct.includes(t));
+}
+
+/* Third-party names found in one string. knownBrands = the per-roast list the model wrote. */
+export function brandsIn(text, { company = '', knownBrands = [] } = {}) {
+  const s = String(text || '');
+  if (!s) return [];
+  const hits = new Set();
+  const names = [...THIRD_PARTY_BRANDS, ...(Array.isArray(knownBrands) ? knownBrands : [])]
+    .map((b) => String(b || '').trim()).filter((b) => b.length >= 2);
+  for (const b of names) {
+    if (_ownName(b, company)) continue;
+    const re = new RegExp('(^|[^A-Za-z0-9])' + _esc(b) + '(?![A-Za-z0-9])');
+    if (re.test(s)) hits.add(b);
+  }
+  for (const m of s.match(RANKING_RE) || []) if (!_ownName(m, company)) hits.add(m.trim());
+  // "Copilot Studio" and "Copilot" both hit on one mention: keep the longest.
+  const all = [...hits];
+  return all.filter((h) => !all.some((o) => o !== h && o.includes(h)));
+}
+
+/* Character count as the platform counts it. Google counts CJK double-width characters as 2. */
+export function adLen(s, key) {
+  const chars = [...String(s || '')];
+  if (!String(key || '').startsWith('google')) return chars.length;
+  let n = 0;
+  for (const ch of chars) n += /[ᄀ-ᅟ⺀-꓏가-힣豈-﫿︰-﹏＀-｠￠-￦]/.test(ch) ? 2 : 1;
+  return n;
+}
+
+const PHONE_RE = /(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/;
+const ALLCAPS_OK = new Set(['FEDRAMP', 'HIPAA', 'GDPR', 'CISSP', 'ISO', 'SOC', 'NIST', 'MITRE', 'OWASP', 'DORA', 'NIS2', 'SASE', 'SIEM', 'XDR', 'CNAPP', 'CSPM', 'DSPM']);
+
+/* ===== HEADLINE FAMILIES (2026-12-11, v2) =====
+   Two families of 3 options, each option {angle, text}:
+   - the TEXT headline: bar_headlines on LinkedIn and Meta (the line under the image, next to the
+     button: it completes the message and pushes the click), headlines on Google (RSA / responsive
+     text headlines). On LinkedIn and Meta fix_kit.headlines and fix_kit.bar_headline are kept as
+     mirrors of bar_headlines, so every older reader (board, synthesize, emails) keeps working;
+   - creative_headlines: the words ON the image (hook, benefit or proof), LinkedIn, Meta, Google
+     Display. creative_fix.headline_after mirrors creative_headlines[0].
+   Measured on 25 saved roasts before this change: only ~6 had 3 headlines with different angles
+   and 11 were near-identical variants, so the angle is named by the model and the sameness is
+   checked here, deterministically. */
+
+/* [{angle, text}] from either the new objects or the old plain strings (angle ''). */
+export function familyItems(v) {
+  if (!Array.isArray(v)) return [];
+  return v.map((x) => {
+    if (typeof x === 'string') return { angle: '', text: x.trim() };
+    if (x && typeof x === 'object') return { angle: String(x.angle || '').trim(), text: String(x.text || x.headline || '').trim() };
+    return null;
+  }).filter((x) => x && x.text);
+}
+
+/* Puts any fix kit (new model output, a repaired one, or a roast saved before the families) in the
+   v2 shape and refreshes the mirrors. Idempotent, mutates and returns fk. */
+export function normalizeFixKitFamilies(fk, { platform, format } = {}) {
+  if (!fk || typeof fk !== 'object') return fk;
+  const l = fixKitLimits(platform, format);
+  if (l.key.startsWith('google')) {
+    const h = familyItems(fk.headlines);
+    fk.headlines = h.map((x) => x.text);
+    if (h.some((x) => x.angle)) fk.headline_angles = h.map((x) => x.angle); else delete fk.headline_angles;
+    fk.bar_headlines = null;
+  } else {
+    let bar = familyItems(fk.bar_headlines);
+    if (!bar.length) {
+      // Saved before the families: prod roasts only have headlines (that WAS the bar headline on
+      // LinkedIn and Meta); ad-completo roasts also have a single bar_headline, which goes first.
+      const legacy = [];
+      if (typeof fk.bar_headline === 'string' && fk.bar_headline.trim()) legacy.push({ angle: '', text: fk.bar_headline.trim() });
+      for (const x of familyItems(fk.headlines)) if (!legacy.some((y) => y.text === x.text)) legacy.push(x);
+      bar = legacy.slice(0, 3);
+    }
+    fk.bar_headlines = bar;
+    fk.headlines = bar.map((x) => x.text);
+    fk.bar_headline = bar.length ? bar[0].text : null;
+  }
+  if (l.creative) {
+    const cf = fk.creative_fix && typeof fk.creative_fix === 'object' ? fk.creative_fix : null;
+    let cr = familyItems(fk.creative_headlines);
+    if (!cr.length && cf && typeof cf.headline_after === 'string' && cf.headline_after.trim()) cr = [{ angle: '', text: cf.headline_after.trim() }];
+    if (cr.length) {
+      fk.creative_headlines = cr;
+      fk.creative_fix = { headline_before: '', overlay_after: '', why: '', ...(cf || {}), headline_after: cr[0].text };
+    } else {
+      fk.creative_headlines = null;
+      if (cf && !String(cf.overlay_after || '').trim()) fk.creative_fix = null;
+    }
+  } else {
+    fk.creative_headlines = null;
+    fk.creative_fix = null;
+  }
+  return fk;
+}
+
+/* Key words of a line: lowercase, light stemming, no stop words, no advertiser name. Two lines that
+   share most of their key words say the same thing, whatever the order. */
+const STOP = new Set(('a an the and or but nor to of in on for with from by at as into onto per via your you youre yours our ours we us its it is are be been being was were this that these those than then so no not every all each any one ones more most less just only now today here there how what why who when where which get gets got do does did can will would should could may might has have had s t re ll ve d m i my me they them their').split(' '));
+function _stem(w) {
+  if (/^\d/.test(w)) return w;
+  let s = w;
+  if (s.length > 5 && s.endsWith('ing')) s = s.slice(0, -3);
+  else if (s.length > 4 && s.endsWith('ied')) s = s.slice(0, -3) + 'y';
+  else if (s.length > 4 && s.endsWith('ed')) s = s.slice(0, -2);
+  else if (s.length > 4 && /(ss|x|z|ch|sh)es$/.test(s)) s = s.slice(0, -2);
+  else if (s.length > 4 && s.endsWith('ies')) s = s.slice(0, -3) + 'y';
+  else if (s.length > 3 && s.endsWith('s') && !s.endsWith('ss')) s = s.slice(0, -1);
+  if (s.length > 3 && s.endsWith('e')) s = s.slice(0, -1);
+  return s;
+}
+export function copyKeywords(text, company = '') {
+  const toks = (t) => String(t || '').toLowerCase().replace(/[‘’]/g, "'").replace(/'s\b/g, '')
+    .match(/\d+(?:[.,]\d+)?%?|[a-z][a-z0-9]*/g) || [];
+  const own = new Set(toks(company).filter((w) => w.length >= 3).map(_stem));
+  const out = new Set();
+  for (const w of toks(text)) {
+    if (STOP.has(w)) continue;
+    const s = _stem(w.replace(/%$/, ''));
+    if (!s || (s.length < 2 && !/^\d/.test(s)) || own.has(s)) continue;
+    out.add(s);
+  }
+  return out;
+}
+
+/* 'same' | 'near' | ''. near = at least 2 shared key words covering half or more of the shorter
+   line, or a Jaccard of 0.5. Tuned on the 25 saved roasts (campaigns/2026-12-11-fixkit-reglas). */
+export function copySimilarity(a, b, company = '') {
+  const na = _norm(a), nb = _norm(b);
+  if (!na || !nb) return '';
+  if (na === nb) return 'same';
+  const A = copyKeywords(a, company), B = copyKeywords(b, company);
+  const min = Math.min(A.size, B.size);
+  if (!min) return '';
+  let inter = 0;
+  for (const w of A) if (B.has(w)) inter++;
+  const union = A.size + B.size - inter;
+  if ((inter >= 2 && inter / min >= 0.5) || inter / union >= 0.5) return 'near';
+  return '';
+}
+
+
+/* Deterministic, ZERO-TOKEN validator for the generated fix kit. Returns violations
+   {field, index, rule, severity, len, max, text, brands, of}. rule: length | brand |
+   button_not_allowed | button_invalid | duplicate | similar | angle | count | missing |
+   exclamation | phone | caps. severity: hard on Google and for brands, buttons, sameness, angles
+   and missing families (rejected / disapproved / Marina's rule), soft for LinkedIn and Meta
+   truncation. requireAngles = the roast was generated with the v2 prompt (old saved roasts have
+   no angle labels, so the measurement turns it off). experiments and rationale are AdRoast's
+   copy too: brand rule only. */
+export function validateFixKit({ platform, format, fixKit, company = '', knownBrands = [], buttons = null, experiments = null, hasImage = false, isVideo = false, requireAngles = false } = {}) {
+  const out = [];
+  if (!fixKit || typeof fixKit !== 'object') return out;
+  const l = fixKitLimits(platform, format);
+  const lenSev = l.hard ? 'hard' : 'soft';
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  const str = (v) => (typeof v === 'string' ? v : '');
+  const len = (field, index, text, max) => {
+    const n = adLen(text, l.key);
+    if (max && n > max) out.push({ field, index, rule: 'length', severity: lenSev, len: n, max, text });
+  };
+  const brand = (field, index, text) => {
+    const b = brandsIn(text, { company, knownBrands });
+    if (b.length) out.push({ field, index, rule: 'brand', severity: 'hard', brands: b, text });
+  };
+  const google = l.key.startsWith('google');
+  const editorial = (field, index, text) => {
+    if (!google || !text) return;
+    if ((text.match(/!/g) || []).length > 1) out.push({ field, index, rule: 'exclamation', severity: 'hard', text });
+    if (PHONE_RE.test(text)) out.push({ field, index, rule: 'phone', severity: 'hard', text });
+    const caps = (text.match(/\b[A-Z]{6,}\b/g) || []).filter((w) => !ALLCAPS_OK.has(w));
+    if (caps.length) out.push({ field, index, rule: 'caps', severity: 'hard', text });
+  };
+
+  // The two families. On LinkedIn and Meta the text family is bar_headlines (headlines is its
+  // mirror and is not checked twice); a roast saved before v2 falls back to headlines.
+  const textField = google ? 'headlines' : (familyItems(fixKit.bar_headlines).length ? 'bar_headlines' : 'headlines');
+  const textFam = familyItems(fixKit[textField]);
+  // Google keeps headlines as plain strings (older readers) with the angles beside them.
+  if (textField === 'headlines' && Array.isArray(fixKit.headline_angles)) textFam.forEach((h, i) => { if (!h.angle) h.angle = String(fixKit.headline_angles[i] || '').trim(); });
+  const cf = fixKit.creative_fix && typeof fixKit.creative_fix === 'object' ? fixKit.creative_fix : null;
+  let crField = 'creative_headlines';
+  let crFam = l.creative ? familyItems(fixKit.creative_headlines) : [];
+  if (l.creative && !crFam.length && cf && str(cf.headline_after).trim()) { crField = 'creative_fix.headline_after'; crFam = [{ angle: '', text: str(cf.headline_after).trim() }]; }
+  const needCreative = creativeRequired(l, { hasImage, isVideo });
+
+  textFam.forEach((h, i) => { len(textField, i, h.text, l.headline); brand(textField, i, h.text); editorial(textField, i, h.text); });
+  crFam.forEach((h, i) => { len(crField, crField === 'creative_headlines' ? i : null, h.text, l.creative_headline); brand(crField, crField === 'creative_headlines' ? i : null, h.text); });
+
+  if (!textFam.length) out.push({ field: textField, index: null, rule: 'missing', severity: 'hard', text: '' });
+  else if (requireAngles && textFam.length < 3) out.push({ field: textField, index: null, rule: 'count', severity: 'hard', len: textFam.length, max: 3, text: '' });
+  if (needCreative && !crFam.length) out.push({ field: 'creative_headlines', index: null, rule: 'missing', severity: 'hard', text: '' });
+  else if (needCreative && requireAngles && crField === 'creative_headlines' && crFam.length < 3) out.push({ field: 'creative_headlines', index: null, rule: 'count', severity: 'hard', len: crFam.length, max: 3, text: '' });
+
+  // Angles: named, and different inside each family.
+  if (requireAngles) {
+    for (const [field, fam] of [[textField, textFam], [crField, crFam]]) {
+      if (field !== 'creative_headlines' && field !== textField) continue;
+      const seenA = new Map();
+      fam.forEach((h, i) => {
+        const a = _norm(h.angle);
+        if (!a) out.push({ field, index: i, rule: 'angle', severity: 'hard', text: h.text });
+        else if (seenA.has(a)) out.push({ field, index: i, rule: 'angle', severity: 'hard', text: h.text, of: `${field}[${seenA.get(a)}] (${h.angle})` });
+        else seenA.set(a, i);
+      });
+    }
+  }
+
+  // Sameness: no option equal or nearly equal to an earlier one, across both families and the
+  // landing headline. The later one is flagged (the landing headline is the anchor).
+  const pool = [];
+  const lph = str(fixKit.landing_page_headline).trim();
+  if (lph) pool.push({ ref: 'landing_page_headline', text: lph });
+  const indexed = (field) => field === 'creative_fix.headline_after' ? null : true;
+  textFam.forEach((h, i) => pool.push({ field: textField, index: i, ref: `${textField}[${i}]`, text: h.text }));
+  crFam.forEach((h, i) => pool.push({ field: crField, index: indexed(crField) ? i : null, ref: indexed(crField) ? `${crField}[${i}]` : crField, text: h.text }));
+  for (let j = 0; j < pool.length; j++) {
+    if (!pool[j].field) continue;
+    for (let i = 0; i < j; i++) {
+      const sim = copySimilarity(pool[i].text, pool[j].text, company);
+      if (sim) { out.push({ field: pool[j].field, index: pool[j].index, rule: sim === 'same' ? 'duplicate' : 'similar', severity: 'hard', text: pool[j].text, of: pool[i].ref, ofText: pool[i].text }); break; }
+    }
+  }
+
+  const body = str(fixKit.body);
+  len('body', null, body, l.body); brand('body', null, body); editorial('body', null, body);
+  if (l.descriptions) arr(fixKit.descriptions).forEach((d, i) => { const t = str(d); len('descriptions', i, t, l.description); brand('descriptions', i, t); editorial('descriptions', i, t); });
+  arr(fixKit.ctas).forEach((c, i) => { const t = str(c); len('ctas', i, t, l.cta); brand('ctas', i, t); editorial('ctas', i, t); });
+
+  const btn = str(fixKit.button_cta).trim();
+  if (!l.button && btn) out.push({ field: 'button_cta', index: null, rule: 'button_not_allowed', severity: 'hard', text: btn });
+  if (l.button && Array.isArray(buttons) && buttons.length && !buttons.includes(btn)) out.push({ field: 'button_cta', index: null, rule: 'button_invalid', severity: 'hard', text: btn });
+
+  if (l.creative && cf) { len('creative_fix.overlay_after', null, str(cf.overlay_after), l.creative_overlay); brand('creative_fix.overlay_after', null, str(cf.overlay_after)); }
+  // Landing fields have no platform length, but they are AdRoast's copy too: brand rule only.
+  brand('landing_page_headline', null, str(fixKit.landing_page_headline));
+  brand('landing_page_subhead', null, str(fixKit.landing_page_subhead));
+  arr(fixKit.landing_page_headlines).forEach((h, i) => brand('landing_page_headlines', i, str(h)));
+  arr(fixKit.landing_page_subheads).forEach((h, i) => brand('landing_page_subheads', i, str(h)));
+  brand('rationale', null, str(fixKit.rationale));
+  arr(experiments).forEach((e, i) => { if (e && typeof e === 'object') brand('experiments', i, `${str(e.title)} ${str(e.description)}`.trim()); });
+  return out;
+}
+
+/* Safe trim, the last resort after the repair call: never cuts mid-sentence, never invents copy.
+   - list fields (headlines, descriptions, ctas) and the two families: drop the items that break a
+     rule (an angle label problem alone never drops a line: the copy is still usable);
+   - body and rationale: drop sentences that name a brand, then keep whole sentences while they fit;
+   - Google body that empties: promote the first clean description;
+   - experiments: drop brand sentences from the description, drop the experiment if nothing is left
+     or the title names a brand (mutates opts.experiments in place);
+   - short single fields (creative overlay, landing headline) that break a rule: emptied;
+   - landing headline/subhead options: drop the pair; the single landing fields repeat option 1.
+   Sets fix_kit.needs_rewrite = true when any field ends empty (or the required creative is gone),
+   so the UI never shows it as a clean fix. Mutates and returns { trimmed: [fields], needsRewrite }. */
+export function trimFixKit(fixKit, violations, { platform, format, company = '', knownBrands = [], experiments = null, hasImage = false, isVideo = false } = {}) {
+  const fk = fixKit;
+  const l = fixKitLimits(platform, format);
+  const trimmed = new Set();
+  const KEEP = new Set(['button_invalid', 'button_not_allowed', 'angle', 'count', 'missing']);
+  const bad = (field) => new Set(violations.filter((v) => v.field === field && !KEEP.has(v.rule)).map((v) => v.index));
+  const hasBrand = (t) => brandsIn(t, { company, knownBrands }).length > 0;
+  const sentences = (t) => String(t || '').split(/(?<=[.!?])\s+/).filter(Boolean);
+  const fitSentences = (t, max) => {
+    let acc = '';
+    for (const s of sentences(t).filter((x) => !hasBrand(x))) {
+      const next = acc ? acc + ' ' + s : s;
+      if (max && adLen(next, l.key) > max) break;
+      acc = next;
+    }
+    return acc;
+  };
+  for (const field of ['headlines', 'descriptions', 'ctas', 'bar_headlines', 'creative_headlines']) {
+    const b = bad(field);
+    if (!b.size || !Array.isArray(fk[field])) continue;
+    fk[field] = fk[field].filter((_, i) => !b.has(i));
+    if (field === 'headlines' && Array.isArray(fk.headline_angles)) fk.headline_angles = fk.headline_angles.filter((_, i) => !b.has(i));
+    trimmed.add(field);
+  }
+  // Keep the mirrors in step with what survived.
+  if (trimmed.has('bar_headlines')) {
+    const bar = familyItems(fk.bar_headlines);
+    fk.headlines = bar.map((x) => x.text);
+    fk.bar_headline = bar.length ? bar[0].text : '';
+  }
+  if (bad('creative_fix.headline_after').size && fk.creative_fix) { fk.creative_fix.headline_after = ''; trimmed.add('creative_fix.headline_after'); }
+  if (trimmed.has('creative_headlines')) {
+    const cr = familyItems(fk.creative_headlines);
+    fk.creative_headlines = cr.length ? cr : null;
+    if (fk.creative_fix && typeof fk.creative_fix === 'object') fk.creative_fix.headline_after = cr.length ? cr[0].text : '';
+  }
+  if (bad('body').size) {
+    const before = fk.body;
+    fk.body = fitSentences(before, l.body);
+    if (!fk.body && l.descriptions && Array.isArray(fk.descriptions) && fk.descriptions.length) fk.body = fk.descriptions.shift();
+    trimmed.add('body');
+  }
+  if (bad('rationale').size) { fk.rationale = fitSentences(fk.rationale, 0); trimmed.add('rationale'); }
+  if (Array.isArray(experiments) && bad('experiments').size) {
+    const b = bad('experiments');
+    for (let i = experiments.length - 1; i >= 0; i--) {
+      if (!b.has(i)) continue;
+      const e = experiments[i] || {};
+      const desc = fitSentences(e.description, 0);
+      if (hasBrand(e.title) || !desc) experiments.splice(i, 1);
+      else e.description = desc;
+    }
+    trimmed.add('experiments');
+  }
+  if (fk.creative_fix && typeof fk.creative_fix === 'object') {
+    if (bad('creative_fix.overlay_after').size) { fk.creative_fix.overlay_after = ''; trimmed.add('creative_fix.overlay_after'); }
+    if (!fk.creative_fix.headline_after && !fk.creative_fix.overlay_after) fk.creative_fix = null;
+  }
+  const bh = bad('landing_page_headlines'), bs = bad('landing_page_subheads');
+  if ((bh.size || bs.size) && Array.isArray(fk.landing_page_headlines)) {
+    const keep = (_, i) => !bh.has(i) && !bs.has(i);
+    const subs = Array.isArray(fk.landing_page_subheads) ? fk.landing_page_subheads : [];
+    fk.landing_page_subheads = subs.filter(keep);
+    fk.landing_page_headlines = fk.landing_page_headlines.filter(keep);
+    trimmed.add('landing_page_headlines');
+  }
+  if (bad('landing_page_headline').size) {
+    const alt = Array.isArray(fk.landing_page_headlines) ? fk.landing_page_headlines.find((h) => !hasBrand(h)) : '';
+    fk.landing_page_headline = alt || '';
+    trimmed.add('landing_page_headline');
+  }
+  if (bad('landing_page_subhead').size) {
+    fk.landing_page_subhead = fitSentences(fk.landing_page_subhead, 0);
+    trimmed.add('landing_page_subhead');
+  }
+  const empty = (v) => (Array.isArray(v) ? v.length === 0 : !String(v || '').trim());
+  let needsRewrite = [...trimmed].some((f) => {
+    if (f.startsWith('creative_fix.') || f === 'creative_headlines') return false;
+    if (f === 'experiments' || f === 'rationale') return false; // advice, not copy to ship
+    return empty(fk[f]);
+  });
+  if (creativeRequired(l, { hasImage, isVideo }) && !familyItems(fk.creative_headlines).length && !(fk.creative_fix && fk.creative_fix.headline_after)) needsRewrite = true;
+  if (needsRewrite) fk.needs_rewrite = true;
+  return { trimmed: [...trimmed], needsRewrite };
 }

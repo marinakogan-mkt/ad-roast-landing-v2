@@ -19,10 +19,21 @@
      p7 (2026-10-29): AD TAXONOMY (api/_rubrics.js, shared with the board).
      p8 (2026-10-30): PLATFORM FORMAT & POLICY RISK + policy_flags. The platform rules
        themselves live in api/_platform-rules.js with their own RULES_VERSION in the
-       version string, so a rule update needs no bump here. */
+       version string, so a rule update needs no bump here.
+     p9 (2026-12-11): FIX KIT COMPLIANCE. The fix kit obeys the platform limits it scores against
+       (limits.fix_kit, per-request FIX KIT LIMITS line), names no third-party brand, Google Search
+       gets no button, new fields named_third_parties, fix_kit.descriptions and fix_kit.creative_fix,
+       plus the validator / repair / trim pass in api/roast.js. The prompt changed outside RULES,
+       so it needs this bump: without it the dedupe keeps serving the p8 fix kit.
+     p10 (2026-12-11, same release as p9, which only ever ran in the branch preview): TWO HEADLINE
+       FAMILIES. fix_kit.bar_headlines (LinkedIn, Meta) or headlines (Google) plus
+       creative_headlines, 3 options each as {angle, text} with different named angles and no
+       repeats across the six and the landing headline (validated in api/_platform-rules.js);
+       creative_fix required with an image; brands checked in rationale and experiments too.
+       headlines / bar_headline / creative_fix.headline_after stay as mirrors for older readers. */
 import { RULES_VERSION } from './_platform-rules.js';
 
-export const PROMPT_VERSION = 'p8';
+export const PROMPT_VERSION = 'p10';
 
 // The version stamped on every roast record and compared on open. A mismatch
 // (or a missing ver) means the stored roast predates the current prompt/rules
