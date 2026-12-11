@@ -30,10 +30,16 @@
        creative_headlines, 3 options each as {angle, text} with different named angles and no
        repeats across the six and the landing headline (validated in api/_platform-rules.js);
        creative_fix required with an image; brands checked in rationale and experiments too.
-       headlines / bar_headline / creative_fix.headline_after stay as mirrors for older readers. */
+       headlines / bar_headline / creative_fix.headline_after stay as mirrors for older readers.
+     p11 (2026-12-11): FIX CASE. The roast result carries fix_case {case a|b|c|d|none, keep,
+       recommended_path, paths, note}, decided in code from the three scores (api/_fix-case.js, cuts
+       good >= 5, bad <= 4, low match <= 5); the system prompt has the FIX CASE rule and the contract
+       fix_kit.case_written, so the kit keeps the piece that works as it runs today and writes the
+       other one for it. A kit written for another case goes to the repair call with the FIX CASE
+       line. Prompt changed outside RULES, so it needs this bump. */
 import { RULES_VERSION } from './_platform-rules.js';
 
-export const PROMPT_VERSION = 'p10';
+export const PROMPT_VERSION = 'p11';
 
 // The version stamped on every roast record and compared on open. A mismatch
 // (or a missing ver) means the stored roast predates the current prompt/rules
