@@ -36,7 +36,6 @@
        of 7+ is solid, cuts good >= 5, bad <= 4, low match <= 5). It is ONLY a visible suggestion
        ('before redoing everything, test a new landing with your current ad'): the prompt, the fix kit
        and its validation are unchanged, all headline options are generated as in p10. */
-*/
 import { RULES_VERSION } from './_platform-rules.js';
 
 export const PROMPT_VERSION = 'p11';
