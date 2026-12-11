@@ -5658,9 +5658,9 @@
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Case studies</div>
             <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Before and after, on ads and pages you know.</h2>
             <p className="text-gray-400 mb-5" style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 640 }}>Real ads and pages from known B2B brands, repositioned for the buyer they were written for. Drag the handle to compare what is live today with the proposed direction.</p>
-            <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Filter case studies">
+            {WWU_CASES.some((c) => c.landing) && WWU_CASES.some((c) => c.ads) && <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Filter case studies">
               {[['all', 'All'], ['ad', 'Ads'], ['lp', 'Landing pages']].map(([k, l]) => (<button key={k} role="tab" aria-selected={flt === k} type="button" onClick={() => setFlt(k)} className="wwu-tab px-4 py-1.5 rounded-full text-sm font-semibold cursor-pointer border" style={flt === k ? { background: '#0a66c2', color: '#fff', borderColor: '#0a66c2' } : { background: '#fff', color: '#475569', borderColor: '#e2e8f0' }}>{l}</button>))}
-            </div>
+            </div>}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {list.map((c) => (<WWUCaseCard key={c.name + flt} c={c} />))}
             </div>
