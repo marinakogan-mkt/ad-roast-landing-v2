@@ -1161,23 +1161,19 @@
     const fixCaseUi = (result) => {
       const fc = result && result.fix_case;
       if (!fc || !fc.case || fc.case === 'none') return null;
-      if (fc.kit_matches === false && fc.kit_written_for) return null;
-      const keepAd = fc.case === 'a', keepLanding = fc.case === 'b';
-      const recAd = fc.case === 'c' && fc.recommended_path === 'new_ad_for_landing';
-      const recLp = fc.case === 'c' && fc.recommended_path === 'new_landing_for_ad';
-      const adTitle = fc.case === 'b' ? 'New ad, written for your landing page' : fc.case === 'c' ? 'Path: new ad for your landing page' : fc.case === 'd' ? 'New ad' : 'Your rewritten ad';
-      const lpTitle = fc.case === 'a' ? 'New landing page, written for your ad' : fc.case === 'c' ? 'Path: new landing page for your ad' : fc.case === 'd' ? 'New landing page, written to match the new ad' : 'Your landing page hero';
-      return { fc, keepAd, keepLanding, recAd, recLp, adTitle, lpTitle };
+      /* Marina, 11 dic: a SUGGESTION only. The fix kit is generated exactly as before (all ad and
+         landing options are shown); nothing is hidden or replaced. */
+      return { fc, keepAd: false, keepLanding: false, recAd: false, recLp: false, adTitle: null, lpTitle: null };
     };
     /* Same cuts as api/_fix-case.js classifyFixCase, for lists that only carry the three scores. */
     const fixCaseOf = (ad, lp, mm) => {
       const n = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
       ad = n(ad); lp = n(lp); mm = n(mm);
       if (ad == null || lp == null || mm == null || ad < 2 || lp < 2 || mm < 2) return null;
-      if (ad <= 4 && lp <= 4) return 'Both new';
-      if (ad >= 5 && lp <= 4) return 'Keep ad, new landing';
-      if (lp >= 5 && ad <= 4) return 'Keep landing, new ad';
-      if (mm <= 5 && mm <= Math.min(ad, lp)) return ad >= lp ? 'Two paths: keep ad' : 'Two paths: keep landing';
+      if (ad <= 4 && lp <= 4) return 'Both weak';
+      if (ad >= 5 && lp <= 4) return 'Suggest: new landing for your ad';
+      if (lp >= 5 && ad <= 4) return 'Suggest: new ad for your landing';
+      if (mm <= 5 && mm <= Math.min(ad, lp)) return ad >= lp ? 'Suggest: test a new landing first' : 'Suggest: test a new ad first';
       return null;
     };
 
@@ -8056,13 +8052,13 @@
                     if (!ui) return null;
                     return (
                       <div className="mb-5 rounded-xl border p-4" style={{ background: '#eff6ff', borderColor: '#bfdbfe' }}>
-                        <div className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: '#0a66c2' }}>{ui.fc.case === 'c' ? 'Two ways to fix it' : ui.fc.case === 'd' ? 'Both pieces, rewritten together' : 'Keep what works'}</div>
+                        <div className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: '#0a66c2' }}>{ui.fc.case === 'd' ? 'Both pieces are weak' : 'Before you redo everything'}</div>
                         <p className="text-sm text-gray-700" style={{ lineHeight: 1.55 }}>{ui.fc.note}</p>
                         {ui.fc.case === 'c' && Array.isArray(ui.fc.paths) && (
                           <div className="mt-2 flex flex-wrap gap-2">
                             {ui.fc.paths.map((p, i) => (
                               <span key={i} className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1 border" style={p.recommended ? { color: '#fff', background: '#0a66c2', borderColor: '#0a66c2' } : { color: '#0a66c2', background: '#fff', borderColor: '#bfdbfe' }}>
-                                {p.path === 'new_landing_for_ad' ? 'Keep your ad, new landing page' : 'Keep your landing page, new ad'}{p.recommended ? ' · recommended' : ''}
+                                {p.path === 'new_landing_for_ad' ? 'Try a new landing page with your current ad' : 'Try a new ad with your current landing page'}{p.recommended ? ' · try first' : ''}
                               </span>
                             ))}
                           </div>

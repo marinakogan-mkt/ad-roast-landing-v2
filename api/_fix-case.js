@@ -1,4 +1,4 @@
-/* FIX CASE (Marina, 11 dic 2026): the fix kit depends on the case the roast's own scores describe.
+/* FIX CASE (Marina, 11 dic 2026; REPLACED same day: now ONLY a visible suggestion, it never filters or rewrites the fix kit, the generation is as before; the FIX_CASE_RULE / fixCasePrompt / keptFields exports stay unused for now): the fix kit depends on the case the roast's own scores describe.
    A piece that already works is KEPT as it runs today (before = after on that piece) and only the
    other piece is written, FOR the kept one. Both pieces are rewritten from scratch only when both
    score low. The case is decided HERE, in code, from the three scores the roast returns (never by
@@ -32,12 +32,12 @@ export const FIX_CASE_CUTS = { good: 5, bad: 4, lowMatch: 5, usable: 2, strong: 
 const num = (v) => (typeof v === 'number' && isFinite(v) ? v : (typeof v === 'string' && v.trim() !== '' && isFinite(+v) ? +v : null));
 
 const NOTES = {
-  a: 'Solid ad, weak landing page: the fix is only the landing page. Your ad works: keep it exactly as it runs today. The fix is one new landing page, written for the ad you already have.',
-  b: 'Solid landing page, weak ad: the fix is only the ad. Your landing page works: keep it exactly as it is. The fix is one new ad, written for the landing page you already have.',
-  c_ad: 'Your ad and your landing page each work on their own, but they do not tell the same story. Two ways to fix it: a new landing page for the ad you already run, or a new ad for the landing page you already have. Recommended: keep the ad (it scores higher) and use the new landing page.',
-  c_tie: 'Your ad and your landing page each work on their own, but they do not tell the same story. Two ways to fix it: a new landing page for the ad you already run, or a new ad for the landing page you already have. Recommended: keep the ad (same score, and it already runs with its history) and use the new landing page.',
-  c_landing: 'Your ad and your landing page each work on their own, but they do not tell the same story. Two ways to fix it: a new ad for the landing page you already have, or a new landing page for the ad you already run. Recommended: keep the landing page (it scores higher) and use the new ad.',
-  d: 'Both the ad and the landing page score low, so both are rewritten from scratch, written to match each other.',
+  a: 'Solid ad, weak landing page. Before redoing everything: test a new landing page with the ad you already run (the landing options below are written for it). The ad stays as it is.',
+  b: 'Solid landing page, weak ad. Before redoing everything: test a new ad with the landing page you already have (the ad options below are written for it). The landing page stays as it is.',
+  c_ad: 'Your ad and your landing page each work on their own, but they do not tell the same story: the problem is the match, not either piece. Before redoing everything, first test a new landing page with the ad you already run (it scores higher). The other way also works: a new ad for your current landing page.',
+  c_tie: 'Your ad and your landing page each work on their own, but they do not tell the same story: the problem is the match, not either piece. Before redoing everything, first test a new landing page with the ad you already run (same score, and the ad already has history). The other way also works: a new ad for your current landing page.',
+  c_landing: 'Your ad and your landing page each work on their own, but they do not tell the same story: the problem is the match, not either piece. Before redoing everything, first test a new ad with the landing page you already have (it scores higher). The other way also works: a new landing page for your current ad.',
+  d: 'Both the ad and the landing page score low: rewrite both, written to match each other.',
   none: 'Ad and landing page both work and match: the fix kit tightens each piece.',
   missing: 'Not every piece was scored (no landing page read, or no ad), so the fix kit fixes what was read.',
 };

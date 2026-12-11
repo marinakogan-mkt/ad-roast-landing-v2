@@ -31,12 +31,12 @@
        repeats across the six and the landing headline (validated in api/_platform-rules.js);
        creative_fix required with an image; brands checked in rationale and experiments too.
        headlines / bar_headline / creative_fix.headline_after stay as mirrors for older readers.
-     p11 (2026-12-11): FIX CASE. The roast result carries fix_case {case a|b|c|d|none, keep,
-       recommended_path, paths, note}, decided in code from the three scores (api/_fix-case.js, cuts
-       good >= 5, bad <= 4, low match <= 5); the system prompt has the FIX CASE rule and the contract
-       fix_kit.case_written, so the kit keeps the piece that works as it runs today and writes the
-       other one for it. A kit written for another case goes to the repair call with the FIX CASE
-       line. Prompt changed outside RULES, so it needs this bump. */
+     p11 (2026-12-11): FIX CASE SUGGESTION. The roast result carries fix_case {case a|b|c|d|none, keep,
+       recommended_path, paths, note}, decided in code from the three scores (api/_fix-case.js; a piece
+       of 7+ is solid, cuts good >= 5, bad <= 4, low match <= 5). It is ONLY a visible suggestion
+       ('before redoing everything, test a new landing with your current ad'): the prompt, the fix kit
+       and its validation are unchanged, all headline options are generated as in p10. */
+*/
 import { RULES_VERSION } from './_platform-rules.js';
 
 export const PROMPT_VERSION = 'p11';
