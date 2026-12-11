@@ -40,6 +40,10 @@ const RULES = /*RULES-JSON-START*/{
       "headline_truncate": 40,
       "description_truncate": 30
     },
+    "landing_copy": {
+      "headline": 90,
+      "subhead": 200
+    },
     "fix_kit": {
       "google_search": {
         "headline": "google.headline",
@@ -96,13 +100,14 @@ const RULES = /*RULES-JSON-START*/{
     "- LINKEDIN SINGLE IMAGE: HARD char limits = intro over {linkedin.intro_max}, headline over {linkedin.headline_max}, or description over {linkedin.description_max} (hard-cut). SOFT (truncation, the buyer never sees the tail) = intro over {linkedin.intro_truncate} (\"see more\" cutoff), headline over {linkedin.headline_truncate}, or description over {linkedin.description_truncate}. HARD policy: breaking the Professional Community Policies or a prohibited category (illegal products, drugs, adult, counterfeit, gambling or sweepstakes, political, affiliate, weapons, misleading health or weight-loss, unsafe behavior); misinformation or an unsupported claim; implied affiliation or endorsement without permission; a shortened or vanity URL in the link; a third-party trademark without authorization; non-standard formatting (excessive emojis beyond ~{linkedin.emoji_max}, excessive capitalization except valid acronyms, unrelated hashtags); clickbait or aggressive sales language (LinkedIn enforces a professional tone strictly).",
     "- TRADEMARK (both platforms): a DIRECT COMPETITOR using a rival's registered name in the ad TEXT is restricted (complaint-triggered disapproval): flag it, type trademark. NEVER a fault, never flag: the rival as a keyword, in the display-URL domain, or anywhere on the landing page. Exception: a reseller, an informational or comparison site, or a maker/seller of compatible components MAY name the mark in ad text when the landing page is primarily about those products, so weigh the advertiser type and the LP before flagging.",
     "- META (Facebook / Instagram): in-feed truncation, keep primary text to about {meta.primary_truncate} chars, the headline to about {meta.headline_truncate}, the link description to about {meta.description_truncate} (soft, recommended lengths). HARD policy: prohibited or restricted categories; personal attributes (asserting or implying the viewer's race, religion, age, health, sexual orientation or finances); fake UI (play buttons, fake notifications) in the creative; sensational or misleading before/after; unsupported claims; a third-party trademark or implied endorsement.",
-    "- GENERATED COPY (fix_kit, creative_fix, experiments): everything AdRoast WRITES must pass these same rules for the CURRENT platform, plus two AdRoast rules that are stricter than scoring. (1) NO THIRD-PARTY BRANDS: a fix never names another company, product or list (competitor, partner, integration, customer, analyst firm, ranking such as a Fortune or Forbes list), in text or logo; write a generic descriptor instead (\"your CRM\", \"the AI tools your team already uses\", \"enterprise teams\"). The advertiser's own brand and its own products are fine. A real ad MAY name a brand and you must not dock it for that; only what AdRoast proposes stays brand-free. (2) HARD LENGTHS: the per-platform lengths in FIX KIT LIMITS (user message) are maximums; count every character, spaces and punctuation included. A fix that would be rejected, cut off or disapproved is not a fix.",
+    "- GENERATED COPY (fix_kit, creative_fix, experiments, next_steps, landing quick_wins, the fixes of ad_landing_mismatch.disconnects): everything AdRoast WRITES must pass these same rules for the CURRENT platform, plus two AdRoast rules that are stricter than scoring. (1) NO THIRD-PARTY BRANDS: a fix never names another company, product or list (competitor, partner, integration, customer, analyst firm, ranking such as a Fortune or Forbes list), in text or logo; write a generic descriptor instead (\"your CRM\", \"the AI tools your team already uses\", \"enterprise teams\"). The advertiser's own brand and its own products are fine, and advice (next_steps, quick_wins, disconnect fixes) may name the ad platform itself (Google, LinkedIn, Meta). A real ad MAY name a brand and you must not dock it for that; only what AdRoast proposes stays brand-free. (2) HARD LENGTHS: the per-platform lengths in FIX KIT LIMITS (user message) are maximums; count every character, spaces and punctuation included. A fix that would be rejected, cut off or disapproved is not a fix.",
     "- FORMAT FACTS, never score as a fault and never put in policy_flags: a Google RSA serving with as few as 1 headline + 1 description, or assets not showing or copy trimmed (normal, never \"missing headline / CTA\"); a Google search ad having no image; a LinkedIn description showing only in some placements; a LinkedIn in-text URL over 23 chars auto-converting to a LinkedIn short link (the platform does this, it is NOT a shortened-URL violation); a LinkedIn image serving as a thumbnail under 401px.",
     "- VISUAL-COPY MATCH on Google: for a Google SEARCH ad this dimension is headline-to-description-to-path coherence, never a visual. It stays that way EVEN when the ad arrives as a text-rendered search-result CARD image (a screenshot of the search result): that card IS the text ad, not a visual creative, so never score it \"no product shot\", \"just text\", or \"static card\", and never dock it for lacking imagery. Only a true Google Display or Demand Gen banner (real photography, illustration or product imagery) has a visual creative to score."
   ],
   "limits_status": {
     "meta": "Meta 125/40/30 are the recommended lengths from Meta's ads guide (soft, in-feed truncation, not a rejection). PENDING: confirm against the official page before treating them as final; the Nov 2026 branch used 27/27.",
     "fix_kit": "Lengths AdRoast's OWN generated copy must fit, per platform. String values point at limits.<platform>.<key> so a spec-page update reaches the fix kit too; \"@key\" points at another key of the same profile; numbers are AdRoast rules (creative_headline/creative_overlay 40 = legibility on the image, not a platform limit). headline is also the limit of bar_headlines (LinkedIn, Meta).",
+    "landing_copy": "AdRoast rules for the landing hero it writes (fix_kit.landing_page_headline(s) and landing_page_subhead(s)), the same on every platform: a hero headline a buyer reads in one glance (<= 90) and a subhead of one or two sentences (<= 200). Not a platform limit.",
     "fix_kit_meta_headline": "TODO Marina decide 27 oficial vs 40 en la tarjeta adroast-1211-fixkit-meta-limite. limits.fix_kit.meta.headline is the ONLY place the Meta headline limit of generated copy lives (bar_headlines, headlines mirror, ctas via @headline); 40 for now."
   }
 }/*RULES-JSON-END*/;
@@ -170,6 +175,10 @@ export function fixKitLimits(platform, format) {
     return v;
   };
   for (const [k, v] of Object.entries(raw)) out[k] = resolve(v);
+  // The landing hero AdRoast writes has one rule on every platform (limits.landing_copy).
+  const lc = RULES.limits.landing_copy || {};
+  out.landing_headline = lc.headline;
+  out.landing_subhead = lc.subhead;
   return out;
 }
 
@@ -206,8 +215,9 @@ export function fixKitLimitsPrompt(platform, format, opts = {}) {
         ? 'fix_kit.creative_headlines and fix_kit.creative_fix = null (no still image to rewrite)'
         : 'fix_kit.creative_headlines and fix_kit.creative_fix = null (no visual creative)',
   ];
+  parts.push(`fix_kit.landing_page_headlines and landing_page_headline <= ${l.landing_headline} chars, landing_page_subheads and landing_page_subhead <= ${l.landing_subhead}, never the page's current headline`);
   const fam = google ? (needCreative ? 'headlines and creative_headlines' : 'headlines') : (needCreative ? 'bar_headlines and creative_headlines' : 'bar_headlines');
-  return `FIX KIT LIMITS (${name}${l.hard ? ', hard limits: over = rejected' : ', over = cut off in the feed'}): ${parts.join('; ')}. ANGLES: ${fam.includes(' and ') ? `inside ${fam} each family uses` : `${fam} use`} 3 DIFFERENT named angles, and no option repeats or nearly repeats (same key words) any other option of either family or landing_page_headline. No third-party brand, customer, partner, competitor or ranking list in any fix field, rationale or experiment.`;
+  return `FIX KIT LIMITS (${name}${l.hard ? ', hard limits: over = rejected' : ', over = cut off in the feed'}): ${parts.join('; ')}. ANGLES: ${fam.includes(' and ') ? `inside ${fam} each family uses` : `${fam} use`} 3 DIFFERENT named angles, and no option repeats or nearly repeats (same key words) any other option of either family or landing_page_headline. No third-party brand, customer, partner, competitor or ranking list in any fix field, rationale, experiment, next step, quick win or disconnect fix.`;
 }
 
 /* Third-party names a generated fix might use. Marina's rule (23 nov 2026, kept 11 dec): an
@@ -219,6 +229,7 @@ export function fixKitLimitsPrompt(platform, format, opts = {}) {
 const THIRD_PARTY_BRANDS = [
   'ChatGPT', 'OpenAI', 'Claude', 'Anthropic', 'Gemini', 'Copilot', 'Perplexity', 'Mistral', 'Midjourney',
   'Salesforce', 'HubSpot', 'Marketo', 'Pardot', 'Slack', 'Notion', 'Zapier', 'Microsoft', 'Google', 'Gmail', 'Outlook',
+  'Copilot Studio', 'Power Automate', 'Power Apps', 'Power BI', 'Dynamics 365', 'Agentforce', 'Vertex AI',
   'SharePoint', 'Confluence', 'Jira', 'Atlassian', 'ServiceNow', 'Workday', 'UiPath', 'Oracle', 'NetSuite', 'SAP', 'Adobe',
   'Azure', 'AWS', 'Amazon', 'Apple', 'IBM', 'Cisco', 'Zoom', 'Asana', 'Airtable', 'Figma', 'Canva', 'GitHub', 'GitLab',
   'Okta', 'Snowflake', 'Databricks', 'Stripe', 'Shopify', 'Zendesk', 'Intercom', 'Datadog', 'Splunk', 'Twilio',
@@ -259,6 +270,15 @@ export function brandsIn(text, { company = '', knownBrands = [] } = {}) {
   // "Copilot Studio" and "Copilot" both hit on one mention: keep the longest.
   const all = [...hits];
   return all.filter((h) => !all.some((o) => o !== h && o.includes(h)));
+}
+
+/* Advice (next steps, quick wins, disconnect fixes, button and creative reasons) may name the ad
+   platform it is about ("Google disapproves ALL-CAPS", "a LinkedIn lead gen form"): that is the
+   channel, not a third party the fix borrows from. Only advice gets this exemption; ad copy and
+   the landing hero never name another company. */
+const AD_PLATFORMS = new Set(['Google', 'Google Ads', 'LinkedIn', 'Meta', 'Facebook', 'Instagram', 'YouTube']);
+export function adviceBrandsIn(text, opts = {}) {
+  return brandsIn(text, opts).filter((b) => !AD_PLATFORMS.has(b));
 }
 
 /* Character count as the platform counts it. Google counts CJK double-width characters as 2. */
@@ -383,6 +403,20 @@ export function copySimilarity(a, b, company = '') {
 }
 
 
+/* The landing page's CURRENT hero headline, so the landing headline AdRoast writes is never the
+   same line. From the direct read ("H1 Headlines: a | b", first one), else a markdown "# " line
+   (Jina), else the line the model quoted at the start of landing_page_roast.headline_feedback
+   ("'Smart AI Governance. Zero Friction.' is generic..."). '' when none is known. */
+export function pageHeadlineFrom({ landingText = '', headlineFeedback = '' } = {}) {
+  const t = String(landingText || '');
+  const h1 = t.match(/H1 Headlines:\s*([^\n|]+)/);
+  if (h1 && h1[1].trim().length >= 4) return h1[1].trim();
+  const md = t.match(/(?:^|\n)#\s+([^\n#]{4,160})/);
+  if (md) return md[1].trim();
+  const q = String(headlineFeedback || '').match(/^\s*(?:["“]([^"”]{4,160})["”]|['‘]([^’]{4,160}?)['’](?=[\s,.;:]|$))/);
+  return q ? (q[1] || q[2] || '').trim() : '';
+}
+
 /* Deterministic, ZERO-TOKEN validator for the generated fix kit. Returns violations
    {field, index, rule, severity, len, max, text, brands, of}. rule: length | brand |
    button_not_allowed | button_invalid | duplicate | similar | angle | count | missing |
@@ -390,8 +424,10 @@ export function copySimilarity(a, b, company = '') {
    and missing families (rejected / disapproved / Marina's rule), soft for LinkedIn and Meta
    truncation. requireAngles = the roast was generated with the v2 prompt (old saved roasts have
    no angle labels, so the measurement turns it off). experiments and rationale are AdRoast's
-   copy too: brand rule only. */
-export function validateFixKit({ platform, format, fixKit, company = '', knownBrands = [], buttons = null, experiments = null, hasImage = false, isVideo = false, requireAngles = false } = {}) {
+   copy too: brand rule only. Landing hero (2026-12-11 v3): brand, length (limits.landing_copy)
+   and same_as_page (equal to pageHeadline, the page's current headline). Advice AdRoast writes
+   (next_steps, quick_wins, disconnects[].fix, button_cta_reason, creative_fix.why): brand only. */
+export function validateFixKit({ platform, format, fixKit, company = '', knownBrands = [], buttons = null, experiments = null, hasImage = false, isVideo = false, requireAngles = false, pageHeadline = '', nextSteps = null, quickWins = null, disconnects = null } = {}) {
   const out = [];
   if (!fixKit || typeof fixKit !== 'object') return out;
   const l = fixKitLimits(platform, format);
@@ -404,6 +440,10 @@ export function validateFixKit({ platform, format, fixKit, company = '', knownBr
   };
   const brand = (field, index, text) => {
     const b = brandsIn(text, { company, knownBrands });
+    if (b.length) out.push({ field, index, rule: 'brand', severity: 'hard', brands: b, text });
+  };
+  const adviceBrand = (field, index, text) => {
+    const b = adviceBrandsIn(text, { company, knownBrands });
     if (b.length) out.push({ field, index, rule: 'brand', severity: 'hard', brands: b, text });
   };
   const google = l.key.startsWith('google');
@@ -475,13 +515,30 @@ export function validateFixKit({ platform, format, fixKit, company = '', knownBr
   if (l.button && Array.isArray(buttons) && buttons.length && !buttons.includes(btn)) out.push({ field: 'button_cta', index: null, rule: 'button_invalid', severity: 'hard', text: btn });
 
   if (l.creative && cf) { len('creative_fix.overlay_after', null, str(cf.overlay_after), l.creative_overlay); brand('creative_fix.overlay_after', null, str(cf.overlay_after)); }
-  // Landing fields have no platform length, but they are AdRoast's copy too: brand rule only.
-  brand('landing_page_headline', null, str(fixKit.landing_page_headline));
-  brand('landing_page_subhead', null, str(fixKit.landing_page_subhead));
-  arr(fixKit.landing_page_headlines).forEach((h, i) => brand('landing_page_headlines', i, str(h)));
-  arr(fixKit.landing_page_subheads).forEach((h, i) => brand('landing_page_subheads', i, str(h)));
+  // Landing hero: no platform limit, AdRoast's own (limits.landing_copy), soft like truncation;
+  // brand and "the page's current headline again" are hard.
+  const ph = str(pageHeadline).trim();
+  const samePage = (field, index, text) => {
+    if (ph && text.trim() && copySimilarity(ph, text) === 'same') out.push({ field, index, rule: 'same_as_page', severity: 'hard', text, of: 'page headline', ofText: ph });
+  };
+  const landing = (field, index, text, max, isHead) => {
+    const n = [...text].length;
+    if (max && n > max) out.push({ field, index, rule: 'length', severity: 'soft', len: n, max, text });
+    brand(field, index, text);
+    if (isHead) samePage(field, index, text);
+  };
+  landing('landing_page_headline', null, str(fixKit.landing_page_headline), l.landing_headline, true);
+  landing('landing_page_subhead', null, str(fixKit.landing_page_subhead), l.landing_subhead, false);
+  arr(fixKit.landing_page_headlines).forEach((h, i) => landing('landing_page_headlines', i, str(h), l.landing_headline, true));
+  arr(fixKit.landing_page_subheads).forEach((h, i) => landing('landing_page_subheads', i, str(h), l.landing_subhead, false));
   brand('rationale', null, str(fixKit.rationale));
+  if (cf) adviceBrand('creative_fix.why', null, str(cf.why));
+  adviceBrand('button_cta_reason', null, str(fixKit.button_cta_reason));
   arr(experiments).forEach((e, i) => { if (e && typeof e === 'object') brand('experiments', i, `${str(e.title)} ${str(e.description)}`.trim()); });
+  // Advice AdRoast writes outside the fix kit: the same no-third-party rule.
+  arr(nextSteps).forEach((x, i) => { if (x && typeof x === 'object') adviceBrand('next_steps', i, `${str(x.step)} ${str(x.detail)}`.trim()); });
+  arr(quickWins).forEach((x, i) => adviceBrand('quick_wins', i, str(x)));
+  arr(disconnects).forEach((x, i) => { if (x && typeof x === 'object') adviceBrand('disconnects', i, str(x.fix)); });
   return out;
 }
 
@@ -494,9 +551,15 @@ export function validateFixKit({ platform, format, fixKit, company = '', knownBr
      or the title names a brand (mutates opts.experiments in place);
    - short single fields (creative overlay, landing headline) that break a rule: emptied;
    - landing headline/subhead options: drop the pair; the single landing fields repeat option 1.
+     A broken landing_page_headline takes the first option that passes (no brand, fits, not the
+     page's headline) with its subhead; none -> emptied. A broken subhead keeps whole clean
+     sentences within limits.landing_copy.subhead;
+   - advice (next_steps, quick_wins, disconnects[].fix, button_cta_reason, creative_fix.why):
+     brand sentences dropped; an item left empty (or a step title with a brand) is dropped
+     (mutates opts.nextSteps / quickWins / disconnects in place).
    Sets fix_kit.needs_rewrite = true when any field ends empty (or the required creative is gone),
    so the UI never shows it as a clean fix. Mutates and returns { trimmed: [fields], needsRewrite }. */
-export function trimFixKit(fixKit, violations, { platform, format, company = '', knownBrands = [], experiments = null, hasImage = false, isVideo = false } = {}) {
+export function trimFixKit(fixKit, violations, { platform, format, company = '', knownBrands = [], experiments = null, hasImage = false, isVideo = false, pageHeadline = '', nextSteps = null, quickWins = null, disconnects = null } = {}) {
   const fk = fixKit;
   const l = fixKitLimits(platform, format);
   const trimmed = new Set();
@@ -504,9 +567,9 @@ export function trimFixKit(fixKit, violations, { platform, format, company = '',
   const bad = (field) => new Set(violations.filter((v) => v.field === field && !KEEP.has(v.rule)).map((v) => v.index));
   const hasBrand = (t) => brandsIn(t, { company, knownBrands }).length > 0;
   const sentences = (t) => String(t || '').split(/(?<=[.!?])\s+/).filter(Boolean);
-  const fitSentences = (t, max) => {
+  const fitSentences = (t, max, has = hasBrand) => {
     let acc = '';
-    for (const s of sentences(t).filter((x) => !hasBrand(x))) {
+    for (const s of sentences(t).filter((x) => !has(x))) {
       const next = acc ? acc + ' ' + s : s;
       if (max && adLen(next, l.key) > max) break;
       acc = next;
@@ -562,19 +625,46 @@ export function trimFixKit(fixKit, violations, { platform, format, company = '',
     fk.landing_page_headlines = fk.landing_page_headlines.filter(keep);
     trimmed.add('landing_page_headlines');
   }
+  const ph = String(pageHeadline || '').trim();
+  const landingOk = (h) => typeof h === 'string' && h.trim() && !hasBrand(h) && [...h].length <= (l.landing_headline || Infinity) && !(ph && copySimilarity(ph, h) === 'same');
+  const subOk = (t) => typeof t === 'string' && t.trim() && !hasBrand(t) && [...t].length <= (l.landing_subhead || Infinity);
+  const fitSub = (t) => { let acc = ''; for (const x of sentences(t).filter((y) => !hasBrand(y))) { const n = acc ? acc + ' ' + x : x; if (l.landing_subhead && [...n].length > l.landing_subhead) break; acc = n; } return acc; };
   if (bad('landing_page_headline').size) {
-    const alt = Array.isArray(fk.landing_page_headlines) ? fk.landing_page_headlines.find((h) => !hasBrand(h)) : '';
-    fk.landing_page_headline = alt || '';
+    const opts = Array.isArray(fk.landing_page_headlines) ? fk.landing_page_headlines : [];
+    const k = opts.findIndex(landingOk);
+    // Over the length alone (soft) and no clean option: keep it; a long hero beats an empty one.
+    const onlyLen = violations.filter((v) => v.field === 'landing_page_headline').every((v) => v.rule === 'length');
+    fk.landing_page_headline = k >= 0 ? opts[k] : (onlyLen ? fk.landing_page_headline : '');
+    const pairSub = k >= 0 && Array.isArray(fk.landing_page_subheads) ? fk.landing_page_subheads[k] : null;
+    if (subOk(pairSub)) fk.landing_page_subhead = pairSub;
     trimmed.add('landing_page_headline');
   }
-  if (bad('landing_page_subhead').size) {
-    fk.landing_page_subhead = fitSentences(fk.landing_page_subhead, 0);
+  if (bad('landing_page_subhead').size && !subOk(fk.landing_page_subhead)) {
+    const onlyLen = violations.filter((v) => v.field === 'landing_page_subhead').every((v) => v.rule === 'length');
+    fk.landing_page_subhead = fitSub(fk.landing_page_subhead) || (onlyLen ? fk.landing_page_subhead : '');
     trimmed.add('landing_page_subhead');
   }
+  // Advice AdRoast writes: drop the brand sentences (the ad platform's own name may stay), drop an
+  // item left empty.
+  const advHas = (t) => adviceBrandsIn(t, { company, knownBrands }).length > 0;
+  const fitAdvice = (t) => fitSentences(t, 0, advHas);
+  if (bad('button_cta_reason').size) { fk.button_cta_reason = fitAdvice(fk.button_cta_reason); trimmed.add('button_cta_reason'); }
+  if (bad('creative_fix.why').size && fk.creative_fix && typeof fk.creative_fix === 'object') { fk.creative_fix.why = fitAdvice(fk.creative_fix.why); trimmed.add('creative_fix.why'); }
+  const prune = (list, field, clean) => {
+    if (!Array.isArray(list)) return;
+    const b = bad(field);
+    if (!b.size) return;
+    for (let i = list.length - 1; i >= 0; i--) if (b.has(i) && !clean(list, i)) list.splice(i, 1);
+    trimmed.add(field);
+  };
+  prune(nextSteps, 'next_steps', (L, i) => { const x = L[i] || {}; const d = fitAdvice(x.detail); if (advHas(x.step) || !d) return false; x.detail = d; return true; });
+  prune(quickWins, 'quick_wins', (L, i) => { const d = fitAdvice(L[i]); if (!d) return false; L[i] = d; return true; });
+  prune(disconnects, 'disconnects', (L, i) => { const x = L[i] || {}; const d = fitAdvice(x.fix); if (!d) return false; x.fix = d; return true; });
   const empty = (v) => (Array.isArray(v) ? v.length === 0 : !String(v || '').trim());
   let needsRewrite = [...trimmed].some((f) => {
     if (f.startsWith('creative_fix.') || f === 'creative_headlines') return false;
-    if (f === 'experiments' || f === 'rationale') return false; // advice, not copy to ship
+    // advice, not copy to ship
+    if (['experiments', 'rationale', 'button_cta_reason', 'next_steps', 'quick_wins', 'disconnects'].includes(f)) return false;
     return empty(fk[f]);
   });
   if (creativeRequired(l, { hasImage, isVideo }) && !familyItems(fk.creative_headlines).length && !(fk.creative_fix && fk.creative_fix.headline_after)) needsRewrite = true;

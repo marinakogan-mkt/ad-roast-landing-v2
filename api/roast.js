@@ -8,7 +8,7 @@ import { consumeToken, peekAccount, companyKey, checkCompanyAllowed, addCompany 
 import { videoStoryboard, adIsVideo } from './_vframes.js';
 import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform, logClaudeUsage } from './_adlibrary.js';
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
-import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies } from './_platform-rules.js';
+import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
 import { r2PutShot, r2Ready } from './_r2.js';
@@ -192,7 +192,7 @@ BREVITY — punchy and skimmable; lead with the point, cut filler, don't restate
 SHORT — punchy list items, one glance each (hard word caps): top_issues/quick_wins item <=9; ad_landing_mismatch.disconnects[].problem <=13; experiments[].title <=8; icp_mismatch <=22.
 MID — one sharp, complete point each; enough to be useful, NOT a paragraph or a crammed list (soft caps): issues[].explanation ~22-30 words; landing_page_roast *_feedback ~18-25; ad_landing_mismatch.verdict ~22-28; ad_landing_mismatch.message_match_issues ~18-24. State the single most important thing about that item in full — no preamble, no second topic; it renders on ~3 lines max.
 FULLER — give these real substance; write complete, specific guidance, do NOT truncate:
-  • fix_kit.body = usable ad body copy that FITS the body limit in FIX KIT LIMITS (Google Search 90 chars = one sentence; LinkedIn 150; Meta 125). Never longer to "add substance": the detail goes in rationale and on the landing page.
+  • fix_kit.body = usable ad body copy that FITS the body limit in FIX KIT LIMITS (Google Search ${fixKitLimits('google').body} chars = one sentence; LinkedIn ${fixKitLimits('linkedin').body}; Meta ${fixKitLimits('meta').body}). Never longer to "add substance": the detail goes in rationale and on the landing page.
   • fix_kit.rationale = why the rewrite works, 1-2 sentences (~30-45 words).
   • ad_landing_mismatch.disconnects[].fix = the actual change to make and where, a full instruction (1-2 sentences, ~18-30 words) — not a fragment.
   • experiments[].description = what to test, against what, and what to watch, written in full (1-2 sentences, ~22-36 words).
@@ -301,7 +301,9 @@ async function recomputePolicyFlags({ platform, adText, visualDescription, landi
    and its headline options were mostly the same promise reworded (25 saved roasts: ~6 with 3
    different angles, 11 near-identical). The prompt now carries the limits and the two headline
    families with named angles; this is the check after generating:
-     1. validateFixKit (zero tokens): lengths, brands (fix fields, rationale, experiments),
+     1. validateFixKit (zero tokens): lengths, brands (fix fields, rationale, experiments, and
+        the advice AdRoast writes: next_steps, quick_wins, disconnects[].fix, button and creative
+        reasons), the landing hero (brand, <= 90 / 200, never the page's current headline),
         buttons, the creative owed when there is an image, named angles, and sameness across the
         six headlines and the landing headline. Clean -> done.
      2. One cheap repair call (configurable to 2) that rewrites ONLY the broken fields: Sonnet 5,
@@ -311,16 +313,23 @@ async function recomputePolicyFlags({ platform, adText, visualDescription, landi
    FIXKIT_ENFORCE: 'repair' (default) | 'trim' (no model call) | 'log' (measure only) | 'off'.
    FIXKIT_RETRIES: 1 (default), 0 to 2. Skipped past 40s of handler time (60s function cap). */
 const FIXKIT_MODEL = 'claude-sonnet-5';
-const FIXKIT_COPY_FIELDS = ['body', 'descriptions', 'ctas', 'creative_fix', 'landing_page_headline', 'landing_page_subhead', 'landing_page_headlines', 'landing_page_subheads', 'rationale'];
+const FIXKIT_COPY_FIELDS = ['body', 'descriptions', 'ctas', 'creative_fix', 'landing_page_headline', 'landing_page_subhead', 'landing_page_headlines', 'landing_page_subheads', 'rationale', 'button_cta_reason'];
+// Advice outside fix_kit, sent to the repair call only when it broke a rule: violation field -> where it lives.
+const ADVICE = {
+  next_steps: { get: (p) => p.next_steps, set: (p, v) => { p.next_steps = v; }, ok: (x) => x && typeof x.step === 'string' && typeof x.detail === 'string', keys: ['step', 'detail'] },
+  quick_wins: { get: (p) => p.landing_page_roast && p.landing_page_roast.quick_wins, set: (p, v) => { if (p.landing_page_roast) p.landing_page_roast.quick_wins = v; }, ok: (x) => typeof x === 'string', keys: null },
+  disconnects: { get: (p) => p.ad_landing_mismatch && p.ad_landing_mismatch.disconnects, set: (p, v) => { if (p.ad_landing_mismatch) p.ad_landing_mismatch.disconnects = v; }, ok: (x) => x && typeof x.problem === 'string' && typeof x.fix === 'string', keys: ['problem', 'fix'] },
+};
 
-async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, hasImage = false, isVideo = false }) {
+async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, hasImage = false, isVideo = false, pageHeadline = '' }) {
   const fk = parsed.fix_kit;
   const knownBrands = Array.isArray(parsed.named_third_parties)
     ? parsed.named_third_parties.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim()).slice(0, 40)
     : [];
   const buttons = lim.button ? (CTA_PRESETS[lim.key === 'google_display' ? 'google' : lim.key] || null) : null;
   const experiments = Array.isArray(parsed.experiments) ? parsed.experiments : null;
-  const check = () => validateFixKit({ platform, format: adFormat, fixKit: fk, company, knownBrands, buttons, experiments: parsed.experiments, hasImage, isVideo, requireAngles: true });
+  const advice = () => ({ nextSteps: ADVICE.next_steps.get(parsed), quickWins: ADVICE.quick_wins.get(parsed), disconnects: ADVICE.disconnects.get(parsed) });
+  const check = () => validateFixKit({ platform, format: adFormat, fixKit: fk, company, knownBrands, buttons, experiments: parsed.experiments, hasImage, isVideo, requireAngles: true, pageHeadline, ...advice() });
   let v = check();
   if (!v.length) return;
   const mode = String(process.env.FIXKIT_ENFORCE || 'repair').trim().toLowerCase();
@@ -333,7 +342,7 @@ async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, has
     const max = Math.min(2, Math.max(0, parseInt(process.env.FIXKIT_RETRIES || '1', 10) || 0));
     while (v.length && retried < max && Date.now() - t0 < 40000) {
       retried++;
-      const ok = await repairFixKit(parsed, v, { platform, adFormat, company, lim });
+      const ok = await repairFixKit(parsed, v, { platform, adFormat, company, lim, pageHeadline });
       if (!ok) break;
       normalizeFixKitFamilies(fk, { platform, format: adFormat });
       v = check();
@@ -341,7 +350,7 @@ async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, has
   }
   let trim = null;
   if (v.length) {
-    trim = trimFixKit(fk, v, { platform, format: adFormat, company, knownBrands, experiments: Array.isArray(parsed.experiments) ? parsed.experiments : experiments, hasImage, isVideo });
+    trim = trimFixKit(fk, v, { platform, format: adFormat, company, knownBrands, experiments: Array.isArray(parsed.experiments) ? parsed.experiments : experiments, hasImage, isVideo, pageHeadline, ...advice() });
     normalizeFixKitFamilies(fk, { platform, format: adFormat });
   }
   if (!Array.isArray(fk.headlines) || !fk.headlines.length || !String(fk.body || '').trim()) fk.needs_rewrite = true;
@@ -351,7 +360,7 @@ async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, has
 /* The repair call: sends only the copy fields (the headline families as {angle, text}) and the
    violation list, takes back only the same keys with the same types. Any failure returns false
    and the trim takes over. */
-async function repairFixKit(parsed, violations, { platform, adFormat, company, lim }) {
+async function repairFixKit(parsed, violations, { platform, adFormat, company, lim, pageHeadline = '' }) {
   const fk = parsed.fix_kit;
   const google = lim.key.startsWith('google');
   const sent = {};
@@ -363,6 +372,7 @@ async function repairFixKit(parsed, violations, { platform, adFormat, company, l
   if (creativeOwed && !sent.creative_fix) sent.creative_fix = { headline_before: '', overlay_after: '', why: '' };
   if (sent.creative_fix && typeof sent.creative_fix === 'object') { const { headline_after, ...rest } = sent.creative_fix; sent.creative_fix = rest; }
   if (violations.some((x) => x.field === 'experiments') && Array.isArray(parsed.experiments)) sent.experiments = parsed.experiments;
+  for (const [k, a] of Object.entries(ADVICE)) { const cur = a.get(parsed); if (violations.some((x) => x.field === k) && Array.isArray(cur)) sent[k] = cur; }
   const lines = violations
     .filter((x) => x.rule !== 'button_invalid' && x.rule !== 'button_not_allowed')
     .map((x) => {
@@ -371,6 +381,7 @@ async function repairFixKit(parsed, violations, { platform, adFormat, company, l
       const where = f + (x.index != null ? '[' + x.index + ']' : '');
       if (x.rule === 'length') return `- ${where}: ${x.len} chars, max ${x.max}. Shorten it.`;
       if (x.rule === 'brand') return `- ${where}: names ${x.brands.join(', ')} (third-party name). Replace with a generic descriptor.`;
+      if (x.rule === 'same_as_page') return `- ${where}: is the page's current headline ("${String(x.ofText || '').slice(0, 90)}"). Write a new one that fixes what the roast found.`;
       if (x.rule === 'duplicate' || x.rule === 'similar') return `- ${where}: says the same as ${x.of} ("${String(x.ofText || '').slice(0, 90)}"). Rewrite it with a different angle and different key words.`;
       if (x.rule === 'angle') return `- ${where}: angle ${x.of ? 'repeats ' + x.of : 'missing'}. Each option of this family needs its own named angle; rewrite the line for a new angle.`;
       if (x.rule === 'count') return `- ${where}: ${x.len} options, needs 3 with different angles.`;
@@ -378,8 +389,8 @@ async function repairFixKit(parsed, violations, { platform, adFormat, company, l
       return `- ${where}: Google editorial (${x.rule}). Fix the punctuation, capitalization or phone number.`;
     });
   if (!lines.length) return false;
-  const sys = 'You repair ad copy that AdRoast generated so it passes the ad platform rules. Return ONLY a JSON object with exactly the keys you were given and the same types (headline families stay arrays of {"angle","text"}). Rewrite ONLY the fields listed under VIOLATIONS; copy every other field verbatim. Every length in FIX KIT LIMITS is a maximum: count every character, spaces and punctuation included, and stay a few characters under. headlines / bar_headlines are the ad\'s text headline (on LinkedIn and Meta the line under the image, next to the button: it completes the message and pushes the click); creative_headlines are the words ON the image (a hook, the benefit or the proof). Inside each family the 3 angles differ, and no option repeats or nearly repeats (same key words) another option of either family or landing_page_headline. Never name another company, product, customer, partner, competitor, analyst firm or ranking list (Fortune, Forbes, Gartner, G2 and the like), in copy, rationale or experiments; the advertiser\'s own name and products are fine; write a generic descriptor instead ("your CRM", "enterprise teams"). Use only facts already in the copy: never invent numbers, customers or claims. Sentence case. No em dashes or en dashes. No markdown, no text before or after the JSON.';
-  const user = `Platform: ${platform || 'unknown'}\nAdvertiser: ${company || 'unknown'}\n${fixKitLimitsPrompt(platform, adFormat, { hasImage: creativeOwed || Array.isArray(fk.creative_headlines) })}\n\nVIOLATIONS:\n${lines.join('\n')}\n\nFIX KIT JSON:\n${JSON.stringify(sent)}`;
+  const sys = 'You repair ad copy that AdRoast generated so it passes the ad platform rules. Return ONLY a JSON object with exactly the keys you were given and the same types (headline families stay arrays of {"angle","text"}). Rewrite ONLY the fields listed under VIOLATIONS; copy every other field verbatim. Every length in FIX KIT LIMITS is a maximum: count every character, spaces and punctuation included, and stay a few characters under. headlines / bar_headlines are the ad\'s text headline (on LinkedIn and Meta the line under the image, next to the button: it completes the message and pushes the click); creative_headlines are the words ON the image (a hook, the benefit or the proof). Inside each family the 3 angles differ, and no option repeats or nearly repeats (same key words) another option of either family or landing_page_headline. Never name another company, product, customer, partner, competitor, analyst firm or ranking list (Fortune, Forbes, Gartner, G2 and the like), in copy, rationale, experiments, next_steps, quick_wins or disconnect fixes; the advertiser\'s own name and products are fine, and advice may name the ad platform itself (Google, LinkedIn, Meta); write a generic descriptor instead ("your CRM", "enterprise teams"). Use only facts already in the copy: never invent numbers, customers or claims. Sentence case. No em dashes or en dashes. No markdown, no text before or after the JSON.';
+  const user = `Platform: ${platform || 'unknown'}\nAdvertiser: ${company || 'unknown'}\n${pageHeadline ? `Landing page current headline: ${pageHeadline}\n` : ''}${fixKitLimitsPrompt(platform, adFormat, { hasImage: creativeOwed || Array.isArray(fk.creative_headlines) })}\n\nVIOLATIONS:\n${lines.join('\n')}\n\nFIX KIT JSON:\n${JSON.stringify(sent)}`;
   const ctrl = new AbortController();
   const tm = setTimeout(() => ctrl.abort(), 15000);
   try {
@@ -407,6 +418,9 @@ async function repairFixKit(parsed, violations, { platform, adFormat, company, l
         if (k === 'headlines') { fk.headlines = items; delete fk.headline_angles; } // normalize splits text / angle again
         else fk[k] = items;
         changed++;
+      } else if (ADVICE[k]) {
+        const a = ADVICE[k];
+        if (Array.isArray(nv) && nv.length && nv.every(a.ok)) { a.set(parsed, nv.map((x) => (a.keys ? Object.fromEntries(a.keys.map((kk) => [kk, x[kk].trim()])) : x.trim()))); changed++; }
       } else if (k === 'experiments') {
         if (Array.isArray(nv) && nv.length && nv.every((x) => x && typeof x.title === 'string' && typeof x.description === 'string')) { parsed.experiments = nv.map((x) => ({ title: x.title.trim(), description: x.description.trim() })); changed++; }
       } else if (Array.isArray(ov)) {
@@ -1234,7 +1248,9 @@ Return the JSON object defined in the output contract. All fields required.`;
           // call, then the safe trim. Never throws.
           try { normalizeFixKitFamilies(parsed.fix_kit, { platform, format: adFormat }); } catch (e) { console.error('[AdRoast] fixkit-normalize error:', e && e.message); }
           try {
-            await enforceFixKit(parsed, { platform, adFormat, company, lim, t0: _t0, ...fixKitImg });
+            // The page's current hero headline, so the landing headline AdRoast writes is never it.
+            const pageHeadline = pageHeadlineFrom({ landingText: landingPageContent || landingCopy || '', headlineFeedback: parsed.landing_page_roast && parsed.landing_page_roast.headline_feedback });
+            await enforceFixKit(parsed, { platform, adFormat, company, lim, t0: _t0, ...fixKitImg, pageHeadline });
           } catch (e) { console.error('[AdRoast] fixkit-enforce error:', e && e.message); }
         }
 
