@@ -1153,6 +1153,34 @@
       return { text, creative, google };
     };
 
+    /* FIX CASE (api/_fix-case.js, p11): the roast keeps the piece that works as it runs today and
+       writes only the other one, FOR it. fix_case is decided in code from the three scores. Old
+       roasts have no fix_case and render the normal kit. When the model wrote the kit for another
+       case and the repair could not fix it (kit_matches false with a kit_written_for), the kit is
+       shown as written, without hiding anything. */
+    const fixCaseUi = (result) => {
+      const fc = result && result.fix_case;
+      if (!fc || !fc.case || fc.case === 'none') return null;
+      if (fc.kit_matches === false && fc.kit_written_for) return null;
+      const keepAd = fc.case === 'a', keepLanding = fc.case === 'b';
+      const recAd = fc.case === 'c' && fc.recommended_path === 'new_ad_for_landing';
+      const recLp = fc.case === 'c' && fc.recommended_path === 'new_landing_for_ad';
+      const adTitle = fc.case === 'b' ? 'New ad, written for your landing page' : fc.case === 'c' ? 'Path: new ad for your landing page' : fc.case === 'd' ? 'New ad' : 'Your rewritten ad';
+      const lpTitle = fc.case === 'a' ? 'New landing page, written for your ad' : fc.case === 'c' ? 'Path: new landing page for your ad' : fc.case === 'd' ? 'New landing page, written to match the new ad' : 'Your landing page hero';
+      return { fc, keepAd, keepLanding, recAd, recLp, adTitle, lpTitle };
+    };
+    /* Same cuts as api/_fix-case.js classifyFixCase, for lists that only carry the three scores. */
+    const fixCaseOf = (ad, lp, mm) => {
+      const n = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
+      ad = n(ad); lp = n(lp); mm = n(mm);
+      if (ad == null || lp == null || mm == null || ad < 2 || lp < 2 || mm < 2) return null;
+      if (ad <= 4 && lp <= 4) return 'Both new';
+      if (ad >= 5 && lp <= 4) return 'Keep ad, new landing';
+      if (lp >= 5 && ad <= 4) return 'Keep landing, new ad';
+      if (mm <= 5 && mm <= Math.min(ad, lp)) return ad >= lp ? 'Two paths: keep ad' : 'Two paths: keep landing';
+      return null;
+    };
+
     /* Angle tag in front of a headline option (pain, proof, offer...). */
     const AngleTag = ({ angle }) => angle ? (
       <span className="inline-block mb-1 text-[10px] font-bold uppercase tracking-wide rounded px-1.5 py-0.5" style={{ color: '#0a66c2', background: '#eff6ff' }}>{angle}</span>
@@ -1554,6 +1582,7 @@
                               <Pill v={it.adScore} label="Ad" />
                               <Pill v={it.lpScore} label="LP" />
                               <Pill v={it.matchScore} label="Match" />
+                              {fixCaseOf(it.adScore, it.lpScore, it.matchScore) && <span className="text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 hidden sm:inline" style={{ color: '#0a66c2', background: '#eff6ff' }}>{fixCaseOf(it.adScore, it.lpScore, it.matchScore)}</span>}
                               <span className="text-xs text-gray-400 capitalize hidden sm:inline">{it.platform || '-'}</span>
                               <span className="text-xs text-gray-400 whitespace-nowrap">{fmtDate(it.ts)}</span>
                               <Icon name="chevronRight" className="w-4 h-4 text-gray-300" />
@@ -8021,26 +8050,53 @@
                   {!showFull && <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-bold rounded">PREMIUM</span>}
                 </div>
                 <div className={showFull ? "p-4 sm:p-5" : "p-4 sm:p-5 blur-sm pointer-events-none select-none"}>
+                  {/* FIX CASE: which piece stays as it runs today and which one is written for it */}
+                  {(() => {
+                    const ui = fixCaseUi(result);
+                    if (!ui) return null;
+                    return (
+                      <div className="mb-5 rounded-xl border p-4" style={{ background: '#eff6ff', borderColor: '#bfdbfe' }}>
+                        <div className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: '#0a66c2' }}>{ui.fc.case === 'c' ? 'Two ways to fix it' : ui.fc.case === 'd' ? 'Both pieces, rewritten together' : 'Keep what works'}</div>
+                        <p className="text-sm text-gray-700" style={{ lineHeight: 1.55 }}>{ui.fc.note}</p>
+                        {ui.fc.case === 'c' && Array.isArray(ui.fc.paths) && (
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            {ui.fc.paths.map((p, i) => (
+                              <span key={i} className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1 border" style={p.recommended ? { color: '#fff', background: '#0a66c2', borderColor: '#0a66c2' } : { color: '#0a66c2', background: '#fff', borderColor: '#bfdbfe' }}>
+                                {p.path === 'new_landing_for_ad' ? 'Keep your ad, new landing page' : 'Keep your landing page, new ad'}{p.recommended ? ' · recommended' : ''}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                   {/* Visual before-vs-after: the rewrite rendered as a real ad + landing hero */}
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
-                      <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="sparkles" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your rewritten ad</h3>
-                      {(() => {
+                      <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="sparkles" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> {(fixCaseUi(result) || {}).keepAd ? 'Your ad: keep it as it runs today' : ((fixCaseUi(result) || {}).adTitle || 'Your rewritten ad')}{(fixCaseUi(result) || {}).recAd ? ' · recommended' : ''}</h3>
+                      {(fixCaseUi(result) || {}).keepAd ? (
+                        <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600" style={{ lineHeight: 1.55 }}>No change to the ad. It already does its job, so the new landing page is written to continue its promise, angle and offer.</div>
+                      ) : (() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         const cf = result.fix_kit.creative_fix || {};
                         return <AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]} />;
                       })()}
                     </div>
-                    {result.fix_kit.landing_page_headline && (
+                    {(fixCaseUi(result) || {}).keepLanding ? (
                       <div>
-                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="globe" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your landing page hero</h3>
+                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="globe" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your landing page: keep it as it is</h3>
+                        <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600" style={{ lineHeight: 1.55 }}>No change to the landing page. It already does its job, so the new ad is written to promise what the page delivers, in its words.</div>
+                      </div>
+                    ) : result.fix_kit.landing_page_headline && (
+                      <div>
+                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="globe" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> {(fixCaseUi(result) || {}).lpTitle || 'Your landing page hero'}{(fixCaseUi(result) || {}).recLp ? ' · recommended' : ''}</h3>
                         <LpMockup headline={result.fix_kit.landing_page_headline} subhead={result.fix_kit.landing_page_subhead} />
                       </div>
                     )}
                   </div>
 
                   {/* Pre-set CTA button recommendation */}
-                  {result.fix_kit.button_cta && (
+                  {result.fix_kit.button_cta && !(fixCaseUi(result) || {}).keepAd && (
                     <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
                       <div className="flex-shrink-0">
                         <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1.5">Best pre-set button {platform === 'linkedin' ? '(LinkedIn)' : platform === 'meta' ? '(Meta)' : platform === 'google' ? '(Google)' : ''}</div>
@@ -8065,6 +8121,7 @@
                   {(() => {
                     const fam = fixKitFamilies(result.fix_kit, platform);
                     const cf = result.fix_kit.creative_fix || {};
+                    if ((fixCaseUi(result) || {}).keepAd) return null;
                     if (!fam.creative.length && !cf.overlay_after) return null;
                     return (
                       <div className="mt-5 rounded-xl border border-gray-200 p-4">
@@ -8095,8 +8152,8 @@
                     );
                   })()}
 
-                  {/* Copy-ready rewrites */}
-                  <div className="mt-5 grid sm:grid-cols-2 gap-5">
+                  {/* Copy-ready rewrites (not when the ad is kept as it runs today) */}
+                  {!(fixCaseUi(result) || {}).keepAd && <div className="mt-5 grid sm:grid-cols-2 gap-5">
                     <div>
                       {(() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
@@ -8133,7 +8190,7 @@
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </div>}
                 </div>
                 <div className={showFull ? "px-4 sm:px-5 pb-5" : "px-4 sm:px-5 pb-5 blur-sm pointer-events-none select-none"}>
                   <div className="rounded-xl p-4 flex gap-3" style={{ background: '#e8f3ff' }}>
