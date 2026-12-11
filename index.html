@@ -5463,6 +5463,8 @@
         'cyberhaven-landing.jpg': { b: [125, 215, 480, 115], a: [1065, 215, 480, 115] },
         'endor-landing.jpg': { b: [75, 190, 540, 115], a: [1015, 190, 540, 115] },
       };
+      /* Lupa con titular completo (Boards, 11 dic): imagen ya armada ANTES/DESPUES. Si existe, reemplaza al recorte. */
+      const WWU_LUPA = { 'descope-landing.jpg': 'descope-zoom.jpg', 'drata-landing.jpg': 'drata-zoom.jpg', 'kanopy-landing.jpg': 'kanopy-zoom.jpg', 'cyberhaven-landing.jpg': 'cyberhaven-zoom.jpg', 'endor-landing.jpg': 'endor-zoom.jpg' };
       const WWUZoomPanel = ({ file, box, label, color }) => {
         const [x, y, w, h] = box;
         return (
@@ -5475,6 +5477,7 @@
       const WWUZoomView = ({ file, zc }) => {
         const [on, setOn] = React.useState(false);
         React.useEffect(() => { const r = requestAnimationFrame(() => setOn(true)); return () => cancelAnimationFrame(r); }, []);
+        if (WWU_LUPA[file]) return <img src={'/wwu-cases/' + WWU_LUPA[file]} alt="Headline before and after, enlarged" className="block w-full h-auto" style={{ cursor: 'zoom-out' }} />;
         return (
           <div className="flex flex-col sm:flex-row gap-4 p-4 bg-white" style={{ cursor: 'zoom-out', transition: 'opacity .6s ease, transform .6s ease', opacity: on ? 1 : 0, transform: on ? 'scale(1)' : 'scale(.9)' }}>
             <WWUZoomPanel file={file} box={zc.b} label="Before" color="#8a2c1f" />
