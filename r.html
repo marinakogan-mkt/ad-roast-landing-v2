@@ -116,8 +116,39 @@ footer .st{font-size:13px;color:var(--slate)}footer .st b{color:var(--ink);font-
 .vcx blockquote{margin:8px 0 12px;border-left:5px solid;padding:2px 0 2px 14px;font-size:22px;font-weight:700;line-height:1.3}.vct{width:100%;border-collapse:collapse;margin:8px 0 12px}.vct td{padding:7px 0;border-top:1px solid var(--edge);vertical-align:top;font-size:14.5px}.vct td.fl{width:44%;min-width:0;padding-right:8px}
 @media(max-width:760px){.vbb,.vc{grid-template-columns:1fr}.vbs{font-size:56px}.vbt b{font-size:16px}}
 .vbr .btnnote,.vcx .btnnote{display:block;margin-top:8px}
+
+/* Rediseno entry (Marina, 11 dic): mismo lenguaje que los boards y roasts de adroast.in: fondo #f7f8fc, cabecera con migas, tarjetas tintadas, etiquetas en mayusculas */
+body{background:#f7f8fc}
+header{padding:12px max(24px,calc((100vw - 1120px)/2));background:#fff;border-bottom:1px solid #e5e7eb}
+.logo{font-size:19px;font-weight:700}.logo .crumb{font-weight:600;color:#6b7280;font-size:15px;margin-left:2px}.logo .crumb:before{content:"/";color:#d1d5db;margin:0 8px 0 2px}
+main{max-width:1120px;padding:26px 24px 120px}
+.eyebrow,h1,.lead{text-align:left}.lead{margin-left:0;max-width:640px}
+h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;max-width:820px}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:#6b7280;margin:0 0 8px}
+.co{display:flex;align-items:center;gap:14px;margin:0 0 22px}.co img{width:52px;height:52px;border-radius:14px;border:1px solid #e5e7eb;background:#fff;object-fit:contain;padding:6px;box-shadow:0 1px 3px rgba(17,24,39,.06)}
+.co b{display:block;font-size:24px;line-height:1.15;letter-spacing:-.01em}.co small{color:#9ca3af;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.chk{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:12.5px;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:7px 12px;font-weight:600}.chk i{width:7px;height:7px;border-radius:99px;background:#16a34a;display:block}
+.sec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;font-weight:700;margin:26px 0 10px}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gc{background:#fff;border:1px solid;border-radius:16px;padding:18px 20px;box-shadow:0 2px 8px rgba(17,24,39,.04)}
+.gc.r{border-color:#fecaca}.gc.a{border-color:#fde68a}.gc.b{border-color:#bfdbfe}
+.gc .tg{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;border-radius:99px;padding:3px 10px;border:1px solid}
+.gc.r .tg{color:#b91c1c;background:#fef2f2;border-color:#fecaca}.gc.a .tg{color:#b45309;background:#fffbeb;border-color:#fde68a}.gc.b .tg{color:#0a66c2;background:#eff6ff;border-color:#bfdbfe}
+.gc .tg:before{content:"";width:6px;height:6px;border-radius:99px;background:currentColor}
+.gc .n{font-size:40px;font-weight:800;line-height:1;margin:14px 0 6px;letter-spacing:-.03em}.gc .n small{font-size:17px;font-weight:600;color:#6b7280;letter-spacing:0;margin-left:4px}
+.gc.r .n{color:#dc2626}.gc.a .n{color:#b45309}.gc.b .n{color:#0a66c2}
+.gc p{margin:0;font-size:13.5px;color:#6b7280}
+.rk{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px;box-shadow:0 2px 8px rgba(17,24,39,.04)}
+.rk .adc{box-shadow:none;border-radius:14px}.rk .strip{margin:0}.rk .taphint{margin:6px 0 0;text-align:left}
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pf .p1{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 8px rgba(17,24,39,.04)}.pf .p1.bad{border-color:#fecaca}
+.pf .ph1{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}.pf .ph1 small{font-weight:500;color:#9ca3af;font-size:13px}.pf .ph1 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:99px;padding:2px 10px}.pf .bad .ph1 em{color:#b91c1c;background:#fef2f2;border-color:#fecaca}
+.pf .ph1 .pi{width:22px;height:22px}
+.pf .pt{font-size:14px;color:#374151}.pf .pt b{font-size:20px;color:#dc2626;margin-right:4px}
+.src{color:#9ca3af;font-size:12.5px;margin:22px 0 0;max-width:640px}
+@media(max-width:760px){.gl,.pf{grid-template-columns:1fr}.chk{display:none}main{padding:18px 16px 120px}.gc .n{font-size:34px}}
 </style></head><body>
-<header><div class="logo"><img src="/favicon.png" alt="">AdRoast</div><div class="hr" style="grid-column:2/4;justify-content:flex-end"><nav class="menu" id="menu" aria-label="Steps"></nav><div class="gift" id="gift"></div><button class="pill hide-m" id="tdb">Example teardowns</button><button class="pill p" id="b1">Book a call</button></div></header><div id="ov"></div>
+<header><div class="logo"><img src="/favicon.png" alt="">AdRoast<span class="crumb">Your Ad Review</span></div><div class="hr" style="grid-column:2/4;justify-content:flex-end"><nav class="menu" id="menu" aria-label="Steps"></nav><div class="gift" id="gift"></div><button class="pill hide-m" id="tdb">Example teardowns</button><button class="pill p" id="b1">Book a call</button></div></header><div id="ov"></div>
 <main id="m"><p class="lead">Loading…</p></main>
 <footer id="ft"></footer>
 <script>
@@ -202,9 +233,18 @@ function render(){
   const hero=`<div class="hero"><img class="lg" src="${esc(LOGO(D.domain))}" alt=""><div><h2>${esc(D.company)}</h2><small>${esc(D.domain)}</small></div><span class="live ${sc(D.avg)}" style="margin-left:auto">${D.avg}/10 avg fit</span></div>`;
   const cur=D.shown[sel]||D.shown[0];
   if(step==='verdict'){
-    h=`<div class="eyebrow">Your ad review</div><h1>${esc(shortCo(D.company))} has <em>${D.to_fix} ads</em> that need fixing for its buyer</h1><p class="lead"><span class="l1">Real live ads.</span><span class="l2">Scored against the person they are written for.</span></p>
-<div class="chipco"><img src="${esc(LOGO(D.domain))}" alt=""><div><b>${esc(D.company)}</b><small>${esc(D.domain)} · ${D.scored} live ads scored${D.board_created?' · ads read '+fmtD(D.board_created):''}</small></div></div>
-${ALERT&&cur.fresh?`<div class="alertb">🔔 New ad from ${esc(D.company)}. Here is what we found.</div>`:''}${adCard(cur)}${strip(sel)}<p class="taphint">Tap any ad to see its diagnosis.</p>`;
+    const hi=D.shown.filter(x=>x.score<=5).length,pf=(D.platforms||[]);
+    h=`<div class="co"><img src="${esc(LOGO(D.domain))}" alt=""><div><b>${esc(shortCo(D.company))}</b><small>${esc(D.domain)}</small></div>${D.board_created?`<span class="chk"><i></i>Ads read ${fmtD(D.board_created)}</span>`:''}</div>
+<div class="eyebrow">Your ad review</div><h1>${esc(shortCo(D.company))} has <em>${D.to_fix} ads</em> that need fixing for its buyer</h1><p class="lead"><span class="l1">Real live ads.</span><span class="l2">Scored against the person they are written for.</span></p>
+<div class="sec">Your live ads at a glance</div>
+<div class="gl"><div class="gc r"><span class="tg">Losing the buyer</span><div class="n">${D.to_fix}<small>ads to fix</small></div><p>${hi?hi+' of the ads shown here score 5/10 or lower':'Scored against the buyer they are written for'}</p></div>
+<div class="gc a"><span class="tg">Needs work</span><div class="n">${D.avg}<small>/10 avg fit</small></div><p>across your ${D.scored} scored live ads</p></div>
+<div class="gc b"><span class="tg">Live ads read</span><div class="n">${D.scored}<small>scored</small></div><p>${pf.map(x=>esc(x.plat)).join(', ')}</p></div></div>
+${ALERT&&D.shown[sel]&&D.shown[sel].fresh?`<div class="alertb" style="margin-top:16px">🔔 New ad from ${esc(D.company)}. Here is what we found.</div>`:''}
+<div class="sec">The ads we scored</div>
+<div class="rk">${adCard(cur)}${strip(sel)}<p class="taphint">Tap any ad to see its diagnosis.</p></div>
+${pf.length?`<div class="sec">Where you are running ads</div><div class="pf">${pf.map(x=>`<div class="p1 ${x.fix?'bad':''}"><div class="ph1">${PI(x.plat)}${esc(x.plat)}<small>${x.scored} scored</small><em>${x.fix} to fix</em></div><div class="pt"><b>${x.fix}</b>of ${x.scored} need work · best ad ${x.best}/10</div></div>`).join('')}</div>`:''}
+<p class="src">Real live ads pulled from the LinkedIn Ad Library, the Google Ads Transparency Center and the Meta Ad Library.</p>`;
     ft.innerHTML=foot(1,'buyer',null,'See the details →','buyer');
   }else if(step==='buyer'){
     const x=D.shown[Math.min(1,D.shown.length-1)];
