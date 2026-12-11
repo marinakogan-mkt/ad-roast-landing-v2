@@ -1171,9 +1171,10 @@
       ad = n(ad); lp = n(lp); mm = n(mm);
       if (ad == null || lp == null || mm == null || ad < 2 || lp < 2 || mm < 2) return null;
       if (ad <= 4 && lp <= 4) return 'Both weak';
-      if (ad >= 5 && lp <= 4) return 'Suggest: new landing for your ad';
-      if (lp >= 5 && ad <= 4) return 'Suggest: new ad for your landing';
-      if (mm <= 5 && mm <= Math.min(ad, lp)) return ad >= lp ? 'Suggest: test a new landing first' : 'Suggest: test a new ad first';
+      const adS = ad >= 7, lpS = lp >= 7;
+      if (adS && !lpS && lp <= 5) return 'Suggest: new landing for your ad';
+      if (lpS && !adS && ad <= 5) return 'Suggest: new ad for your landing';
+      if ((adS || lpS) && mm <= 5 && mm <= Math.min(ad, lp)) return ad >= lp ? 'Suggest: test a new landing first' : 'Suggest: test a new ad first';
       return null;
     };
 

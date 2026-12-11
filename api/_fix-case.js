@@ -52,16 +52,16 @@ export function classifyFixCase(adScore, landingScore, alignmentScore) {
   if (ad == null || landing == null || match == null || ad < C.usable || landing < C.usable || match < C.usable) {
     return { ...base, case: 'none', keep: 'none', recommended_path: 'fix_each', paths: null, note: NOTES.missing, reason: 'missing_score' };
   }
+  /* CUT 7 (Marina, 11 dic 2026, card pedido-1211-fix-segun-caso-ad-landing: "Ok, pero corte 7"):
+     the suggestion appears only when a piece scores 7 or more. Both pieces <= 4 is still d. */
   const adStrong = ad >= C.strong, lpStrong = landing >= C.strong;
-  const adGood = ad >= C.good, lpGood = landing >= C.good;
-  const adBad = ad <= C.bad || (lpStrong && !adStrong && ad <= C.good), lpBad = landing <= C.bad || (adStrong && !lpStrong && landing <= C.good);
-  if (adBad && lpBad) return { ...base, case: 'd', keep: 'none', recommended_path: 'both_new_matched', paths: null, note: NOTES.d };
-  if (adGood && lpBad) return { ...base, case: 'a', keep: 'ad', recommended_path: 'new_landing_for_ad', paths: null, note: NOTES.a };
-  if (lpGood && adBad) return { ...base, case: 'b', keep: 'landing', recommended_path: 'new_ad_for_landing', paths: null, note: NOTES.b };
-  // Both good (with good = 5 and bad = 4 there is no grey zone on whole scores).
+  if (ad <= C.bad && landing <= C.bad) return { ...base, case: 'd', keep: 'none', recommended_path: 'both_new_matched', paths: null, note: NOTES.d };
+  if (adStrong && !lpStrong && landing <= C.good) return { ...base, case: 'a', keep: 'ad', recommended_path: 'new_landing_for_ad', paths: null, note: NOTES.a };
+  if (lpStrong && !adStrong && ad <= C.good) return { ...base, case: 'b', keep: 'landing', recommended_path: 'new_ad_for_landing', paths: null, note: NOTES.b };
+  // A strong piece and the match is the problem: two ways, try the higher one first (tie keeps the ad).
   const lowMatch = match <= C.lowMatch && match <= Math.min(ad, landing);
-  if (adGood && lpGood && lowMatch) {
-    const keepAd = ad >= landing; // tie keeps the ad
+  if ((adStrong || lpStrong) && lowMatch) {
+    const keepAd = ad >= landing;
     const paths = [
       { path: 'new_landing_for_ad', keep: 'ad', recommended: keepAd },
       { path: 'new_ad_for_landing', keep: 'landing', recommended: !keepAd },
