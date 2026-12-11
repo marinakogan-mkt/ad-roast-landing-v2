@@ -5489,13 +5489,10 @@
         }, []);
         return <div ref={ref} className={'wwu-reveal ' + (on ? 'in ' : '') + (className || '')}>{children}</div>;
       };
-      const WWU_DIMS = { 'cyberhaven-landing.jpg': [1920, 651], 'databricks-ad.jpg': [1800, 598], 'descope-ad1.jpg': [1800, 1259], 'descope-ad2.jpg': [1800, 1259], 'descope-landing.jpg': [1920, 651], 'drata-ad.jpg': [1800, 1007], 'drata-landing.jpg': [1920, 651], 'kanopy-ad1.jpg': [1520, 800], 'kanopy-ad2.jpg': [1520, 800], 'kanopy-ad3.jpg': [1520, 800], 'kanopy-landing.jpg': [1920, 651], 'ox-ad1.jpg': [1720, 900], 'ox-ad2.jpg': [1720, 900], 'ox-ad3.jpg': [1720, 900], 'semgrep-ad.jpg': [1800, 1366], 'semgrep-landing.jpg': [1920, 651] };
+      const WWU_DIMS = { 'databricks-ad-f.jpg': [1920, 1469], 'drata-ad-f.jpg': [1920, 1505], 'cyberhaven-landing.jpg': [1920, 651], 'databricks-ad.jpg': [1800, 598], 'descope-ad1.jpg': [1800, 1259], 'descope-ad2.jpg': [1800, 1259], 'descope-landing.jpg': [1920, 651], 'drata-ad.jpg': [1800, 1007], 'drata-landing.jpg': [1920, 651], 'kanopy-ad1.jpg': [1520, 800], 'kanopy-ad2.jpg': [1520, 800], 'kanopy-ad3.jpg': [1520, 800], 'kanopy-landing.jpg': [1920, 651], 'ox-ad1.jpg': [1720, 900], 'ox-ad2.jpg': [1720, 900], 'ox-ad3.jpg': [1720, 900], 'semgrep-ad.jpg': [1800, 1366], 'semgrep-landing.jpg': [1920, 651] };
       const WWU_CASES = [
-        { name: 'Databricks', ads: ['databricks-ad.jpg'] },
-        { name: 'Descope', ads: ['descope-ad1.jpg', 'descope-ad2.jpg'], landing: 'descope-landing.jpg' },
-        { name: 'Drata', ads: ['drata-ad.jpg'], landing: 'drata-landing.jpg' },
-        { name: 'Kanopy', ads: ['kanopy-ad1.jpg', 'kanopy-ad2.jpg', 'kanopy-ad3.jpg'], landing: 'kanopy-landing.jpg' },
-        { name: 'OX Security', ads: ['ox-ad1.jpg', 'ox-ad2.jpg', 'ox-ad3.jpg'] },
+        { name: 'Databricks', ads: ['databricks-ad-f.jpg'] },
+        { name: 'Drata', ads: ['drata-ad-f.jpg'] },
       ];
       /* Zoom al titular de las landings (Marina, 10 dic): recortes [x, y, ancho, alto] en px sobre la imagen de 1920x651. */
       const WWU_ZOOM = {
