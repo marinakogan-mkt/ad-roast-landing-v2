@@ -8,6 +8,7 @@ import { consumeToken, peekAccount, companyKey, checkCompanyAllowed, addCompany 
 import { videoStoryboard, adIsVideo } from './_vframes.js';
 import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform, logClaudeUsage } from './_adlibrary.js';
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
+import { FIX_CASE_RULE, attachFixCase, fixCasePrompt, keptFields } from './_fix-case.js';
 import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
@@ -173,7 +174,8 @@ const OUTPUT_CONTRACT = `OUTPUT CONTRACT — return ONLY this JSON object (all f
     "landing_page_subheads": ["string", "string", "string"],
     "landing_page_headline": "string",
     "landing_page_subhead": "string",
-    "rationale": "string"
+    "rationale": "string",
+    "case_written": "a|b|c|d|none (the FIX CASE you wrote this kit for, see FIX CASE)"
   },
   "experiments": [
     {"title": "string", "description": "string"},
@@ -321,7 +323,12 @@ const ADVICE = {
   disconnects: { get: (p) => p.ad_landing_mismatch && p.ad_landing_mismatch.disconnects, set: (p, v) => { if (p.ad_landing_mismatch) p.ad_landing_mismatch.disconnects = v; }, ok: (x) => x && typeof x.problem === 'string' && typeof x.fix === 'string', keys: ['problem', 'fix'] },
 };
 
-async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, hasImage = false, isVideo = false, pageHeadline = '' }) {
+// Landing and match both scored (>= 1): without them the case is always none and never repaired.
+function hasLandingScores(p) {
+  return !!(p && p.landing_page_roast && p.landing_page_roast.overall_score >= 1 && p.ad_landing_mismatch && p.ad_landing_mismatch.alignment_score >= 1);
+}
+
+async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, hasImage = false, isVideo = false, pageHeadline = '', fixCase = null, adText = '' }) {
   const fk = parsed.fix_kit;
   const knownBrands = Array.isArray(parsed.named_third_parties)
     ? parsed.named_third_parties.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim()).slice(0, 40)
@@ -329,7 +336,20 @@ async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, has
   const buttons = lim.button ? (CTA_PRESETS[lim.key === 'google_display' ? 'google' : lim.key] || null) : null;
   const experiments = Array.isArray(parsed.experiments) ? parsed.experiments : null;
   const advice = () => ({ nextSteps: ADVICE.next_steps.get(parsed), quickWins: ADVICE.quick_wins.get(parsed), disconnects: ADVICE.disconnects.get(parsed) });
-  const check = () => validateFixKit({ platform, format: adFormat, fixKit: fk, company, knownBrands, buttons, experiments: parsed.experiments, hasImage, isVideo, requireAngles: true, pageHeadline, ...advice() });
+  /* FIX CASE: the kept piece (case a: the ad, case b: the landing) is the advertiser's copy as it
+     runs today, before = after, so its fields are neither validated nor repaired. A kit the model
+     wrote for another case than the one the scores give gets one synthetic violation, and the
+     repair call rewrites it with the FIX CASE line as context. A kit with no case_written is left
+     as is (the UI still shows the kept piece as kept). */
+  const kept = new Set(keptFields(fixCase));
+  const baseField = (f) => String(f || '').replace(/\[.*$/, '');
+  let caseOpen = !!(fixCase && fixCase.kit_written_for && !fixCase.kit_matches && hasLandingScores(parsed));
+  const check = () => {
+    const out = validateFixKit({ platform, format: adFormat, fixKit: fk, company, knownBrands, buttons, experiments: parsed.experiments, hasImage, isVideo, requireAngles: true, pageHeadline, ...advice() })
+      .filter((x) => !kept.has(baseField(x.field)) && !(kept.size && (x.rule === 'duplicate' || x.rule === 'similar') && kept.has(baseField(x.of))));
+    if (caseOpen) out.push({ field: 'fix_case', rule: 'fix_case', of: fixCase.kit_written_for, text: fixCase.case });
+    return out;
+  };
   let v = check();
   if (!v.length) return;
   const mode = String(process.env.FIXKIT_ENFORCE || 'repair').trim().toLowerCase();
@@ -342,12 +362,15 @@ async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, has
     const max = Math.min(2, Math.max(0, parseInt(process.env.FIXKIT_RETRIES || '1', 10) || 0));
     while (v.length && retried < max && Date.now() - t0 < 40000) {
       retried++;
-      const ok = await repairFixKit(parsed, v, { platform, adFormat, company, lim, pageHeadline });
+      const ok = await repairFixKit(parsed, v, { platform, adFormat, company, lim, pageHeadline, fixCase, adText });
       if (!ok) break;
+      if (caseOpen) { caseOpen = false; fixCase.kit_written_for = fixCase.case; fixCase.kit_matches = true; fixCase.kit_repaired = true; fk.case_written = fixCase.case; }
       normalizeFixKitFamilies(fk, { platform, format: adFormat });
       v = check();
     }
   }
+  // A case mismatch the repair could not fix stays visible (fix_case.kit_matches false) and is not a trim matter.
+  if (caseOpen) { v = v.filter((x) => x.rule !== 'fix_case'); caseOpen = false; }
   let trim = null;
   if (v.length) {
     trim = trimFixKit(fk, v, { platform, format: adFormat, company, knownBrands, experiments: Array.isArray(parsed.experiments) ? parsed.experiments : experiments, hasImage, isVideo, pageHeadline, ...advice() });
@@ -360,7 +383,7 @@ async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, has
 /* The repair call: sends only the copy fields (the headline families as {angle, text}) and the
    violation list, takes back only the same keys with the same types. Any failure returns false
    and the trim takes over. */
-async function repairFixKit(parsed, violations, { platform, adFormat, company, lim, pageHeadline = '' }) {
+async function repairFixKit(parsed, violations, { platform, adFormat, company, lim, pageHeadline = '', fixCase = null, adText = '' }) {
   const fk = parsed.fix_kit;
   const google = lim.key.startsWith('google');
   const sent = {};
@@ -376,6 +399,10 @@ async function repairFixKit(parsed, violations, { platform, adFormat, company, l
   const lines = violations
     .filter((x) => x.rule !== 'button_invalid' && x.rule !== 'button_not_allowed')
     .map((x) => {
+      if (x.rule === 'fix_case') {
+        const which = { a: 'the landing fields (landing_page_*) only, FOR today\'s ad; copy the ad fields verbatim', b: 'the ad fields (headline families, body, ctas, creative_fix) only, FOR today\'s landing page; copy the landing fields verbatim', c: 'the ad fields as a new ad FOR today\'s landing page and the landing fields as a new landing FOR today\'s ad; rationale recommends the path FIX CASE names', d: 'both the ad fields and the landing fields, from scratch, written to match each other', none: 'the ad fields and the landing fields, each the normal fix of that piece' }[x.text] || '';
+        return `- fix_case: the kit was written for case ${x.of}, the scores give case ${x.text}. Rewrite ${which}.`;
+      }
       // On LinkedIn and Meta "headlines" is only a mirror of bar_headlines: point the model there.
       const f = !google && x.field === 'headlines' ? 'bar_headlines' : x.field === 'creative_fix.headline_after' ? 'creative_headlines' : x.field;
       const where = f + (x.index != null ? '[' + x.index + ']' : '');
@@ -390,7 +417,8 @@ async function repairFixKit(parsed, violations, { platform, adFormat, company, l
     });
   if (!lines.length) return false;
   const sys = 'You repair ad copy that AdRoast generated so it passes the ad platform rules. Return ONLY a JSON object with exactly the keys you were given and the same types (headline families stay arrays of {"angle","text"}). Rewrite ONLY the fields listed under VIOLATIONS; copy every other field verbatim. Every length in FIX KIT LIMITS is a maximum: count every character, spaces and punctuation included, and stay a few characters under. headlines / bar_headlines are the ad\'s text headline (on LinkedIn and Meta the line under the image, next to the button: it completes the message and pushes the click); creative_headlines are the words ON the image (a hook, the benefit or the proof). Inside each family the 3 angles differ, and no option repeats or nearly repeats (same key words) another option of either family or landing_page_headline. Never name another company, product, customer, partner, competitor, analyst firm or ranking list (Fortune, Forbes, Gartner, G2 and the like), in copy, rationale, experiments, next_steps, quick_wins or disconnect fixes; the advertiser\'s own name and products are fine, and advice may name the ad platform itself (Google, LinkedIn, Meta); write a generic descriptor instead ("your CRM", "enterprise teams"). Use only facts already in the copy: never invent numbers, customers or claims. Sentence case. No em dashes or en dashes. No markdown, no text before or after the JSON.';
-  const user = `Platform: ${platform || 'unknown'}\nAdvertiser: ${company || 'unknown'}\n${pageHeadline ? `Landing page current headline: ${pageHeadline}\n` : ''}${fixKitLimitsPrompt(platform, adFormat, { hasImage: creativeOwed || Array.isArray(fk.creative_headlines) })}\n\nVIOLATIONS:\n${lines.join('\n')}\n\nFIX KIT JSON:\n${JSON.stringify(sent)}`;
+  const caseLine = fixCase && fixCase.case ? fixCasePrompt(fixCase, { adText: violations.some((x) => x.rule === 'fix_case') ? adText : '' }) + '\n' : '';
+  const user = `Platform: ${platform || 'unknown'}\nAdvertiser: ${company || 'unknown'}\n${pageHeadline ? `Landing page current headline: ${pageHeadline}\n` : ''}${caseLine}${fixKitLimitsPrompt(platform, adFormat, { hasImage: creativeOwed || Array.isArray(fk.creative_headlines) })}\n\nVIOLATIONS:\n${lines.join('\n')}\n\nFIX KIT JSON:\n${JSON.stringify(sent)}`;
   const ctrl = new AbortController();
   const tm = setTimeout(() => ctrl.abort(), 15000);
   try {
@@ -972,6 +1000,8 @@ CTA RULES — three separate CTA surfaces, never blur them:
 - Platform linkedin, meta, or google display: set fix_kit.button_cta to the single best label from THAT platform's list above, and fix_kit.button_cta_reason to one sentence on why it beats "Learn More" (the lazy default). fix_kit.ctas are SEPARATE free-text copy/creative CTAs; the LP CTA is landing_page_headline/subhead. Keep all three consistent but distinct.
 
 LANDING OPTIONS — fix_kit.landing_page_headlines holds 3 DIFFERENT landing hero headlines (different angles: buyer pain, concrete outcome, proof from the page) and landing_page_subheads the matching 3 subheads in the same order; landing_page_headline/landing_page_subhead repeat option 1.
+${FIX_CASE_RULE}
+
 HEADLINE FAMILIES: an image ad has TWO headline surfaces with different jobs, and the fix kit writes 3 options for each (FIX KIT LIMITS says which apply):
   • TEXT headline: fix_kit.bar_headlines on LinkedIn and Meta (the line under the image, next to the button: it completes what the image says and pushes the click toward the offer), fix_kit.headlines on Google (the text headlines).
   • CREATIVE headline: fix_kit.creative_headlines, the words ON the image (LinkedIn, Meta, Google Display): it stops the scroll, a hook, the benefit, or the proof, readable at thumbnail size. fix_kit.creative_fix adds headline_before (today's in-image headline, verbatim) and overlay_after (one supporting line on the image).
@@ -1075,6 +1105,7 @@ NO CLICHE COPY — the fix_kit rewrites (headlines, body, ctas, landing_page_hea
 
 Platform: ${platform}
 ${fixKitLimitsPrompt(platform, adFormat, fixKitImg)}
+FIX CASE: decided from the three scores you return (rules in FIX CASE); ${hasAnyLandingContent ? 'set fix_kit.case_written to the case your own scores give.' : 'no landing page was read, so the case is none: fix the ad only.'}
 Offer: ${offerLine}
 Landing Page URL: ${landingUrl || 'Not provided'}
 Landing page content available: ${hasAnyLandingContent ? 'YES — SCORE IT 1-10' : 'NO — SCORE IT 0'}
@@ -1224,6 +1255,11 @@ Return the JSON object defined in the output contract. All fields required.`;
           if (!mm.alignment_score || mm.alignment_score < 1) mm.alignment_score = 5;
         }
         
+        // FIX CASE (p11): decided in code from the final scores (never by the model), so the same
+        // scores always give the same case; enforceFixKit repairs a kit written for another case.
+        let fixCase = null;
+        try { fixCase = attachFixCase(parsed); console.log('[AdRoast] fix_case:', fixCase.case, 'keep=' + fixCase.keep, 'kit=' + fixCase.kit_written_for); } catch (e) { console.error('[AdRoast] fix_case error:', e && e.message); }
+
         // Snap the pre-set CTA button to the platform's real option list (no invented labels).
         // Google Search has no button at all: null, never the "Learn More" fallback.
         if (parsed.fix_kit && typeof parsed.fix_kit === 'object') {
@@ -1250,7 +1286,7 @@ Return the JSON object defined in the output contract. All fields required.`;
           try {
             // The page's current hero headline, so the landing headline AdRoast writes is never it.
             const pageHeadline = pageHeadlineFrom({ landingText: landingPageContent || landingCopy || '', headlineFeedback: parsed.landing_page_roast && parsed.landing_page_roast.headline_feedback });
-            await enforceFixKit(parsed, { platform, adFormat, company, lim, t0: _t0, ...fixKitImg, pageHeadline });
+            await enforceFixKit(parsed, { platform, adFormat, company, lim, t0: _t0, ...fixKitImg, pageHeadline, fixCase, adText: effectiveAdCopy || '' });
           } catch (e) { console.error('[AdRoast] fixkit-enforce error:', e && e.message); }
         }
 
@@ -1354,6 +1390,7 @@ Return the JSON object defined in the output contract. All fields required.`;
                     row.adScore = parsed.overall_score ?? row.adScore ?? null;
                     row.lpScore = parsed.landing_page_roast?.overall_score ?? row.lpScore ?? null;
                     row.matchScore = parsed.ad_landing_mismatch?.alignment_score ?? row.matchScore ?? null;
+                    row.fixCase = parsed.fix_case?.case ?? row.fixCase ?? null;
                     row.ver = oldRec.ver;
                     await _redis.lset('roast:index', i, JSON.stringify(row));
                     break;
@@ -1445,7 +1482,7 @@ Return the JSON object defined in the output contract. All fields required.`;
               record.adImageUrl = adImageUrl;
             }
             await _redis.set(`roast:report:${reportId}`, JSON.stringify(record), { ex: 60 * 60 * 24 * 90 });
-            const summary = { reportId, ts, email: acctEmail, platform: platform || '', company: company || '', website: website || '', domain: _companyKey || '', adUrl: adUrl || '', icp: (icpDescription || '').slice(0, 160), adScore: parsed.overall_score ?? null, lpScore: parsed.landing_page_roast?.overall_score ?? null, matchScore: parsed.ad_landing_mismatch?.alignment_score ?? null, landingStatus, img: (adImageUrl && typeof adImageUrl === 'string') ? adImageUrl : null };
+            const summary = { reportId, ts, email: acctEmail, platform: platform || '', company: company || '', website: website || '', domain: _companyKey || '', adUrl: adUrl || '', icp: (icpDescription || '').slice(0, 160), adScore: parsed.overall_score ?? null, lpScore: parsed.landing_page_roast?.overall_score ?? null, matchScore: parsed.ad_landing_mismatch?.alignment_score ?? null, fixCase: parsed.fix_case?.case ?? null, landingStatus, img: (adImageUrl && typeof adImageUrl === 'string') ? adImageUrl : null };
             await _redis.lpush('roast:index', JSON.stringify(summary));
             await _redis.ltrim('roast:index', 0, 999); // keep the most recent 1000
             if (acctEmail) await marcarLead(_redis, acctEmail, 'roast', req);
