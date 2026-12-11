@@ -24,13 +24,16 @@
    function (underscore prefix). */
 
 export const FIX_CASE_VERSION = 'fc1';
-export const FIX_CASE_CUTS = { good: 5, bad: 4, lowMatch: 5, usable: 2 };
+export const FIX_CASE_CUTS = { good: 5, bad: 4, lowMatch: 5, usable: 2, strong: 7 };
+/* Marina, 11 dic 2026: a piece scoring 7 or more is KEPT and only the other one is made, for it.
+   The scale is compressed (p90 = 7), so a strong piece also counts the other as "low" when it is 5
+   or less (2+ points below); 5/6 against 7 stays a normal pair. */
 
 const num = (v) => (typeof v === 'number' && isFinite(v) ? v : (typeof v === 'string' && v.trim() !== '' && isFinite(+v) ? +v : null));
 
 const NOTES = {
-  a: 'Your ad works: keep it exactly as it runs today. The fix is one new landing page, written for the ad you already have.',
-  b: 'Your landing page works: keep it exactly as it is. The fix is one new ad, written for the landing page you already have.',
+  a: 'Solid ad, weak landing page: the fix is only the landing page. Your ad works: keep it exactly as it runs today. The fix is one new landing page, written for the ad you already have.',
+  b: 'Solid landing page, weak ad: the fix is only the ad. Your landing page works: keep it exactly as it is. The fix is one new ad, written for the landing page you already have.',
   c_ad: 'Your ad and your landing page each work on their own, but they do not tell the same story. Two ways to fix it: a new landing page for the ad you already run, or a new ad for the landing page you already have. Recommended: keep the ad (it scores higher) and use the new landing page.',
   c_tie: 'Your ad and your landing page each work on their own, but they do not tell the same story. Two ways to fix it: a new landing page for the ad you already run, or a new ad for the landing page you already have. Recommended: keep the ad (same score, and it already runs with its history) and use the new landing page.',
   c_landing: 'Your ad and your landing page each work on their own, but they do not tell the same story. Two ways to fix it: a new ad for the landing page you already have, or a new landing page for the ad you already run. Recommended: keep the landing page (it scores higher) and use the new ad.',
@@ -49,8 +52,9 @@ export function classifyFixCase(adScore, landingScore, alignmentScore) {
   if (ad == null || landing == null || match == null || ad < C.usable || landing < C.usable || match < C.usable) {
     return { ...base, case: 'none', keep: 'none', recommended_path: 'fix_each', paths: null, note: NOTES.missing, reason: 'missing_score' };
   }
+  const adStrong = ad >= C.strong, lpStrong = landing >= C.strong;
   const adGood = ad >= C.good, lpGood = landing >= C.good;
-  const adBad = ad <= C.bad, lpBad = landing <= C.bad;
+  const adBad = ad <= C.bad || (lpStrong && !adStrong && ad <= C.good), lpBad = landing <= C.bad || (adStrong && !lpStrong && landing <= C.good);
   if (adBad && lpBad) return { ...base, case: 'd', keep: 'none', recommended_path: 'both_new_matched', paths: null, note: NOTES.d };
   if (adGood && lpBad) return { ...base, case: 'a', keep: 'ad', recommended_path: 'new_landing_for_ad', paths: null, note: NOTES.a };
   if (lpGood && adBad) return { ...base, case: 'b', keep: 'landing', recommended_path: 'new_ad_for_landing', paths: null, note: NOTES.b };
@@ -87,7 +91,7 @@ export function keptFields(fc) {
 /* Static rule for the system prompt (cacheable): the model writes the kit for the case its own
    scores fall in and says which one in fix_kit.case_written; code recomputes the case and repairs
    the kit when the two differ. */
-export const FIX_CASE_RULE = `FIX CASE (decide it from YOUR OWN three scores before you write fix_kit; AdRoast recomputes it in code from the scores you return and rewrites the kit when it does not match). Ad = overall_score, landing = landing_page_roast.overall_score, match = ad_landing_mismatch.alignment_score. Good = ${FIX_CASE_CUTS.good} or more, bad = ${FIX_CASE_CUTS.bad} or less, low match = ${FIX_CASE_CUTS.lowMatch} or less.
+export const FIX_CASE_RULE = `FIX CASE (decide it from YOUR OWN three scores before you write fix_kit; AdRoast recomputes it in code from the scores you return and rewrites the kit when it does not match). Ad = overall_score, landing = landing_page_roast.overall_score, match = ad_landing_mismatch.alignment_score. Good = ${FIX_CASE_CUTS.good} or more, bad = ${FIX_CASE_CUTS.bad} or less, low match = ${FIX_CASE_CUTS.lowMatch} or less. A piece scoring ${FIX_CASE_CUTS.strong} or more is always kept; if the other piece scores ${FIX_CASE_CUTS.good} or less, only the other one is written (a or b).
 - a (ad good, landing bad): KEEP THE AD exactly as it runs today. Ad fields of fix_kit (headlines / bar_headlines, creative_headlines, body, ctas, button_cta) repeat today's ad copy verbatim (one option per family is enough; before = after). Write ONLY the landing (landing_page_headline(s) / subhead(s)), FOR that ad: it continues the ad's promise, angle and offer.
 - b (landing good, ad bad): KEEP THE LANDING exactly as it is. landing_page_headline / subhead repeat the page's current hero verbatim (before = after). Write ONLY a new ad, FOR that landing: it promises what the page delivers, in the page's words.
 - c (both good, low match): TWO PATHS. Write the ad fields as a new ad FOR THE CURRENT landing page, and the landing fields as a new landing FOR THE CURRENT ad (each one matches the piece that stays, NOT the other rewrite). Rationale says which path to take: keep the piece with the higher score (tie: keep the ad) and why.
