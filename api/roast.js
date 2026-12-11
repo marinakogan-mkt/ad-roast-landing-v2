@@ -8,7 +8,7 @@ import { consumeToken, peekAccount, companyKey, checkCompanyAllowed, addCompany 
 import { videoStoryboard, adIsVideo } from './_vframes.js';
 import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform, logClaudeUsage } from './_adlibrary.js';
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
-import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags } from './_platform-rules.js';
+import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
 import { r2PutShot, r2Ready } from './_r2.js';
@@ -158,13 +158,16 @@ const OUTPUT_CONTRACT = `OUTPUT CONTRACT — return ONLY this JSON object (all f
     "disconnects": [{"problem": "string", "fix": "string"}],
     "message_match_issues": "string"
   },
+  "named_third_parties": ["every OTHER company, product, analyst firm or ranking list named in the ad, the creative or the landing page (competitor, partner, integration, customer, analyst, Fortune/Forbes-style list), verbatim; never the advertiser or its own products; [] if none"],
   "fix_kit": {
-    "headlines": ["string", "string", "string"],
-    "body": "string",
-    "ctas": ["string", "string"],
-    "button_cta": "string (the single best pre-set CTA button label for the current platform, copied VERBATIM from that platform's fixed list below — LinkedIn, Meta, and Google each have their own list. Never invent a label)",
-    "button_cta_reason": "string (one short sentence on why that button beats the alternatives for this offer)",
-    "bar_headline": "string (the headline for the bar under the creative, the text next to the button, rewritten; it must differ from the creative headline wording and from today's bar headline)",
+    "headlines": ["string (<= the headline limit in FIX KIT LIMITS)", "string", "string"],
+    "body": "string (<= the body limit in FIX KIT LIMITS; on Google Search this is ONE description)",
+    "descriptions": ["string", "string"] (Google SEARCH only: 2 more descriptions, each <= the description limit; omit on other platforms),
+    "ctas": ["string (<= the cta limit in FIX KIT LIMITS)", "string"],
+    "button_cta": "string (the single best pre-set CTA button label for the current platform, copied VERBATIM from that platform's fixed list below — LinkedIn, Meta, and Google each have their own list. Never invent a label), or null when FIX KIT LIMITS says the ad type has NO button",
+    "button_cta_reason": "string (one short sentence on why that button beats the alternatives for this offer), or null with a null button",
+    "bar_headline": "string (the headline for the bar under the creative, the text next to the button, rewritten; it must differ from the creative headline wording and from today's bar headline), or null when FIX KIT LIMITS says bar_headline null",
+    "creative_fix": {"headline_before": "the headline read inside today's creative, verbatim, or empty when you cannot read one", "headline_after": "string (<= the creative_fix limit: the new headline ON the image)", "overlay_after": "string (<= the creative_fix limit: the one supporting line or CTA on the image)", "why": "string, <= 20 words"} or null when FIX KIT LIMITS says creative_fix null,
     "landing_page_headlines": ["string", "string", "string"],
     "landing_page_subheads": ["string", "string", "string"],
     "landing_page_headline": "string",
@@ -188,7 +191,7 @@ BREVITY — punchy and skimmable; lead with the point, cut filler, don't restate
 SHORT — punchy list items, one glance each (hard word caps): top_issues/quick_wins item <=9; ad_landing_mismatch.disconnects[].problem <=13; experiments[].title <=8; icp_mismatch <=22.
 MID — one sharp, complete point each; enough to be useful, NOT a paragraph or a crammed list (soft caps): issues[].explanation ~22-30 words; landing_page_roast *_feedback ~18-25; ad_landing_mismatch.verdict ~22-28; ad_landing_mismatch.message_match_issues ~18-24. State the single most important thing about that item in full — no preamble, no second topic; it renders on ~3 lines max.
 FULLER — give these real substance; write complete, specific guidance, do NOT truncate:
-  • fix_kit.body = usable ad body copy, 2-3 sentences (~35-60 words).
+  • fix_kit.body = usable ad body copy that FITS the body limit in FIX KIT LIMITS (Google Search 90 chars = one sentence; LinkedIn 150; Meta 125). Never longer to "add substance": the detail goes in rationale and on the landing page.
   • fix_kit.rationale = why the rewrite works, 1-2 sentences (~30-45 words).
   • ad_landing_mismatch.disconnects[].fix = the actual change to make and where, a full instruction (1-2 sentences, ~18-30 words) — not a fragment.
   • experiments[].description = what to test, against what, and what to watch, written in full (1-2 sentences, ~22-36 words).
@@ -289,6 +292,105 @@ async function recomputePolicyFlags({ platform, adText, visualDescription, landi
     console.error('[AdRoast migrate-flags] model error:', e && e.message);
     return mech;
   }
+}
+
+/* FIX KIT COMPLIANCE (2026-12-11). The fix kit used to ignore the platform rules it scored the ad
+   against (Google headlines of 55 chars, a "Learn More" button on a Search ad, customers and
+   competitors named in the copy: measured on 37 saved roasts, campaigns/2026-12-11-fixkit-reglas).
+   The prompt now carries the limits; this is the check after generating:
+     1. validateFixKit (zero tokens). Clean -> done, the normal case once the prompt has the limits.
+     2. One cheap repair call (configurable to 2) that rewrites ONLY the broken fields: Sonnet 5,
+        no thinking, no image, short output. Logged as site=fixkit-repair to watch the rate.
+     3. Still broken -> trimFixKit: drops the bad options, keeps whole sentences only, and marks
+        fix_kit.needs_rewrite when a field ends empty, so the UI never shows it as a clean fix.
+   FIXKIT_ENFORCE: 'repair' (default) | 'trim' (no model call) | 'log' (measure only) | 'off'.
+   FIXKIT_RETRIES: 1 (default), 0 to 2. Skipped past 40s of handler time (60s function cap). */
+const FIXKIT_MODEL = 'claude-sonnet-5';
+const FIXKIT_COPY_FIELDS = ['headlines', 'body', 'descriptions', 'ctas', 'bar_headline', 'creative_fix', 'landing_page_headline', 'landing_page_subhead', 'landing_page_headlines', 'landing_page_subheads'];
+
+async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0 }) {
+  const fk = parsed.fix_kit;
+  const knownBrands = Array.isArray(parsed.named_third_parties)
+    ? parsed.named_third_parties.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim()).slice(0, 40)
+    : [];
+  const buttons = lim.button ? (CTA_PRESETS[lim.key === 'google_display' ? 'google' : lim.key] || null) : null;
+  const check = () => validateFixKit({ platform, format: adFormat, fixKit: fk, company, knownBrands, buttons });
+  let v = check();
+  if (!v.length) return;
+  const mode = String(process.env.FIXKIT_ENFORCE || 'repair').trim().toLowerCase();
+  const first = v.length;
+  const summary = (vs) => vs.map((x) => `${x.field}${x.index != null ? '[' + x.index + ']' : ''}:${x.rule}`).join(',');
+  console.log(`[AdRoast] fixkit-enforce platform=${lim.key} mode=${mode} violations=${first} ${summary(v).slice(0, 400)}`);
+  if (mode === 'off' || mode === 'log') return;
+  let retried = 0;
+  if (mode === 'repair') {
+    const max = Math.min(2, Math.max(0, parseInt(process.env.FIXKIT_RETRIES || '1', 10) || 0));
+    while (v.length && retried < max && Date.now() - t0 < 40000) {
+      retried++;
+      const ok = await repairFixKit(fk, v, { platform, adFormat, company });
+      if (!ok) break;
+      v = check();
+    }
+  }
+  let trim = null;
+  if (v.length) trim = trimFixKit(fk, v, { platform, format: adFormat, company, knownBrands });
+  if (!Array.isArray(fk.headlines) || !fk.headlines.length || !String(fk.body || '').trim()) fk.needs_rewrite = true;
+  console.log(`[AdRoast] fixkit-enforce done platform=${lim.key} first=${first} retried=${retried} left=${v.length} trimmed=${trim ? trim.trimmed.join('|') : ''} needs_rewrite=${!!fk.needs_rewrite}`);
+}
+
+/* The repair call: sends only the copy fields and the violation list, takes back only the same
+   keys with the same types. Any failure returns false and the trim takes over. */
+async function repairFixKit(fk, violations, { platform, adFormat, company }) {
+  const sent = {};
+  for (const k of FIXKIT_COPY_FIELDS) if (fk[k] != null) sent[k] = fk[k];
+  const lines = violations
+    .filter((x) => x.rule !== 'button_invalid' && x.rule !== 'button_not_allowed')
+    .map((x) => {
+      const where = x.field + (x.index != null ? '[' + x.index + ']' : '');
+      if (x.rule === 'length') return `- ${where}: ${x.len} chars, max ${x.max}. Shorten it.`;
+      if (x.rule === 'brand') return `- ${where}: names ${x.brands.join(', ')} (third-party name). Replace with a generic descriptor.`;
+      if (x.rule === 'duplicate') return `- ${where}: repeats another headline. Write a different one.`;
+      return `- ${where}: Google editorial (${x.rule}). Fix the punctuation, capitalization or phone number.`;
+    });
+  if (!lines.length) return false;
+  const sys = 'You repair ad copy that AdRoast generated so it passes the ad platform rules. Return ONLY a JSON object with exactly the keys you were given and the same types. Rewrite ONLY the fields listed under VIOLATIONS; copy every other field verbatim. Every length in FIX KIT LIMITS is a maximum: count every character, spaces and punctuation included, and stay a few characters under. Never name another company, product, customer, partner, competitor, analyst firm or ranking list (Fortune, Forbes, Gartner, G2 and the like); the advertiser\'s own name and products are fine; write a generic descriptor instead ("your CRM", "enterprise teams"). Use only facts already in the copy: never invent numbers, customers or claims. Sentence case. No em dashes or en dashes. No markdown, no text before or after the JSON.';
+  const user = `Platform: ${platform || 'unknown'}\nAdvertiser: ${company || 'unknown'}\n${fixKitLimitsPrompt(platform, adFormat)}\n\nVIOLATIONS:\n${lines.join('\n')}\n\nFIX KIT JSON:\n${JSON.stringify(sent)}`;
+  const ctrl = new AbortController();
+  const tm = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: FIXKIT_MODEL, max_tokens: 900, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }),
+      signal: ctrl.signal
+    });
+    const data = await r.json();
+    try { logClaudeUsage('fixkit-repair', FIXKIT_MODEL, data, 'img=0'); } catch (e) {}
+    if (!data || data.error) return false;
+    const t = Array.isArray(data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
+    const m = t && t.match(/\{[\s\S]*\}/);
+    if (!m) return false;
+    const out = JSON.parse(m[0]);
+    let changed = 0;
+    for (const k of Object.keys(sent)) {
+      const ov = sent[k], nv = out[k];
+      if (nv === undefined || nv === null) continue;
+      if (Array.isArray(ov)) {
+        if (Array.isArray(nv) && nv.length && nv.every((x) => typeof x === 'string')) { fk[k] = nv.map((x) => x.trim()); changed++; }
+      } else if (typeof ov === 'string') {
+        if (typeof nv === 'string') { fk[k] = nv.trim(); changed++; }
+      } else if (ov && typeof ov === 'object') {
+        if (typeof nv === 'object' && !Array.isArray(nv)) {
+          fk[k] = { ...ov, ...Object.fromEntries(Object.entries(nv).filter(([, x]) => typeof x === 'string')) };
+          changed++;
+        }
+      }
+    }
+    return changed > 0;
+  } catch (e) {
+    console.error('[AdRoast] fixkit-repair error:', e && e.message);
+    return false;
+  } finally { clearTimeout(tm); }
 }
 
 export default withUsage(handler);
@@ -499,7 +601,7 @@ async function handler(req, res) {
     catch (e) { return _norm(u); }
   };
   const dedupeHash = crypto.createHash('sha256')
-    .update(JSON.stringify({ platform: _norm(platform), offerType: _norm(offerType), offerDetail: _norm(offerDetail), icpDescription: _norm(icpDescription), landingUrl: _normUrl(landingUrl), adCopy: _norm(adCopy), visualDescription: _norm(visualDescription), landingCopy: _norm(landingCopy), isAdvancedAudit: !!isAdvancedAudit, variants: variants || null, adScreenshot: adScreenshot || null, adImageUrl: adImageUrl || null, isVideo: !!isVideo, promptVersion: `${PROMPT_VERSION}:${RULES_VERSION}` }))
+    .update(JSON.stringify({ platform: _norm(platform), offerType: _norm(offerType), offerDetail: _norm(offerDetail), icpDescription: _norm(icpDescription), landingUrl: _normUrl(landingUrl), adCopy: _norm(adCopy), visualDescription: _norm(visualDescription), landingCopy: _norm(landingCopy), isAdvancedAudit: !!isAdvancedAudit, variants: variants || null, adScreenshot: adScreenshot || null, adImageUrl: adImageUrl || null, isVideo: !!isVideo, ...(typeof body.adFormat === 'string' && body.adFormat.trim() ? { adFormat: _norm(body.adFormat) } : {}), promptVersion: `${PROMPT_VERSION}:${RULES_VERSION}` }))
     .digest('hex');
   const dedupeKey = acctEmail ? `roast:dedupe:${acctEmail}:${dedupeHash}` : null;
   if (dedupeKey && !redisDown && !forceFresh && !isMigrate) {
@@ -776,7 +878,7 @@ ${rubricPrompt()}
 FOR THIS ROAST: fill ad_job with the job, the audience_kind, content_kind (content only), the evidence, and EVERY dimension of that job scored 1-10. You also have the landing page: use it to classify (a /blog or article page, a gated form, a pricing or demo page, the homepage) and to judge the destination-dependent dimensions (content promise and bridge: does the page deliver what the ad promised in its first screen, and how central is the product inside it; lead_magnet friction: count the form fields you can see). The issue explanations, quick wins and fix kit must be written for THAT job: never recommend a demo CTA, a value proposition or in-ad proof to a job that does not ask for them, and for content, brand and event the fix improves the job's own weak dimension.
 
 CRITICAL RULES:
-- BREVITY: read on screen, skimmable in under a minute. Every explanation, feedback line, and verdict = 1-2 tight sentences (max ~30 words), point first, no preamble, no filler. Fix-kit headlines and CTAs stay short. One sharp sentence beats three vague ones.
+- BREVITY: read on screen, skimmable in under a minute. Every explanation, feedback line, and verdict = 1-2 tight sentences (max ~30 words), point first, no preamble, no filler. Fix-kit copy stays inside FIX KIT LIMITS (user message): those are character maximums, not targets. One sharp sentence beats three vague ones.
 - Return ONLY valid JSON: no markdown, no backticks, no text before or after.
 - ALWAYS include every section: issues, landing_page_roast, ad_landing_mismatch, fix_kit, experiments, next_steps.
 - Landing-page content provided -> landing_page_roast and ad_landing_mismatch scores are real 1-10 (never 0 or null). No landing content -> set those scores to 0.
@@ -788,7 +890,7 @@ CRITICAL RULES:
 PLATFORM TRUST-SIGNAL RULES:
 - Google Search RSAs and all Google extensions (sitelinks, callouts, structured snippets, seller ratings) are TEXT-ONLY: they never render customer logos, vendor/certification/security/compliance badges (SOC 2, ISO 27001, G2), or screenshots inside the ad.
 - When Platform is "google" or "google_ads": no issue or fix may mention or recommend logos, badges of any kind, or images/screenshots in the ad. Rewrite a would-be "no logos/badges" trust_signals point as what the ad TEXT lacks: no named-customer mentions in copy, no callout-extension ratings, no structured-snippet customer list, no numeric proof in headlines, no seller ratings. Text-native trust forms only:
-    • Named customers in headlines/descriptions ("Used by Stripe, GitLab")
+    • Numeric proof in the advertiser's own words ("Used by 16,000 teams"); never another company's name (AdRoast rule: generated copy names no third-party brand)
     • Callout extensions (25 chars): "4.7★ G2", "50k+ orgs", "SOC 2 Type II"
     • Structured snippet headers ("Featured customers:", "Certifications:")
     • Sitelinks to customer-story or compliance pages
@@ -818,11 +920,12 @@ CTA RULES — three separate CTA surfaces, never blur them:
 - Meta (Facebook/Instagram) pre-set button options, choose ONLY from: Book Now, Contact Us, Download, Get Offer, Get Quote, Learn More, Request Time, See Menu, Send Message, Shop Now, Sign Up, Subscribe, Watch More, Apply Now, Order Now.
 - Google (Display/Demand Gen/YouTube) pre-set button options, choose ONLY from: Apply Now, Book Now, Buy Now, Contact Us, Download, Get Quote, Install, Learn More, Order Now, Shop Now, Sign Up, Subscribe, Visit Site, See More, Start Now, Watch Now, Get the App, Donate Now.
 - button_cta MUST be copied verbatim from the option list for the current platform — same spelling and capitalization. NEVER invent a label. "Book a Demo", "Book a Call", "Get Demo", "Try Now", "Start Free Trial" are NOT valid buttons — map the intent to the nearest allowed option (book-a-demo -> "Request Demo" on LinkedIn, "Book Now" on Meta/Google; self-serve trial -> "Sign Up"/"Start Now"; top-of-funnel content -> "Learn More"/"Download").
-- Platform linkedin, meta, or google: set fix_kit.button_cta to the single best label from THAT platform's list above, and fix_kit.button_cta_reason to one sentence on why it beats "Learn More" (the lazy default). fix_kit.ctas are SEPARATE free-text copy/creative CTAs; the LP CTA is landing_page_headline/subhead. Keep all three consistent but distinct.
+- Google SEARCH ads have NO button (FIX KIT LIMITS says so): set fix_kit.button_cta and fix_kit.button_cta_reason to null; the written CTA goes in a headline or description.
+- Platform linkedin, meta, or google display: set fix_kit.button_cta to the single best label from THAT platform's list above, and fix_kit.button_cta_reason to one sentence on why it beats "Learn More" (the lazy default). fix_kit.ctas are SEPARATE free-text copy/creative CTAs; the LP CTA is landing_page_headline/subhead. Keep all three consistent but distinct.
 
-LANDING OPTIONS — fix_kit.landing_page_headlines holds 3 DIFFERENT landing hero headlines (different angles: buyer pain, concrete outcome, proof from the page) and landing_page_subheads the matching 3 subheads in the same order; landing_page_headline/landing_page_subhead repeat option 1. BAR — fix_kit.bar_headline is the rewritten headline for the bar next to the button; the button stays fix_kit.button_cta. Never invent numbers or customers.
+LANDING OPTIONS — fix_kit.landing_page_headlines holds 3 DIFFERENT landing hero headlines (different angles: buyer pain, concrete outcome, proof from the page) and landing_page_subheads the matching 3 subheads in the same order; landing_page_headline/landing_page_subhead repeat option 1. BAR — fix_kit.bar_headline is the rewritten headline for the bar next to the button; the button stays fix_kit.button_cta (null on Google Search, where there is no bar). CREATIVE — fix_kit.creative_fix rewrites the words ON the image (LinkedIn, Meta, Google Display): headline_before quotes today's in-image headline, headline_after and overlay_after replace it, both short enough to read at thumbnail size. Never invent numbers or customers, and never name another company in any of these fields.
 
-CASE — write ALL generated ad copy in SENTENCE CASE, never Title Case. Capitalize only the first letter of each sentence plus genuine proper nouns and acronyms (company/brand names, AI, API, SaaS, CI/CD, CISO, etc.). This applies to fix_kit.headlines, fix_kit.body, fix_kit.ctas (the written CTAs), fix_kit.landing_page_headline, fix_kit.landing_page_subhead, and experiments[].title. Example: write "Shift left is dead. Here's what replaces it." NOT "Shift Left Is Dead. Here's What Replaces It." The ONLY exception is fix_kit.button_cta, a fixed platform label copied verbatim (keep its native casing, e.g. "Learn More").
+CASE — write ALL generated ad copy in SENTENCE CASE, never Title Case. Capitalize only the first letter of each sentence plus genuine proper nouns and acronyms (company/brand names, AI, API, SaaS, CI/CD, CISO, etc.). This applies to fix_kit.headlines, fix_kit.body, fix_kit.descriptions, fix_kit.ctas (the written CTAs), fix_kit.bar_headline, fix_kit.creative_fix, fix_kit.landing_page_headline, fix_kit.landing_page_subhead, and experiments[].title. Example: write "Shift left is dead. Here's what replaces it." NOT "Shift Left Is Dead. Here's What Replaces It." The ONLY exception is fix_kit.button_cta, a fixed platform label copied verbatim (keep its native casing, e.g. "Learn More").
 
 NO CLICHE COPY — the fix_kit rewrites (headlines, body, ctas, landing_page_headline/subhead) must be specific and concrete, never generic B2B filler. Do NOT use these formulas or close variants: "from X to Y" alliterations (e.g. "from data to dollars", "from cost to growth"); the "stop selling X, start selling Y" or "stop X, start Y" template; and the tired words playbook, unlock, supercharge, seamless, game-changer, revolutionize, "next level", "the secret to", and "turn X into Y" openers. Instead lead with the buyer's specific pain, a concrete outcome or number, or the named mechanism/product. If a headline could belong to any vendor in the category, it is too generic: rewrite it sharper.`;
 
@@ -908,9 +1011,14 @@ NO CLICHE COPY — the fix_kit rewrites (headlines, body, ctas, landing_page_hea
     }
   }
 
+  /* Fix kit format: Google is SEARCH unless the caller says 'display' (api/_platform-rules.js
+     fixKitKey explains why). The board sends its own format ('search' for text creatives). */
+  const adFormat = typeof body.adFormat === 'string' ? body.adFormat.trim().toLowerCase().slice(0, 20) : '';
+
   const userPrompt = `Analyze this ad${hasAnyLandingContent ? ' AND its landing page' : ''} for ICP: "${icpDescription}"
 
 Platform: ${platform}
+${fixKitLimitsPrompt(platform, adFormat)}
 Offer: ${offerLine}
 Landing Page URL: ${landingUrl || 'Not provided'}
 Landing page content available: ${hasAnyLandingContent ? 'YES — SCORE IT 1-10' : 'NO — SCORE IT 0'}
@@ -1060,16 +1168,29 @@ Return the JSON object defined in the output contract. All fields required.`;
           if (!mm.alignment_score || mm.alignment_score < 1) mm.alignment_score = 5;
         }
         
-        // Snap the pre-set CTA button to the platform's real option list (no invented labels)
-        if (parsed.fix_kit) {
-          const snapped = snapButtonCta(parsed.fix_kit.button_cta, platform);
-          if (snapped.changed) {
-            console.log('[AdRoast] button_cta snapped:', JSON.stringify(parsed.fix_kit.button_cta), '->', snapped.cta, '(' + platform + ')');
-            parsed.fix_kit.button_cta = snapped.cta;
-            if (!parsed.fix_kit.button_cta_reason) parsed.fix_kit.button_cta_reason = `"${snapped.cta}" is the closest match on ${platform}'s pre-set button list.`;
+        // Snap the pre-set CTA button to the platform's real option list (no invented labels).
+        // Google Search has no button at all: null, never the "Learn More" fallback.
+        if (parsed.fix_kit && typeof parsed.fix_kit === 'object') {
+          const lim = fixKitLimits(platform, adFormat);
+          if (!lim.button) {
+            parsed.fix_kit.button_cta = null;
+            parsed.fix_kit.button_cta_reason = null;
           } else {
+            const snapped = snapButtonCta(parsed.fix_kit.button_cta, platform);
+            if (snapped.changed) {
+              console.log('[AdRoast] button_cta snapped:', JSON.stringify(parsed.fix_kit.button_cta), '->', snapped.cta, '(' + platform + ')');
+              // Always rewrite the reason: the old one defended the label the model picked, not this one.
+              parsed.fix_kit.button_cta_reason = `"${snapped.cta}" is the closest match on ${platform}'s pre-set button list.`;
+            }
             parsed.fix_kit.button_cta = snapped.cta;
           }
+          if (!lim.bar) parsed.fix_kit.bar_headline = null;
+          if (!lim.creative) parsed.fix_kit.creative_fix = null;
+          if (lim.key !== 'google_search') delete parsed.fix_kit.descriptions;
+          // Validate (zero tokens), one cheap repair call, then the safe trim. Never throws.
+          try {
+            await enforceFixKit(parsed, { platform, adFormat, company, lim, t0: _t0 });
+          } catch (e) { console.error('[AdRoast] fixkit-enforce error:', e && e.message); }
         }
 
         console.log('[AdRoast] LP score:', parsed.landing_page_roast.overall_score);

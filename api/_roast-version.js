@@ -19,10 +19,15 @@
      p7 (2026-10-29): AD TAXONOMY (api/_rubrics.js, shared with the board).
      p8 (2026-10-30): PLATFORM FORMAT & POLICY RISK + policy_flags. The platform rules
        themselves live in api/_platform-rules.js with their own RULES_VERSION in the
-       version string, so a rule update needs no bump here. */
+       version string, so a rule update needs no bump here.
+     p9 (2026-12-11): FIX KIT COMPLIANCE. The fix kit obeys the platform limits it scores against
+       (limits.fix_kit, per-request FIX KIT LIMITS line), names no third-party brand, Google Search
+       gets no button, new fields named_third_parties, fix_kit.descriptions and fix_kit.creative_fix,
+       plus the validator / repair / trim pass in api/roast.js. The prompt changed outside RULES,
+       so it needs this bump: without it the dedupe keeps serving the p8 fix kit. */
 import { RULES_VERSION } from './_platform-rules.js';
 
-export const PROMPT_VERSION = 'p8';
+export const PROMPT_VERSION = 'p9';
 
 // The version stamped on every roast record and compared on open. A mismatch
 // (or a missing ver) means the stored roast predates the current prompt/rules

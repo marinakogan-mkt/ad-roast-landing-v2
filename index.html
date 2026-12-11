@@ -3916,6 +3916,7 @@
             adScreenshot: null, adScreenshotType: null,
             adImageUrl: a.img || null,
             isVideo: !!a.isVideo, // a video ad: roast.js only gets a still thumbnail, so it must not judge it as logo-only
+            adFormat: a.format || '', // 'search' for Google text creatives: the fix kit then follows Search limits (30/90, no button)
 
             company: co.name || '', website: co.domain || '',
             adUrl: a.detailUrl || (a.adId && /linkedin/i.test(a.plat || '') ? 'https://www.linkedin.com/ad-library/detail/' + a.adId : ''),
@@ -7989,7 +7990,7 @@
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="sparkles" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your rewritten ad</h3>
-                      <AdMockup headline={result.fix_kit.headlines[0]} body={result.fix_kit.body} cta={result.fix_kit.button_cta || result.fix_kit.ctas[0]} />
+                      <AdMockup headline={(result.fix_kit.headlines || [])[0]} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]} />
                     </div>
                     {result.fix_kit.landing_page_headline && (
                       <div>
@@ -8014,12 +8015,38 @@
                     </div>
                   )}
 
+                  {/* Compliance pass had to drop lines that broke the platform's limits or named another company */}
+                  {result.fix_kit.needs_rewrite && (
+                    <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800" style={{ lineHeight: 1.5 }}>
+                      Some suggested lines broke this platform's limits or named another company, so they were removed. Use the lines that remain, or run the roast again for a full set.
+                    </div>
+                  )}
+
+                  {/* Creative fix: the words ON the image, today vs rewrite (LinkedIn, Meta, Google Display) */}
+                  {result.fix_kit.creative_fix && (result.fix_kit.creative_fix.headline_after || result.fix_kit.creative_fix.overlay_after) && (
+                    <div className="mt-5 rounded-xl border border-gray-200 p-4">
+                      <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">On the creative</h3>
+                      <div className="grid sm:grid-cols-2 gap-3">
+                        <div>
+                          <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1">Today</div>
+                          <p className="text-sm text-gray-500" style={{ lineHeight: 1.5 }}>{result.fix_kit.creative_fix.headline_before || 'No headline on the image'}</p>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: '#0a66c2' }}>Rewrite</div>
+                          {result.fix_kit.creative_fix.headline_after && <CopyLine text={result.fix_kit.creative_fix.headline_after} />}
+                          {result.fix_kit.creative_fix.overlay_after && <CopyLine text={result.fix_kit.creative_fix.overlay_after} muted />}
+                        </div>
+                      </div>
+                      {result.fix_kit.creative_fix.why && <p className="mt-2 text-xs text-gray-500" style={{ lineHeight: 1.5 }}>{result.fix_kit.creative_fix.why}</p>}
+                    </div>
+                  )}
+
                   {/* Copy-ready rewrites */}
                   <div className="mt-5 grid sm:grid-cols-2 gap-5">
                     <div>
                       <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Headline options {showFull && <span className="font-normal text-gray-400 normal-case">· tap to copy</span>}</h3>
                       <div className="space-y-2">
-                        {result.fix_kit.headlines.map((h, i) => (<CopyLine key={i} text={h} />))}
+                        {(result.fix_kit.headlines || []).map((h, i) => (<CopyLine key={i} text={h} />))}
                       </div>
                     </div>
                     <div className="space-y-4">
@@ -8027,10 +8054,18 @@
                         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Ad body</h3>
                         <CopyLine text={result.fix_kit.body} muted />
                       </div>
+                      {Array.isArray(result.fix_kit.descriptions) && result.fix_kit.descriptions.length > 0 && (
+                        <div>
+                          <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">More descriptions</h3>
+                          <div className="space-y-2">
+                            {result.fix_kit.descriptions.map((d, i) => (<CopyLine key={i} text={d} />))}
+                          </div>
+                        </div>
+                      )}
                       <div>
                         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">{result.fix_kit.button_cta ? 'Written CTAs (copy & creative)' : 'CTAs'}</h3>
                         <div className="space-y-2">
-                          {result.fix_kit.ctas.map((cta, i) => (<CopyLine key={i} text={cta} />))}
+                          {(result.fix_kit.ctas || []).map((cta, i) => (<CopyLine key={i} text={cta} />))}
                         </div>
                       </div>
                     </div>
