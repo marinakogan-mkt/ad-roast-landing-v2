@@ -377,6 +377,22 @@ async function fetchSiteDirect(url) {
 // User agents that are never a person reading a board (see the visit beacon).
 const NOT_HUMAN_UA = /bot|crawl|spider|slurp|headless|Claude\/|Electron\/|python|curl|wget|lighthouse|facebookexternalhit|embedly|preview/i;
 
+/* Modo ahorro de Vercel (11 dic 2026, brief costos-1210-vercel): un interruptor que alarga las caches del CDN
+   y deja a los bots sin trabajo nuevo cuando el CPU del mes (Hobby, 4 h en 30 dias) se acerca al tope.
+   Se prende con la variable AHORRO=1 o, sin redeploy, con la clave de Redis `vercel:ahorro` = '1' que escribe
+   la vigilancia diaria (accion admin `ahorro`) a 90% y borra bajo 80%. Una persona no ve nada distinto: el
+   board sigue igual, solo la copia del CDN dura mas y un bot no resuelve logos nuevos. Se lee a lo sumo una vez
+   cada 5 minutos por proceso. */
+let _ahorro = { v: false, t: 0 };
+async function modoAhorro() {
+  if (process.env.AHORRO === '1') return true;
+  if (Date.now() - _ahorro.t < 5 * 60 * 1000) return _ahorro.v;
+  let v = false;
+  try { v = !!(_redis && String((await _redis.get('vercel:ahorro')) || '') === '1'); } catch (e) { v = _ahorro.v; }
+  _ahorro = { v, t: Date.now() };
+  return v;
+}
+
 // Per-platform numbers for the platform link preview (/b/<domain>/linkedin, /google, /meta). The outreach
 // line says "the two linkedin ads I'd fix first are in here" and links the filtered view, so its card has
 // to show THAT platform's two worst ads, not the whole board. Same cuts as the board-wide snapshot.
@@ -765,6 +781,12 @@ ${items}
           }
         } catch (e) {}
       }
+      // Modo ahorro: un bot no dispara la resolucion de un logo nuevo (bajar la imagen del sitio y guardarla);
+      // recibe el favicon de Google como cuando no se encuentra nada. Las personas siguen igual.
+      if (NOT_HUMAN_UA.test(String((req.headers || {})['user-agent'] || '')) && await modoAhorro()) {
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+        return res.redirect(302, 'https://www.google.com/s2/favicons?sz=128&domain=' + domain);
+      }
       // Fast path: a previously resolved winner for this domain.
       if (_redis) {
         try {
@@ -1038,6 +1060,17 @@ ${items}
      redis-uso: Upstash's memory against the free 250 MB (the job warns at 80%). respaldo: nightly copy of the
      data that cannot be rebuilt to R2 (api/_r2.js r2Backup). cpu-uso: the sampled processing log per kind of
      request (api/_usage.js), last `dias` days. */
+  /* Interruptor del modo ahorro (ver modoAhorro). {action:'ahorro'} lo lee; {action:'ahorro', on:true|false} lo cambia. */
+  if (body.action === 'ahorro') {
+    if (!(await isAdminKey(req, _redis))) return res.status(403).json({ ok: false, error: 'admin only' });
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      if (body.on === true) await _redis.set('vercel:ahorro', '1', { ex: 60 * 60 * 24 * 14 });
+      else if (body.on === false) await _redis.del('vercel:ahorro');
+      _ahorro = { v: false, t: 0 };
+      return res.status(200).json({ ok: true, ahorro: await modoAhorro(), env: process.env.AHORRO === '1' });
+    } catch (e) { return res.status(500).json({ ok: false, error: String(e && e.message || e) }); }
+  }
   if (body.action === 'redis-uso' || body.action === 'respaldo' || body.action === 'cpu-uso') {
     if (!(await isAdminKey(req, _redis))) return res.status(403).json({ ok: false, error: 'admin only' });
     res.setHeader('Cache-Control', 'no-store');
@@ -1982,7 +2015,7 @@ ${items}
     };
     const _cdnOk = _getBoard && !refresh && !_cacheOnly && scAds.length > 0 && !sc.scoredNew && !sc.pending && !_rankPend && !sc.scoreError && !stale
       && !readSessionCookie(req) && !(await conClaveDeCuenta(req, _redis));
-    res.setHeader('Cache-Control', _cdnOk ? 'public, max-age=0, s-maxage=3600' : 'no-store');
+    res.setHeader('Cache-Control', _cdnOk ? ((await modoAhorro()) ? 'public, max-age=0, s-maxage=21600, stale-while-revalidate=86400' : 'public, max-age=0, s-maxage=3600') : 'no-store');
     return res.status(200).json({
       ...pull,
       totals: _fix(pull.totals),

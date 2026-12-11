@@ -1620,7 +1620,9 @@
       React.useEffect(() => { setI(0); }, [domain]);
       const box = { width: size, height: size, borderRadius: radius };
       if (!domain || i >= sources.length) return (<div className="flex-none grid place-items-center font-bold text-white" style={{ ...box, background: domainColor(domain || name), fontSize: size * 0.42 }}>{initial || (name || '?').charAt(0).toUpperCase()}</div>);
-      return (<img src={sources[i]} alt={name || domain} onError={() => setI(i + 1)} className="flex-none object-contain bg-white border border-gray-200" style={{ ...box }} />);
+      // loading=lazy (11 dic, recortes de Vercel): la lista lateral del board pide el logo de cada empresa; solo
+      // se bajan los que estan a la vista, cada logo de mas era una llamada a la funcion cuando el CDN no lo tenia.
+      return (<img src={sources[i]} alt={name || domain} loading="lazy" decoding="async" onError={() => setI(i + 1)} className="flex-none object-contain bg-white border border-gray-200" style={{ ...box }} />);
     }
 
     /* AdRoast brand mark (also used in the main app header) - module-level so the Live Ads
@@ -2355,7 +2357,10 @@
           ).then(r => r.json()).catch(() => ({}))
             // A GET that did not come back with a board (an old server, a network blip) asks the usual way.
             .then(d => (_anonBoard && !(d && d.ok)) ? fetch('/api/icp', { method: 'POST', headers: _adsHdr(), body: JSON.stringify({ action: 'ads-fetch', company: coName, domain: co.domain, icp: icpText, refresh: !!opts.refresh, metaPage: co.metaPage || null }) }).then(r => r.json()).catch(() => ({})) : d);
-          if (!silent && !opts.refresh && !opts.only) {
+          // Recortes de Vercel (11 dic): el pedido rapido de Google sale solo si el board completo no volvio en 1,2 s.
+          // Un board ya armado vuelve del CDN en mucho menos y este POST (que siempre corria la funcion) sobraba.
+          const _gWait = new Promise(r => setTimeout(r, _anonBoard ? 1200 : 0));
+          if (!silent && !opts.refresh && !opts.only) _gWait.then(() => { if (fullDone || mySeq !== loadSeqRef.current) return;
             // Send the icp so Google comes back SCORED (server caps it at 6 so this stays a few seconds):
             // painting a scored partial matches the board's normal cold UX and avoids a misleading
             // "0 to fix" while everything is unscored. LinkedIn + the rest of the scores fill in behind.
@@ -2369,7 +2374,7 @@
                 renderedFast = true;
               }
             }).catch(() => {});
-          }
+          });
           let res = await fullP;
           // Lote de la noche (adroast-1202-vercel-2): el servidor no vio todavia el aviso de visita de este
           // navegador (puede llegar unos milisegundos despues del pedido) y mando el board a la cola. Una
