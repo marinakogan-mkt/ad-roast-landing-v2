@@ -81,7 +81,7 @@ const RULES = /*RULES-JSON-START*/{
         "hard": false
       },
       "meta": {
-        "headline": 40,
+        "headline": 27,
         "body": "meta.primary_truncate",
         "cta": "@headline",
         "button": true,
@@ -108,7 +108,7 @@ const RULES = /*RULES-JSON-START*/{
     "meta": "Meta 125/40/30 are the recommended lengths from Meta's ads guide (soft, in-feed truncation, not a rejection). PENDING: confirm against the official page before treating them as final; the Nov 2026 branch used 27/27.",
     "fix_kit": "Lengths AdRoast's OWN generated copy must fit, per platform. String values point at limits.<platform>.<key> so a spec-page update reaches the fix kit too; \"@key\" points at another key of the same profile; numbers are AdRoast rules (creative_headline/creative_overlay 40 = legibility on the image, not a platform limit). headline is also the limit of bar_headlines (LinkedIn, Meta).",
     "landing_copy": "AdRoast rules for the landing hero it writes (fix_kit.landing_page_headline(s) and landing_page_subhead(s)), the same on every platform: a hero headline a buyer reads in one glance (<= 90) and a subhead of one or two sentences (<= 200). Not a platform limit.",
-    "fix_kit_meta_headline": "TODO Marina decide 27 oficial vs 40 en la tarjeta adroast-1211-fixkit-meta-limite. limits.fix_kit.meta.headline is the ONLY place the Meta headline limit of generated copy lives (bar_headlines, headlines mirror, ctas via @headline); 40 for now."
+    "fix_kit_meta_headline": "DECIDED (Marina, 11 dic 2026, card adroast-1211-fixkit-meta-limite): 27 = Meta's official headline length. limits.fix_kit.meta.headline is the ONLY place the Meta headline limit of generated copy lives (bar_headlines, headlines mirror, ctas via @headline)."
   }
 }/*RULES-JSON-END*/;
 
@@ -157,8 +157,8 @@ export function fixKitKey(platform, format) {
 
 /* limits.fix_kit[key] with every "platform.key" reference resolved to its number, and every
    "@key" reference to another key of the same profile.
-   TODO Marina decide 27 oficial vs 40 en la tarjeta adroast-1211-fixkit-meta-limite: the Meta
-   headline limit of generated copy is limits.fix_kit.meta.headline (40 today) and nothing else
+   DECIDED (Marina, 11 dic 2026): 27, Meta's official length. The Meta
+   headline limit of generated copy is limits.fix_kit.meta.headline (27, decided) and nothing else
    (bar_headlines, the headlines mirror and, through "@headline", the written CTAs all read it).
    limits.meta.headline_truncate is the Meta guide number used to SCORE the roasted ad. */
 export function fixKitLimits(platform, format) {
