@@ -177,6 +177,17 @@
 
     /* Logo marquee (arcade-style): a track with the items duplicated, scrolling left forever. */
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        /* PFBP (Marina 11 dic): Problem, Feature, Benefit, Proof en cada seccion de Work with us */
+    .pfbp { display: grid; gap: 10px; margin: 0; }
+    .pfbp-row { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: start; }
+    .pfbp-k { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 0; text-align: center; border-radius: 999px; }
+    .pfbp-v { font-size: 15px; line-height: 1.5; color: #334155; padding-top: 2px; }
+    .pfbp-v b { color: #0f172a; font-weight: 600; }
+    .pfbp-row.problem .pfbp-k { background: #fef2f2; color: #b91c1c; }
+    .pfbp-row.feature .pfbp-k { background: #eff5fc; color: #0a66c2; }
+    .pfbp-row.benefit .pfbp-k { background: #ecfdf5; color: #047857; }
+    .pfbp-row.proof .pfbp-k { background: #f5f3ff; color: #6d28d9; }
+    @media (max-width: 520px) { .pfbp-row { grid-template-columns: 1fr; gap: 4px; } .pfbp-k { justify-self: start; padding: 3px 10px; } }
     .marquee-track { display: flex; width: max-content; animation: marquee 42s linear infinite; }
     .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
     .roast-logo { color: #94a3b8; transition: color .2s ease, filter .2s ease; filter: grayscale(1); }
@@ -5419,28 +5430,34 @@
 
       /* Reusable service sections - rendered on both the /services page and the
          main-page 'Work with us' block, so there's one source of truth. */
+      const PFBP = ({ rows }) => (
+        <dl className="pfbp">
+          {rows.filter((r) => r[1]).map(([k, v]) => (
+            <div key={k} className={'pfbp-row ' + k.toLowerCase()}><dt className="pfbp-k">{k}</dt><dd className="pfbp-v m-0">{v}</dd></div>
+          ))}
+        </dl>
+      );
       const ServiceOffers = () => {
         const cur = openOffers.length ? openOffers[openOffers.length - 1] : 'roadmap';
         const offers = [
-          { key: 'roadmap', popular: false, primary: true, tag: 'Reposition', name: 'Conversion Roadmap', sub: 'one-time · 10 days', desc: 'Positioning first. I find where your campaign loses the buyer, reposition it around the right message, and implement it on the ads and landing pages you already have.', who: 'Built on the creatives you already have', cta: 'Book a Call', fit: "Find out if it's a fit", bullets: ["Pinpoint exactly where you're losing qualified demos", "The one message that makes the right buyer recognize themselves", "3-5 positioning angles to test, ranked by upside", "The new positioning implemented on your current ads and landing pages, same designs", "A fix-list ranked by revenue impact, so the biggest win ships first"] },
-          { key: 'dfy', popular: false, primary: false, tag: 'End-to-End Campaign', name: 'Done-For-You', sub: '3-month sprint', desc: 'The same positioning, then new creatives and new landing pages with a new UX, analyzed and implemented end to end by our team.', who: 'New creatives and new landing pages', cta: 'Talk to Us ↗', fit: "Casual chat to see if there's a fit", bullets: ["Everything in the Conversion Roadmap", "New ad creatives, built and shipped", "New landing pages with a new UX, matched to the ad narrative", "Analysis and implementation of the whole campaign", "Campaign launch and ongoing ad management", "Weekly optimization and testing"] }
+          { key: 'roadmap', popular: false, primary: true, tag: 'Reposition', name: 'Conversion Roadmap', sub: 'one-time · 10 days', desc: 'Positioning first. I find where your campaign loses the buyer, reposition it around the right message, and implement it on the ads and landing pages you already have.', who: 'Built on the creatives you already have', cta: 'Book a Call', fit: "Find out if it's a fit", bullets: ["Pinpoint exactly where you're losing qualified demos", "The one message that makes the right buyer recognize themselves", "3-5 positioning angles to test, ranked by upside", "The new positioning implemented on your current ads and landing pages, same designs", "A fix-list ranked by revenue impact, so the biggest win ships first"] }
         ];
         const o = offers.find((x) => x.key === cur) || offers[0];
         return (
           <div>
-            <div role="tablist" aria-label="Choose an offer" className="inline-flex p-1 rounded-full border border-gray-200 bg-white mb-5">
-              {offers.map((t) => (
-                <button key={t.key} role="tab" aria-selected={t.key === o.key} onClick={() => setOpenOffers([t.key])} className="wwu-tab px-4 sm:px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer border-none" style={t.key === o.key ? { background: '#0a66c2', color: '#fff', boxShadow: '0 4px 14px rgba(10,102,194,.3)' } : { background: 'transparent', color: '#475569' }}>{t.name}</button>
-              ))}
-            </div>
+            
             <div key={o.key} className="step-in rounded-2xl border-2 bg-white overflow-hidden" style={{ borderColor: '#0a66c2' }}>
               <div className="grid md:grid-cols-5">
                 <div className="md:col-span-2 p-7 sm:p-8" style={{ background: '#f7f9fc' }}>
                   <div className="text-xs font-semibold uppercase tracking-wide mb-3" style={{ color: '#0a66c2' }}>{o.tag}</div>
                   <h3 className="text-gray-900 mb-1" style={{ fontSize: '26px', fontWeight: 500, letterSpacing: '-0.2px' }}>{o.name}</h3>
                   <div className="mb-4 text-gray-500 font-medium" style={{ fontSize: '14px' }}>{o.sub}</div>
-                  <p className="text-gray-600 text-sm mb-4" style={{ lineHeight: 1.65 }}>{o.desc}</p>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide mb-5 px-2.5 py-1 rounded-full" style={{ background: '#eff5fc', color: '#0a66c2' }}>{o.who}</div>
+                  <div className="mb-5"><PFBP rows={[
+                    ['Problem', 'Your campaign loses the right buyer between the ad and the page.'],
+                    ['Feature', 'Positioning first, then implemented on your current ads and pages. Same designs.'],
+                    ['Benefit', 'One message the right buyer recognizes, and the biggest win ships first.'],
+                    ['Proof', 'Real ads and pages, before and after, in the examples below.']
+                  ]} /></div>
                   <div><a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} style={{ backgroundColor: '#0a66c2', color: '#fff' }} className="inline-block px-6 py-3 rounded-full font-semibold text-sm no-underline hover:opacity-90 transition-opacity">Book a call</a></div>
                   <p className="text-xs text-gray-500 mt-2">{o.fit}</p>
                 </div>
@@ -5561,9 +5578,9 @@
       };
       /* Rediseno 11 dic: antes/despues interactivo. Cada imagen es un compuesto ANTES | DESPUES; se parte en dos mitades y se compara con un deslizador. Texto: solo el diagnostico publicado del roast (teardowns), nada inventado. */
       const WWU_INFO = {
-        'Databricks': { slug: 'databricks', plat: 'LinkedIn', why: 'The ad, the infographic and the blog tell the same story, then the playbook ends with nowhere to go.' },
+        'Databricks': { slug: 'databricks', plat: 'LinkedIn', fix: 'The four levers Databricks used to cut AI coding spend by over 50%', why: 'The ad, the infographic and the blog tell the same story, then the playbook ends with nowhere to go.' },
         'Descope': { slug: 'descope', plat: 'LinkedIn', why: 'A real enterprise pain and a tight match, but the six pillars stay secret and the gated checklist has no proof.' },
-        'Drata': { slug: 'drata', plat: 'LinkedIn', why: 'A-LIGN, AWS and Drata make a credible offer, then a clunky headline and six fields sit in front of a replay.' },
+        'Drata': { slug: 'drata', plat: 'LinkedIn', fix: 'Build one AI governance framework instead of two compliance projects', why: 'A-LIGN, AWS and Drata make a credible offer, then a clunky headline and six fields sit in front of a replay.' },
         'Semgrep': { slug: 'semgrep', plat: 'LinkedIn', why: '\u201cAI writes your code?\u201d names the fear. \u201cLearn how\u201d gives the reader nothing specific, and the page has three different asks.' },
         'Kanopy': { slug: 'kanopy-security', plat: 'LinkedIn', why: 'The ad offers a free 90-day assessment. The page only offers \u201cBook a demo.\u201d' },
         'OX Security': { slug: 'ox-security', plat: 'LinkedIn', why: 'A sharp 2 a.m. incident hook, then a page that leads with a horror video and a swag box.' },
@@ -5643,8 +5660,12 @@
             {zc && <button type="button" onClick={() => setZoom((z) => !z)} className="mt-2 self-start bg-transparent border-0 p-0 cursor-pointer font-semibold" style={{ color: '#0a66c2', fontSize: 13 }}>{zoom ? '\u2190 Back to the comparison' : 'Zoom in on the headline \u2192'}</button>}
             {info.why && (
               <div className="mt-4 pt-3 border-t border-gray-100">
-                <div className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: '#0a66c2' }}>What the roast flagged</div>
-                <p className="text-sm text-gray-600" style={{ lineHeight: 1.55 }}>{info.why}</p>
+                <PFBP rows={[
+                  ['Problem', info.why],
+                  ['Feature', info.fix ? <span>The roast’s fix: <b>{'\u201c' + info.fix + '\u201d'}</b></span> : null],
+                  ['Benefit', info.benefit],
+                  ['Proof', 'A real ' + (info.plat || '') + ' ad, scored by AdRoast. Drag the handle to compare.']
+                ]} />
                 {info.slug && <a href={'/teardowns/' + info.slug} className="inline-block mt-2 text-sm font-semibold no-underline" style={{ color: '#0a66c2' }}>Read the full teardown <span className="wwu-arrow">{'\u2192'}</span></a>}
               </div>
             )}
@@ -6232,11 +6253,12 @@
             <h2 className="text-gray-900 mb-5" style={{ fontSize: 'clamp(36px, 7vw, 68px)', fontWeight: 300, letterSpacing: '-0.5px', lineHeight: 1.06, textWrap: 'balance' }}>Your ads get clicks. <span style={{ color: '#0a66c2' }}>The right buyers aren't booking.</span></h2>
             <p className="text-gray-500 mb-3 max-w-xl" style={{ fontSize: '17px', lineHeight: 1.7 }}>I find where your campaign loses the right buyer,<br />then reposition it around them.</p>
             <p className="text-gray-500 mb-4 font-medium" style={{ fontSize: '14px' }}>For B2B software teams running paid campaigns.</p>
-            <div className="flex flex-wrap gap-2 mb-8 sm:mb-12">
-              {["Meta, LinkedIn and Google ads", "Ad and landing page, read as one", "Positioning first, then the words"].map((t) => (
-                <span key={t} className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-gray-200 rounded-full text-gray-600" style={{ background: '#fff', fontSize: '13px' }}><span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#0a66c2' }}></span>{t}</span>
-              ))}
-            </div>
+            <div className="mb-8 sm:mb-10 max-w-2xl"><PFBP rows={[
+              ['Problem', 'Your ads get clicks, but the right buyers don\u2019t book.'],
+              ['Feature', 'I reposition the campaign around the right buyer, ad and landing page together.'],
+              ['Benefit', 'The buyer who clicks finds the promise they came for.'],
+              ['Proof', '20+ public teardowns of real B2B ads, and the before and after below.']
+            ]} /></div>
 
             <div className="mb-3">
               <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} style={{ backgroundColor: '#0a66c2', color: '#fff' }} className="inline-block px-7 py-3 rounded-full font-semibold text-base no-underline hover:opacity-90 transition-opacity">Book a call &rarr;</a>
@@ -6263,8 +6285,8 @@
           {/* WHAT WE OFFER */}
           <section id="offer" className="max-w-5xl mx-auto px-4 pt-10 pb-10 sm:pb-20 w-full scroll-mt-32">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(30px, 7vw, 40px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Two ways to work together.</h2>
-            <p className="text-gray-500 mb-6 max-w-xl" style={{ fontSize: 16, lineHeight: 1.6 }}>Both start with positioning. Pick the one that matches what you already have, then see what is included.</p>
+            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(30px, 7vw, 40px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>One project. Ten business days.</h2>
+            <p className="text-gray-500 mb-6 max-w-xl" style={{ fontSize: 16, lineHeight: 1.6 }}>Positioning first, implemented on the ads and landing pages you already have.</p>
             {ServiceOffers()}
           </section>
 
@@ -6286,7 +6308,12 @@
                 </div>
               ))}
             </div>
-            <p className="text-gray-500 mt-5 max-w-2xl" style={{ fontSize: 16, lineHeight: 1.7 }}>That's a positioning problem, not a copy problem. Most teams fix the ad or the page. I fix the positioning both have to carry: who it's for, what you promise, why you.</p>
+            <div className="mt-6 max-w-2xl"><PFBP rows={[
+              ['Problem', 'It is a positioning problem, not a copy problem. Most teams fix the ad or the page.'],
+              ['Feature', 'I fix the positioning both have to carry: who it\u2019s for, what you promise, why you.'],
+              ['Benefit', 'The buyer who clicked sees themselves and the promise, so they book.'],
+              ['Proof', 'The same gap shows up in real ads from brands you know. See the examples below.']
+            ]} /></div>
           </section>
 
           {/* CASE STUDIES (Marina, 10 dic 2026): antes/despues aprobados, un solo bloque por empresa. Donde hay varios ads: UN antes/despues con flecha clicable y contador. Semgrep: ad + landing (titular del roast, Marina 10 dic). */}
@@ -6294,6 +6321,12 @@
 
           {/* More about the service on the main page (deliverables + sprint) */}
           <section id="how" className="max-w-5xl mx-auto px-4 pb-6 w-full scroll-mt-32">
+            <div className="mb-10 max-w-2xl"><PFBP rows={[
+              ['Problem', 'Most teams fix the ad or the page, not the positioning behind both.'],
+              ['Feature', 'One project: find where you lose the buyer, reposition, implement it on your ads and pages.'],
+              ['Benefit', 'The biggest win ships first, and it takes about 3 hours of your time.'],
+              ['Proof', null]
+            ]} /></div>
             {ServiceDeliverables()}
             {ServiceSprint()}
           </section>
