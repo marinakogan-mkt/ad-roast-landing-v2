@@ -129,10 +129,11 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const img=u=>u?(window.LP_API||'')+'/api/icp?img='+encodeURIComponent(u):'';
 const slug=()=>{const m=location.pathname.match(/\/r\/([^\/?#]+)/);return m?decodeURIComponent(m[1]).toLowerCase():''};
 const stepFromUrl=()=>{const seg=location.pathname.split('/')[3];const q=new URLSearchParams(location.search).get('step');const c=STEPS.includes(seg)?seg:q;return STEPS.includes(c)?c:'verdict'};
-const boardUrl=()=>'/b/'+encodeURIComponent(slug().replace(/\.com$/,''));
+const boardUrl=()=>{const t=new URLSearchParams(location.search).get('to');return '/b/'+encodeURIComponent(slug())+(/^(linkedin|google|meta)$/.test(t||'')?'/'+t:'')+'?from=entry'};
 const urlFor=s=>'/r/'+slug()+'/'+s+(location.search.includes('open=')?'':'');
 const fire=(a,x)=>{if(a!=='lp-lead'&&a!=='lp-view')return;if(a==='lp-view'){try{if(sessionStorage.getItem('lpv-'+slug()))return;sessionStorage.setItem('lpv-'+slug(),'1')}catch(e){}}try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify(Object.assign({action:a,slug:slug()},x||{}))],{type:'application/json'}))}catch(e){}};
 const sc=s=>s<=3?'s-r':s<=6?'s-a':'s-b';
+try{localStorage.setItem('lpseen-'+slug(),String(Date.now()))}catch(e){}
 const seenKey='lp-seen-'+slug();let seen=[];try{seen=JSON.parse(sessionStorage.getItem(seenKey)||'[]')}catch(e){}
 let D,TD=[],step='verdict',sel=0,ME,ALERT=false;
 async function loadMe(){if(ME!==undefined)return;ME='loading';try{const x=await fetch('/api/auth?action=me',{credentials:'same-origin'});ME=x.ok?await x.json():false}catch(e){ME=false}if(step==='review')render()}
