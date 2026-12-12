@@ -19,7 +19,8 @@
     "Weak Creative"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5605AQGKGVUwutZnJw/videocover-high/B56aBZqCvqGUBM-/0/1788210590234?e=2147483647&v=beta&t=PROjiUMq18oYGPReRwuznEh1YvXCjP_bZAAj-LurORU"
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQGKGVUwutZnJw/videocover-high/B56aBZqCvqGUBM-/0/1788210590234?e=2147483647&v=beta&t=PROjiUMq18oYGPReRwuznEh1YvXCjP_bZAAj-LurORU",
+   "blk": true
   },
   {
    "plat": "LinkedIn",
@@ -33,7 +34,8 @@
     "Weak Hook"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5605AQH8GXtwZttu_Q/videocover-high/B56aA.yGhiKkBM-/0/1787759717835?e=2147483647&v=beta&t=SMtJjY7DUWf_ips3YUm66lTknm_C8-WmneNHMLW1BHk"
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQH8GXtwZttu_Q/videocover-high/B56aA.yGhiKkBM-/0/1787759717835?e=2147483647&v=beta&t=SMtJjY7DUWf_ips3YUm66lTknm_C8-WmneNHMLW1BHk",
+   "blk": true
   },
   {
    "plat": "LinkedIn",
@@ -128,6 +130,6 @@
   "e7849bac",
   "f0daf175"
  ],
- "sig": "40b7f5d00c975276",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "2fa29cdc008a1418",
+ "gen": "2026-12-12T04:44:52Z"
 }

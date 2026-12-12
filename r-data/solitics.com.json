@@ -19,7 +19,8 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFjNELt6sYvEQ/videocover-high/B4DaFOoftpI8BI-/0/1792320605992?e=2147483647&v=beta&t=NTRE7t2RrBYk47rEXDeBzGNepyCIqhxlb3NY9CniM8Y"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFjNELt6sYvEQ/videocover-high/B4DaFOoftpI8BI-/0/1792320605992?e=2147483647&v=beta&t=NTRE7t2RrBYk47rEXDeBzGNepyCIqhxlb3NY9CniM8Y",
+   "blk": true
   },
   {
    "plat": "LinkedIn",
@@ -47,7 +48,8 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG6ZC2OXkYg6w/videocover-high/B4DaFOofuIIcBM-/0/1792320603809?e=2147483647&v=beta&t=3qQFdYoVxCriL7rT9CCTcAZkjLwg16m9lsLXHnzbmDU"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG6ZC2OXkYg6w/videocover-high/B4DaFOofuIIcBM-/0/1792320603809?e=2147483647&v=beta&t=3qQFdYoVxCriL7rT9CCTcAZkjLwg16m9lsLXHnzbmDU",
+   "blk": true
   },
   {
    "plat": "Google",
@@ -172,6 +174,6 @@
   "e8891e06",
   "ed8b80bf"
  ],
- "sig": "1f7a01f7e71e83ba",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "113b0f5a1886e7a4",
+ "gen": "2026-12-12T04:44:52Z"
 }

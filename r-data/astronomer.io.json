@@ -19,7 +19,8 @@
     "No Proof"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFiKMC6v7JAtA/videocover-high/B4EZ3lDibyHcBI-/0/1777664404875/Vid3-infrathatworks2mp4?e=2147483647&v=beta&t=lTeM78Kqwq3NUKzaGtFjKT3GOoFVrxqKMgDctnkZQX4"
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFiKMC6v7JAtA/videocover-high/B4EZ3lDibyHcBI-/0/1777664404875/Vid3-infrathatworks2mp4?e=2147483647&v=beta&t=lTeM78Kqwq3NUKzaGtFjKT3GOoFVrxqKMgDctnkZQX4",
+   "blk": true
   },
   {
    "plat": "LinkedIn",
@@ -33,7 +34,8 @@
     "No Pain Signal"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHYyyzJ4zZp-g/videocover-high/B4EZ3lARGCHcBI-/0/1777663547269/Vid4-shortorcheverything1mp4?e=2147483647&v=beta&t=1j2zI2SjiW8yLPXYZTMN2Bu43OwlZJOCLJhTHnkDqoo"
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHYyyzJ4zZp-g/videocover-high/B4EZ3lARGCHcBI-/0/1777663547269/Vid4-shortorcheverything1mp4?e=2147483647&v=beta&t=1j2zI2SjiW8yLPXYZTMN2Bu43OwlZJOCLJhTHnkDqoo",
+   "blk": true
   },
   {
    "plat": "Google",
@@ -166,6 +168,6 @@
   "f49b08bf",
   "ff453138"
  ],
- "sig": "4cb1b8c64b2dc96d",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "eba2be7bf60730c9",
+ "gen": "2026-12-12T04:44:52Z"
 }
