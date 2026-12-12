@@ -11,6 +11,7 @@
 import crypto from 'crypto';
 import { Redis } from '@upstash/redis';
 import { emailForAccessToken, PRM_URL } from './_oauth.js';
+import { peekAccount } from './_tokens.js';
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
@@ -102,10 +103,33 @@ async function detectSite(website, key, asHdr) {
   return { company: d.company || d.brand || '', domain: d.domain || '', icp: d.icp_text || '' };
 }
 
-async function callTool(name, args, key, asHdr) {
+/* Free vs paid (Marina, 12 dic 2026: "esto seria para usuarios pagos; los gratuitos solo verian los
+   diagnosticos que ven hoy en la main page"). Free accounts get the DIAGNOSIS only (scores, verdict,
+   buyer mismatch, issue titles); the fixes, the fix kit and the full report are for paid plans. */
+const LIST_LIVE_ADS_PER_DAY = { free: 3, starter: 10, pro: 30 }; // unlimited (Marina) has no cap
+async function accountTier(email) {
+  try { const b = await peekAccount(redis, email); const plan = (b && b.plan) || 'free'; return { plan, paid: plan !== 'free' }; }
+  catch (e) { return { plan: 'free', paid: false }; } // unknown plan -> the safe, cheaper side
+}
+async function listLiveAdsOverCap(email, plan) {
+  const cap = LIST_LIVE_ADS_PER_DAY[plan];
+  if (!cap) return null;
+  try {
+    const k = `mcp:lla:${new Date().toISOString().slice(0, 10)}:${email}`;
+    const n = await redis.incr(k);
+    if (n === 1) await redis.expire(k, 60 * 60 * 48);
+    return n > cap ? cap : null;
+  } catch (e) { return null; } // fail open, like the rest of the entitlement code
+}
+const UPGRADE = 'Full roasts, fixes and the fix kit are on paid plans: https://www.adroast.in/#pricing';
+
+async function callTool(name, args, key, asHdr, who) {
   args = args || {};
+  who = who || { email: '', plan: 'unlimited', paid: true };
   if (name === 'list_live_ads') {
     if (!args.website) throw new Error('website is required');
+    const over = await listLiveAdsOverCap(who.email, who.plan);
+    if (over) return { limit_reached: true, message: `Daily limit reached: ${over} boards per day on the ${who.plan} plan. Try again tomorrow or upgrade at https://www.adroast.in/#pricing.` };
     const site = await detectSite(args.website, key, asHdr);
     const r = await fetch(`${ORIGIN}/api/icp`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'x-adroast-via': 'mcp', ...(asHdr ? { 'x-adroast-as': asHdr } : {}) }, body: JSON.stringify({ action: 'ads-fetch', company: site.company, domain: site.domain || args.website, icp: site.icp }) });
     const d = await r.json().catch(() => ({}));
@@ -114,14 +138,20 @@ async function callTool(name, args, key, asHdr) {
     // older contaminated board cache can never leak one through the MCP.
     const ads = (d.ads || [])
       .filter(a => a.flag !== 'capture_fail' && !a._captureFail)
-      .map(a => ({ platform: a.plat, headline: a.head || a.title || '', score: a.score, verdict: a.verdict || '', fix: a.fix || '', creative: a.img || null, detail_url: a.detailUrl || null }));
-    return { company: site.company || args.website, buyer: site.icp || null, count: ads.length, ads };
+      .map(a => ({ platform: a.plat, headline: a.head || a.title || '', score: a.score, verdict: a.verdict || '', ...(who.paid ? { fix: a.fix || '' } : {}), creative: a.img || null, detail_url: a.detailUrl || null }));
+    return { company: site.company || args.website, buyer: site.icp || null, count: ads.length, ads, ...(who.paid ? {} : { plan: 'free', note: 'Free accounts see the diagnosis (score and verdict). ' + UPGRADE }) };
   }
   if (name === 'get_report') {
     if (!args.report_id) throw new Error('report_id is required');
     const r = await fetch(`${ORIGIN}/api/roast-view?id=${encodeURIComponent(args.report_id)}`);
     if (!r.ok) throw new Error('Report not found');
     const d = await r.json().catch(() => ({}));
+    if (!who.paid) {
+      const r0 = d.result || d;
+      return { report_id: args.report_id, link: `${ORIGIN}/?id=${args.report_id}`, plan: 'free', company: d.company || null, platform: d.platform || null,
+               overall_score: r0.overall_score ?? null, icp_mismatch: r0.icp_mismatch || '',
+               issues: (r0.issues || []).map(i => ({ title: i.title, score: i.score })), note: 'Free accounts see the diagnosis only. ' + UPGRADE };
+    }
     return { report_id: args.report_id, link: `${ORIGIN}/?id=${args.report_id}`, ...d };
   }
   if (name === 'roast_ad') {
@@ -187,6 +217,19 @@ async function callTool(name, args, key, asHdr) {
     }
     const ent = d._entitlement || {};
     if (ent.full === false) return { locked: true, message: "This roast is gated because the account is out of free roasts. Top up at adroast.in or roast the account's worst ad free from the board.", overall_score: d.overall_score ?? null };
+    if (!who.paid) {
+      // Diagnosis only: score, the buyer mismatch and what is wrong (titles). No explanations, fixes or recommendation.
+      return {
+        report_id: d._reportId || null,
+        link: d._reportId ? `${ORIGIN}/?id=${d._reportId}` : null,
+        plan: 'free',
+        overall_score: d.overall_score ?? null,
+        icp_mismatch: d.icp_mismatch || '',
+        issues: (d.issues || []).map(i => ({ title: i.title, score: i.score })),
+        landing_page_score: d.landing_page_roast?.overall_score ?? null,
+        note: 'Free accounts see the diagnosis. ' + UPGRADE,
+      };
+    }
     return {
       report_id: d._reportId || null,
       link: d._reportId ? `${ORIGIN}/?id=${d._reportId}` : null,
@@ -253,7 +296,8 @@ export async function mcpHandler(req, res) {
       const name = body.params && body.params.name;
       const args = (body.params && body.params.arguments) || {};
       try {
-        const out = await callTool(name, args, key, String(req.headers['x-adroast-as'] || '').toLowerCase() === 'apify' ? 'apify' : '');
+        const who = { email, ...(await accountTier(email)) };
+        const out = await callTool(name, args, key, String(req.headers['x-adroast-as'] || '').toLowerCase() === 'apify' ? 'apify' : '', who);
         return res.status(200).json(rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(out, null, 2) }] }));
       } catch (e) {
         return res.status(200).json(rpcResult(id, { content: [{ type: 'text', text: 'Error: ' + (e && e.message || e) }], isError: true }));
