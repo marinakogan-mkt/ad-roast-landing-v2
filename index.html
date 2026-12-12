@@ -5452,12 +5452,7 @@
                   <div className="text-xs font-semibold uppercase tracking-wide mb-3" style={{ color: '#0a66c2' }}>{o.tag}</div>
                   <h3 className="text-gray-900 mb-1" style={{ fontSize: '26px', fontWeight: 500, letterSpacing: '-0.2px' }}>{o.name}</h3>
                   <div className="mb-4 text-gray-500 font-medium" style={{ fontSize: '14px' }}>{o.sub}</div>
-                  <div className="mb-5"><PFBP rows={[
-                    ['Problem', 'Your campaign loses the right buyer between the ad and the page.'],
-                    ['Feature', 'Positioning first, then implemented on your current ads and pages. Same designs.'],
-                    ['Benefit', 'One message the right buyer recognizes, and the biggest win ships first.'],
-                    ['Proof', 'Real ads and pages, before and after, in the examples below.']
-                  ]} /></div>
+                  <div className="mb-5"><p className="text-gray-500" style={{ fontSize: 16, lineHeight: 1.7 }}>Your campaign loses the right buyer between the ad and the page. Positioning first, then implemented on your current ads and pages. Same designs. One message the right buyer recognizes, and the biggest win ships first. Real ads and pages, before and after, in the examples below.</p></div>
                   <div><a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} style={{ backgroundColor: '#0a66c2', color: '#fff' }} className="inline-block px-6 py-3 rounded-full font-semibold text-sm no-underline hover:opacity-90 transition-opacity">Book a call</a></div>
                   <p className="text-xs text-gray-500 mt-2">{o.fit}</p>
                 </div>
@@ -5660,12 +5655,12 @@
             {zc && <button type="button" onClick={() => setZoom((z) => !z)} className="mt-2 self-start bg-transparent border-0 p-0 cursor-pointer font-semibold" style={{ color: '#0a66c2', fontSize: 13 }}>{zoom ? '\u2190 Back to the comparison' : 'Zoom in on the headline \u2192'}</button>}
             {info.why && (
               <div className="mt-4 pt-3 border-t border-gray-100">
-                <PFBP rows={[
-                  ['Problem', info.why],
-                  ['Feature', info.fix ? <span>The roast’s fix: <b>{'\u201c' + info.fix + '\u201d'}</b></span> : null],
-                  ['Benefit', info.benefit],
-                  ['Proof', 'A real ' + (info.plat || '') + ' ad, scored by AdRoast. Drag the handle to compare.']
-                ]} />
+                <div className="text-sm text-gray-600" style={{ lineHeight: 1.65 }}>
+                  <p className="mb-1.5">{info.why}</p>
+                  {info.fix && <p className="mb-1.5">The roast’s fix: <b>{'\u201c' + info.fix + '\u201d'}</b></p>}
+                  {info.benefit && <p className="mb-1.5">{info.benefit}</p>}
+                  <p className="mb-1.5">A real {(info.plat || '')} ad, scored by AdRoast. Drag the handle to compare.</p>
+                </div>
                 {info.slug && <a href={'/teardowns/' + info.slug} className="inline-block mt-2 text-sm font-semibold no-underline" style={{ color: '#0a66c2' }}>Read the full teardown <span className="wwu-arrow">{'\u2192'}</span></a>}
               </div>
             )}
@@ -6253,12 +6248,7 @@
             <h2 className="text-gray-900 mb-5" style={{ fontSize: 'clamp(36px, 7vw, 68px)', fontWeight: 300, letterSpacing: '-0.5px', lineHeight: 1.06, textWrap: 'balance' }}>Your ads get clicks. <span style={{ color: '#0a66c2' }}>The right buyers aren't booking.</span></h2>
             <p className="text-gray-500 mb-3 max-w-xl" style={{ fontSize: '17px', lineHeight: 1.7 }}>I find where your campaign loses the right buyer,<br />then reposition it around them.</p>
             <p className="text-gray-500 mb-4 font-medium" style={{ fontSize: '14px' }}>For B2B software teams running paid campaigns.</p>
-            <div className="mb-8 sm:mb-10 max-w-2xl"><PFBP rows={[
-              ['Problem', 'Your ads get clicks, but the right buyers don\u2019t book.'],
-              ['Feature', 'I reposition the campaign around the right buyer, ad and landing page together.'],
-              ['Benefit', 'The buyer who clicks finds the promise they came for.'],
-              ['Proof', '20+ public teardowns of real B2B ads, and the before and after below.']
-            ]} /></div>
+            <div className="mb-8 sm:mb-10 max-w-2xl"><p className="text-gray-500" style={{ fontSize: 16, lineHeight: 1.7 }}>I reposition the campaign around the right buyer, ad and landing page together, so the buyer who clicks finds the promise they came for. 20+ public teardowns of real B2B ads, and the before and after below.</p></div>
 
             <div className="mb-3">
               <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} style={{ backgroundColor: '#0a66c2', color: '#fff' }} className="inline-block px-7 py-3 rounded-full font-semibold text-base no-underline hover:opacity-90 transition-opacity">Book a call &rarr;</a>
@@ -6293,7 +6283,7 @@
           {/* THE PROBLEM: Message Drift in 3 steps */}
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>The problem</div>
-            <h2 className="text-gray-900 mb-4" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>The ad gets the click.{' '}<br className="hidden sm:inline" />Message Drift loses the buyer afterward.</h2>
+            <h2 className="text-gray-900 mb-4 sm:whitespace-nowrap" style={{ fontSize: 'clamp(26px, 2.55vw, 25.5px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>We find where your campaign loses the buyer, then reposition it around them.</h2>
             <div className="mb-6 sm:mb-8 max-w-2xl rounded-lg p-4" style={{ background: '#f7f9fc', borderLeft: '3px solid #0a66c2', color: '#1f2937', fontSize: 16, lineHeight: 1.6 }}><strong className="font-semibold">Message Drift</strong> is when your ad promises one thing and your landing page says another, so the buyer who clicked doesn't find what they came for.</div>
             <div className="grid md:grid-cols-3 gap-4">
               {[
@@ -6308,12 +6298,7 @@
                 </div>
               ))}
             </div>
-            <div className="mt-6 max-w-2xl"><PFBP rows={[
-              ['Problem', 'It is a positioning problem, not a copy problem. Most teams fix the ad or the page.'],
-              ['Feature', 'I fix the positioning both have to carry: who it\u2019s for, what you promise, why you.'],
-              ['Benefit', 'The buyer who clicked sees themselves and the promise, so they book.'],
-              ['Proof', 'The same gap shows up in real ads from brands you know. See the examples below.']
-            ]} /></div>
+            <div className="mt-6 max-w-2xl"><p className="text-gray-500" style={{ fontSize: 16, lineHeight: 1.7 }}>It is a positioning problem, not a copy problem. Most teams fix the ad or the page. I fix the positioning both have to carry: who it’s for, what you promise, why you. The buyer who clicked sees themselves and the promise, so they book. The same gap shows up in real ads from brands you know. See the examples below.</p></div>
           </section>
 
           {/* CASE STUDIES (Marina, 10 dic 2026): antes/despues aprobados, un solo bloque por empresa. Donde hay varios ads: UN antes/despues con flecha clicable y contador. Semgrep: ad + landing (titular del roast, Marina 10 dic). */}
@@ -6321,12 +6306,7 @@
 
           {/* More about the service on the main page (deliverables + sprint) */}
           <section id="how" className="max-w-5xl mx-auto px-4 pb-6 w-full scroll-mt-32">
-            <div className="mb-10 max-w-2xl"><PFBP rows={[
-              ['Problem', 'Most teams fix the ad or the page, not the positioning behind both.'],
-              ['Feature', 'One project: find where you lose the buyer, reposition, implement it on your ads and pages.'],
-              ['Benefit', 'The biggest win ships first, and it takes about 3 hours of your time.'],
-              ['Proof', null]
-            ]} /></div>
+            <div className="mb-10 max-w-2xl"><p className="text-gray-500" style={{ fontSize: 16, lineHeight: 1.7 }}>Most teams fix the ad or the page, not the positioning behind both. One project: find where you lose the buyer, reposition, implement it on your ads and pages. The biggest win ships first, and it takes about 3 hours of your time.</p></div>
             {ServiceDeliverables()}
             {ServiceSprint()}
           </section>
