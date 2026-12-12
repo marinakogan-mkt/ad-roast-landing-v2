@@ -102,6 +102,22 @@
     .wwu-handle { transition: transform .15s; }
     .wwu-cmp:hover .wwu-handle { transform: translate(-50%, -50%) scale(1.12); }
     @media (prefers-reduced-motion: reduce) { .wwu-reveal { opacity: 1; transform: none; transition: none; } .wwu-tile, .wwu-arrow, .wwu-handle { transition: none; } }
+    .md-step { position:relative; border:1px solid #e5e7eb; border-radius:16px; padding:20px; background:#fff; height:100%; transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s, border-color .22s; }
+    .md-step:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 30px rgba(10,102,194,.12); border-color:#0a66c2; }
+    .md-step.bad { background:#fef2f2; border-color:#fecaca; } .md-step.bad:hover { border-color:#dc2626; box-shadow:0 12px 30px rgba(220,38,38,.14); }
+    .md-n { width:26px; height:26px; border-radius:99px; background:#0a66c2; color:#fff; font-size:12px; font-weight:800; display:grid; place-items:center; margin-bottom:12px; }
+    .md-step.bad .md-n { background:#dc2626; }
+    .md-vis { height:132px; margin-bottom:14px; display:flex; align-items:center; justify-content:center; }
+    .md-step h3 { font-size:17px; font-weight:600; margin:0 0 4px; color:#111827; letter-spacing:-.2px; } .md-step.bad h3 { color:#b91c1c; }
+    .md-step p { margin:0; font-size:14.5px; line-height:1.55; color:#6b7280; }
+    .md-ad, .md-pg { width:100%; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; background:#fff; }
+    .md-ad-h { display:flex; gap:7px; align-items:center; padding:8px 10px; font-size:11px; } .md-ad-h i { width:20px; height:20px; border-radius:5px; background:#0a66c2; } .md-ad-h span { color:#9ca3af; margin-left:auto; }
+    .md-ad-b { background:linear-gradient(135deg,#0a66c2,#60a5fa); color:#fff; font-weight:700; font-size:16px; line-height:1.15; padding:18px 14px; }
+    .md-pg-bar { display:flex; gap:4px; padding:7px 9px; background:#f3f4f6; } .md-pg-bar i { width:7px; height:7px; border-radius:7px; background:#d1d5db; }
+    .md-pg-b { padding:14px 14px 4px; font-weight:700; font-size:16px; line-height:1.15; color:#111827; } .md-pg-s { padding:0 14px 14px; font-size:11px; color:#6b7280; }
+    .md-gone { display:flex; flex-direction:column; align-items:center; gap:6px; font-weight:700; color:#b91c1c; font-size:15px; } .md-gone span { width:56px; height:56px; border-radius:99px; background:#fee2e2; display:grid; place-items:center; font-size:30px; line-height:1; transition: transform .22s; }
+    .md-step.bad:hover .md-gone span { transform: scale(1.12) rotate(90deg); }
+    @media (prefers-reduced-motion: reduce) { .md-step, .md-step:hover, .md-gone span { transition:none; transform:none; } }
     .card-lift { transition: transform 0.2s, box-shadow 0.2s; }
     .card-lift:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
     /* Result card: grows a touch on hover so the section feels alive and tactile. */
@@ -5491,7 +5507,7 @@
           </nav>
         );
       };
-      const WWUReveal = ({ children, className }) => {
+      const WWUReveal = ({ children, className, delay }) => {
         const ref = React.useRef(null);
         const [on, setOn] = React.useState(false);
         React.useEffect(() => {
@@ -5500,7 +5516,7 @@
           if (ref.current) io.observe(ref.current);
           return () => io.disconnect();
         }, []);
-        return <div ref={ref} className={'wwu-reveal ' + (on ? 'in ' : '') + (className || '')}>{children}</div>;
+        return <div ref={ref} className={'wwu-reveal ' + (on ? 'in ' : '') + (className || '')} style={delay ? { transitionDelay: delay + 'ms' } : undefined}>{children}</div>;
       };
       const WWU_DIMS = { 'databricks-ad-f.jpg': [1920, 1469], 'drata-ad-f.jpg': [1920, 1505], 'cyberhaven-landing.jpg': [1920, 651], 'databricks-ad.jpg': [1800, 598], 'descope-ad1.jpg': [1800, 1259], 'descope-ad2.jpg': [1800, 1259], 'descope-landing.jpg': [1920, 651], 'drata-ad.jpg': [1800, 1007], 'drata-landing.jpg': [1920, 651], 'kanopy-ad1.jpg': [1520, 800], 'kanopy-ad2.jpg': [1520, 800], 'kanopy-ad3.jpg': [1520, 800], 'kanopy-landing.jpg': [1920, 651], 'ox-ad1.jpg': [1720, 900], 'ox-ad2.jpg': [1720, 900], 'ox-ad3.jpg': [1720, 900], 'semgrep-ad.jpg': [1800, 1366], 'semgrep-landing.jpg': [1920, 651] };
       const WWU_CASES = [
@@ -6285,17 +6301,21 @@
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>The problem</div>
             <h2 className="text-gray-900 mb-4 sm:whitespace-nowrap" style={{ fontSize: 'clamp(26px, 2.55vw, 25.5px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>We find where your campaign loses the buyer, then reposition it around them.</h2>
             <div className="mb-6 sm:mb-8 max-w-2xl rounded-lg p-4" style={{ background: '#f7f9fc', borderLeft: '3px solid #0a66c2', color: '#1f2937', fontSize: 16, lineHeight: 1.6 }}><strong className="font-semibold">Message Drift</strong> is when your ad promises one thing and your landing page says another, so the buyer who clicked doesn't find what they came for.</div>
-            <div className="grid md:grid-cols-3 gap-4">
+            <p className="text-gray-900 font-semibold mb-4" style={{ fontSize: 17 }}>Here is what happens to one paid click:</p>
+            <div className="grid md:grid-cols-3 gap-4 md-flow">
               {[
-                { n: "1 \u00b7 The ad", t: "Makes a promise", d: "It speaks to one buyer about one outcome, like \u201ccut your cloud bill this quarter.\u201d The right person clicks.", bad: false },
-                { n: "2 \u00b7 The landing page", t: "Changes the subject", d: "It opens with a platform overview, a feature list or a different buyer. The promise from the ad isn't there.", bad: false },
-                { n: "3 \u00b7 The buyer", t: "Leaves", d: "They don't see themselves or the promise, so they don't book. You paid for the click and got no demo.", bad: true }
+                { k: 'ad', cap: "Your ad promises something specific.", d: "The right person sees it, likes it and clicks.", node: <div className="md-ad"><div className="md-ad-h"><i></i><b>Acme Cloud</b><span>Promoted</span></div><div className="md-ad-b">Cut your cloud bill 30% this quarter</div></div> },
+                { k: 'page', cap: "The page they land on talks about something else.", d: "No cloud bill, no 30%. The promise is gone.", node: <div className="md-pg"><div className="md-pg-bar"><i></i><i></i><i></i></div><div className="md-pg-b">The AI platform for modern teams</div><div className="md-pg-s">Dashboards, workflows, 200+ integrations</div></div> },
+                { k: 'buyer', bad: true, cap: "The buyer closes the tab.", d: "You paid for the click. You got no demo.", node: <div className="md-gone"><span>&times;</span>Tab closed</div> }
               ].map((c, i) => (
-                <div key={i} className="p-5 sm:p-6 border rounded-lg hover:shadow-md transition-all card-lift" style={c.bad ? { borderColor: '#fecaca', background: '#fef2f2' } : { borderColor: '#e5e7eb' }}>
-                  <div className="text-xs font-bold uppercase tracking-wide mb-2" style={{ color: c.bad ? '#b91c1c' : '#0a66c2' }}>{c.n}</div>
-                  <h3 className="mb-1.5" style={{ fontSize: 20, fontWeight: 500, color: c.bad ? '#b91c1c' : '#111827' }}>{c.t}</h3>
-                  <p className="text-gray-500" style={{ fontSize: 14.5, lineHeight: 1.6 }}>{c.d}</p>
-                </div>
+                <WWUReveal key={c.k} delay={i * 220}>
+                  <div className={'md-step' + (c.bad ? ' bad' : '')}>
+                    <div className="md-n">{i + 1}</div>
+                    <div className="md-vis">{c.node}</div>
+                    <h3>{c.cap}</h3>
+                    <p>{c.d}</p>
+                  </div>
+                </WWUReveal>
               ))}
             </div>
             <div className="mt-6 max-w-2xl"><p className="text-gray-500" style={{ fontSize: 16, lineHeight: 1.7 }}>It is a positioning problem, not a copy problem. Most teams fix the ad or the page. I fix the positioning both have to carry: who it’s for, what you promise, why you. The buyer who clicked sees themselves and the promise, so they book. The same gap shows up in real ads from brands you know. See the examples below.</p></div>
