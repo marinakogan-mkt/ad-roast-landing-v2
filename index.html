@@ -10910,6 +10910,26 @@
         else fetch('/api/icp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function(){});
       };
       send(payload);
+      /* DM -> entry -> board (Marina, 10 dic 2026): quien abre /b/<dominio> ve primero su entry page /r/<dominio> si ya la
+         tenemos. Corre DESPUES del beacon de arriba, asi la apertura del DM queda contada igual (sendBeacon sobrevive a
+         la navegacion). Sin dato (HEAD 404), con ?from=entry o con la marca lpseen-<dominio> (30 dias), sigue al board como
+         siempre. Sub-rutas /b/<dom>/linkedin etc. no se tocan. HEAD a un estatico: 0 funciones. */
+      try {
+        if (entry === 'board' && !q.get('from') && /^\/(?:b|board)\/[^\/?#]+(?:\/(?:linkedin|google|meta))?\/?$/.test(p) && !navigator.webdriver) {
+          var dom = slug.toLowerCase().replace(/^www\./, '');
+          var seenAt = 0; try { seenAt = parseInt(localStorage.getItem('lpseen-' + dom) || '0', 10) || 0; } catch (e) {}
+          if (/^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$/.test(dom) && !(seenAt && Date.now() - seenAt < 30 * 864e5)) {
+            fetch('/r-data/' + encodeURIComponent(dom) + '.json', { method: 'HEAD' }).then(function (r) {
+              if (!r || !r.ok) return;
+              var o = new URLSearchParams();
+              ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { if (q.get(k)) o.set(k, q.get(k)); });
+              if (!o.get('utm_source')) { o.set('utm_source', 'dm'); o.set('utm_medium', 'entry'); }
+              var sub = (p.match(/\/(linkedin|google|meta)\/?$/) || [])[1]; if (sub) o.set('to', sub);
+              location.replace('/r/' + encodeURIComponent(dom) + '?' + o.toString());
+            }).catch(function () {});
+          }
+        }
+      } catch (e) {}
       // "Stayed" signal: 10s visible, or a scroll, click or key. Link scanners never send it.
       var engaged = false, shown = 0, timer = null;
       var fire = function () {
