@@ -155,7 +155,7 @@ h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;max-width:820px}
 .th .im{transition:transform .3s}.th:hover .im{transform:scale(1.04)}
 .strip{padding-top:18px!important;padding-bottom:14px!important}
 .pc,.tcard,.stat{transition:transform .18s,box-shadow .18s,border-color .18s}.pc:hover,.tcard:hover,.stat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,102,194,.12)}
-.pf .pi,.th .pi{transition:transform .2s}.th:hover .pi{transform:scale(1.15) rotate(-4deg)}
+.pf .pi,.th .pi{transition:transform .2s}.th:hover .pi{transform:scale(1.15)}
 @media(prefers-reduced-motion:reduce){.th,.th .im,.th .pi{transition:none!important}.th:hover{transform:none!important}}
 
 /* mismo branding que el board y la home (Marina, 12 dic): mismas curvas, tiempos y colores que index.html */
@@ -195,11 +195,12 @@ main>*:nth-child(1){animation-delay:.05s}main>*:nth-child(2){animation-delay:.15
 .menu button:hover i{background:var(--accent);transform:scaleY(1.6);transition:transform .15s,background .2s}.menu button i{transition:transform .15s,background .2s}
 .prog span{transition:background .2s}
 input[type=email]:hover{border-color:#9ca3af}
-.chipco img,.co img,.hero img.lg{transition:transform .22s cubic-bezier(.22,1,.36,1)}.co:hover img,.chipco:hover img,.hero:hover img.lg{transform:scale(1.08) rotate(-3deg)}
+.chipco img,.co img,.hero img.lg{transition:transform .22s cubic-bezier(.22,1,.36,1)}.co:hover img,.chipco:hover img,.hero:hover img.lg{transform:scale(1.08)}
 .adimg img,.pc .pim img,.tcard .tim img{transition:transform .35s cubic-bezier(.22,1,.36,1)}.adc:hover .adimg img,.pc:hover .pim img,.tcard:hover .tim img{transform:scale(1.04)}
 .adc{transition:box-shadow .22s,transform .22s cubic-bezier(.22,1,.36,1)}.adc:hover{box-shadow:0 12px 30px rgba(0,0,0,.10)}
 .row:focus-visible,.btn:focus-visible,.pill:focus-visible,.th:focus-visible{outline:0;box-shadow:0 0 0 4px rgba(10,102,194,.18)}
 @media(prefers-reduced-motion:reduce){main>*,.gc,.pf .p1,.pc,.tdc2,.stat,.cell,.sbar i,.th .bar{animation:none!important;opacity:1!important;width:auto}.th .bar{width:100%!important}.scb:hover,.vb:hover,.vc:hover,.gc:hover,.pf .p1:hover,.pc:hover,.tdc2:hover{transform:none!important}}
+[data-board]{cursor:pointer}.gc[data-board]:focus-visible,.p1[data-board]:focus-visible,.pc[data-board]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style></head><body>
 <header><div class="logo"><img src="/favicon.png" alt="">AdRoast<span class="crumb">Your Ad Review</span></div><div class="hr" style="grid-column:2/4;justify-content:flex-end"><nav class="menu" id="menu" aria-label="Steps"></nav><div class="gift" id="gift"></div><button class="pill hide-m" id="tdb">Example teardowns</button><button class="pill p" id="b1">Book a call</button></div></header><div id="ov"></div>
 <main id="m"><p class="lead">Loading…</p></main>
@@ -213,13 +214,24 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const img=u=>u?(window.LP_API||'')+'/api/icp?img='+encodeURIComponent(u):'';
 const slug=()=>{const m=location.pathname.match(/\/r\/([^\/?#]+)/);return m?decodeURIComponent(m[1]).toLowerCase():''};
 const stepFromUrl=()=>{const seg=location.pathname.split('/')[3];const q=new URLSearchParams(location.search).get('step');const c=STEPS.includes(seg)?seg:q;return STEPS.includes(c)?c:'verdict'};
-const boardUrl=()=>{const t=new URLSearchParams(location.search).get('to');return '/b/'+encodeURIComponent(slug())+(/^(linkedin|google|meta)$/.test(t||'')?'/'+t:'')+'?from=entry'};
+const boardUrl=(pl)=>{const t=pl||new URLSearchParams(location.search).get('to');return '/b/'+encodeURIComponent(slug())+(/^(linkedin|google|meta)$/.test(t||'')?'/'+t:'')+'?from=entry'};
 const urlFor=s=>'/r/'+slug()+'/'+s+(location.search.includes('open=')?'':'');
 const fire=(a,x)=>{if(a!=='lp-lead'&&a!=='lp-view')return;if(a==='lp-view'){try{if(sessionStorage.getItem('lpv-'+slug()))return;sessionStorage.setItem('lpv-'+slug(),'1')}catch(e){}}try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([JSON.stringify(Object.assign({action:a,slug:slug()},x||{}))],{type:'application/json'}))}catch(e){}};
 const sc=s=>s<=3?'s-r':s<=6?'s-a':'s-b';
 try{localStorage.setItem('lpseen-'+slug(),String(Date.now()))}catch(e){}
 const seenKey='lp-seen-'+slug();let seen=[];try{seen=JSON.parse(sessionStorage.getItem(seenKey)||'[]')}catch(e){}
 let D,TD=[],step='verdict',sel=0,ME,ALERT=false;
+let MPL=null;
+function bindGate(root,pl){const f=root.querySelector('#f');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const g=root.querySelector('#msg');g.className='msg';g.textContent='Sending…';
+    try{const x=await fetch('/api/auth?action=roast-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,next:boardUrl(pl)})});const j=await x.json().catch(()=>({}));
+      if(!x.ok){g.textContent=j.error||'Please check the email and try again.';return}
+      fire('lp-lead',{email:f.email.value.trim().toLowerCase(),ref:'signin-link'});
+      g.className='msg ok';g.textContent='Check your inbox: the link signs you in and opens your board (expires in 15 min).';f.style.display='none'}catch(err){g.textContent='Something failed. Try again in a minute.'}}}
+const PLN={linkedin:'LinkedIn',google:'Google',meta:'Meta'};
+function boardModal(pl){pl=/^(linkedin|google|meta)$/.test(pl||'')?pl:'';MPL=pl;fire('lp-click',{what:'board'+(pl?'-'+pl:'')});const ov=document.getElementById('ov');
+  const draw=()=>{ov.innerHTML=`<div class="scrim" id="sc"><div class="modal"><button class="close" id="cx">✕</button><h2 style="margin:0 0 4px;font-size:18px">Open the ${pl?PLN[pl]+' ':''}board for ${esc(D.company)}</h2><p style="color:var(--slate);font-size:13px;margin:0 0 6px">${pl?'It opens on the '+PLN[pl]+' ads.':'Every live ad we scored, with its diagnosis and fix.'}</p>${gateHtml(pl)}</div></div>`;
+    document.getElementById('cx').onclick=closeOv;document.getElementById('sc').onclick=e=>{if(e.target.id==='sc')closeOv()};bindGate(ov,pl)};
+  draw();if(ME===undefined){ME='loading';fetch('/api/auth?action=me',{credentials:'same-origin'}).then(x=>x.ok?x.json():false).catch(()=>false).then(v=>{ME=v;if(ov.querySelector('.modal'))draw()})}}
 async function loadMe(){if(ME!==undefined)return;ME='loading';try{const x=await fetch('/api/auth?action=me',{credentials:'same-origin'});ME=x.ok?await x.json():false}catch(e){ME=false}if(step==='review')render()}
 const fmtD=s=>{try{return new Date(s).toLocaleDateString('en-US',{month:'short',day:'numeric'})}catch(e){return ''}};
 const BOOKQ=BOOK+'?hide_gdpr_banner=1&embed_type=Inline';
@@ -251,27 +263,27 @@ const PI=p=>p==='LinkedIn'?'<svg class="pi" viewBox="0 0 24 24" aria-label="Link
 const phold=(a)=>a.img?`<img src="${esc(img(a.img))}" alt="${esc(a.title)}" loading="lazy" onerror="this.style.display='none'">`:`<span>${PI(a.plat)}<br>${esc(a.plat)} ad<br>(no image captured)</span>`;
 const buyerShort=()=>{let b=String((D&&D.buyer)||'').trim();const k=b.indexOf(' at ');if(k>20)b=b.slice(0,k);if(b.length>170){b=b.slice(0,170);b=b.slice(0,b.lastIndexOf(' '))+'…'}return b.replace(/[.\s]+$/,'')+'.'};
 const VAR=(location.hash.replace('#','')||new URLSearchParams(location.search).get('v')||'a').slice(0,1);
-const adBtn=cta=>cta===false?'':`<button class="btn" data-go="review">Open the full review for this ad →</button><small class="btnnote">You create a free AdRoast account to open it.</small>`;
+const adBtn=cta=>cta===false?'':`<button class="btn" data-board="">Open the full board for this ad →</button><small class="btnnote">You create a free AdRoast account to open it.</small>`;
 const adTags=a=>a.tags&&a.tags.length?`<div class="tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:'';
 const adCardB=(a,cta)=>{const c=barc(a.score),said=(a.head||'').trim(),ttl=(a.title||'').trim();
-  return `<div class="vb"><div class="vbh" style="background:${c}"><div class="vbs">${a.score}<small>/10</small></div><div class="vbt"><span>Ad score from the roast</span><b>${esc(a.verdict)}</b></div></div><div class="vbb"><div class="vbi">${phold(a)}${said?`<div class="undr"><span class="fl">Headline under the ad</span><b>${esc(said)}</b></div>`:''}</div><div class="vbr"><div class="fld"><span class="fl">Platform</span><span class="fv">${PI(a.plat)}${esc(a.plat)}</span></div>${ttl&&ttl!==said?`<div class="fld col"><span class="fl">Ad title in the ad library</span><span class="fv2">${esc(ttl)}</span></div>`:''}${adTags(a)}${a.fix?`<div class="dx"><b>Fix</b><p>${esc(a.fix)}</p></div>`:''}${adBtn(cta)}</div></div></div>`};
+  return `<div class="vb"><div class="vbh" style="background:${c}"><div class="vbs">${a.score}<small>/10</small></div><div class="vbt"><span>Ad score from the roast</span><b>${esc(a.verdict)}</b></div></div><div class="vbb"><div class="vbi">${phold(a)}${said?`<div class="undr"><span class="fl">Headline under the ad</span><b>${esc(said)}</b></div>`:''}</div><div class="vbr"><div class="fld"><span class="fl">Platform</span><span class="fv" data-board="${esc(String(a.plat||'').toLowerCase())}" role="button" tabindex="0" style="cursor:pointer">${PI(a.plat)}${esc(a.plat)}</span></div>${ttl&&ttl!==said?`<div class="fld col"><span class="fl">Ad title in the ad library</span><span class="fv2">${esc(ttl)}</span></div>`:''}${adTags(a)}${a.fix?`<div class="dx"><b>Fix</b><p>${esc(a.fix)}</p></div>`:''}${adBtn(cta)}</div></div></div>`};
 const adCardC=(a,cta)=>{const c=barc(a.score),said=(a.head||'').trim(),ttl=(a.title||'').trim(),pct=a.score*10;
   return `<div class="vc"><div class="vci"><div class="ring" style="--c:${c};--p:${pct}"><div><b>${a.score}</b><small>/10</small></div></div>${phold(a)}</div><div class="vcx"><span class="fl">Ad score from the roast</span><blockquote style="border-color:${c}">“${esc(a.verdict)}”</blockquote>${adTags(a)}<table class="vct"><tr><td class="fl">Platform</td><td>${PI(a.plat)}${esc(a.plat)}</td></tr>${said?`<tr><td class="fl">Headline under the ad</td><td><b>${esc(said)}</b></td></tr>`:''}${ttl&&ttl!==said?`<tr><td class="fl">Ad title in the ad library</td><td>${esc(ttl)}</td></tr>`:''}</table>${a.fix?`<div class="dx"><b>Fix</b><p>${esc(a.fix)}</p></div>`:''}${adBtn(cta)}</div></div>`};
 const adCardA=(a,cta)=>{const said=(a.head||'').trim(),ttl=(a.title||'').trim(),sc2=barc(a.score);
   return `<div class="adc"><div class="adimg ${a.img?'':'none'}"><span class="adlab">Ad</span>${phold(a)}${said?`<div class="undr"><span class="fl">Headline under the ad</span><b>${esc(said)}</b></div>`:''}</div><div class="adx">
-<div class="scb" style="--c:${sc2}"><div class="scn">${a.score}<small>/10</small></div><div class="scr"><span class="fl">Ad score from the roast</span><div class="sbar">${Array.from({length:10},(_,i)=>`<i style="${i<a.score?'background:'+sc2:''}"></i>`).join('')}</div></div></div>
-<div class="fld"><span class="fl">Platform</span><span class="fv">${PI(a.plat)}${esc(a.plat)}</span></div>
+<div class="scb" style="--c:${sc2}"><div class="scn">${a.score}<small>/10</small></div><div class="scr"><span class="fl">Ad score from the roast</span><div class="sbar" data-board="${esc(String(a.plat||'').toLowerCase())}" role="button" tabindex="0" title="Open the board">${Array.from({length:10},(_,i)=>`<i style="${i<a.score?'background:'+sc2:''}"></i>`).join('')}</div></div></div>
+<div class="fld"><span class="fl">Platform</span><span class="fv" data-board="${esc(String(a.plat||'').toLowerCase())}" role="button" tabindex="0" style="cursor:pointer">${PI(a.plat)}${esc(a.plat)}</span></div>
 ${ttl&&ttl!==said?`<div class="fld col"><span class="fl">Ad title in the ad library</span><span class="fv2">${esc(ttl)}</span></div>`:''}
 <div class="dx urg" style="--c:${sc2}"><b>Diagnosis</b><p>${esc(a.verdict)}</p>${a.tags&&a.tags.length?`<div class="tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}</div>
 ${a.fix?`<div class="dx"><b>Fix</b><p>${esc(a.fix)}</p></div>`:''}
-${cta===false?'':`<button class="btn" data-go="review">Open the full review for this ad →</button><small class="btnnote">You create a free AdRoast account to open it.</small>`}</div></div>`};
+${cta===false?'':`<button class="btn" data-board="${esc(String(a.plat||'').toLowerCase())}">Open the full board for this ad →</button><small class="btnnote">You create a free AdRoast account to open it.</small>`}</div></div>`};
 const adCard=(a,cta)=>VAR==='b'?adCardB(a,cta):VAR==='c'?adCardC(a,cta):adCardA(a,cta);
 const barc=s=>s<=3?'#dc2626':s<=6?'#d97706':'#0a66c2';
 const strip=(selIdx,clickable)=>`<div class="strip" style="--n:${Math.min(D.shown.length,5)}">${D.shown.slice(0,7).map((x,k)=>`<button class="th ${k===selIdx?'sel':''}" data-sel="${k}"><span class="im" style="background-image:url('${esc(img(x.img))}')"></span>${x.fresh?'<span class="nw">New</span>':''}<span class="bd ${sc(x.score)}">${x.score}/10</span><span class="ft2">${PI(x.plat)}${esc(x.plat)}</span><span class="bar" style="display:block;background:${barc(x.score)}"></span></button>`).join('')}</div>`;
-const gateHtml=()=>{const em=ME&&ME.session&&ME.session.email;
+const gateHtml=(pl)=>{const em=ME&&ME.session&&ME.session.email;
   if(ME==='loading'||ME===undefined)return `<div class="gate"><h2>Your board is ready</h2><p>Checking your account…</p></div>`;
-  if(em)return `<div class="gate"><h2>Your board is ready</h2><p>You are signed in as ${esc(em)}. Open it with one click.</p><a class="btn" href="${boardUrl()}" data-open>Open your full board →</a></div>`;
-  return `<div class="gate"><h2>Create your free AdRoast account to open your board</h2><p>Already have an account? Use the same email: the link signs you in and takes you straight to your board.</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">Email me the link</button></form><div class="msg" id="msg"></div><p class="alt">Or <a href="/api/auth?action=google-start&mode=roast&next=${encodeURIComponent(boardUrl())}">continue with Google</a>.</p></div>`};
+  if(em)return `<div class="gate"><h2>Your board is ready</h2><p>You are signed in as ${esc(em)}. Open it with one click.</p><a class="btn" href="${boardUrl(pl)}" data-open>Open your full board →</a></div>`;
+  return `<div class="gate"><h2>Create your free AdRoast account to open your board</h2><p>Already have an account? Use the same email: the link signs you in and takes you straight to your board.</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">Email me the link</button></form><div class="msg" id="msg"></div><p class="alt">Or <a href="/api/auth?action=google-start&mode=roast&next=${encodeURIComponent(boardUrl(pl))}">continue with Google</a>.</p></div>`};
 // Nombre para el titulo: sin el parentesis largo (ICONICS (Mitsubishi Electric ...) -> ICONICS).
 const shortCo=n=>String(n||'').replace(/\s*\([^)]*\)\s*/g,' ').trim()||String(n||'');
 // Titulo en UNA linea en escritorio (Marina, 9 dic): se achica la letra hasta que entre, piso 22 px. En celular puede partirse.
@@ -290,13 +302,13 @@ function render(){
     h=`<div class="co"><img src="${esc(LOGO(D.domain))}" alt=""><div><b>${esc(shortCo(D.company))}</b><small>${esc(D.domain)}</small></div>${D.board_created?`<span class="chk"><i></i>Ads read ${fmtD(D.board_created)}</span>`:''}</div>
 <div class="eyebrow">Your ad review</div><h1>${esc(shortCo(D.company))} has <em>${D.to_fix} ads</em> that need fixing for its buyer</h1><p class="lead"><span class="l1">Real live ads.</span><span class="l2">Scored against the person they are written for.</span></p>
 <div class="sec">Your live ads at a glance</div>
-<div class="gl"><div class="gc r"><span class="tg">Losing the buyer</span><div class="n">${D.to_fix}<small>ads to fix</small></div><p>${hi?hi+' of the ads shown here score 5/10 or lower':'Scored against the buyer they are written for'}</p></div>
-<div class="gc a"><span class="tg">Needs work</span><div class="n">${D.avg}<small>/10 avg fit</small></div><p>across your ${D.scored} scored live ads</p></div>
-<div class="gc b"><span class="tg">Live ads read</span><div class="n">${D.scored}<small>scored</small></div><p>${pf.map(x=>esc(x.plat)).join(', ')}</p></div></div>
+<div class="gl"><div class="gc r" data-board="" role="button" tabindex="0"><span class="tg">Losing the buyer</span><div class="n">${D.to_fix}<small>ads to fix</small></div><p>${hi?hi+' of the ads shown here score 5/10 or lower':'Scored against the buyer they are written for'}</p></div>
+<div class="gc a" data-board="" role="button" tabindex="0"><span class="tg">Needs work</span><div class="n">${D.avg}<small>/10 avg fit</small></div><p>across your ${D.scored} scored live ads</p></div>
+<div class="gc b" data-board="" role="button" tabindex="0"><span class="tg">Live ads read</span><div class="n">${D.scored}<small>scored</small></div><p>${pf.map(x=>esc(x.plat)).join(', ')}</p></div></div>
 ${ALERT&&D.shown[sel]&&D.shown[sel].fresh?`<div class="alertb" style="margin-top:16px">🔔 New ad from ${esc(D.company)}. Here is what we found.</div>`:''}
 <div class="sec">The ads we scored</div>
 <div class="rk">${adCard(cur)}${strip(sel)}<p class="taphint">Tap any ad to see its diagnosis.</p></div>
-${pf.length?`<div class="sec">Where you are running ads</div><div class="pf">${pf.map(x=>`<div class="p1 ${x.fix?'bad':''}"><div class="ph1">${PI(x.plat)}${esc(x.plat)}<small>${x.scored} scored</small><em>${x.fix} to fix</em></div><div class="pt"><b>${x.fix}</b>of ${x.scored} need work · best ad ${x.best}/10</div></div>`).join('')}</div>`:''}
+${pf.length?`<div class="sec">Where you are running ads</div><div class="pf">${pf.map(x=>`<div class="p1 ${x.fix?'bad':''}" data-board="${esc(String(x.plat).toLowerCase())}" role="button" tabindex="0"><div class="ph1">${PI(x.plat)}${esc(x.plat)}<small>${x.scored} scored</small><em>${x.fix} to fix</em></div><div class="pt"><b>${x.fix}</b>of ${x.scored} need work · best ad ${x.best}/10</div></div>`).join('')}</div>`:''}
 <p class="src">Real live ads pulled from the LinkedIn Ad Library, the Google Ads Transparency Center and the Meta Ad Library.</p>`;
     ft.innerHTML=foot(1,'buyer',null,'See the details →','buyer');
   }else if(step==='buyer'){
@@ -308,7 +320,7 @@ ${pf.length?`<div class="sec">Where you are running ads</div><div class="pf">${p
     const all=D.shown.map(x=>({s:x.score,u:0})).concat(D.hidden.map(x=>({s:x.score,u:1})));
     const worst=D.shown.slice().sort((p,q)=>p.score-q.score)[0];
     h=`<div class="eyebrow">Step 3 · Where they miss</div><h1><em>${D.to_fix} of ${D.scored}</em> live ads miss the buyer</h1><p class="lead"><span class="l1">Platform by platform.</span><span class="l2">The ad we found, and how many need a fix.</span></p>
-<div class="pc3">${D.platforms.map(p=>{const top=D.shown.find(x=>x.plat===p.plat);return `<div class="pc ${p.fix?'bad':''}"><div class="ph">${PI(p.plat)}${esc(p.plat)}${p.scored?`<span class="pill2 ${p.fix?'s-r':'s-b'}">${p.fix?p.fix+' to fix':'all good'}</span>`:''}</div><div class="pim">${top&&top.img?`<img src="${esc(img(top.img))}" alt="">`:`<span style="color:var(--slate);font-size:13px;text-align:center">${p.scored?'No ad needs fixing here':'No '+esc(p.plat)+' ads scored for this company'}</span>`}</div><div class="pf">${p.scored?`<b>${p.fix} of ${p.scored}</b> reaching the wrong buyer`:'Nothing to show here'}</div></div>`}).join('')}</div>
+<div class="pc3">${D.platforms.map(p=>{const top=D.shown.find(x=>x.plat===p.plat);return `<div class="pc ${p.fix?'bad':''}" data-board="${esc(String(p.plat).toLowerCase())}" role="button" tabindex="0"><div class="ph">${PI(p.plat)}${esc(p.plat)}${p.scored?`<span class="pill2 ${p.fix?'s-r':'s-b'}">${p.fix?p.fix+' to fix':'all good'}</span>`:''}</div><div class="pim">${top&&top.img?`<img src="${esc(img(top.img))}" alt="">`:`<span style="color:var(--slate);font-size:13px;text-align:center">${p.scored?'No ad needs fixing here':'No '+esc(p.plat)+' ads scored for this company'}</span>`}</div><div class="pf">${p.scored?`<b>${p.fix} of ${p.scored}</b> reaching the wrong buyer`:'Nothing to show here'}</div></div>`}).join('')}</div>
 <div class="rank"><b>Every ad, ranked</b> <small>red = furthest from its buyer, blue = on target</small><div class="track">${all.map((o,n)=>`<i class="${o.u?'u':''}" style="left:${Math.min(98,Math.max(2,(o.s-1)/9*100+((n*37)%9-4)*1.1))}%;top:${n%2?'50%':'50%'};margin-top:${-7+((n%3)-1)*5}px"></i>`).join('')}</div><div class="tl"><span style="color:#dc2626">Wrong buyer</span><span style="color:#0a66c2">On target</span></div></div>
 <div class="eyebrow" style="text-align:left;margin:4px 0 8px">Fix first</div>${adCard(worst)}`;
     ft.innerHTML=foot(3,'repeat','buyer','Continue →','repeat');
@@ -332,14 +344,10 @@ ${gateHtml()}
   m.innerHTML=h;
   fitH1();
   document.querySelectorAll('main [data-go],footer [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  m.querySelectorAll('[data-board]').forEach(b=>{b.onclick=e=>{e.stopPropagation();boardModal(b.dataset.board)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();boardModal(b.dataset.board)}}});
   m.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{sel=+b.dataset.sel;render()});
   document.querySelectorAll('[data-book]').forEach(b=>b.onclick=bookModal);
-  const f=document.getElementById('f');
-  if(f)f.onsubmit=async e=>{e.preventDefault();const g=document.getElementById('msg');g.className='msg';g.textContent='Sending…';
-    try{const x=await fetch('/api/auth?action=roast-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,next:boardUrl()})});const j=await x.json().catch(()=>({}));
-      if(!x.ok){g.textContent=j.error||'Please check the email and try again.';return}
-      fire('lp-lead',{email:f.email.value.trim().toLowerCase(),ref:'signin-link'});
-      g.className='msg ok';g.textContent='Check your inbox: the link signs you in and opens your board (expires in 15 min).';f.style.display='none'}catch(err){g.textContent='Something failed. Try again in a minute.'}};
+  bindGate(document,undefined);
 }
 async function main(){
   document.getElementById('b1').onclick=bookModal;document.getElementById('tdb').onclick=drawer;
