@@ -3,9 +3,9 @@
  "company": "Cin7",
  "domain": "cin7.com",
  "buyer": "Buyers are Operations Managers, Inventory Managers, Supply Chain Managers, Founders, and Finance Directors at product-based SMBs and scaling mid-market companies, typically 10 to 500 employees, that manufacture, wholesale, or retail physica",
- "to_fix": 8,
+ "to_fix": 9,
  "scored": 18,
- "avg": 6.4,
+ "avg": 6.3,
  "shown": [
   {
    "plat": "LinkedIn",
@@ -51,6 +51,20 @@
   },
   {
    "plat": "Google",
+   "title": "Cin7 Best-In-Class Inventory Mgmt",
+   "head": "Cin7 Best-In-Class Inventory Mgmt",
+   "score": 5,
+   "verdict": "Feature list without a specific outcome or proof makes 'best-in-class' a hollow claim.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1075726893726036450"
+  },
+  {
+   "plat": "Google",
    "title": "Automate Manual Processes",
    "head": "Cin7 - Automate Manual Processes",
    "score": 5,
@@ -62,20 +76,6 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/1295798029276338302"
-  },
-  {
-   "plat": "Google",
-   "title": "Cin7 Best-In-Class Inventory Mgmt",
-   "head": "Cin7 Best-In-Class Inventory Mgmt",
-   "score": 5,
-   "verdict": "Feature list without a specific outcome or proof makes 'best-in-class' a hollow claim.",
-   "tags": [
-    "Vague Value",
-    "No Proof",
-    "Generic Hook"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/7893928628372847581"
   },
   {
    "plat": "Google",
@@ -100,13 +100,17 @@
   {
    "plat": "LinkedIn",
    "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
   }
  ],
  "platforms": [
   {
    "plat": "LinkedIn",
    "scored": 12,
-   "fix": 5,
+   "fix": 6,
    "best": 8
   },
   {
@@ -125,18 +129,18 @@
  "tags": [
   {
    "t": "No Proof",
-   "n": 3
-  },
-  {
-   "t": "No Bridge",
-   "n": 3
+   "n": 4
   },
   {
    "t": "Generic Hook",
-   "n": 2
+   "n": 3
   },
   {
    "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "No Bridge",
    "n": 2
   },
   {
@@ -148,27 +152,27 @@
    "n": 1
   }
  ],
- "board_created": "2026-12-03T13:30:54",
+ "board_created": "2026-12-17T01:44:11",
  "known": [
+  "07d9cce5",
   "1844f948",
   "271e4789",
-  "3277b0de",
   "36ef1e56",
   "469ad5b8",
+  "4e03ec31",
   "4e8c106a",
   "58762622",
+  "6c859d30",
   "6f5de4f0",
   "73230e83",
   "76cf7087",
+  "772b5511",
   "96ba0362",
   "a3025050",
-  "d100abaf",
-  "d74bfdc8",
   "dc1cd36d",
   "e0d5de11",
-  "e8bfb673",
   "f225ecb5"
  ],
- "sig": "a6df0f7aa1c765f0",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "ab6a0ec45d0fe31e",
+ "gen": "2026-12-17T00:30:17Z"
 }

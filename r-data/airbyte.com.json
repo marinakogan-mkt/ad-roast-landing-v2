@@ -3,24 +3,10 @@
  "company": "Airbyte",
  "domain": "airbyte.com",
  "buyer": "Data engineers, data platform leads, analytics engineers, and AI/ML engineers at companies that operate data warehouses or lakehouses and need reliable, scalable ELT pipelines across many sources. The defining account situation is a team ma",
- "to_fix": 6,
+ "to_fix": 3,
  "scored": 17,
- "avg": 6.6,
+ "avg": 7.1,
  "shown": [
-  {
-   "plat": "Google",
-   "title": "Trusted by Thousands, Scale Free",
-   "head": "Airbyte",
-   "score": 4,
-   "verdict": "Generic brand-name headline with no query match and vague social proof fails to earn the click.",
-   "tags": [
-    "Generic Hook",
-    "Vague Offer",
-    "Off Query"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/9019440466972472958"
-  },
   {
    "plat": "Google",
    "title": "Airbyte Open Source Data Integration",
@@ -33,48 +19,49 @@
     "Weak Sitelinks"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/16501044657084198929"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2977869343145327638"
   },
   {
    "plat": "Google",
-   "title": "See How Airbyte Compares",
-   "head": "See How Airbyte Compares",
+   "title": "Airbyte Open-Source Data Integration",
+   "head": "Airbyte - Open-Source Data Integration",
    "score": 5,
-   "verdict": "Comparison headline with no named rival and a generic body fails to give the buyer a concrete reason to switch.",
+   "verdict": "Deployment flexibility is mentioned but the body is generic and the CTA 'Talk to our data team' is too soft for a high-intent search.",
    "tags": [
-    "Unnamed Rival",
-    "Vague Offer",
-    "Weak CTA"
+    "Generic Hook",
+    "Weak CTA",
+    "Vague Offer"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/7846686767343757065"
-  }
- ],
- "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1163634610294580503"
   },
   {
    "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
+   "title": "Move Data, No Limits",
+   "head": "Move Data, No Limits",
+   "score": 6,
+   "verdict": "Solid sitelinks and social proof number, but headline is a tagline not a query match.",
+   "tags": [
+    "Vague Offer",
+    "Strong Sitelinks",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9907483563553624927"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 0,
+   "scored": 6,
    "fix": 0,
-   "best": null
+   "best": 8
   },
   {
    "plat": "Google",
-   "scored": 17,
-   "fix": 6,
+   "scored": 11,
+   "fix": 3,
    "best": 8
   },
   {
@@ -86,49 +73,50 @@
  ],
  "tags": [
   {
-   "t": "Vague Offer",
-   "n": 5
-  },
-  {
    "t": "Generic Hook",
-   "n": 3
-  },
-  {
-   "t": "Weak CTA",
-   "n": 3
-  },
-  {
-   "t": "Thin Outcome",
    "n": 2
   },
   {
-   "t": "Off Query",
-   "n": 1
+   "t": "Vague Offer",
+   "n": 2
   },
   {
    "t": "Vague Value",
    "n": 1
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 1
+  },
+  {
+   "t": "Weak CTA",
+   "n": 1
+  },
+  {
+   "t": "Strong Sitelinks",
+   "n": 1
   }
  ],
- "board_created": "2026-12-09T06:31:00",
+ "board_created": "2026-12-17T01:32:55",
  "known": [
+  "032ca455",
   "26c54ff1",
-  "29544139",
-  "39ed20cb",
-  "5cc5cb49",
+  "47235bd1",
   "5d22c630",
+  "6f7ee20f",
+  "767c9278",
   "79f4b21f",
   "7c2a391b",
   "7d253ac4",
-  "8adcec37",
-  "9e132911",
-  "a09dab0e",
+  "82723f7e",
   "a3f5c345",
+  "aa2da658",
+  "c4dbf2ad",
   "c4ed008e",
+  "c5aba6e3",
   "ea2c40a9",
-  "ef6e5657",
   "f0ff9ee6"
  ],
- "sig": "405c6f647e60802d",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "983a21651b2d77fe",
+ "gen": "2026-12-17T00:30:17Z"
 }

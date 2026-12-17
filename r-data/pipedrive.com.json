@@ -3,79 +3,95 @@
  "company": "Pipedrive",
  "domain": "pipedrive.com",
  "buyer": "Sales managers, founders, managing directors, and sales operations leads at SMBs and mid-market companies (roughly 1 to 500 employees) that run an active outbound or inbound sales process and are either using spreadsheets, a clunky legacy C",
- "to_fix": 18,
- "scored": 24,
- "avg": 5.8,
+ "to_fix": 15,
+ "scored": 26,
+ "avg": 6.0,
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Turn calls into CRM updates",
-   "head": "Turn calls into CRM updates with Pipedrive’s built-in meeting intelligence.",
-   "score": 6,
-   "verdict": "Feature is clear but no outcome or proof makes it forgettable on a cold feed.",
-   "tags": [
-    "Clear Feature",
-    "No Proof",
-    "No Outcome"
-   ],
+   "title": "Your Best Calls Fully Present",
+   "head": "Your best calls happen when you're fully present. Software Scope shows how.",
+   "score": 4,
+   "verdict": "Vague line with no brand cues; could run unchanged for any competitor.",
+   "tags": [],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEPq_j19VQyGQ/videocover-high/B4DaGhOoL9H8BI-/0/1793706330675?e=2147483647&v=beta&t=69gMDN8_wPSFEuu493NEK-B2r8RbxatoIVttQ_j5q2E"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEo_U353olOyA/videocover-high/B4DaJk5ngIGYBU-/0/1796989158992?e=2147483647&v=beta&t=iY7x8FMoAzC0Q5K06eVdUFAKfpGa-RYqRAtytZpy6Ig",
+   "fresh": true
   },
   {
    "plat": "LinkedIn",
-   "title": "Record calls, capture notes",
-   "head": "Record calls and capture notes with built-in meeting intelligence.",
+   "title": "Notes Pull Reps Out of Call",
+   "head": "Notes pull reps out of the call. Kenneth Fong explains.",
+   "score": 5,
+   "verdict": "Problem is relatable but no solution, proof, or next step is offered.",
+   "tags": [
+    "Relatable Pain",
+    "No Bridge",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQExedzG4GAfmg/videocover-high/B4DaJkx0IRI4BI-/0/1796987112599?e=2147483647&v=beta&t=Pdbtbl5uR2C9BCEuJwixhEGmPhrhJxncUNwDBMJcdNk",
+   "fresh": true
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Half of sales time on admin",
+   "head": "Around half of a sales team’s time goes on admin. SoftwareScope digs in.",
    "score": 6,
-   "verdict": "Feature is concrete but 'Meet Pipedrive' thumbnail and no outcome leaves the why-it-matters unanswered.",
+   "verdict": "Pain hook is sharp but no product bridge or CTA lands the point.",
    "tags": [
-    "Clear Feature",
-    "No Outcome",
-    "Weak Hook"
+    "Sharp Hook",
+    "No Bridge",
+    "No CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGJTG12qjXr5g/videocover-high/B4DaGhmNZUIMBI-/0/1793712512032?e=2147483647&v=beta&t=2qCTMJhMV_WllBxxMvIb8qtTIfFiGvWn49FlKnAtozY"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEILdmQ6apvRw/videocover-high/B4DaJkvidTHIBI-/0/1796986515354?e=2147483647&v=beta&t=uGR6g9VJHAV5wwR1CpCX_LVdDEnQmRzGRFwR8_AKrFY",
+   "fresh": true
   },
   {
    "plat": "Google",
-   "title": "CRM Example",
-   "head": "CRM Example",
-   "score": 4,
-   "verdict": "'CRM Example' headline is a search-traffic artifact that signals no value and confuses the buyer.",
+   "title": "CRM Capture Qualify Leads",
+   "head": "CRM",
+   "score": 3,
+   "verdict": "Single-word headline and generic body offer no hook, proof, or reason to choose Pipedrive.",
    "tags": [
-    "Off Query",
-    "Vague Offer",
+    "Generic Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10794443899514477601",
+   "fresh": true
+  },
+  {
+   "plat": "Google",
+   "title": "Modern CRM Close More Deals",
+   "head": "Modern CRM",
+   "score": 4,
+   "verdict": "Generic headline and category claim with no specific outcome, proof, or differentiator.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17044714861593730362",
+   "fresh": true
+  },
+  {
+   "plat": "Google",
+   "title": "Pipedrive Nederland Pipeline",
+   "head": "Pipedrive Nederland",
+   "score": 4,
+   "verdict": "Lists three generic features with no outcome, proof, or offer to drive a click.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/5751764206904741760"
-  },
-  {
-   "plat": "Google",
-   "title": "Perfect Email Marketing",
-   "head": "Perfect Email Marketing",
-   "score": 4,
-   "verdict": "Headline targets email marketing searchers but the body pitches CRM lead capture, creating a split promise.",
-   "tags": [
-    "Off Query",
-    "Split Promise",
-    "Vague Offer"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/11923200239933606228"
-  },
-  {
-   "plat": "Google",
-   "title": "Track Your Sales Pipeline",
-   "head": "Pipedrive",
-   "score": 4,
-   "verdict": "Pure category description with no differentiator, outcome, or reason to click over any rival CRM.",
-   "tags": [
-    "Vague Offer",
-    "Thin Outcome",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/6367025756424733227"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2831604901023412987",
+   "fresh": true
   },
   {
    "plat": "Meta",
@@ -126,23 +142,7 @@
    "score": 5
   },
   {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
+   "plat": "LinkedIn",
    "score": 6
   },
   {
@@ -161,15 +161,15 @@
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 3,
-   "fix": 2,
+   "scored": 5,
+   "fix": 4,
    "best": 7
   },
   {
    "plat": "Google",
    "scored": 13,
-   "fix": 13,
-   "best": 6
+   "fix": 8,
+   "best": 8
   },
   {
    "plat": "Meta",
@@ -180,57 +180,59 @@
  ],
  "tags": [
   {
-   "t": "Vague Offer",
-   "n": 12
+   "t": "Generic Hook",
+   "n": 6
   },
   {
-   "t": "Weak CTA",
-   "n": 8
-  },
-  {
-   "t": "No Differentiator",
+   "t": "Vague Value",
    "n": 5
   },
   {
-   "t": "Thin Outcome",
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
    "n": 3
   },
   {
-   "t": "Generic Hook",
-   "n": 3
-  },
-  {
-   "t": "Off Query",
+   "t": "No Bridge",
    "n": 2
   }
  ],
- "board_created": "2026-12-07T13:30:13",
+ "board_created": "2026-12-17T01:45:39",
  "known": [
   "05348c2a",
   "05d04293",
-  "15d9752d",
-  "36e3d799",
-  "370066e6",
+  "0dc0ff39",
   "37fe2aae",
-  "3fbc2ba4",
+  "3d28762f",
   "42860a96",
-  "4697b1c9",
   "482a8c95",
+  "4a5daeba",
+  "4c563641",
+  "4e427465",
   "57035527",
   "5810a263",
-  "5f831972",
-  "6202b50f",
-  "6593a3fd",
-  "7f58f1e2",
-  "8233e415",
-  "97e4e01a",
-  "9d79752c",
-  "c9341721",
+  "5bc97593",
+  "5d9ac740",
+  "6e6ac2d9",
+  "7944c4a6",
+  "7d7d3140",
+  "87190289",
+  "b5e41745",
+  "b943f378",
   "c950d9cc",
   "d4ead83a",
-  "e14d622f",
-  "eb0be1dc"
+  "e98d858f",
+  "f264081d",
+  "f34a8e6d",
+  "fde00de9"
  ],
- "sig": "cb0cc3aeae5d7fcb",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "799cbb9dad502c0e",
+ "gen": "2026-12-17T00:30:17Z"
 }

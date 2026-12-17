@@ -3,9 +3,9 @@
  "company": "Litify",
  "domain": "litify.com",
  "buyer": "Managing Partners, COOs, Legal Operations Directors, IT Directors, and Practice Group Leaders at mid-market to enterprise law firms handling high-volume caseloads (personal injury, insurance defense, immigration) and at corporate legal depa",
- "to_fix": 12,
- "scored": 19,
- "avg": 6.0,
+ "to_fix": 13,
+ "scored": 20,
+ "avg": 5.9,
  "shown": [
   {
    "plat": "LinkedIn",
@@ -37,17 +37,17 @@
   },
   {
    "plat": "Google",
-   "title": "Litify All-In-One Legal Software",
-   "head": "Litify All-In-One Legal Software",
+   "title": "All-In-One Litigation Software",
+   "head": "Litify",
    "score": 4,
-   "verdict": "Headline is just the brand name and body is a generic category claim with no outcome, proof, or CTA to act on.",
+   "verdict": "Brand-name headline with a generic tagline gives a high-intent searcher no specific reason to click over rivals.",
    "tags": [
-    "Vague Offer",
+    "Generic Hook",
     "Thin Outcome",
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/8804106938547994316"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14309579764241438171"
   },
   {
    "plat": "Google",
@@ -65,31 +65,43 @@
   },
   {
    "plat": "Google",
-   "title": "All-In-One Litigation Software",
-   "head": "Litify",
+   "title": "Litify All-In-One Legal Software",
+   "head": "Litify All-In-One Legal Software",
    "score": 4,
-   "verdict": "Brand-name headline with a generic tagline gives a high-intent searcher no specific reason to click over rivals.",
+   "verdict": "Headline is just the brand name and body is a generic category claim with no outcome, proof, or CTA to act on.",
    "tags": [
-    "Generic Hook",
+    "Vague Offer",
     "Thin Outcome",
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/7745389566537570693"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8804106938547994316"
   },
   {
    "plat": "Meta",
-   "title": "Every Call Straight to CRM",
-   "head": "Every Call, Straight to CRM",
-   "score": 5,
-   "verdict": "CRM integration angle is relevant but offer stops short with no proof or CTA.",
+   "title": "Last Legal Platform You Need",
+   "head": "Unleash Your Legal Team's Full Potential",
+   "score": 4,
+   "verdict": "Slogan-driven brand line; generic phrasing with little distinct identity.",
+   "tags": [],
+   "fix": "",
+   "img": "https://scontent.fctg2-1.fna.fbcdn.net/v/t39.35426-6/857437406_1428256102728596_7323662403387662587_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=SKlWSDLuzawQ7kNvwEgchUj&_nc_oc=AdopBypD8v6GVduxm6eJN07QVThqy0wtb0QPDqJGZxmJDbcMz3dnZqgHiq-DDlGvLYo&_nc_zt=14&_nc_ht=scontent.fctg2-1.fna&_nc_gid=vs1EAt1Loqjr_vI26yfVpg&_nc_ss=70389&oh=00_AQWR5FVNY5zqTWRHWxDlWfRDf3ZanCv2mfO9wHy4K7_-8A&oe=6B2889D9",
+   "fresh": true
+  },
+  {
+   "plat": "Meta",
+   "title": "AI for Legal That Actually Does the Work",
+   "head": "AI for Legal That Actually Does the Work",
+   "score": 6,
+   "verdict": "Hook is punchy but 'proactively suggests your next move' is vague with no proof or outcome shown.",
    "tags": [
-    "Relevant Hook",
-    "No Proof",
-    "Weak CTA"
+    "Sharp Hook",
+    "Vague Value",
+    "No Proof"
    ],
    "fix": "",
-   "img": "https://scontent-lhr6-2.xx.fbcdn.net/v/t39.35426-6/893212111_1686219243020443_3257663668664087812_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=jrmjgdO_sXsQ7kNvwEmZeif&_nc_oc=Adry6n78C4pye7TyPmVvSYKvdyO5Ev_wlwuw56QpP2PkSF33tabtdPX8P4jzKGfDsc7CR6CIMf4xuOnFlGH34rCT&_nc_zt=14&_nc_ht=scontent-lhr6-2.xx&_nc_gid=gSdstPL5eR9TP9b-T_MkYg&_nc_ss=70389&oh=00_AQVLZGPMCuEqUaxHIZF8ZSZChlfjQjwNqbU10RVJkgqN3A&oe=6B1532C1"
+   "img": "https://scontent.fctg2-1.fna.fbcdn.net/v/t39.35426-6/900031637_1841729996867453_6052020031714638474_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=1c5bFG3J1vUQ7kNvwFpE1tv&_nc_oc=AdoZh1vlNtIqYnP599ie_2idDn5vYdwDnk8Qi2sHit93wWvENLz7QQsIk98JMyq5qAY&_nc_zt=14&_nc_ht=scontent.fctg2-1.fna&_nc_gid=vs1EAt1Loqjr_vI26yfVpg&_nc_ss=70389&oh=00_AQUSEBiH-NOjgWKXwN9ERr18feNnPucf_ZSQpnpgZUv1PQ&oe=6B2897C9",
+   "fresh": true
   }
  ],
  "hidden": [
@@ -121,9 +133,9 @@
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 4,
+   "scored": 5,
    "fix": 2,
-   "best": 9
+   "best": 8
   },
   {
    "plat": "Google",
@@ -134,7 +146,7 @@
   {
    "plat": "Meta",
    "scored": 5,
-   "fix": 1,
+   "fix": 2,
    "best": 8
   }
  ],
@@ -149,7 +161,7 @@
   },
   {
    "t": "Weak CTA",
-   "n": 6
+   "n": 5
   },
   {
    "t": "Segment Fit",
@@ -164,27 +176,28 @@
    "n": 2
   }
  ],
- "board_created": "2026-12-07T22:30:08",
+ "board_created": "2026-12-17T01:30:07",
  "known": [
-  "0fe61446",
   "13ce4a7e",
-  "25ac9abd",
+  "1727558c",
   "26d23888",
   "270c5263",
+  "2864e72a",
+  "2924c6a6",
   "300bec8f",
   "37aec27e",
+  "5194dd86",
   "74a0694e",
-  "852ed3d6",
   "9ca789bc",
+  "a0fc393f",
   "a31040df",
   "a461f8c7",
   "b3851cc7",
-  "b91424a9",
   "bd2c42b7",
   "bd908750",
-  "d9122739",
-  "feffed48"
+  "d6ca727c",
+  "d87133c4"
  ],
- "sig": "f3ed64250c5a03db",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "e4055ea48dff17ee",
+ "gen": "2026-12-17T00:30:17Z"
 }

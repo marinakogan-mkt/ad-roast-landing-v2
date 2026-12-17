@@ -3,51 +3,39 @@
  "company": "Highnote",
  "domain": "highnote.com",
  "buyer": "Buyers are Head of Payments, VP Product, CTO, or Head of Fintech/Embedded Finance at companies that operate or want to launch card programs, credit programs, spend management tools, AP/bill pay automation, fleet payment solutions, travel pa",
- "to_fix": 12,
- "scored": 13,
- "avg": 5.4,
+ "to_fix": 3,
+ "scored": 11,
+ "avg": 6.8,
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Built for Credit Programs",
-   "head": "Branded credit built for loyalty and growth",
-   "score": 4,
-   "verdict": "Category claim with no outcome, proof, or reason to act now.",
-   "tags": [
-    "Generic Hook",
-    "No Proof",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFAOfTRAQhN3g/image-shrink_1280/B4EaHMMa4aGkAY-/0/1794427170598/BFY-2F_1200x1200png?e=2147483647&v=beta&t=fRgc8CBCVpW1OvBA5UEBs0utz4yWfHtd0MW3jGUjZRA"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Built for Operators",
-   "head": "Visibility and control across every program",
-   "score": 4,
-   "verdict": "Operator framing is too broad and the value claim stays abstract with no proof or CTA.",
-   "tags": [
-    "Vague Audience",
-    "Vague Value",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHZ3zRZpQxTKw/image-shrink_1280/B4EaHMNn8JKQAc-/0/1794427486322/BFY-3D_1200x1200png?e=2147483647&v=beta&t=9LegfAJezu9eQCS7kr_fdMsIQs4NHUHYYTYx4_74UrQ"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Built for Acquiring",
-   "head": "Acquiring built to scale clean",
+   "title": "Built for your roadmap",
+   "head": "Talk to Highnote",
    "score": 5,
-   "verdict": "Right pain named but no proof, outcome, or CTA to convert interest.",
+   "verdict": "Positioning line is on-ICP but too vague to earn a conversation with a cold buyer.",
    "tags": [
+    "Vague Value",
     "No Proof",
-    "Weak CTA",
-    "No Differentiator"
+    "Weak Hook"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGlUQnqsNY39w/image_627_1200/B56aIOttNoKYAg-/0/1795543192630/BFY-4B_1200x628png?e=2147483647&v=beta&t=Jikxp_0VYrqSUKEjPKOxzEAOLn4wa2SByjonZ7HSK7E"
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEaXvr-GO_8aA/image-shrink_1280/B4EaJbQNGrKEAY-/0/1796827304562/BFY-R3_1200x628png?e=2147483647&v=beta&t=nF1tJteVMqbKLlGmjYrIqFEIf-Lw1S86CCT258Zq8Ec",
+   "fresh": true
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Every way money moves, one platform",
+   "head": "Every way money moves, on one platform",
+   "score": 6,
+   "verdict": "Full capability list lands well but no proof or outcome to earn the claim.",
+   "tags": [
+    "Clear Capability",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFYynj96xCtbA/image_627_1200/B4DaJbp.QWJIAg-/0/1796834059577/CLR-1-ENT_1200x628png?e=2147483647&v=beta&t=OjerkdbJfv0-Q4FbuHbtddnBApXzGUQgGEjzTyjDdEM",
+   "fresh": true
   },
   {
    "plat": "Google",
@@ -64,46 +52,13 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/12426455103141757799"
   }
  ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  }
- ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 11,
-   "fix": 11,
-   "best": 6
+   "scored": 9,
+   "fix": 2,
+   "best": 8
   },
   {
    "plat": "Google",
@@ -121,45 +76,43 @@
  "tags": [
   {
    "t": "No Proof",
-   "n": 11
-  },
-  {
-   "t": "Weak CTA",
-   "n": 11
+   "n": 2
   },
   {
    "t": "Vague Value",
-   "n": 4
+   "n": 1
+  },
+  {
+   "t": "Weak Hook",
+   "n": 1
+  },
+  {
+   "t": "Generic CTA",
+   "n": 1
+  },
+  {
+   "t": "Clear Capability",
+   "n": 1
   },
   {
    "t": "Generic Hook",
-   "n": 3
-  },
-  {
-   "t": "Vague Audience",
-   "n": 2
-  },
-  {
-   "t": "Sharp Segmentation",
-   "n": 2
+   "n": 1
   }
  ],
- "board_created": "2026-12-09T06:31:00",
+ "board_created": "2026-12-17T01:30:15",
  "known": [
-  "01b4ddca",
+  "113a95c6",
+  "1f03345e",
+  "262fc146",
+  "29d72f02",
+  "2a2b6c1c",
   "3d2bcb41",
-  "3e6b1c26",
-  "6a8957b1",
-  "71715e72",
-  "945a2512",
-  "9d48fc72",
-  "bbd3fe1a",
-  "c9400b54",
-  "cb825089",
-  "dcc08b3e",
-  "dd19e043",
-  "fd09bc85"
+  "4fffa665",
+  "5d1dd29b",
+  "7953f209",
+  "7ab7577a",
+  "945a2512"
  ],
- "sig": "6d9cd216913a845b",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "2f5cbdff142635a2",
+ "gen": "2026-12-17T00:30:17Z"
 }

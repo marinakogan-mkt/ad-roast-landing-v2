@@ -3,7 +3,7 @@
  "company": "Doofinder",
  "domain": "doofinder.com",
  "buyer": "eCommerce store owners, heads of eCommerce, digital directors, SEO leads, and merchandising managers at online retailers running Shopify, WooCommerce, Magento, BigCommerce, PrestaShop, or custom storefronts, typically with catalogs large en",
- "to_fix": 6,
+ "to_fix": 7,
  "scored": 20,
  "avg": 6.8,
  "shown": [
@@ -20,6 +20,21 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQH2MYQNjLmRLw/image-shrink_1280/image-shrink_1280/0/1713794671981/LINK-1200x627jpgjpeg?e=2147483647&v=beta&t=kv-Fv7s-JfKwA7dGtR0-KqA0xw7sXB0WNuD4CisktFM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "La guía del AOV",
+   "head": "La respuesta habitual para vender más en un eCommerce es invertir más en captaci",
+   "score": 6,
+   "verdict": "AOV angle is relevant but the asset preview is thin, no teaser finding or chapter list to earn the click.",
+   "tags": [
+    "Relevant Topic",
+    "No Preview",
+    "Generic Asset"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHulAY1r5IapA/feedshare-shrink_1280/B4EaAzt1IVJcAM-/0/1787574047494?e=2147483647&v=beta&t=Y8MSrNB_N1vs6H2UbWRWu0z3mcz7_tPWZMsOhJlbnj8",
+   "fresh": true
   },
   {
    "plat": "LinkedIn",
@@ -75,7 +90,7 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://scontent.fvvc1-1.fna.fbcdn.net/v/t39.35426-6/749161398_2271885566880491_8091100014925087363_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=mm8AdpmMf7sQ7kNvwH2J2UQ&_nc_oc=AdqhZo2hOnfxypEaceHIo9R7VF6B8bv3BzeiWItlTHUOLnuSOtsCHlGvH9xFxSwXHmM&_nc_zt=14&_nc_ht=scontent.fvvc1-1.fna&_nc_gid=EDbSbNCVlx9JG30wlPKUgA&_nc_ss=70389&oh=00_AQVMWPhWwz7f4A7FCKTZR6eIOdP3_WSknXaX-rkBqheRMA&oe=6B1E4B8B"
+   "img": "https://scontent-msp1-1.xx.fbcdn.net/v/t39.35426-6/749161398_2271885566880491_8091100014925087363_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ctgEH5Zyt8EQ7kNvwGcUyxW&_nc_oc=AdqVoyVQcRgMBPLtOXBxnnqPfDFUS20e0rPsfxJkkc90Apap75LsSk6g8TqzA_l6xr4&_nc_zt=14&_nc_ht=scontent-msp1-1.xx&_nc_gid=TSQsKv7VCsIKSuMRJDU0gA&_nc_ss=70389&oh=00_AQX5hwzbJu1tBa2Jg0kOQab86kXzJMn-G1yq8TCGK960kQ&oe=6B282ECB"
   },
   {
    "plat": "Meta",
@@ -89,22 +104,22 @@
     "Clear CTA"
    ],
    "fix": "",
-   "img": "https://scontent.fvvc1-1.fna.fbcdn.net/v/t39.35426-6/914355266_1127115723265655_4945545640484877184_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=UZyRu64Z3McQ7kNvwFKcevb&_nc_oc=Adr327JOCrMI6jlCAy07iOmJzHPsYOA02Rqyxj2XOgBjXyKcIpnlK_qqURv51XDi5q8&_nc_zt=14&_nc_ht=scontent.fvvc1-1.fna&_nc_gid=MLeoFbhYZR2RgMOJTrI9jA&_nc_ss=70389&oh=00_AQVOosdCNBkIEkg8zhN8WJluS1L-zKCrDo1hQs93p3RrEg&oe=6B1E5D0B"
+   "img": "https://scontent-msp1-1.xx.fbcdn.net/v/t39.35426-6/914355266_1127115723265655_4945545640484877184_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=O2WB5njDz4UQ7kNvwEuJ1L4&_nc_oc=AdoCqDwVFODseCljMpi7uEBHaTTDAm8JXhJ0lMU9QCeg4V2fqES5vvCWHeoRxQrDzw0&_nc_zt=14&_nc_ht=scontent-msp1-1.xx&_nc_gid=i3PgIeAloHmfIpWCG_QFrQ&_nc_ss=70389&oh=00_AQXrH17GASyw6JmFt4VVhAlTI-pO6LOJqQ2ekpD-U4cmXg&oe=6B28404B"
   }
  ],
  "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 2,
-   "fix": 2,
-   "best": 6
+   "scored": 5,
+   "fix": 3,
+   "best": 8
   },
   {
    "plat": "Google",
-   "scored": 8,
+   "scored": 5,
    "fix": 2,
-   "best": 8
+   "best": 7
   },
   {
    "plat": "Meta",
@@ -139,11 +154,12 @@
    "n": 1
   }
  ],
- "board_created": "2026-12-09T06:31:00",
+ "board_created": "2026-12-16T16:33:47",
  "known": [
-  "1247e17c",
-  "22e3c7c9",
+  "0ff4e84c",
+  "3389d925",
   "34bd4158",
+  "4d349f93",
   "68f7ef7b",
   "6b6a8006",
   "84764bd9",
@@ -154,13 +170,12 @@
   "a2b44197",
   "a4756b02",
   "ad35012a",
-  "b5d42d98",
   "c25fab7a",
   "c88e5b89",
   "cd194ba2",
   "cfed4f42",
   "ff233d23"
  ],
- "sig": "b15511b75e788701",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "1ac2500e3385ed58",
+ "gen": "2026-12-17T00:30:17Z"
 }

@@ -3,23 +3,39 @@
  "company": "M-Files",
  "domain": "m-files.com",
  "buyer": "Buyer roles include IT Directors, CIOs, Operations Directors, Compliance Managers, and business unit leaders (e.g. CFOs, Managing Partners, Engineering Managers) at mid-market to enterprise organizations that are document-driven and complia",
- "to_fix": 11,
- "scored": 18,
- "avg": 6.2,
+ "to_fix": 9,
+ "scored": 17,
+ "avg": 6.1,
  "shown": [
   {
-   "plat": "LinkedIn",
-   "title": "Get More Value from Microsoft 365",
-   "head": "Put Your Business-Critical Information to Work",
-   "score": 6,
-   "verdict": "Solid M365 positioning but headline is generic and no proof or specific outcome is offered.",
+   "plat": "Google",
+   "title": "Smart File Management Tool",
+   "head": "Smart File Management Tool",
+   "score": 4,
+   "verdict": "Generic category labels and no specific outcome fail a high-intent searcher.",
    "tags": [
-    "Weak Hook",
-    "No Proof",
-    "Clear CTA"
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQGimv9-NK24rg/image-shrink_1280/B56aIOQgY8IwAY-/0/1795535537956/MFilesMicrosoft_Campaign_PaidSoc1_1200x1200png?e=2147483647&v=beta&t=ebGzKHPYwY13hnBd-NFOKHm2UGctn-MihIA4CEMhl90"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10407036618005748538",
+   "fresh": true
+  },
+  {
+   "plat": "Google",
+   "title": "M-Files Document Control Tool",
+   "head": "M-Files Document Control Tool",
+   "score": 4,
+   "verdict": "Repetitive category list adds no outcome or differentiator for a searching buyer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14129851298716431025",
+   "fresh": true
   },
   {
    "plat": "Google",
@@ -34,34 +50,6 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/10143675368675995889"
-  },
-  {
-   "plat": "Google",
-   "title": "Improve Workflow Automation, AI Metadata",
-   "head": "Improve Workflow Automation, AI Metadata",
-   "score": 5,
-   "verdict": "Benefit claims are generic and sitelinks are vague, missing a specific outcome for the searcher.",
-   "tags": [
-    "Vague Offer",
-    "Generic Hook",
-    "Weak Sitelinks"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/531961744112384305"
-  },
-  {
-   "plat": "Google",
-   "title": "Document Organization System",
-   "head": "Document Organization System",
-   "score": 5,
-   "verdict": "Category-level headline and generic body copy fail to differentiate against any document management rival.",
-   "tags": [
-    "Generic Hook",
-    "Vague Offer",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/10891558506504294367"
   }
  ],
  "hidden": [
@@ -71,15 +59,11 @@
   },
   {
    "plat": "Google",
-   "score": 6
+   "score": 5
   },
   {
    "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
+   "score": 5
   },
   {
    "plat": "Google",
@@ -97,14 +81,14 @@
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 2,
-   "fix": 1,
-   "best": 7
+   "scored": 4,
+   "fix": 0,
+   "best": 8
   },
   {
    "plat": "Google",
-   "scored": 16,
-   "fix": 10,
+   "scored": 13,
+   "fix": 9,
    "best": 8
   },
   {
@@ -117,50 +101,49 @@
  "tags": [
   {
    "t": "Vague Offer",
-   "n": 6
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
   },
   {
    "t": "Weak CTA",
-   "n": 5
+   "n": 4
   },
   {
    "t": "No Proof",
-   "n": 3
+   "n": 4
   },
   {
    "t": "Generic Hook",
    "n": 2
   },
   {
-   "t": "Weak Sitelinks",
-   "n": 2
-  },
-  {
-   "t": "Vague Value",
-   "n": 2
+   "t": "Relevant Segment",
+   "n": 1
   }
  ],
- "board_created": "2026-12-02T06:30:16",
+ "board_created": "2026-12-17T01:40:42",
  "known": [
-  "1612524b",
-  "17b0a1de",
-  "34bbabfd",
-  "41d26c5f",
-  "4d7d5e7e",
-  "55f22c63",
-  "58ab7b8d",
-  "5ebde654",
-  "6215277d",
-  "6d6a35c6",
+  "1b981553",
+  "2ab2d2ce",
+  "3c867f39",
+  "594f2f5a",
+  "5da9a925",
+  "63dd1516",
+  "6b586a49",
+  "829d961c",
+  "8524a144",
+  "892c4cba",
+  "9e83fd3e",
   "a2258dc3",
-  "a7b4fefe",
-  "ba2d3510",
-  "cf5d4ba1",
-  "dd7efe03",
-  "dfc8e73d",
-  "f35bfc68",
-  "fc93d230"
+  "a59e008e",
+  "a793ab13",
+  "bc0dd6cf",
+  "f2527b23",
+  "fdb4062a"
  ],
- "sig": "09fd2847b0bd3af4",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "438770d98cff922d",
+ "gen": "2026-12-17T00:30:17Z"
 }

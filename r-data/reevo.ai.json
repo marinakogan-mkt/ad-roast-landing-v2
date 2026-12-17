@@ -3,71 +3,23 @@
  "company": "Reevo",
  "domain": "reevo.ai",
  "buyer": "Buyers are Sales Leaders (VP of Sales, CRO, Head of Sales), RevOps Managers, and individual contributors (Account Executives, SDRs) at B2B companies running an active outbound or full-cycle sales motion, typically SMB to mid-market but also",
- "to_fix": 10,
- "scored": 19,
- "avg": 6.2,
+ "to_fix": 13,
+ "scored": 26,
+ "avg": 6.3,
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Loved Talking with the Reevo Team",
-   "head": "I spent time with the Reevo team at their all-hands last Friday. I loved talking",
-   "score": 3,
-   "verdict": "Warm team story, but no distinctive brand idea or buyer moment.",
-   "tags": [],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5622AQFNUXULwPwGRg/feedshare-shrink_1280/B56aFqMvD.KwAM-/0/1792783087455?e=2147483647&v=beta&t=3sTeEsABs6SDqJ1-8T4gTpg4pMcZDeS6YjIs3PgN4s4"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Two Weeks with Reevo in San Francisco",
-   "head": "I’ve spent the last two weeks with Reevo in San Francisco. Reevo is Mary Technol",
-   "score": 3,
-   "verdict": "Founder-style visit story with no offer; memorable only as a recap.",
-   "tags": [],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5622AQHb8VBBo7cxzQ/feedshare-image-high-res/B56aEjaJAxGgAU-/0/1791595418151?e=2147483647&v=beta&t=ECtT97Wxm_LN7qZOnxhIvxCLrtSGpdUbTY0-cJzk3o4"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Sell Like the Best",
-   "head": "We’re building Reevo so every sales team can sell like the best, and now we know",
-   "score": 6,
-   "verdict": "Intriguing premise about top-rep behavior but '1X' thumbnail.",
-   "tags": [
-    "Strong POV",
-    "No Preview",
-    "Teaser Only"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D05AQESeH870rgKlA/videocover-high/B4DaH6Br5tGcBQ-/0/1795581733813?e=2147483647&v=beta&t=J0lEwvFFJ2OAQ3USdDZl-tgTtIq6pLTs7WoDFmntaaE"
-  },
-  {
-   "plat": "Google",
-   "title": "More Functionality, Schedule Demo",
-   "head": "More Functionality, Schedule Demo",
-   "score": 4,
-   "verdict": "'More Functionality' is a weak, generic hook that names no pain and no outcome.",
-   "tags": [
-    "Vague Offer",
-    "Thin Outcome",
-    "Weak Hook"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/5507579063071300924"
-  },
-  {
-   "plat": "Google",
-   "title": "Modern CRM for Revenue Teams",
-   "head": "Modern CRM for Revenue Teams - Bui...",
+   "title": "Reevo Keyboard Video",
+   "head": "(untitled ad)",
    "score": 5,
-   "verdict": "Category-level copy with no specific outcome; reviewer proof is present but the headline and body are too generic to earn a click over any CRM.",
+   "verdict": "No copy to judge, but video format is appropriate for the ICP on LinkedIn.",
    "tags": [
-    "Generic Hook",
-    "Vague Offer",
-    "Thin Outcome"
+    "No Copy",
+    "Vague Offer"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/13533989875303367515"
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHx0aW-D_FE7w/videocover-high/B4EaDICWAQIMBI-/0/1790062458548?e=2147483647&v=beta&t=wn0miZxkWTnaz31FphRnTqhME_doERCIMEOTJW4B9XA",
+   "fresh": true
   },
   {
    "plat": "Google",
@@ -82,12 +34,79 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/4763656047827016358"
+  },
+  {
+   "plat": "Google",
+   "title": "Outreach No More Grind Single Source",
+   "head": "Outreach, No More Grind - Single source of truth - All-in-One...",
+   "score": 5,
+   "verdict": "Too many messages crammed in, diluting the single-source-of-truth angle that would actually land.",
+   "tags": [
+    "Mixed Messages",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10706155835270840484",
+   "fresh": true
+  },
+  {
+   "plat": "Google",
+   "title": "One Platform Every Workflow",
+   "head": "reevo.ai - One Platform, Every Workflow",
+   "score": 5,
+   "verdict": "'Replace your patchwork' speaks to the core pain but 'Read Blog' CTA kills conversion intent.",
+   "tags": [
+    "Weak CTA",
+    "Vague Offer",
+    "Right Pain"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13601753036827093001",
+   "fresh": true
+  },
+  {
+   "plat": "Meta",
+   "title": "AI CRM for Houston",
+   "head": "The AI CRM for Houston",
+   "score": 3,
+   "verdict": "Local-market CRM pitch, but no concrete outcome or CTA to act on.",
+   "tags": [],
+   "fix": "",
+   "img": "https://scontent-bos5-1.xx.fbcdn.net/v/t39.35426-6/830467502_2002064090503990_982128458842043960_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=b5ImOz_wed4Q7kNvwGHlzLz&_nc_oc=AdoOkga1edR-hepieT6qx66DgR7kM12keSFIV92BEF9PxYqTBmTQ1MBcUcL_uVR30gwrAYwSF3mDUJBQv9YJGnoM&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=eIQMYqopTxW8u6vySrgsrg&_nc_ss=70389&oh=00_AQVx1eHwHflJ3atDMxNQZJupJITrnA8OpB6gH4kWZ7b-SQ&oe=6B28BD19",
+   "fresh": true
+  },
+  {
+   "plat": "Meta",
+   "title": "Houston Builds. Reevo Helps.",
+   "head": "Houston Builds. Reevo Helps.",
+   "score": 4,
+   "verdict": "Local civic-pride slogan, not a true false positive: forgettable brand play with no offer.",
+   "tags": [],
+   "fix": "",
+   "img": "https://scontent-bos5-1.xx.fbcdn.net/v/t39.35426-6/825267388_1092103593813433_3068834521336419639_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=375iPXZ0jJ4Q7kNvwGR981I&_nc_oc=AdrWf_mYhPs4sljbhFh1LsLX6naB0xNDSENme39ticQ3mJI5EG4iflYb2jmdHf6sSofSTQH65Xf1AmMNxLpU4Mkn&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=Ngjn0ZJTeL7TFME5xNjl_Q&_nc_ss=70389&oh=00_AQXXjXgeKPq7HHi_RHF6LsXytzpPzKpoSoguCvJlPxJ8Mw&oe=6B28C292",
+   "fresh": true
+  },
+  {
+   "plat": "Meta",
+   "title": "Stop Spending on CRMs",
+   "head": "Stop spending on CRMs. Start earning with Reevo.",
+   "score": 5,
+   "verdict": "Provocative hook is undercut by vague outcome claims with no proof or specifics.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent-bos5-1.xx.fbcdn.net/v/t39.35426-6/937031129_2047137365959700_408227832125061912_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=M4yGG7DiuiYQ7kNvwEa3slD&_nc_oc=AdognN41ZicreH7W3FxUltlIzAwBz44ms65shoTSq217fdPInn2V0DF1oN72ozBIA7jQrpKX4oJNsV3Om2XNsBhM&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=KUnZihy-huBHZhkNMN7SWA&_nc_ss=70389&oh=00_AQVpq_nRR3Ms9ROmxKz8DEgjFTZAD2MNPiSh93MWGOuVjg&oe=6B28AAE6",
+   "fresh": true
   }
  ],
  "hidden": [
   {
-   "plat": "LinkedIn",
-   "score": 6
+   "plat": "Google",
+   "score": 5
   },
   {
    "plat": "Google",
@@ -99,77 +118,92 @@
   },
   {
    "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
    "score": 6
   }
  ],
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 8,
-   "fix": 4,
+   "scored": 3,
+   "fix": 1,
    "best": 8
   },
   {
    "plat": "Google",
-   "scored": 10,
-   "fix": 6,
+   "scored": 15,
+   "fix": 8,
    "best": 8
   },
   {
    "plat": "Meta",
-   "scored": 1,
-   "fix": 0,
-   "best": 7
+   "scored": 8,
+   "fix": 4,
+   "best": 8
   }
  ],
  "tags": [
   {
    "t": "Vague Offer",
-   "n": 5
+   "n": 7
   },
   {
    "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
    "n": 3
   },
   {
-   "t": "Strong POV",
+   "t": "Weak Outcome",
    "n": 2
-  },
-  {
-   "t": "Teaser Only",
-   "n": 2
-  },
-  {
-   "t": "Weak Hook",
-   "n": 1
-  },
-  {
-   "t": "Generic Hook",
-   "n": 1
   }
  ],
- "board_created": "2026-12-03T22:30:10",
+ "board_created": "2026-12-17T01:43:59",
  "known": [
-  "0aea3037",
-  "143602a0",
-  "184e5377",
-  "1dd9a85c",
-  "1fc0558e",
-  "28cb90bc",
-  "2948c9d5",
-  "2cd06f2b",
-  "3a78152e",
-  "4a964def",
+  "0d44bdd2",
+  "0e26db08",
+  "1848d642",
+  "24cabe47",
+  "38c4a85c",
+  "3a392bfd",
+  "41ae2a14",
+  "42016c04",
+  "4c1e6ce7",
+  "4f951b19",
+  "57baec92",
   "59db3310",
-  "77cdd406",
+  "5c209090",
+  "5c92aa57",
+  "73165929",
+  "7c0a5125",
+  "7d17365f",
   "828c1b98",
-  "9c36e8ad",
-  "cb99e5f9",
-  "d82839ce",
-  "e00e4634",
-  "e79c7840",
-  "eb292973"
+  "836264c9",
+  "95638b42",
+  "9ce4dac4",
+  "b76e3f0b",
+  "bb3e4a0b",
+  "e697ef0e",
+  "ea7eb606",
+  "f19c7039"
  ],
- "sig": "9d3c1bd6dfb089af",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "07238cfa69d35f49",
+ "gen": "2026-12-17T00:30:17Z"
 }

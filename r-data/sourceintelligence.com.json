@@ -4,64 +4,65 @@
  "domain": "sourceintelligence.com",
  "buyer": "The core buyer is a Compliance Manager, Environmental Compliance Manager, Sustainability Manager, Supply Chain Director, or Regulatory Affairs lead at a mid-market to large enterprise manufacturer or retailer that sells products into multip",
  "to_fix": 12,
- "scored": 15,
- "avg": 5.8,
+ "scored": 16,
+ "avg": 5.9,
  "shown": [
+  {
+   "plat": "Google",
+   "title": "Source Intelligence Official Site",
+   "head": "Source Intelligence - Official Source Intelligence",
+   "score": 5,
+   "verdict": "Branded homepage ad covers the right pain but sitelinks are generic and proof is thin.",
+   "tags": [
+    "Branded Query",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16877720440793765477"
+  },
   {
    "plat": "Google",
    "title": "EU REACH Compliance Solutions",
    "head": "EU REACH Compliance Solutions",
    "score": 5,
-   "verdict": "Query match is solid but 'less time and money' is a generic claim with no specific proof or CTA.",
+   "verdict": "Duplicate of ad 1, same generic value claim and no CTA to differentiate or drive action.",
    "tags": [
     "On Query",
     "Generic Value",
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/14238037930464909844"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15897022172860643057"
   },
   {
    "plat": "Google",
-   "title": "EPR Compliance Made Easy",
-   "head": "EPR Compliance Made Easy",
+   "title": "Global RoHS Compliance",
+   "head": "Global RoHS Compliance",
    "score": 5,
-   "verdict": "'Made Easy' is a generic promise and the body adds scope but no outcome or differentiator.",
+   "verdict": "Matches the query well but offers no specific outcome or differentiator beyond the category claim.",
    "tags": [
     "On Query",
-    "Generic Hook",
-    "Vague Offer"
+    "Vague Offer",
+    "Thin Outcome"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/13751943195411132947"
-  },
-  {
-   "plat": "Google",
-   "title": "EU PPWR Compliance Software",
-   "head": "EU PPWR Compliance Software",
-   "score": 5,
-   "verdict": "Scope is clear but the body is a feature description with no outcome, proof, or CTA.",
-   "tags": [
-    "On Query",
-    "Feature Description",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/5469679401492758754"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10528919337942720045"
   },
   {
    "plat": "Meta",
-   "title": "Built for Complexity, Trusted for Scale",
+   "title": "Software That Evolves With Global Regulations",
    "head": "Software That Evolves With Global Regulations",
    "score": 5,
-   "verdict": "Category claim and checklist cover the right pillars but no proof, number, or named customer makes 'Trusted' credible.",
+   "verdict": "Headline is relevant but both headline and creative stay at category level with no proof or specific outcome.",
    "tags": [
-    "Generic Hook",
     "No Proof",
-    "Right Pillars"
+    "Generic Hook",
+    "Vague Value"
    ],
    "fix": "",
-   "img": "https://scontent.fnbo9-1.fna.fbcdn.net/v/t39.35426-6/865795601_1644302703842074_4755624720294191414_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=7mL38t0AXloQ7kNvwGtyS7p&_nc_oc=Ado8Vws-n2sGzJGw4CC0TV5ZdEUckHd8Qcm0sPvrZbm8bN_ycbPGUaQzQ09iC9Ip0EA&_nc_zt=14&_nc_ht=scontent.fnbo9-1.fna&_nc_gid=fgVXMb8_Bpc3ISqdhu8Ovw&_nc_ss=70389&oh=00_AQUt0ULbHQ62alPM1kZH6hNkm64dMJZx7uCGE0_Ev21xFQ&oe=6B17B380"
+   "img": "https://scontent.fpnz4-1.fna.fbcdn.net/v/t39.35426-6/939106459_1709992120559367_4441437097028567741_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=rYPE34dg1oAQ7kNvwGFwVa9&_nc_oc=Adp2DuOaMUktMcjmcxvGWCPameXzfuPzjQTW7Q5iFWUxzsHscXEShwBlkeHIh-11cmc&_nc_zt=14&_nc_ht=scontent.fpnz4-1.fna&_nc_gid=9Vewb0pwld2gve6lA8Bogw&_nc_ss=70389&oh=00_AQXoJ-KMfPF9LgSE9ZphR1V4Tx_F2GyDwBhMM_Vvgrcoww&oe=6B2379E2",
+   "fresh": true
   }
  ],
  "hidden": [
@@ -71,7 +72,11 @@
   },
   {
    "plat": "Google",
-   "score": 5
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
   },
   {
    "plat": "Google",
@@ -103,7 +108,7 @@
   },
   {
    "plat": "Google",
-   "scored": 14,
+   "scored": 15,
    "fix": 11,
    "best": 7
   },
@@ -117,38 +122,37 @@
  "tags": [
   {
    "t": "Weak CTA",
-   "n": 9
-  },
-  {
-   "t": "On Query",
-   "n": 4
+   "n": 8
   },
   {
    "t": "Vague Offer",
-   "n": 4
+   "n": 5
   },
   {
    "t": "Thin Outcome",
-   "n": 4
+   "n": 5
+  },
+  {
+   "t": "On Query",
+   "n": 3
   },
   {
    "t": "Generic Hook",
    "n": 3
   },
   {
-   "t": "Query Match",
+   "t": "No Proof",
    "n": 3
   }
  ],
- "board_created": "2026-12-08T13:30:55",
+ "board_created": "2026-12-17T01:33:49",
  "known": [
   "09b4eaba",
   "141b32c5",
   "3089a72e",
   "3e92b664",
   "485e71d0",
-  "4f9b8f71",
-  "747bffce",
+  "754ae4d1",
   "89b4d5b3",
   "96beb29d",
   "ad44ad29",
@@ -156,8 +160,9 @@
   "b2099111",
   "be676269",
   "dd7aeb23",
+  "ea893db3",
   "f02036a5"
  ],
- "sig": "84e2bdcbed4c9b2f",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "3a8d20faf765291f",
+ "gen": "2026-12-17T00:30:17Z"
 }

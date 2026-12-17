@@ -3,51 +3,39 @@
  "company": "FormAssembly",
  "domain": "formassembly.com",
  "buyer": "Buyer roles include Salesforce Admins, Salesforce Architects, RevOps and Marketing Ops leads who build and maintain data collection processes, plus IT Directors, CISOs, and Compliance Officers who need visibility and governance over every c",
- "to_fix": 14,
+ "to_fix": 13,
  "scored": 18,
- "avg": 5.2,
+ "avg": 5.3,
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Ready to Get Data Collection Right",
-   "head": "Ready to get data collection right?",
-   "score": 4,
-   "verdict": "Generic platform claim, no specific pain or proof for the ICP buyer.",
+   "title": "One Platform for Everyone Involved",
+   "head": "One platform, for Everyone Involved",
+   "score": 5,
+   "verdict": "Outgrowing-tool framing matches the ICP trigger but value is vague and creative adds no specifics.",
    "tags": [
     "Generic Hook",
-    "No Proof",
-    "Vague Value"
+    "Vague Value",
+    "No Proof"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGKrU3kGQRnug/image-shrink_1280/B4DaGcg9WpH4Ac-/0/1793627248352/Basic-plan-page-graphic-1-1png?e=2147483647&v=beta&t=_n9lDThJyTqrw3XgrrreLQiNv2b2ikO9_HW3CrA6AFw"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Still Creating Manual Workarounds for Salesforce",
-   "head": "Try FormAssembly for Free",
-   "score": 6,
-   "verdict": "Strong Salesforce pain hook on creative, but free trial CTA undersells enterprise compliance buyers.",
-   "tags": [
-    "Sharp Hook",
-    "Salesforce Signal",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGEJGV8Ym5KAA/image-shrink_1280/B4DZ5lTUvJH4Ag-/0/1779816068527/PaidLinkedInProspectAds-SFDCBuilder-FreeTrial-1200x1200png?e=2147483647&v=beta&t=PoDpdGKzQr5-5TXcXQAugF2BMOZejk4fX97wXY3N8Aw"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGKrU3kGQRnug/image-shrink_1280/B4DaGcg9WpH4Ac-/0/1793627248352/Basic-plan-page-graphic-1-1png?e=2147483647&v=beta&t=_n9lDThJyTqrw3XgrrreLQiNv2b2ikO9_HW3CrA6AFw",
+   "fresh": true
   },
   {
    "plat": "LinkedIn",
    "title": "Data Process Automation Built for Speed",
-   "head": "Build Forms That Build Your Business",
+   "head": "Built for Sophisticated Data Collection - No Waiting on a Developer",
    "score": 6,
-   "verdict": "Speed-to-value claim is concrete but security and compliance angle is absent for regulated-industry ICP.",
+   "verdict": "Speed promise and AI builder visual are relevant but no proof and 'Learn More' undersells a conversion ask.",
    "tags": [
-    "Concrete Claim",
-    "Missing Compliance",
-    "No Proof"
+    "Relevant Hook",
+    "No Proof",
+    "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHhy4e_e8nPmg/image-shrink_1280/B4DZ_Ofhr3JsAc-/0/1785875799104/fa_dpa_linkedin-ads-r2-1200x1200-1jpg?e=2147483647&v=beta&t=JWWFfTHHduEm_BpdVef-d3ur-CCvLO5ffgyDgI_BaAs"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHhy4e_e8nPmg/image-shrink_1280/B4DZ_Ofhr3JsAc-/0/1785875799104/fa_dpa_linkedin-ads-r2-1200x1200-1jpg?e=2147483647&v=beta&t=JWWFfTHHduEm_BpdVef-d3ur-CCvLO5ffgyDgI_BaAs",
+   "fresh": true
   },
   {
    "plat": "Google",
@@ -65,17 +53,17 @@
   },
   {
    "plat": "Google",
-   "title": "Online Form Builder Process Payments",
-   "head": "Online Form Builder - Process Payments within Forms",
+   "title": "Online Form Builder Unlimited Submissions",
+   "head": "Online Form Builder - Unlimited Forms & Submissions",
    "score": 4,
-   "verdict": "Feature list targets generic form-builder queries, missing Salesforce and compliance signals the ICP searches for.",
+   "verdict": "Feature dump with no Salesforce, compliance, or enterprise angle for the ICP.",
    "tags": [
-    "Off Query",
+    "Vague Offer",
     "Feature List",
-    "No Differentiator"
+    "Off Query"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/11050083158579923867"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6017055541698164948"
   },
   {
    "plat": "Google",
@@ -130,7 +118,7 @@
   {
    "plat": "LinkedIn",
    "scored": 6,
-   "fix": 3,
+   "fix": 2,
    "best": 7
   },
   {
@@ -164,35 +152,35 @@
    "n": 4
   },
   {
-   "t": "No Proof",
+   "t": "Feature List",
    "n": 2
   },
   {
-   "t": "Weak CTA",
+   "t": "No Proof",
    "n": 2
   }
  ],
- "board_created": "2026-12-09T06:31:00",
+ "board_created": "2026-12-17T01:45:48",
  "known": [
-  "0aa4dbe4",
   "1089a5be",
   "177d897e",
   "1ab0f424",
+  "345ba22e",
   "3c4b10e5",
   "566aeb65",
-  "89b3fe10",
+  "77364934",
   "a55be387",
   "a7df8c7d",
   "a91ea650",
   "bbbc6334",
   "c9eb69e4",
   "cb4e4d6c",
-  "e76bd8fd",
+  "e56a6d26",
   "f3592625",
   "f9ca9b18",
   "fae58d21",
   "fe5d7d42"
  ],
- "sig": "424e68e6a37dd268",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "53fcaa62ec66435e",
+ "gen": "2026-12-17T00:30:17Z"
 }

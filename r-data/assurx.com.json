@@ -3,37 +3,24 @@
  "company": "AssurX",
  "domain": "assurx.com",
  "buyer": "Quality Directors, VP of Quality, Regulatory Affairs Managers, Compliance Officers, and EHS or Operations leaders at mid-to-large enterprises in heavily regulated industries including pharma and biotech, medical device and diagnostics, ener",
- "to_fix": 9,
- "scored": 11,
- "avg": 5.2,
+ "to_fix": 5,
+ "scored": 6,
+ "avg": 5.3,
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "See Where Document Management Fits",
-   "head": "See where document management fits into your quality program. Watch the overview",
-   "score": 5,
-   "verdict": "Soft 'watch the overview' CTA and no stated outcome make this too passive for a cold LinkedIn feed.",
+   "title": "Track Documents Draft to Release",
+   "head": "Take a quick look inside AssurX QMS to see how quality teams track documents fro",
+   "score": 6,
+   "verdict": "Product demo hook is clear but no proof, outcome, or urgency for the ICP buyer.",
    "tags": [
-    "Weak CTA",
-    "No Outcome",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG8OR8zg6W2tA/videocover-high/B4EaH1H6T1IIBQ-/0/1795113856770?e=2147483647&v=beta&t=u9vYnwEegHJtj5bx1AP-47vldGvxA9OZft8pOX7MttE"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Build a Stronger Approach to Quality",
-   "head": "Build a Stronger Approach to Quality Management",
-   "score": 5,
-   "verdict": "Dashboard screenshot adds credibility but headline and body are generic category claims with no specific outcome or proof.",
-   "tags": [
-    "Generic Hook",
+    "Clear Use Case",
     "No Proof",
-    "Vague Value"
+    "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFwx0c1osFRWw/image-shrink_1280/B4EaARANVdHYAc-/0/1786991662829/analyticsdashboardpng?e=2147483647&v=beta&t=UvSFVO1RPdIv87i-DO1pNILmDwCfOCoSuVTEaYT6J-M"
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG8OR8zg6W2tA/videocover-high/B4EaH1H6T1IIBQ-/0/1795113856770?e=2147483647&v=beta&t=u9vYnwEegHJtj5bx1AP-47vldGvxA9OZft8pOX7MttE",
+   "fresh": true
   },
   {
    "plat": "LinkedIn",
@@ -81,38 +68,29 @@
    "plat": "Google",
    "title": "Quality Management Software",
    "head": "Quality Management Software",
-   "score": 4,
-   "verdict": "Generic category headline and vague body copy deliver no specific outcome for the ICP buyer.",
+   "score": 5,
+   "verdict": "Matches the query and names compliance and operational excellence, but 'Modern EQMS' is a category claim with no differentiator.",
    "tags": [
+    "Query Match",
     "Vague Offer",
-    "Thin Outcome",
-    "No Differentiator"
+    "Thin Outcome"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/4491420768925659659"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12787309801371563215"
   }
  ],
- "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  }
- ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 4,
-   "fix": 3,
-   "best": 7
+   "scored": 2,
+   "fix": 2,
+   "best": 6
   },
   {
    "plat": "Google",
-   "scored": 7,
-   "fix": 6,
+   "scored": 4,
+   "fix": 3,
    "best": 7
   },
   {
@@ -125,42 +103,38 @@
  "tags": [
   {
    "t": "Vague Offer",
-   "n": 6
+   "n": 3
   },
   {
    "t": "Thin Outcome",
-   "n": 5
-  },
-  {
-   "t": "Weak CTA",
-   "n": 4
-  },
-  {
-   "t": "No Proof",
-   "n": 3
+   "n": 2
   },
   {
    "t": "Off Query",
    "n": 2
   },
   {
-   "t": "No Differentiator",
+   "t": "No Proof",
    "n": 2
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Wrong Buyer",
+   "n": 1
   }
  ],
- "board_created": "2026-12-08T13:30:43",
+ "board_created": "2026-12-17T01:33:36",
  "known": [
-  "09639fb7",
-  "6bd3e17e",
+  "57cf5400",
   "7012c1a0",
   "7d32965b",
   "9c1041bd",
-  "aa63681c",
-  "b71de207",
   "eff9fa01",
-  "f1d9ae74",
   "f6cba058"
  ],
- "sig": "2df243477ee28a52",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "17d3a2c08875c7ba",
+ "gen": "2026-12-17T00:30:17Z"
 }
