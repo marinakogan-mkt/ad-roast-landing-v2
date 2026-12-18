@@ -43,9 +43,23 @@ Allow: /
 #
 # Solo se les cierran /b/ y /board/. El resto del sitio les queda abierto, asi que el
 # perfil de backlinks de adroast.in se sigue viendo en esas herramientas.
+# 18 dic 2026 (Marina, costos-1208-vercel-aire, opcion 'Block them'): se bloquean enteros Baidu, Ahrefs, Seznam,
+# Yandex y Petal. PetalBot y Ahrefs salen de las listas de arriba que decian que no se agregaran / que solo se les
+# cerraba /b/: esta decision de Marina las reemplaza. Googlebot, bingbot, LinkedIn, Meta y las IAs siguen abiertos.
 User-agent: AhrefsBot
-Disallow: /b/
-Disallow: /board/
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: Seznambot
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
 
 User-agent: AhrefsSiteAudit
 Disallow: /b/
