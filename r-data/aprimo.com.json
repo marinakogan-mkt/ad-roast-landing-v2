@@ -4,78 +4,52 @@
  "domain": "aprimo.com",
  "buyer": "The core buyers are marketing technology and operations leaders (VP or Director of Marketing Operations, Marketing Technology, Brand, or Content Operations), digital asset managers or DAM administrators, and IT leaders who own the martech s",
  "to_fix": 8,
- "scored": 16,
+ "scored": 14,
  "avg": 6.3,
  "shown": [
   {
-   "plat": "LinkedIn",
-   "title": "Future-Proof Your DAM Strategy",
-   "head": "The Future of DAM Starts Here",
-   "score": 6,
-   "verdict": "Gartner report is credible but 'future-proof' is a generic hook with no teaser finding to justify the download.",
-   "tags": [
-    "Generic Hook",
-    "No Preview",
-    "Strong Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQFlet-ANqzEMw/image-shrink_1280/B56Z9m8AToKUAc-/0/1784138434034/V3-1080x1080pxpng?e=2147483647&v=beta&t=60B3_Fcu5Bz2XxWxbQfnG0weW1IRtaD2cjTZXoPwWD4"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Compare Leading DAM Platforms",
-   "head": "Compare Leading DAM Platforms",
-   "score": 6,
-   "verdict": "Comparison hook is on-point for active buyers but 'trusted research' is a vague sub-claim with no teaser finding.",
-   "tags": [
-    "Clear ICP",
-    "No Preview",
-    "Vague Sub-claim"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQE5VvZ0EtIYfA/image-shrink_1280/B56Z9m8AWTGoAc-/0/1784138434183/V2-1080x1080pxpng?e=2147483647&v=beta&t=m9q2nKqyxsM-XvX4h1gwGbMHVt1Yf6sao00vW5yypzk"
-  },
-  {
    "plat": "Google",
-   "title": "Leading DAM Technology",
-   "head": "Leading DAM Technology",
+   "title": "Ready to see Aprimo in action?",
+   "head": "Ready to see Aprimo in action?",
    "score": 4,
-   "verdict": "Self-declared 'leading' claim and vague 'content lifecycle' body offer no specific outcome or proof.",
+   "verdict": "No value prop or pain point; pure brand name with a demo CTA does no selling.",
    "tags": [
-    "Generic Hook",
     "Vague Value",
-    "No Proof"
+    "No Proof",
+    "Generic Hook"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/14526631161360005684"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9421304966835322422",
+   "fresh": true
   },
   {
    "plat": "Google",
-   "title": "See How Aprimo Fits Workflow",
+   "title": "Digital Asset Management",
+   "head": "Digital Asset Management",
+   "score": 5,
+   "verdict": "Query match is solid but value prop stays vague with no specific outcome or proof.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7437825519436752919"
+  },
+  {
+   "plat": "Google",
+   "title": "See how Aprimo fits your workflow",
    "head": "See how Aprimo fits your workflow",
    "score": 5,
-   "verdict": "Demo CTA is clear but 'fits your workflow' is vague with no specific pain, outcome, or proof to earn the click.",
+   "verdict": "Workflow fit promise is generic with no specific pain, outcome, or proof to earn the demo click.",
    "tags": [
-    "Weak Hook",
     "Vague Value",
-    "No Proof"
+    "No Proof",
+    "Weak Hook"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/1851145360708226339"
-  },
-  {
-   "plat": "Google",
-   "title": "DAM Platforms and Solutions",
-   "head": "DAM Platforms & Solutions",
-   "score": 5,
-   "verdict": "Solid pain-point body but the headline is a generic category label with no differentiator.",
-   "tags": [
-    "Generic Hook",
-    "Clear Pain",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/1560708794691429932"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5008092807849076516",
+   "fresh": true
   }
  ],
  "hidden": [
@@ -85,7 +59,15 @@
   },
   {
    "plat": "Google",
-   "score": 5
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
   },
   {
    "plat": "Google",
@@ -95,14 +77,14 @@
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 7,
-   "fix": 2,
+   "scored": 3,
+   "fix": 0,
    "best": 8
   },
   {
    "plat": "Google",
-   "scored": 9,
-   "fix": 6,
+   "scored": 11,
+   "fix": 8,
    "best": 8
   },
   {
@@ -115,48 +97,46 @@
  "tags": [
   {
    "t": "No Proof",
-   "n": 5
+   "n": 6
   },
   {
    "t": "Weak CTA",
-   "n": 4
-  },
-  {
-   "t": "Generic Hook",
-   "n": 3
+   "n": 6
   },
   {
    "t": "Vague Value",
    "n": 3
   },
   {
-   "t": "Vague Offer",
+   "t": "Generic Hook",
    "n": 2
   },
   {
-   "t": "No Preview",
+   "t": "Thin Outcome",
    "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 1
   }
  ],
- "board_created": "2026-12-07T19:30:25",
+ "board_created": "2026-12-19T00:03:35",
  "known": [
+  "04f80dbc",
   "063f940a",
-  "3c6f9fa5",
+  "564578b6",
   "67e0c6c9",
-  "7d784775",
-  "8662e819",
+  "71b09c4d",
+  "7c3bbdee",
+  "8626c91e",
   "891b6ea1",
-  "8a00691f",
-  "8e85e4a1",
   "94c55e6d",
   "ad444e31",
-  "ad683062",
   "ad8fbb5c",
-  "c1590c4d",
   "cd4abfc9",
-  "ec35d21a",
-  "f2738167"
+  "d0c14349",
+  "ec35d21a"
  ],
- "sig": "7b2b8d80c07aea35",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "e1da15b81ebe4dc0",
+ "gen": "2026-12-18T17:31:01Z"
 }

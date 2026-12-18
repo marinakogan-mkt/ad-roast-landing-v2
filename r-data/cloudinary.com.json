@@ -3,20 +3,10 @@
  "company": "Cloudinary",
  "domain": "cloudinary.com",
  "buyer": "The core buyers are developers and engineering leads who need powerful media APIs to ship fast, alongside DAM managers, content operations leads, and digital marketers who must organize, govern, and distribute visual assets at scale, plus e",
- "to_fix": 13,
+ "to_fix": 12,
  "scored": 18,
- "avg": 4.9,
+ "avg": 5.1,
  "shown": [
-  {
-   "plat": "LinkedIn",
-   "title": "Duns 100 Ranked #12",
-   "head": "We made it to Duns 100! 🎉 Cloudinary is ranked #12 on Dunstech 2026, the Duns 1",
-   "score": 4,
-   "verdict": "Company award celebration, memorable only as a rank announcement, not a brand moment.",
-   "tags": [],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHmOh9nEZX4Vg/feedshare-image-high-res/B4EaGh6ErKGUAU-/0/1793717718035?e=2147483647&v=beta&t=dmNs-BFyF9rbGcEyN2oAh6gSTvqq9StFySFLp5cfPEY"
-  },
   {
    "plat": "LinkedIn",
    "title": "Visual Media Assets in One Library",
@@ -44,6 +34,20 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQHOmU4SYDRgYg/image-shrink_1280/B56aGhyji6JcAc-/0/1793715747300/Fast_Win_adLinkedin03png?e=2147483647&v=beta&t=4kct5mQGRyuwn2HoBbyUPS7dMRK997amyPDYCDc8u7E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Looks Sharp, Loads Fast",
+   "head": "Looks Sharp, Loads Fast",
+   "score": 6,
+   "verdict": "Catchy headline and UI proof of delivery pipeline, but no conversion metric or customer name to justify the click.",
+   "tags": [
+    "Sharp Hook",
+    "Product Shown",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFpFkKa2HmGwQ/image-shrink_1280/B56aGhyjZkHQAc-/0/1793715746694/Fast_Win_adLinkedin02png?e=2147483647&v=beta&t=aKqtlYc4SlwtXX0a68egvtTgYHq7TwQoikAoH4520cM"
   },
   {
    "plat": "Google",
@@ -122,22 +126,18 @@
   {
    "plat": "Google",
    "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
   }
  ],
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 7,
-   "fix": 4,
-   "best": 7
+   "scored": 6,
+   "fix": 3,
+   "best": 8
   },
   {
    "plat": "Google",
-   "scored": 10,
+   "scored": 11,
    "fix": 8,
    "best": 8
   },
@@ -174,27 +174,26 @@
    "n": 2
   }
  ],
- "board_created": "2026-12-04T19:46:27",
+ "board_created": "2026-12-19T00:03:06",
  "known": [
   "049327e2",
   "12d63cd0",
-  "1a778863",
   "2b30f51f",
-  "2e1cc6d5",
   "367e89b9",
   "3cac2389",
-  "3e6996a8",
   "56d665ec",
-  "5a53c7df",
   "5ccbe8ba",
   "92e3dc01",
   "98fa9271",
+  "a6b68ca8",
   "a7a0a1e1",
   "c2237e1a",
   "c3e8c736",
-  "c6667c6a",
-  "cf726dfa"
+  "c6d63734",
+  "cf726dfa",
+  "df5addf9",
+  "e4e51388"
  ],
- "sig": "5b39a704a3159ce0",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "ad13d63ce5989803",
+ "gen": "2026-12-18T17:31:01Z"
 }
