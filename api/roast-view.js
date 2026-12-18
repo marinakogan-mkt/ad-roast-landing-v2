@@ -11,8 +11,16 @@ import { isPrivateReport, readSessionCookie, PORTAL_ROLES } from './auth/_allowl
 import { roastVer } from './_roast-version.js';
 import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
+import { RULES_VERSION } from './_platform-rules.js';
+import { lazyRepairFixKit } from './_fixkit-lazy.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
+
+/* Skip the lazy fix-kit repair (and its model call) for crawlers and link-preview bots that
+   open a report: only a real human view should ever trigger a repair. */
+function isBotUA(ua) {
+  return /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora|pinterest|vkshare|whatsapp|telegram|discord|preview|headless|lighthouse|python-requests|curl|wget|axios|node-fetch|go-http|\bphantom/i.test(String(ua || ''));
+}
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
@@ -522,6 +530,62 @@ export default async function handler(req, res) {
           }
         }
       } catch (e) { /* migration is best-effort; never block serving the stored report */ }
+
+      /* LAZY FIX-KIT REPAIR ON OPEN (Marina, bandeja card adroast-1217-limites-plataforma-fixkit,
+         18 Dec 2026). Old roasts saved before the live limits fix can carry a fix_kit field over
+         its platform limit. When a human opens such a roast, regenerate ONLY the over-limit field
+         once and save it, so it never regenerates again. No re-roast, scores untouched; the SAME
+         validator/limits as the live new-roast fix. Dark unless FIXKIT_LAZY=1 (set it on the
+         preview environment only until Marina approves production). A per-id SET NX lock stops two
+         concurrent opens from calling twice; a per-day cap bounds the cost; bots never trigger it;
+         anything that goes wrong just serves the stored record intact. */
+      try {
+        const fk = rec.result && rec.result.fix_kit;
+        if (process.env.FIXKIT_LAZY === '1'
+          && process.env.ANTHROPIC_API_KEY
+          && fk && typeof fk === 'object'
+          && rec.fixkit_lazy !== RULES_VERSION
+          && !isBotUA(req.headers['user-agent'])) {
+          const dayKey = 'usage:lazyfix:' + new Date().toISOString().slice(0, 10);
+          const cap = parseInt(process.env.FIXKIT_LAZY_CAP || '300', 10) || 300;
+          let used = 0;
+          try { used = parseInt((await redis.get(dayKey)) || '0', 10) || 0; } catch (e) {}
+          if (used < cap) {
+            const lockKey = 'roast:lazyfix:' + id;
+            let gotLock = false;
+            try { gotLock = (await redis.set(lockKey, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
+            if (gotLock) {
+              try {
+                const platform = rec.platform || (rec.result && rec.result.platform) || 'meta';
+                const hasImage = !!(rec.adScreenshot || rec.adImageUrl || rec.adCreativeKey);
+                const out = await lazyRepairFixKit(rec.result, {
+                  platform, format: rec.adFormat || '', company: rec.company || '',
+                  hasImage, isVideo: !!rec.isVideo, apiKey: process.env.ANTHROPIC_API_KEY,
+                });
+                if (out.changed) {
+                  rec.fixkit_lazy = RULES_VERSION;
+                  rec.fixkit_lazy_backup = out.before; // original over-limit values
+                  rec.fixkit_lazy_ts = new Date().toISOString();
+                  await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 });
+                  console.log(`[AdRoast] fixkit-lazy id=${id} repaired=${out.repaired.length} leftover=${out.leftover} calls=${out.usage.calls} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
+                } else if (out.reason === 'within-limits') {
+                  // Clean old roast: flag it so we never re-validate it on future opens.
+                  rec.fixkit_lazy = RULES_VERSION;
+                  try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+                }
+                if (out.usage && out.usage.calls > 0) {
+                  try { await redis.incrby(dayKey, out.usage.calls); await redis.expire(dayKey, 60 * 60 * 48); } catch (e) {}
+                }
+              } catch (e) {
+                console.error('[AdRoast] fixkit-lazy error', e && e.message);
+              } finally {
+                try { await redis.del(lockKey); } catch (e) {}
+              }
+            }
+            // locked by another open -> fall through and serve the stored record (never wait)
+          }
+        }
+      } catch (e) { /* lazy repair is best-effort; never block serving the stored report */ }
 
       return res.status(200).json({
         result: rec.result,
