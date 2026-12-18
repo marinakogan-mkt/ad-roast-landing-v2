@@ -3,37 +3,39 @@
  "company": "PerformYard",
  "domain": "performyard.com",
  "buyer": "The core buyer is an HR Director, VP of People, or People Operations Manager at a mid-market company (roughly 50 to 2,000 employees) that has outgrown spreadsheets or a basic HRIS and needs a dedicated, easy-to-administer performance manage",
- "to_fix": 8,
- "scored": 25,
- "avg": 6.8,
+ "to_fix": 9,
+ "scored": 28,
+ "avg": 6.6,
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Boston HR Happy Hour",
-   "head": "Boston HR Happy Hour",
+   "title": "2026 Essential Playbook for Talent Decisions",
+   "head": "Learn our three-phase approach for building your succession pipeline. Designed w",
    "score": 5,
-   "verdict": "Roadshow creative shows no agenda or reason to attend beyond networking.",
+   "verdict": "Generic playbook title with no teaser finding or preview of inside content to earn the download.",
    "tags": [
-    "No Reason To Meet",
-    "Venue Only",
-    "No Logistics"
+    "Generic Asset",
+    "No Preview",
+    "Vague Offer"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D561EAQHquVemv-Tt1g/event-background-image-crop_720_1280/B56aHQHPtvJUAQ-/0/1794492923776?e=2147483647&v=beta&t=f6hZ-kgJv82mtYBAEK2gYKHdnyrEPbkVPQPQKiUuf9k"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFgegD6lvpBoQ/ads-document-cover-images_480/B4DZqnbBe4JEBI-/0/1763745472640/SuccessionPlaybook_2026Essentialpdf?e=2147483647&v=beta&t=xvmD2VHL2WxOqLvC_jicdsLkvHYVN1MWdvVGArg6iAI",
+   "fresh": true
   },
   {
    "plat": "LinkedIn",
-   "title": "Keep Merit Cycles on Budget",
-   "head": "Budget-Aligned Compensation, Every Cycle",
+   "title": "Growth-Focused Reviews Give You",
+   "head": "Make Reviews A Growth Driver",
    "score": 6,
-   "verdict": "Clear pain but no proof, no CTA, and the visual metaphor is generic.",
+   "verdict": "Benefit list lands on outcomes but '20% lower turnover' floats without a source.",
    "tags": [
-    "Clear Pain",
+    "Clear Benefits",
     "No Proof",
-    "Weak CTA"
+    "Vague Offer"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGb7NrYluUc4w/image-shrink_800/B4DaDo30ZyHgAk-/0/1790613342236/PYCompMgmt_4_balancedjpg?e=2147483647&v=beta&t=E8LSbVssUdLcGShTZfBN4CbEEZrmx18x8Kjmp7BUeKU"
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFq4Xdcx7AlSg/image-shrink_1280/B4DZ_O0lXeHgAc-/0/1785881319129/GrowthFocusedReviewspng?e=2147483647&v=beta&t=-dR1asc-FTXG3A8ZrGGsJF6skHQnzDQ5Xn-gEaeCyNQ",
+   "fresh": true
   },
   {
    "plat": "Google",
@@ -51,20 +53,6 @@
   },
   {
    "plat": "Google",
-   "title": "Feedback Culture That Sticks",
-   "head": "Feedback Culture That Sticks",
-   "score": 6,
-   "verdict": "3X ROI claim adds punch but 'Top Pick' is unattributed and the hook is vague.",
-   "tags": [
-    "Unbacked Claim",
-    "Vague Hook",
-    "Thin Outcome"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/15781214057800036594"
-  },
-  {
-   "plat": "Google",
    "title": "HR Performance Management #1",
    "head": "HR Performance Management - #1 Performance Management",
    "score": 6,
@@ -78,46 +66,63 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/2978667514954552973"
   },
   {
-   "plat": "Meta",
-   "title": "PerformYard Modern HR Made Easy",
-   "head": "PerformYard: Modern HR Made Easy",
-   "score": 4,
-   "verdict": "Generic headline and thumbs-up creative add no proof or specific outcome for the HR buyer.",
+   "plat": "Google",
+   "title": "Feedback Culture That Sticks",
+   "head": "Feedback Culture That Sticks",
+   "score": 6,
+   "verdict": "3X ROI claim adds punch but 'Top Pick' is unattributed and the hook is vague.",
    "tags": [
-    "Generic Hook",
-    "No Proof",
-    "Vague Value"
+    "Unbacked Claim",
+    "Vague Hook",
+    "Thin Outcome"
    ],
    "fix": "",
-   "img": "https://scontent-scl3-1.xx.fbcdn.net/v/t39.35426-6/854930141_1832308728550567_2285126760511779599_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=xonTVj3VnuEQ7kNvwGBGARI&_nc_oc=AdqtC8ApfeJr2kzj7j4u2tJu1mNH8JIcHP10KMmh9Q2uEEP14FidaY4TF_qkSuBJLvpQrquooVEsbJB5501mvD3O&_nc_zt=14&_nc_ht=scontent-scl3-1.xx&_nc_gid=y9OFSo2YEZ0PtcJY7VrgSg&_nc_ss=70389&oh=00_AQXc2EvCxrkKt1tEtnB_MM7mQykQGlSpBYus9l3uk5wibg&oe=6B1E3D1F"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4450460522874336822"
   },
   {
    "plat": "Meta",
-   "title": "All-in-One Platform Align Engage Develop",
+   "title": "PerformYard: Modern HR Made Easy",
+   "head": "PerformYard: Modern HR Made Easy",
+   "score": 3,
+   "verdict": "Creative shows an unrelated man giving a thumbs up with no HR or product copy visible.",
+   "tags": [
+    "Wrong Creative",
+    "No Role Signal",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://scontent-lga3-3.xx.fbcdn.net/v/t39.35426-6/900211620_1132217249191113_4243998910507856409_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=XecAc-lruPwQ7kNvwFc9kYo&_nc_oc=AdrEvS1_WkN_SO_RBhCxumPLIAF1cg2JSouHGc2gkj_q36XFC0QlQv3w5leFP_N_P29tVER3aRz048V9DpMsKkiW&_nc_zt=14&_nc_ht=scontent-lga3-3.xx&_nc_gid=09pZHhP0SqgGfzv4nxnHcA&_nc_ss=70389&oh=00_AQXMYCQCoqXeYKhhpRmjEdHEkhtetL09jmdIDOXBH7T5Fw&oe=6B28C76B",
+   "fresh": true
+  },
+  {
+   "plat": "Meta",
+   "title": "PerformYard Is Easy",
+   "head": "Join 2,500+ HR pros who trust PerformYard!",
+   "score": 4,
+   "verdict": "Social proof number is real but creative reduces the pitch to a vague ease claim.",
+   "tags": [
+    "Vague Value",
+    "Weak Hook",
+    "Generic Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent-lga3-3.xx.fbcdn.net/v/t39.35426-6/902082203_1447428610094090_4390876128890823801_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=OWyFMxHXd1YQ7kNvwHX7eIQ&_nc_oc=AdpMdUAHD9wFLL22C56PcEUXfaStHXB_GfQlN2Zeg_dD62vXUjlD8TtfVj9K7VTSec11gyGnYA9JV3dsV_1DUaOx&_nc_zt=14&_nc_ht=scontent-lga3-3.xx&_nc_gid=XXU9X3QM7UrfGvEoa-6T7Q&_nc_ss=70389&oh=00_AQUgiqt_xgTovMPF54hCcq3fo_Fy8VN8C4INZMdbxhBHKA&oe=6B28EC3F",
+   "fresh": true
+  },
+  {
+   "plat": "Meta",
+   "title": "All-in-One Platform to Align",
    "head": "End Review Season Chaos",
    "score": 5,
-   "verdict": "Feature staircase diagram shows breadth but no outcome, proof, or reason to act now.",
+   "verdict": "Broad platform pitch replaces the sharp pain hook the headline promised.",
    "tags": [
-    "No Outcome",
-    "No Proof",
-    "Feature List"
-   ],
-   "fix": "",
-   "img": "https://scontent-scl3-1.xx.fbcdn.net/v/t39.35426-6/856127295_1115675657649393_1726520035643548160_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=W4Gh8mYEI-oQ7kNvwFB_3DW&_nc_oc=AdorCicBrfiUuuy_QiHSiN0BTkH1inxG2EGtSvDmh3g-D7a0X6mdJQTZHt3urgaN70rlFOeNt4CdbG-lXZ1aZZ6M&_nc_zt=14&_nc_ht=scontent-scl3-1.xx&_nc_gid=gaQd3tBBS67wyBY3ljXZ-Q&_nc_ss=70389&oh=00_AQWi4SMwCNL2fLRB1VpQJRqWRGP09xlE_JnEdht7-nRQYA&oe=6B1E5033"
-  },
-  {
-   "plat": "Meta",
-   "title": "Managing Employee Reviews on Paper",
-   "head": "PerformYard: Modern HR Made Easy",
-   "score": 6,
-   "verdict": "Product screenshot shows the platform but 'there's a better way' is too vague to convert.",
-   "tags": [
-    "Pain Hook",
-    "Vague Value",
+    "Generic Value",
+    "Weak CTA",
     "No Proof"
    ],
    "fix": "",
-   "img": "https://scontent-scl3-1.xx.fbcdn.net/v/t39.35426-6/855242901_29300473292891202_2479204735219628368_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=1BHFR-8dUbcQ7kNvwHV3Q6S&_nc_oc=AdqI6gBbML4BAycHiQfOBBuuIT9kgfNcRLzCMoVvsfM1iSo6gq6BiY3cR2SF5jwRtmJcFbQdcNzYfnk5tiezZO_k&_nc_zt=14&_nc_ht=scontent-scl3-1.xx&_nc_gid=y9OFSo2YEZ0PtcJY7VrgSg&_nc_ss=70389&oh=00_AQVSFJ_jVpBuubBjCx5c3uAiUTSRDg0kZhzy1_UpXNk36A&oe=6B1E347D"
+   "img": "https://scontent-lga3-2.xx.fbcdn.net/v/t39.35426-6/900351987_1876063413756354_1555604179927585594_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=jr1jW62yOoEQ7kNvwEOUztk&_nc_oc=AdpP3VdX-x5Kf5swtHxjkbAFrmicfsAk0rxSIFzv6ztVMMGONqlgGaBbHjbSZWkNinV0JNKnP9nR2LYG1FganDvG&_nc_zt=14&_nc_ht=scontent-lga3-2.xx&_nc_gid=09pZHhP0SqgGfzv4nxnHcA&_nc_ss=70389&oh=00_AQViAAPTXg_bVeq4XMVehktGQ83odyyy_ykOMKA5Ek7CXQ&oe=6B28CA49",
+   "fresh": true
   }
  ],
  "hidden": [],
@@ -126,7 +131,7 @@
    "plat": "LinkedIn",
    "scored": 12,
    "fix": 2,
-   "best": 9
+   "best": 8
   },
   {
    "plat": "Google",
@@ -136,65 +141,68 @@
   },
   {
    "plat": "Meta",
-   "scored": 7,
-   "fix": 3,
+   "scored": 10,
+   "fix": 4,
    "best": 8
   }
  ],
  "tags": [
   {
-   "t": "No Proof",
-   "n": 4
+   "t": "Vague Offer",
+   "n": 3
   },
   {
    "t": "Weak CTA",
-   "n": 4
+   "n": 3
   },
   {
-   "t": "Vague Value",
+   "t": "No Proof",
    "n": 3
   },
   {
    "t": "Generic Hook",
-   "n": 1
+   "n": 2
   },
   {
-   "t": "No Reason To Meet",
-   "n": 1
+   "t": "Vague Value",
+   "n": 2
   },
   {
-   "t": "Venue Only",
-   "n": 1
+   "t": "Weak Hook",
+   "n": 2
   }
  ],
- "board_created": "2026-12-09T06:31:00",
+ "board_created": "2026-12-17T16:32:07",
  "known": [
-  "042f3afb",
-  "1a058951",
+  "1c0d5963",
+  "2947030e",
   "2d5bc412",
-  "462dbe61",
+  "3b77205e",
+  "4315b50a",
   "49f5b340",
-  "4d70e3db",
+  "4aefc30a",
   "52436eaf",
   "5afcc6c0",
-  "5e37c33b",
-  "6a60d21b",
-  "6a8ba88d",
-  "71d7bb83",
+  "5d694fa5",
+  "6b37f7d5",
+  "701f231d",
   "88ffaa4d",
+  "8d91c529",
   "a04c255e",
+  "a32dce14",
   "a5306eb6",
-  "a9297558",
+  "ace8030c",
   "b5728000",
-  "b83bb687",
+  "b7361708",
   "b9fe98ce",
-  "d0403d31",
+  "c328961c",
+  "e36b0f5a",
   "e86501cf",
-  "e9344e49",
   "ec1c819a",
   "f0ed6a3a",
-  "fa874f14"
+  "f6dbe39f",
+  "fc31c691"
  ],
- "sig": "fdb3a391c69c8ce6",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "82b8d92cf5e0ae8b",
+ "gen": "2026-12-18T00:30:21Z"
 }

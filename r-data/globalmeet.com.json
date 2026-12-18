@@ -3,9 +3,9 @@
  "company": "GlobalMeet",
  "domain": "globalmeet.com",
  "buyer": "The buyer is a team lead or director in Corporate Communications, Investor Relations, Human Resources, or Marketing at a large enterprise or Fortune 500 company, often in banking and financial services, healthcare and pharma, energy, legal,",
- "to_fix": 8,
- "scored": 12,
- "avg": 6.0,
+ "to_fix": 10,
+ "scored": 14,
+ "avg": 5.9,
  "shown": [
   {
    "plat": "LinkedIn",
@@ -79,20 +79,28 @@
   },
   {
    "plat": "Google",
-   "title": "Plan Your First Hybrid Event",
-   "head": "Plan Your First Hybrid Event",
+   "title": "GlobalMeet Always-On Meeting Support",
+   "head": "GlobalMeet Always-On Meeting Support",
    "score": 6,
-   "verdict": "'Trusted by enterprise clients' is thin proof and the offer lacks a specific outcome for high-stakes buyers.",
+   "verdict": "Feature list is credible but generic, and no specific outcome or proof differentiates from any competitor.",
    "tags": [
-    "Weak Proof",
+    "Generic Hook",
     "Thin Outcome",
-    "Relevant Query"
+    "Weak Differentiator"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/11791364735139013406"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5528919156313816913"
   }
  ],
  "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
   {
    "plat": "Google",
    "score": 6
@@ -111,8 +119,8 @@
   },
   {
    "plat": "Google",
-   "scored": 8,
-   "fix": 5,
+   "scored": 10,
+   "fix": 7,
    "best": 7
   },
   {
@@ -125,44 +133,46 @@
  "tags": [
   {
    "t": "No Proof",
-   "n": 6
+   "n": 7
   },
   {
    "t": "Vague Value",
    "n": 5
   },
   {
-   "t": "Feature List",
-   "n": 2
+   "t": "Weak CTA",
+   "n": 3
   },
   {
-   "t": "Weak CTA",
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Feature List",
    "n": 2
   },
   {
    "t": "No CTA",
    "n": 2
-  },
-  {
-   "t": "Thin Outcome",
-   "n": 2
   }
  ],
- "board_created": "2026-12-05T13:30:54",
+ "board_created": "2026-12-17T22:32:44",
  "known": [
   "0bd7a4f9",
   "1d7db228",
   "26c38c10",
   "342e3a2f",
   "378c70e8",
+  "7d06b8df",
   "882c2751",
   "8d5a26df",
+  "8dca8621",
   "8f9d8a3b",
   "9a2352b6",
   "dd6ea775",
   "fa260d37",
   "ff9d66de"
  ],
- "sig": "9afd3144f0804410",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "17fceb676df33505",
+ "gen": "2026-12-18T00:30:21Z"
 }

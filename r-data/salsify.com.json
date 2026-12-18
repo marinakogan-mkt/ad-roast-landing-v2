@@ -3,23 +3,31 @@
  "company": "Salsify",
  "domain": "salsify.com",
  "buyer": "The primary buyers are ecommerce, digital shelf, PXM, or product content leaders at mid-market to enterprise consumer goods brands (CPG, food and beverage, fashion, beauty, home goods, industrials) managing large SKU catalogs across multipl",
- "to_fix": 14,
- "scored": 18,
- "avg": 5.5,
+ "to_fix": 11,
+ "scored": 16,
+ "avg": 5.6,
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Free Guide Manufacturing Leaders",
-   "head": "Free Guide",
-   "score": 5,
-   "verdict": "Asset is relevant but body copy is vague and no preview of what is inside.",
-   "tags": [
-    "Generic Asset",
-    "No Preview",
-    "Weak Hook"
-   ],
+   "title": "Do You Know What PXM Is?",
+   "head": "PXM For Brands",
+   "score": 3,
+   "verdict": "Generic slogan with no distinctive brand cue; forgettable and could run unchanged for any vendor.",
+   "tags": [],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEXVpiB3XObmg/image-shrink_1280/B4DaHujQy0J8AY-/0/1795003583903/SalsifyWhitepaperProductDataBottleneckGraphic02-1200x1200png?e=2147483647&v=beta&t=XXi_jYzKWMOgS5G2J7jmONjq_ERpb5yIEgBElKLef-w"
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQF7uqq0AJjokw/image-shrink_800/B4EZ4HNsorHcAg-/0/1778237492239/PIM_PXM-LinkedinBanner1-628x1200copy2png?e=2147483647&v=beta&t=coY9F9gaizaOw4oVCsSv6qmK9IaeaR9UEOCA_FnQqSk",
+   "fresh": true
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Do You Know What PIM Is?",
+   "head": "PIM For Brands",
+   "score": 3,
+   "verdict": "Generic slogan with no distinctive brand cue; forgettable and could run unchanged for any vendor.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFJRWthlcr1Dw/image-shrink_1280/B4EZ4HSu7VHQAc-/0/1778238812137/PIM_PXM-LinkedinBanner1-1200x628png?e=2147483647&v=beta&t=JgOe1a0fjfT9AtDxtBT0HdlsMv50r0D1Q6o14YhJKyM",
+   "fresh": true
   },
   {
    "plat": "LinkedIn",
@@ -36,32 +44,18 @@
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQEj8ZWlEHJEvQ/feedshare-shrink_1280/B4EaIX0ausIgAM-/0/1795695947025?e=2147483647&v=beta&t=VmRQaeX_WzZQbuYJtbUXEyEKA7X9dzH1gXTlhG1ipKo"
   },
   {
-   "plat": "LinkedIn",
-   "title": "Atkore Case Study",
-   "head": "Free Case Study",
-   "score": 5,
-   "verdict": "Named customer is recognizable in industrials but no outcome or number is shown, so the proof does not land.",
-   "tags": [
-    "Named Customer",
-    "No Outcome",
-    "No Preview"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFYmwKgqPTbeQ/image-shrink_1280/B4DaGnaEg8JcAc-/0/1793809991950/AtkoreLinkedinBanner01-1200x1200V2png?e=2147483647&v=beta&t=nh0IVPcNYG3pfD5-CZpVFCYwsXKpNE2uuJLh97ENvR4"
-  },
-  {
    "plat": "Google",
-   "title": "Shopping Assistants: What Is an AI Chatbot?",
-   "head": "Shopping Assistants: What Is an AI Chatbot? | Salsify",
-   "score": 3,
-   "verdict": "Headline targets a consumer-facing AI chatbot query while body pitches PIM, creating a split promise that loses both audiences.",
+   "title": "Centralize Your Product Data",
+   "head": "Centralize Your Product Data",
+   "score": 4,
+   "verdict": "Right buyer, right problem, but every phrase is category-level with no differentiator or CTA.",
    "tags": [
-    "Off Query",
-    "Split Promise",
-    "Wrong Buyer"
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/14349446585328407466"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14919487323317601377"
   },
   {
    "plat": "Google",
@@ -75,42 +69,35 @@
     "Thin Outcome"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/8522928613616255469"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4584391840552069757"
   },
   {
    "plat": "Google",
-   "title": "Centralize Your Product Data",
-   "head": "Centralize Your Product Data",
-   "score": 4,
-   "verdict": "Right buyer, right problem, but every phrase is category-level with no differentiator or CTA.",
+   "title": "Product Information AI, AI-Powered",
+   "head": "Product Information AI, AI-Powered",
+   "score": 6,
+   "verdict": "Sitelinks are strong but body copy stays generic, no outcome or proof.",
    "tags": [
-    "Generic Hook",
-    "Vague Value",
-    "Weak CTA"
+    "Strong Sitelinks",
+    "Vague Offer",
+    "No Proof"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/13006654914632837991"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9359291620271315817",
+   "fresh": true
   }
  ],
  "hidden": [
   {
-   "plat": "Google",
-   "score": 4
-  },
-  {
-   "plat": "Google",
+   "plat": "LinkedIn",
    "score": 5
   },
   {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
+   "plat": "LinkedIn",
    "score": 6
   },
   {
-   "plat": "Google",
+   "plat": "LinkedIn",
    "score": 6
   },
   {
@@ -125,14 +112,14 @@
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 7,
-   "fix": 4,
-   "best": 8
+   "scored": 10,
+   "fix": 6,
+   "best": 7
   },
   {
    "plat": "Google",
-   "scored": 11,
-   "fix": 10,
+   "scored": 6,
+   "fix": 5,
    "best": 7
   },
   {
@@ -144,51 +131,49 @@
  ],
  "tags": [
   {
-   "t": "Thin Outcome",
-   "n": 6
+   "t": "Vague Offer",
+   "n": 4
   },
   {
    "t": "Weak CTA",
-   "n": 6
-  },
-  {
-   "t": "Vague Offer",
    "n": 3
   },
   {
    "t": "Generic Hook",
-   "n": 3
-  },
-  {
-   "t": "Vague Value",
-   "n": 3
+   "n": 2
   },
   {
    "t": "No Proof",
-   "n": 3
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "No Preview",
+   "n": 2
   }
  ],
- "board_created": "2026-12-04T19:30:33",
+ "board_created": "2026-12-17T22:32:39",
  "known": [
-  "01739c61",
-  "13ae4519",
-  "2215fca4",
+  "00828a1b",
+  "356d74fa",
+  "361c7e8f",
   "3f6e9934",
   "462b3272",
-  "58fc4cf7",
+  "4dc08d9b",
+  "5ec2e833",
   "7e5a325d",
-  "8c5b715e",
+  "8cd7a956",
   "93aa2abe",
-  "a285ee46",
-  "a3992079",
   "a6a45c4f",
-  "b0d64780",
-  "b6cd5c0a",
+  "cc03ab92",
   "cc6d3bc5",
-  "d78f73ff",
-  "ddb8777b",
-  "f7330ec0"
+  "de415a60",
+  "e23a7700",
+  "eee81a03"
  ],
- "sig": "3d70e3948cd4b45a",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "ad103451f18267c9",
+ "gen": "2026-12-18T00:30:21Z"
 }
