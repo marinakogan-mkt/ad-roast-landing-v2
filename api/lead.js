@@ -1,3 +1,4 @@
+import { isValidEmail, checkRealEmail } from './_email.js';
 import { Redis } from '@upstash/redis';
 import { storeNewsletterOptIn as _storeNews, NEWS_OPTIN_KEY, NEWS_OPTIN_PENDING, NEWS_ASK_KEY, NEWS_CONSENT, NEWS_CONSENT_REPORT, NEWS_CONSENT_CARD } from './_newsletter.js';
 import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
@@ -90,36 +91,7 @@ const generateId = () => {
    abc@gmail.com + linkedin.com/in/yourname sailed through. These are a cheap,
    zero-friction first gate (format + disposable domains + obvious placeholders);
    they do NOT prove the mailbox exists (that is the verify step on booking). */
-const DISPOSABLE_EMAIL_DOMAINS = new Set([
-  'mailinator.com', 'guerrillamail.com', 'guerrillamailblock.com', '10minutemail.com',
-  'tempmail.com', 'temp-mail.org', 'throwawaymail.com', 'yopmail.com', 'trashmail.com',
-  'getnada.com', 'maildrop.cc', 'sharklasers.com', 'dispostable.com', 'fakeinbox.com',
-  'mailnesia.com', 'mintemail.com', 'mohmal.com', 'emailondeck.com', 'spam4.me',
-  'tempr.email', 'discard.email', 'mailcatch.com', 'inboxbear.com', 'tmpmail.org'
-]);
-// Local-parts that are obvious placeholders / test junk, not a real person.
-const PLACEHOLDER_LOCALPARTS = new Set([
-  'test', 'tests', 'testing', 'abc', 'abcd', 'asdf', 'asd', 'qwe', 'qwerty', 'example',
-  'sample', 'noreply', 'no-reply', 'donotreply', 'none', 'null', 'na', 'xxx', 'aaa', 'fake',
-  'foo', 'bar', 'baz', 'user', 'username', 'email', 'mail', 'name', 'yourname', 'your', 'me',
-  'admin', 'demo', 'xyz', '123', '1234', 'abc123', 'nobody', 'anonymous', 'hello'
-]);
-function isValidEmail(raw) {
-  const email = String(raw || '').trim().toLowerCase();
-  if (email.length > 254) return false;
-  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) return false;
-  const at = email.lastIndexOf('@');
-  const local = email.slice(0, at);
-  const domain = email.slice(at + 1);
-  if (!local || !domain || domain.indexOf('..') !== -1) return false;
-  if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) return false;
-  // Strip +tag and dots to catch "a.b.c" / "test+1" placeholder spellings.
-  const core = local.split('+')[0].replace(/\./g, '');
-  if (PLACEHOLDER_LOCALPARTS.has(core)) return false;
-  // A single repeated character (aaaa@, xxxx@) is never a real mailbox.
-  if (/^(.)\1{2,}$/.test(core)) return false;
-  return true;
-}
+/* The email rules now live in api/_email.js (Marina, 18 dic 2026): one validator shared with the sign-in link. */
 // Placeholder LinkedIn slugs people type to get past a required field.
 const LI_PLACEHOLDER_SLUGS = new Set([
   'yourname', 'your-name', 'yourprofile', 'your-profile', 'username', 'user-name', 'name',
@@ -309,7 +281,11 @@ export default async function handler(req, res) {
       if (lpN > 120) return res.status(200).json({ ok: true });
       if (action !== 'lp-lead') { await redis.hincrby('lp:stats:' + lpSlug, action, 1); return res.status(200).json({ ok: true }); }
       const lpEmail = String((req.body && req.body.email) || '').trim().toLowerCase();
-      if (!isValidEmail(lpEmail)) return res.status(400).json({ ok: false, message: 'Please enter a real work email.' });
+      /* The board sign-in lead is saved in the verify step (api/auth.js) once the emailed link is clicked,
+         never here at submit (Marina, 18 dic 2026). An old cached entry page may still send it: ignored. */
+      if (String(req.body.ref || '') === 'signin-link') return res.status(200).json({ ok: true, pending: 'verify' });
+      const lpChk = await checkRealEmail(lpEmail);
+      if (!lpChk.ok) return res.status(400).json({ ok: false, message: lpChk.error });
       await redis.set('lp:lead:' + lpEmail, { email: lpEmail, slug: lpSlug, first: String(req.body.first || '').slice(0, 60), last: String(req.body.last || '').slice(0, 60), ts: Date.now(), ref: String(req.body.ref || '').slice(0, 200) });
       await redis.sadd('lp:leads', lpEmail);
       return res.status(200).json({ ok: true });

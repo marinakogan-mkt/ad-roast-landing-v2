@@ -310,5 +310,6 @@ export async function emailForAccessToken(token) {
 export function safeNext(next) {
   const n = String(next || '');
   // Tambien vale volver a un board (landing por empresa: quien entra desde /r/<dominio> cae en su board).
-  return (/^\/oauth\/authorize\?rid=[a-f0-9]{32}$/.test(n) || /^\/b\/[a-z0-9][a-z0-9.-]{0,99}$/.test(n)) ? n : '';
+  // 18 dic 2026: la entry manda /b/<dom>[/linkedin|google|meta]?from=entry; antes el ?from= hacia caer el next y el link llevaba a la home.
+  return (/^\/oauth\/authorize\?rid=[a-f0-9]{32}$/.test(n) || /^\/b\/[a-z0-9][a-z0-9.-]{0,99}(?:\/(?:linkedin|google|meta))?(?:\?from=entry)?$/.test(n)) ? n : '';
 }
