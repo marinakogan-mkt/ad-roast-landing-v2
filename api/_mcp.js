@@ -86,7 +86,7 @@ const TOOLS = [
     name: 'get_report',
     title: 'Get a roast report',
     annotations: { title: 'Get a roast report', readOnlyHint: true, openWorldHint: false },
-    description: 'Fetch a previously generated roast report by its id (the id in an adroast.in/?id=<id> link).',
+    description: 'Fetch a previously generated roast report by its id (the id in an adroast.in/?id=<id> link). Newer reports carry fix_case: which piece (ad or landing page) the fix kit keeps as it runs today and which one it rewrites for it.',
     inputSchema: {
       type: 'object',
       properties: { report_id: { type: 'string', description: 'The report id (required).' } },
@@ -194,6 +194,10 @@ async function callTool(name, args, key, asHdr) {
       icp_mismatch: d.icp_mismatch || '',
       issues: (d.issues || []).map(i => ({ title: i.title, score: i.score, explanation: i.explanation })),
       landing_page_score: d.landing_page_roast?.overall_score ?? null,
+      ad_landing_match_score: d.ad_landing_mismatch?.alignment_score ?? null,
+      // What the fix kit does, decided from the three scores (api/_fix-case.js): which piece stays
+      // as it runs today and which one is new. null on roasts made before p11.
+      fix_case: d.fix_case ? { case: d.fix_case.case, keep: d.fix_case.keep, recommended_path: d.fix_case.recommended_path, paths: d.fix_case.paths || null, note: d.fix_case.note || '' } : null,
       recommendation: d.recommendation || d.verdict || '',
     };
   }

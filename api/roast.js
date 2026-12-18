@@ -8,7 +8,8 @@ import { consumeToken, peekAccount, companyKey, checkCompanyAllowed, addCompany 
 import { videoStoryboard, adIsVideo } from './_vframes.js';
 import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform, logClaudeUsage } from './_adlibrary.js';
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
-import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags } from './_platform-rules.js';
+import { attachFixCase } from './_fix-case.js';
+import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
 import { r2PutShot, r2Ready } from './_r2.js';
@@ -158,12 +159,19 @@ const OUTPUT_CONTRACT = `OUTPUT CONTRACT — return ONLY this JSON object (all f
     "disconnects": [{"problem": "string", "fix": "string"}],
     "message_match_issues": "string"
   },
+  "named_third_parties": ["every OTHER company, product, analyst firm or ranking list named in the ad, the creative or the landing page (competitor, partner, integration, customer, analyst, Fortune/Forbes-style list), verbatim; never the advertiser or its own products; [] if none"],
   "fix_kit": {
-    "headlines": ["string", "string", "string"],
-    "body": "string",
-    "ctas": ["string", "string"],
-    "button_cta": "string (the single best pre-set CTA button label for the current platform, copied VERBATIM from that platform's fixed list below — LinkedIn, Meta, and Google each have their own list. Never invent a label)",
-    "button_cta_reason": "string (one short sentence on why that button beats the alternatives for this offer)",
+    "headlines": [{"angle": "string", "text": "string (<= the headline limit in FIX KIT LIMITS)"}, {"angle": "...", "text": "..."}, {"angle": "...", "text": "..."}] (GOOGLE only: the ad's text headlines; omit on LinkedIn and Meta),
+    "bar_headlines": [{"angle": "string (1-3 words naming the angle: pain, proof, offer, outcome, objection, urgency...)", "text": "string (<= the headline limit in FIX KIT LIMITS: the headline UNDER the image, next to the button; it completes the message and pushes the click)"}, {"angle": "...", "text": "..."}, {"angle": "...", "text": "..."}] (LINKEDIN and META only; null on Google),
+    "body": "string (<= the body limit in FIX KIT LIMITS; on Google Search this is ONE description)",
+    "descriptions": ["string", "string"] (Google SEARCH only: 2 more descriptions, each <= the description limit; omit on other platforms),
+    "ctas": ["string (<= the cta limit in FIX KIT LIMITS)", "string"],
+    "button_cta": "string (the single best pre-set CTA button label for the current platform, copied VERBATIM from that platform's fixed list below — LinkedIn, Meta, and Google each have their own list. Never invent a label), or null when FIX KIT LIMITS says the ad type has NO button",
+    "button_cta_reason": "string (one short sentence on why that button beats the alternatives for this offer), or null with a null button",
+    "creative_headlines": [{"angle": "string", "text": "string (<= the creative limit in FIX KIT LIMITS: the words ON the image; hooks or shows the benefit or proof at thumbnail size)"}, {"angle": "...", "text": "..."}, {"angle": "...", "text": "..."}] or null when FIX KIT LIMITS says creative_headlines null,
+    "creative_fix": {"headline_before": "the headline read inside today's creative, verbatim, or empty when you cannot read one", "overlay_after": "string (<= the creative limit: the one supporting line or CTA on the image, not a repeat of any headline)", "why": "string, <= 20 words"} or null when FIX KIT LIMITS says creative_fix null (headline_after is filled from creative_headlines[0]),
+    "landing_page_headlines": ["string", "string", "string"],
+    "landing_page_subheads": ["string", "string", "string"],
     "landing_page_headline": "string",
     "landing_page_subhead": "string",
     "rationale": "string"
@@ -185,7 +193,7 @@ BREVITY — punchy and skimmable; lead with the point, cut filler, don't restate
 SHORT — punchy list items, one glance each (hard word caps): top_issues/quick_wins item <=9; ad_landing_mismatch.disconnects[].problem <=13; experiments[].title <=8; icp_mismatch <=22.
 MID — one sharp, complete point each; enough to be useful, NOT a paragraph or a crammed list (soft caps): issues[].explanation ~22-30 words; landing_page_roast *_feedback ~18-25; ad_landing_mismatch.verdict ~22-28; ad_landing_mismatch.message_match_issues ~18-24. State the single most important thing about that item in full — no preamble, no second topic; it renders on ~3 lines max.
 FULLER — give these real substance; write complete, specific guidance, do NOT truncate:
-  • fix_kit.body = usable ad body copy, 2-3 sentences (~35-60 words).
+  • fix_kit.body = usable ad body copy that FITS the body limit in FIX KIT LIMITS (Google Search ${fixKitLimits('google').body} chars = one sentence; LinkedIn ${fixKitLimits('linkedin').body}; Meta ${fixKitLimits('meta').body}). Never longer to "add substance": the detail goes in rationale and on the landing page.
   • fix_kit.rationale = why the rewrite works, 1-2 sentences (~30-45 words).
   • ad_landing_mismatch.disconnects[].fix = the actual change to make and where, a full instruction (1-2 sentences, ~18-30 words) — not a fragment.
   • experiments[].description = what to test, against what, and what to watch, written in full (1-2 sentences, ~22-36 words).
@@ -288,6 +296,152 @@ async function recomputePolicyFlags({ platform, adText, visualDescription, landi
   }
 }
 
+/* FIX KIT COMPLIANCE (2026-12-11). The fix kit used to ignore the platform rules it scored the ad
+   against (Google headlines of 55 chars, a "Learn More" button on a Search ad, customers and
+   competitors named in the copy: measured on 37 saved roasts, campaigns/2026-12-11-fixkit-reglas),
+   and its headline options were mostly the same promise reworded (25 saved roasts: ~6 with 3
+   different angles, 11 near-identical). The prompt now carries the limits and the two headline
+   families with named angles; this is the check after generating:
+     1. validateFixKit (zero tokens): lengths, brands (fix fields, rationale, experiments, and
+        the advice AdRoast writes: next_steps, quick_wins, disconnects[].fix, button and creative
+        reasons), the landing hero (brand, <= 90 / 200, never the page's current headline),
+        buttons, the creative owed when there is an image, named angles, and sameness across the
+        six headlines and the landing headline. Clean -> done.
+     2. One cheap repair call (configurable to 2) that rewrites ONLY the broken fields: Sonnet 5,
+        no thinking, no image, short output. Logged as site=fixkit-repair to watch the rate.
+     3. Still broken -> trimFixKit: drops the bad options, keeps whole sentences only, and marks
+        fix_kit.needs_rewrite when a field ends empty, so the UI never shows it as a clean fix.
+   FIXKIT_ENFORCE: 'repair' (default) | 'trim' (no model call) | 'log' (measure only) | 'off'.
+   FIXKIT_RETRIES: 1 (default), 0 to 2. Skipped past 40s of handler time (60s function cap). */
+const FIXKIT_MODEL = 'claude-sonnet-5';
+const FIXKIT_COPY_FIELDS = ['body', 'descriptions', 'ctas', 'creative_fix', 'landing_page_headline', 'landing_page_subhead', 'landing_page_headlines', 'landing_page_subheads', 'rationale', 'button_cta_reason'];
+// Advice outside fix_kit, sent to the repair call only when it broke a rule: violation field -> where it lives.
+const ADVICE = {
+  next_steps: { get: (p) => p.next_steps, set: (p, v) => { p.next_steps = v; }, ok: (x) => x && typeof x.step === 'string' && typeof x.detail === 'string', keys: ['step', 'detail'] },
+  quick_wins: { get: (p) => p.landing_page_roast && p.landing_page_roast.quick_wins, set: (p, v) => { if (p.landing_page_roast) p.landing_page_roast.quick_wins = v; }, ok: (x) => typeof x === 'string', keys: null },
+  disconnects: { get: (p) => p.ad_landing_mismatch && p.ad_landing_mismatch.disconnects, set: (p, v) => { if (p.ad_landing_mismatch) p.ad_landing_mismatch.disconnects = v; }, ok: (x) => x && typeof x.problem === 'string' && typeof x.fix === 'string', keys: ['problem', 'fix'] },
+};
+
+async function enforceFixKit(parsed, { platform, adFormat, company, lim, t0, hasImage = false, isVideo = false, pageHeadline = '' }) {
+  const fk = parsed.fix_kit;
+  const knownBrands = Array.isArray(parsed.named_third_parties)
+    ? parsed.named_third_parties.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim()).slice(0, 40)
+    : [];
+  const buttons = lim.button ? (CTA_PRESETS[lim.key === 'google_display' ? 'google' : lim.key] || null) : null;
+  const experiments = Array.isArray(parsed.experiments) ? parsed.experiments : null;
+  const advice = () => ({ nextSteps: ADVICE.next_steps.get(parsed), quickWins: ADVICE.quick_wins.get(parsed), disconnects: ADVICE.disconnects.get(parsed) });
+  const check = () => validateFixKit({ platform, format: adFormat, fixKit: fk, company, knownBrands, buttons, experiments: parsed.experiments, hasImage, isVideo, requireAngles: true, pageHeadline, ...advice() });
+  let v = check();
+  if (!v.length) return;
+  const mode = String(process.env.FIXKIT_ENFORCE || 'repair').trim().toLowerCase();
+  const first = v.length;
+  const summary = (vs) => vs.map((x) => `${x.field}${x.index != null ? '[' + x.index + ']' : ''}:${x.rule}`).join(',');
+  console.log(`[AdRoast] fixkit-enforce platform=${lim.key} mode=${mode} violations=${first} ${summary(v).slice(0, 400)}`);
+  if (mode === 'off' || mode === 'log') return;
+  let retried = 0;
+  if (mode === 'repair') {
+    const max = Math.min(2, Math.max(0, parseInt(process.env.FIXKIT_RETRIES || '1', 10) || 0));
+    while (v.length && retried < max && Date.now() - t0 < 40000) {
+      retried++;
+      const ok = await repairFixKit(parsed, v, { platform, adFormat, company, lim, pageHeadline });
+      if (!ok) break;
+      normalizeFixKitFamilies(fk, { platform, format: adFormat });
+      v = check();
+    }
+  }
+  let trim = null;
+  if (v.length) {
+    trim = trimFixKit(fk, v, { platform, format: adFormat, company, knownBrands, experiments: Array.isArray(parsed.experiments) ? parsed.experiments : experiments, hasImage, isVideo, pageHeadline, ...advice() });
+    normalizeFixKitFamilies(fk, { platform, format: adFormat });
+  }
+  if (!Array.isArray(fk.headlines) || !fk.headlines.length || !String(fk.body || '').trim()) fk.needs_rewrite = true;
+  console.log(`[AdRoast] fixkit-enforce done platform=${lim.key} first=${first} retried=${retried} left=${v.length} ${v.length ? summary(v).slice(0, 200) : ''} trimmed=${trim ? trim.trimmed.join('|') : ''} needs_rewrite=${!!fk.needs_rewrite}`);
+}
+
+/* The repair call: sends only the copy fields (the headline families as {angle, text}) and the
+   violation list, takes back only the same keys with the same types. Any failure returns false
+   and the trim takes over. */
+async function repairFixKit(parsed, violations, { platform, adFormat, company, lim, pageHeadline = '' }) {
+  const fk = parsed.fix_kit;
+  const google = lim.key.startsWith('google');
+  const sent = {};
+  if (google) sent.headlines = (Array.isArray(fk.headlines) ? fk.headlines : []).map((t, i) => ({ angle: (Array.isArray(fk.headline_angles) && fk.headline_angles[i]) || '', text: String(t || '') }));
+  else sent.bar_headlines = Array.isArray(fk.bar_headlines) ? fk.bar_headlines : [];
+  const creativeOwed = violations.some((x) => x.field === 'creative_headlines');
+  if (lim.creative && (Array.isArray(fk.creative_headlines) || creativeOwed)) sent.creative_headlines = Array.isArray(fk.creative_headlines) ? fk.creative_headlines : [];
+  for (const k of FIXKIT_COPY_FIELDS) if (fk[k] != null) sent[k] = fk[k];
+  if (creativeOwed && !sent.creative_fix) sent.creative_fix = { headline_before: '', overlay_after: '', why: '' };
+  if (sent.creative_fix && typeof sent.creative_fix === 'object') { const { headline_after, ...rest } = sent.creative_fix; sent.creative_fix = rest; }
+  if (violations.some((x) => x.field === 'experiments') && Array.isArray(parsed.experiments)) sent.experiments = parsed.experiments;
+  for (const [k, a] of Object.entries(ADVICE)) { const cur = a.get(parsed); if (violations.some((x) => x.field === k) && Array.isArray(cur)) sent[k] = cur; }
+  const lines = violations
+    .filter((x) => x.rule !== 'button_invalid' && x.rule !== 'button_not_allowed')
+    .map((x) => {
+      // On LinkedIn and Meta "headlines" is only a mirror of bar_headlines: point the model there.
+      const f = !google && x.field === 'headlines' ? 'bar_headlines' : x.field === 'creative_fix.headline_after' ? 'creative_headlines' : x.field;
+      const where = f + (x.index != null ? '[' + x.index + ']' : '');
+      if (x.rule === 'length') return `- ${where}: ${x.len} chars, max ${x.max}. Shorten it.`;
+      if (x.rule === 'brand') return `- ${where}: names ${x.brands.join(', ')} (third-party name). Replace with a generic descriptor.`;
+      if (x.rule === 'same_as_page') return `- ${where}: is the page's current headline ("${String(x.ofText || '').slice(0, 90)}"). Write a new one that fixes what the roast found.`;
+      if (x.rule === 'duplicate' || x.rule === 'similar') return `- ${where}: says the same as ${x.of} ("${String(x.ofText || '').slice(0, 90)}"). Rewrite it with a different angle and different key words.`;
+      if (x.rule === 'angle') return `- ${where}: angle ${x.of ? 'repeats ' + x.of : 'missing'}. Each option of this family needs its own named angle; rewrite the line for a new angle.`;
+      if (x.rule === 'count') return `- ${where}: ${x.len} options, needs 3 with different angles.`;
+      if (x.rule === 'missing') return `- ${where}: missing. Write 3 options {angle, text} with different angles within the limits${f === 'creative_headlines' ? ', plus creative_fix {headline_before, overlay_after, why}' : ''}.`;
+      return `- ${where}: Google editorial (${x.rule}). Fix the punctuation, capitalization or phone number.`;
+    });
+  if (!lines.length) return false;
+  const sys = 'You repair ad copy that AdRoast generated so it passes the ad platform rules. Return ONLY a JSON object with exactly the keys you were given and the same types (headline families stay arrays of {"angle","text"}). Rewrite ONLY the fields listed under VIOLATIONS; copy every other field verbatim. Every length in FIX KIT LIMITS is a maximum: count every character, spaces and punctuation included, and stay a few characters under. headlines / bar_headlines are the ad\'s text headline (on LinkedIn and Meta the line under the image, next to the button: it completes the message and pushes the click); creative_headlines are the words ON the image (a hook, the benefit or the proof). Inside each family the 3 angles differ, and no option repeats or nearly repeats (same key words) another option of either family or landing_page_headline. Never name another company, product, customer, partner, competitor, analyst firm or ranking list (Fortune, Forbes, Gartner, G2 and the like), in copy, rationale, experiments, next_steps, quick_wins or disconnect fixes; the advertiser\'s own name and products are fine, and advice may name the ad platform itself (Google, LinkedIn, Meta); write a generic descriptor instead ("your CRM", "enterprise teams"). Use only facts already in the copy: never invent numbers, customers or claims. Sentence case. No em dashes or en dashes. No markdown, no text before or after the JSON.';
+  const user = `Platform: ${platform || 'unknown'}\nAdvertiser: ${company || 'unknown'}\n${pageHeadline ? `Landing page current headline: ${pageHeadline}\n` : ''}${fixKitLimitsPrompt(platform, adFormat, { hasImage: creativeOwed || Array.isArray(fk.creative_headlines) })}\n\nVIOLATIONS:\n${lines.join('\n')}\n\nFIX KIT JSON:\n${JSON.stringify(sent)}`;
+  const ctrl = new AbortController();
+  const tm = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: FIXKIT_MODEL, max_tokens: 1400, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }),
+      signal: ctrl.signal
+    });
+    const data = await r.json();
+    try { logClaudeUsage('fixkit-repair', FIXKIT_MODEL, data, 'img=0'); } catch (e) {}
+    if (!data || data.error) return false;
+    const t = Array.isArray(data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
+    const m = t && t.match(/\{[\s\S]*\}/);
+    if (!m) return false;
+    const out = JSON.parse(m[0]);
+    const FAMILIES = new Set(['headlines', 'bar_headlines', 'creative_headlines']);
+    let changed = 0;
+    for (const k of Object.keys(sent)) {
+      const ov = sent[k], nv = out[k];
+      if (nv === undefined || nv === null) continue;
+      if (FAMILIES.has(k)) {
+        const items = Array.isArray(nv) ? nv.map((x) => (typeof x === 'string' ? { angle: '', text: x.trim() } : (x && typeof x.text === 'string' ? { angle: String(x.angle || '').trim(), text: x.text.trim() } : null))).filter((x) => x && x.text) : [];
+        if (!items.length) continue;
+        if (k === 'headlines') { fk.headlines = items; delete fk.headline_angles; } // normalize splits text / angle again
+        else fk[k] = items;
+        changed++;
+      } else if (ADVICE[k]) {
+        const a = ADVICE[k];
+        if (Array.isArray(nv) && nv.length && nv.every(a.ok)) { a.set(parsed, nv.map((x) => (a.keys ? Object.fromEntries(a.keys.map((kk) => [kk, x[kk].trim()])) : x.trim()))); changed++; }
+      } else if (k === 'experiments') {
+        if (Array.isArray(nv) && nv.length && nv.every((x) => x && typeof x.title === 'string' && typeof x.description === 'string')) { parsed.experiments = nv.map((x) => ({ title: x.title.trim(), description: x.description.trim() })); changed++; }
+      } else if (Array.isArray(ov)) {
+        if (Array.isArray(nv) && nv.length && nv.every((x) => typeof x === 'string')) { fk[k] = nv.map((x) => x.trim()); changed++; }
+      } else if (typeof ov === 'string') {
+        if (typeof nv === 'string') { fk[k] = nv.trim(); changed++; }
+      } else if (ov && typeof ov === 'object') {
+        if (typeof nv === 'object' && !Array.isArray(nv)) {
+          fk[k] = { ...(fk[k] && typeof fk[k] === 'object' ? fk[k] : {}), ...ov, ...Object.fromEntries(Object.entries(nv).filter(([, x]) => typeof x === 'string')) };
+          changed++;
+        }
+      }
+    }
+    return changed > 0;
+  } catch (e) {
+    console.error('[AdRoast] fixkit-repair error:', e && e.message);
+    return false;
+  } finally { clearTimeout(tm); }
+}
+
 export default withUsage(handler);
 async function handler(req, res) {
   const _t0 = Date.now(); // handler-start clock, so late best-effort work can bail before the 60s cap
@@ -354,6 +508,7 @@ async function handler(req, res) {
     return res.status(200).json({ ok: true, warmed: sb ? 1 : 0, ad: { adId: target.adId || null, score: (typeof target.score === 'number' ? target.score : null), head: (target.head || '').slice(0, 80) } });
   }
 
+  const { adHeadline: _adHeadlineIn, adCta: _adCtaIn } = req.body || {};
   const { platform, offerType, offerDetail, icpDescription, landingUrl, adCopy, visualDescription, hasImage, landingCopy, variants, isAdvancedAudit, adScreenshot, adScreenshotType, adImageUrl, company, website, adUrl, forceFresh, isVideo: isVideoIn } = body;
   let isVideo = isVideoIn;
 
@@ -495,7 +650,7 @@ async function handler(req, res) {
     catch (e) { return _norm(u); }
   };
   const dedupeHash = crypto.createHash('sha256')
-    .update(JSON.stringify({ platform: _norm(platform), offerType: _norm(offerType), offerDetail: _norm(offerDetail), icpDescription: _norm(icpDescription), landingUrl: _normUrl(landingUrl), adCopy: _norm(adCopy), visualDescription: _norm(visualDescription), landingCopy: _norm(landingCopy), isAdvancedAudit: !!isAdvancedAudit, variants: variants || null, adScreenshot: adScreenshot || null, adImageUrl: adImageUrl || null, isVideo: !!isVideo, promptVersion: `${PROMPT_VERSION}:${RULES_VERSION}` }))
+    .update(JSON.stringify({ platform: _norm(platform), offerType: _norm(offerType), offerDetail: _norm(offerDetail), icpDescription: _norm(icpDescription), landingUrl: _normUrl(landingUrl), adCopy: _norm(adCopy), visualDescription: _norm(visualDescription), landingCopy: _norm(landingCopy), isAdvancedAudit: !!isAdvancedAudit, variants: variants || null, adScreenshot: adScreenshot || null, adImageUrl: adImageUrl || null, isVideo: !!isVideo, ...(typeof body.adFormat === 'string' && body.adFormat.trim() ? { adFormat: _norm(body.adFormat) } : {}), promptVersion: `${PROMPT_VERSION}:${RULES_VERSION}` }))
     .digest('hex');
   const dedupeKey = acctEmail ? `roast:dedupe:${acctEmail}:${dedupeHash}` : null;
   if (dedupeKey && !redisDown && !forceFresh && !isMigrate) {
@@ -587,6 +742,13 @@ async function handler(req, res) {
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 3000);
+      // Full ad: the public ad page already in hand exposes the bar headline (h2 of
+      // .sponsored-content-headline) and the button label (data-tracking-control-name
+      // ad_library_ad_detail_cta). Saved with the roast so the creative is never stored alone.
+      const _barH = (html.match(/sponsored-content-headline[\s\S]{0,600}?<h2[^>]*>\s*([^<]{3,220}?)\s*<\/h2>/i) || [])[1];
+      const _barC = (html.match(/ad_library_ad_detail_cta"[^>]*>\s*([^<]{2,40}?)\s*<\/button>/i) || [])[1];
+      if (_barH) meta.adHeadlineFound = _barH.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").trim();
+      if (_barC) meta.adCtaFound = _barC.replace(/&amp;/g, '&').trim();
       const parts = [];
       const title = ogTitle || pageTitle;
       const description = ogDesc || metaDesc;
@@ -765,7 +927,7 @@ ${rubricPrompt()}
 FOR THIS ROAST: fill ad_job with the job, the audience_kind, content_kind (content only), the evidence, and EVERY dimension of that job scored 1-10. You also have the landing page: use it to classify (a /blog or article page, a gated form, a pricing or demo page, the homepage) and to judge the destination-dependent dimensions (content promise and bridge: does the page deliver what the ad promised in its first screen, and how central is the product inside it; lead_magnet friction: count the form fields you can see). The issue explanations, quick wins and fix kit must be written for THAT job: never recommend a demo CTA, a value proposition or in-ad proof to a job that does not ask for them, and for content, brand and event the fix improves the job's own weak dimension.
 
 CRITICAL RULES:
-- BREVITY: read on screen, skimmable in under a minute. Every explanation, feedback line, and verdict = 1-2 tight sentences (max ~30 words), point first, no preamble, no filler. Fix-kit headlines and CTAs stay short. One sharp sentence beats three vague ones.
+- BREVITY: read on screen, skimmable in under a minute. Every explanation, feedback line, and verdict = 1-2 tight sentences (max ~30 words), point first, no preamble, no filler. Fix-kit copy stays inside FIX KIT LIMITS (user message): those are character maximums, not targets. One sharp sentence beats three vague ones.
 - Return ONLY valid JSON: no markdown, no backticks, no text before or after.
 - ALWAYS include every section: issues, landing_page_roast, ad_landing_mismatch, fix_kit, experiments, next_steps.
 - Landing-page content provided -> landing_page_roast and ad_landing_mismatch scores are real 1-10 (never 0 or null). No landing content -> set those scores to 0.
@@ -777,7 +939,7 @@ CRITICAL RULES:
 PLATFORM TRUST-SIGNAL RULES:
 - Google Search RSAs and all Google extensions (sitelinks, callouts, structured snippets, seller ratings) are TEXT-ONLY: they never render customer logos, vendor/certification/security/compliance badges (SOC 2, ISO 27001, G2), or screenshots inside the ad.
 - When Platform is "google" or "google_ads": no issue or fix may mention or recommend logos, badges of any kind, or images/screenshots in the ad. Rewrite a would-be "no logos/badges" trust_signals point as what the ad TEXT lacks: no named-customer mentions in copy, no callout-extension ratings, no structured-snippet customer list, no numeric proof in headlines, no seller ratings. Text-native trust forms only:
-    • Named customers in headlines/descriptions ("Used by Stripe, GitLab")
+    • Numeric proof in the advertiser's own words ("Used by 16,000 teams"); never another company's name (AdRoast rule: generated copy names no third-party brand)
     • Callout extensions (25 chars): "4.7★ G2", "50k+ orgs", "SOC 2 Type II"
     • Structured snippet headers ("Featured customers:", "Certifications:")
     • Sitelinks to customer-story or compliance pages
@@ -807,9 +969,18 @@ CTA RULES — three separate CTA surfaces, never blur them:
 - Meta (Facebook/Instagram) pre-set button options, choose ONLY from: Book Now, Contact Us, Download, Get Offer, Get Quote, Learn More, Request Time, See Menu, Send Message, Shop Now, Sign Up, Subscribe, Watch More, Apply Now, Order Now.
 - Google (Display/Demand Gen/YouTube) pre-set button options, choose ONLY from: Apply Now, Book Now, Buy Now, Contact Us, Download, Get Quote, Install, Learn More, Order Now, Shop Now, Sign Up, Subscribe, Visit Site, See More, Start Now, Watch Now, Get the App, Donate Now.
 - button_cta MUST be copied verbatim from the option list for the current platform — same spelling and capitalization. NEVER invent a label. "Book a Demo", "Book a Call", "Get Demo", "Try Now", "Start Free Trial" are NOT valid buttons — map the intent to the nearest allowed option (book-a-demo -> "Request Demo" on LinkedIn, "Book Now" on Meta/Google; self-serve trial -> "Sign Up"/"Start Now"; top-of-funnel content -> "Learn More"/"Download").
-- Platform linkedin, meta, or google: set fix_kit.button_cta to the single best label from THAT platform's list above, and fix_kit.button_cta_reason to one sentence on why it beats "Learn More" (the lazy default). fix_kit.ctas are SEPARATE free-text copy/creative CTAs; the LP CTA is landing_page_headline/subhead. Keep all three consistent but distinct.
+- Google SEARCH ads have NO button (FIX KIT LIMITS says so): set fix_kit.button_cta and fix_kit.button_cta_reason to null; the written CTA goes in a headline or description.
+- Platform linkedin, meta, or google display: set fix_kit.button_cta to the single best label from THAT platform's list above, and fix_kit.button_cta_reason to one sentence on why it beats "Learn More" (the lazy default). fix_kit.ctas are SEPARATE free-text copy/creative CTAs; the LP CTA is landing_page_headline/subhead. Keep all three consistent but distinct.
 
-CASE — write ALL generated ad copy in SENTENCE CASE, never Title Case. Capitalize only the first letter of each sentence plus genuine proper nouns and acronyms (company/brand names, AI, API, SaaS, CI/CD, CISO, etc.). This applies to fix_kit.headlines, fix_kit.body, fix_kit.ctas (the written CTAs), fix_kit.landing_page_headline, fix_kit.landing_page_subhead, and experiments[].title. Example: write "Shift left is dead. Here's what replaces it." NOT "Shift Left Is Dead. Here's What Replaces It." The ONLY exception is fix_kit.button_cta, a fixed platform label copied verbatim (keep its native casing, e.g. "Learn More").
+LANDING OPTIONS — fix_kit.landing_page_headlines holds 3 DIFFERENT landing hero headlines (different angles: buyer pain, concrete outcome, proof from the page) and landing_page_subheads the matching 3 subheads in the same order; landing_page_headline/landing_page_subhead repeat option 1.
+HEADLINE FAMILIES: an image ad has TWO headline surfaces with different jobs, and the fix kit writes 3 options for each (FIX KIT LIMITS says which apply):
+  • TEXT headline: fix_kit.bar_headlines on LinkedIn and Meta (the line under the image, next to the button: it completes what the image says and pushes the click toward the offer), fix_kit.headlines on Google (the text headlines).
+  • CREATIVE headline: fix_kit.creative_headlines, the words ON the image (LinkedIn, Meta, Google Display): it stops the scroll, a hook, the benefit, or the proof, readable at thumbnail size. fix_kit.creative_fix adds headline_before (today's in-image headline, verbatim) and overlay_after (one supporting line on the image).
+  • ANGLES: every option carries "angle", 1-3 words naming its angle (pain, proof, offer, outcome, objection, urgency, curiosity...). Inside each family the 3 angles are DIFFERENT, and the 3 lines must read as 3 different ads, not the same promise reworded. No option may repeat or nearly repeat (the same key words) any other option of EITHER family or landing_page_headline: the image and the bar are seen together, so they must add to each other, never say the same thing twice.
+  BAR HEADLINE CRITERIA (bar_headlines, LinkedIn and Meta): first judge the ad's CURRENT bar headline against these, then write the fixes. (1) It finishes the creative's sentence so the button is the obvious next step. (2) It adds something the creative does not say (what the click gives, or the buyer's pain from the ICP) and never rewords the creative, the post or the landing H1. (3) It is concrete and specific to this product: if it would fit a competitor, it is weak. (4) It matches the stage of the offer and promises no more than the landing. (5) Facts only from the ad, the landing or this roast. (6) The 3 options are 3 angles: pain, what the buyer gets, proof (only if the landing has proof). Respect the platform length limit in FIX KIT LIMITS (count characters, spaces included). Read together with the real button label, it must sound like one sentence.
+  Never invent numbers or customers, and never name another company in any of these fields, in rationale, or in experiments.
+
+CASE — write ALL generated ad copy in SENTENCE CASE, never Title Case. Capitalize only the first letter of each sentence plus genuine proper nouns and acronyms (company/brand names, AI, API, SaaS, CI/CD, CISO, etc.). This applies to fix_kit.headlines, fix_kit.bar_headlines, fix_kit.creative_headlines, fix_kit.body, fix_kit.descriptions, fix_kit.ctas (the written CTAs), fix_kit.creative_fix, fix_kit.landing_page_headline, fix_kit.landing_page_subhead, and experiments[].title. Example: write "Shift left is dead. Here's what replaces it." NOT "Shift Left Is Dead. Here's What Replaces It." The ONLY exception is fix_kit.button_cta, a fixed platform label copied verbatim (keep its native casing, e.g. "Learn More").
 
 NO CLICHE COPY — the fix_kit rewrites (headlines, body, ctas, landing_page_headline/subhead) must be specific and concrete, never generic B2B filler. Do NOT use these formulas or close variants: "from X to Y" alliterations (e.g. "from data to dollars", "from cost to growth"); the "stop selling X, start selling Y" or "stop X, start Y" template; and the tired words playbook, unlock, supercharge, seamless, game-changer, revolutionize, "next level", "the secret to", and "turn X into Y" openers. Instead lead with the buyer's specific pain, a concrete outcome or number, or the named mechanism/product. If a headline could belong to any vendor in the category, it is too generic: rewrite it sharper.`;
 
@@ -895,9 +1066,17 @@ NO CLICHE COPY — the fix_kit rewrites (headlines, body, ctas, landing_page_hea
     }
   }
 
+  /* Fix kit format: Google is SEARCH unless the caller says 'display' (api/_platform-rules.js
+     fixKitKey explains why). The board sends its own format ('search' for text creatives). */
+  const adFormat = typeof body.adFormat === 'string' ? body.adFormat.trim().toLowerCase().slice(0, 20) : '';
+  // Does the fix kit owe a creative rewrite (creative_headlines + creative_fix)? Only with a still
+  // image to rewrite (api/_platform-rules.js creativeRequired); a video gets it as optional.
+  const fixKitImg = { hasImage: !!(effShot || adImageUrl || hasImage), isVideo: !!isVideo };
+
   const userPrompt = `Analyze this ad${hasAnyLandingContent ? ' AND its landing page' : ''} for ICP: "${icpDescription}"
 
 Platform: ${platform}
+${fixKitLimitsPrompt(platform, adFormat, fixKitImg)}
 Offer: ${offerLine}
 Landing Page URL: ${landingUrl || 'Not provided'}
 Landing page content available: ${hasAnyLandingContent ? 'YES — SCORE IT 1-10' : 'NO — SCORE IT 0'}
@@ -1047,16 +1226,39 @@ Return the JSON object defined in the output contract. All fields required.`;
           if (!mm.alignment_score || mm.alignment_score < 1) mm.alignment_score = 5;
         }
         
-        // Snap the pre-set CTA button to the platform's real option list (no invented labels)
-        if (parsed.fix_kit) {
-          const snapped = snapButtonCta(parsed.fix_kit.button_cta, platform);
-          if (snapped.changed) {
-            console.log('[AdRoast] button_cta snapped:', JSON.stringify(parsed.fix_kit.button_cta), '->', snapped.cta, '(' + platform + ')');
-            parsed.fix_kit.button_cta = snapped.cta;
-            if (!parsed.fix_kit.button_cta_reason) parsed.fix_kit.button_cta_reason = `"${snapped.cta}" is the closest match on ${platform}'s pre-set button list.`;
+        // FIX CASE suggestion (p11): decided in code from the final scores, only a visible SUGGESTION
+        // (it never restricts or rewrites the fix kit).
+        let fixCase = null;
+        try { fixCase = attachFixCase(parsed); console.log('[AdRoast] fix_case:', fixCase.case, 'keep=' + fixCase.keep); } catch (e) { console.error('[AdRoast] fix_case error:', e && e.message); }
+
+        // Snap the pre-set CTA button to the platform's real option list (no invented labels).
+        // Google Search has no button at all: null, never the "Learn More" fallback.
+        if (parsed.fix_kit && typeof parsed.fix_kit === 'object') {
+          const lim = fixKitLimits(platform, adFormat);
+          if (!lim.button) {
+            parsed.fix_kit.button_cta = null;
+            parsed.fix_kit.button_cta_reason = null;
           } else {
+            const snapped = snapButtonCta(parsed.fix_kit.button_cta, platform);
+            if (snapped.changed) {
+              console.log('[AdRoast] button_cta snapped:', JSON.stringify(parsed.fix_kit.button_cta), '->', snapped.cta, '(' + platform + ')');
+              // Always rewrite the reason: the old one defended the label the model picked, not this one.
+              parsed.fix_kit.button_cta_reason = `"${snapped.cta}" is the closest match on ${platform}'s pre-set button list.`;
+            }
             parsed.fix_kit.button_cta = snapped.cta;
           }
+          if (!lim.bar) { parsed.fix_kit.bar_headline = null; parsed.fix_kit.bar_headlines = null; }
+          if (!lim.creative) { parsed.fix_kit.creative_fix = null; parsed.fix_kit.creative_headlines = null; }
+          if (lim.key !== 'google_search') delete parsed.fix_kit.descriptions;
+          // Two headline families in the v2 shape, mirrors (headlines, bar_headline,
+          // creative_fix.headline_after) refreshed. Then validate (zero tokens), one cheap repair
+          // call, then the safe trim. Never throws.
+          try { normalizeFixKitFamilies(parsed.fix_kit, { platform, format: adFormat }); } catch (e) { console.error('[AdRoast] fixkit-normalize error:', e && e.message); }
+          try {
+            // The page's current hero headline, so the landing headline AdRoast writes is never it.
+            const pageHeadline = pageHeadlineFrom({ landingText: landingPageContent || landingCopy || '', headlineFeedback: parsed.landing_page_roast && parsed.landing_page_roast.headline_feedback });
+            await enforceFixKit(parsed, { platform, adFormat, company, lim, t0: _t0, ...fixKitImg, pageHeadline });
+          } catch (e) { console.error('[AdRoast] fixkit-enforce error:', e && e.message); }
         }
 
         console.log('[AdRoast] LP score:', parsed.landing_page_roast.overall_score);
@@ -1159,6 +1361,7 @@ Return the JSON object defined in the output contract. All fields required.`;
                     row.adScore = parsed.overall_score ?? row.adScore ?? null;
                     row.lpScore = parsed.landing_page_roast?.overall_score ?? row.lpScore ?? null;
                     row.matchScore = parsed.ad_landing_mismatch?.alignment_score ?? row.matchScore ?? null;
+                    row.fixCase = parsed.fix_case?.case ?? row.fixCase ?? null;
                     row.ver = oldRec.ver;
                     await _redis.lset('roast:index', i, JSON.stringify(row));
                     break;
@@ -1197,7 +1400,20 @@ Return the JSON object defined in the output contract. All fields required.`;
             parsed._reportId = reportId;
             const { _entitlement, _meta, ...cleanResult } = parsed; // don't persist per-request entitlement/debug
             const ts = Date.now();
-            const record = { result: cleanResult, icp: icpDescription || '', platform: platform || '', offerType: offerType || '', offerDetail: offerDetail || '', company: company || '', website: website || '', landingUrl: landingUrl || '', adUrl: adUrl || '', adCopy: adCopy || '', visualDescription: visualDescription || '', email: acctEmail, ts, landingStatus, isVideo: !!isVideo };
+            // Full ad for board roasts: adUrl is the ad-library detail page; one small GET (~15 KB)
+            // gives the bar headline and the button. Skipped when the client or the URL scrape already had them.
+            let _hdr = '', _cta = '';
+            if (!(_adHeadlineIn || meta.adHeadlineFound) && typeof adUrl === 'string' && /linkedin\.com\/ad-library\/detail\/\d+/.test(adUrl)) {
+              try {
+                const _c = new AbortController(); const _t = setTimeout(() => _c.abort(), 4000);
+                const _r = await fetch(adUrl.trim(), { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', 'Accept-Language': 'en-US,en;q=0.9' }, signal: _c.signal });
+                clearTimeout(_t);
+                const _h = await _r.text();
+                _hdr = ((_h.match(/sponsored-content-headline[\s\S]{0,600}?<h2[^>]*>\s*([^<]{3,220}?)\s*<\/h2>/i) || [])[1] || '').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").trim();
+                _cta = ((_h.match(/ad_library_ad_detail_cta"[^>]*>\s*([^<]{2,40}?)\s*<\/button>/i) || [])[1] || '').replace(/&amp;/g, '&').trim();
+              } catch (e) { /* best effort: the roast never fails for this */ }
+            }
+            const record = { result: cleanResult, icp: icpDescription || '', platform: platform || '', offerType: offerType || '', offerDetail: offerDetail || '', company: company || '', website: website || '', landingUrl: landingUrl || '', adUrl: adUrl || '', adCopy: adCopy || '', adHeadline: String(_adHeadlineIn || meta.adHeadlineFound || _hdr || '').slice(0, 220), adCta: String(_adCtaIn || meta.adCtaFound || _cta || '').slice(0, 40), visualDescription: visualDescription || '', email: acctEmail, ts, landingStatus, isVideo: !!isVideo };
             /* FROZEN SNAPSHOT for a rules-version re-roast (api/roast-view.js). ver stamps the
                prompt+rules the roast was scored under; a later mismatch triggers an in-place
                re-roast of THIS saved content (never a live re-fetch). adText is the resolved ad
@@ -1237,7 +1453,7 @@ Return the JSON object defined in the output contract. All fields required.`;
               record.adImageUrl = adImageUrl;
             }
             await _redis.set(`roast:report:${reportId}`, JSON.stringify(record), { ex: 60 * 60 * 24 * 90 });
-            const summary = { reportId, ts, email: acctEmail, platform: platform || '', company: company || '', website: website || '', domain: _companyKey || '', adUrl: adUrl || '', icp: (icpDescription || '').slice(0, 160), adScore: parsed.overall_score ?? null, lpScore: parsed.landing_page_roast?.overall_score ?? null, matchScore: parsed.ad_landing_mismatch?.alignment_score ?? null, landingStatus, img: (adImageUrl && typeof adImageUrl === 'string') ? adImageUrl : null };
+            const summary = { reportId, ts, email: acctEmail, platform: platform || '', company: company || '', website: website || '', domain: _companyKey || '', adUrl: adUrl || '', icp: (icpDescription || '').slice(0, 160), adScore: parsed.overall_score ?? null, lpScore: parsed.landing_page_roast?.overall_score ?? null, matchScore: parsed.ad_landing_mismatch?.alignment_score ?? null, fixCase: parsed.fix_case?.case ?? null, landingStatus, img: (adImageUrl && typeof adImageUrl === 'string') ? adImageUrl : null };
             await _redis.lpush('roast:index', JSON.stringify(summary));
             await _redis.ltrim('roast:index', 0, 999); // keep the most recent 1000
             if (acctEmail) await marcarLead(_redis, acctEmail, 'roast', req);

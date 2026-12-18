@@ -534,6 +534,8 @@ export default async function handler(req, res) {
         isVideo: typeof rec.isVideo === 'boolean' ? rec.isVideo : null,
         adImageUrl: rec.adImageUrl || '',
         adCopy: rec.adCopy || '',
+        adHeadline: rec.adHeadline || '',
+        adCta: rec.adCta || '',
         visualDescription: rec.visualDescription || '',
         offerType: rec.offerType || '',
         offerDetail: rec.offerDetail || '',
