@@ -562,19 +562,20 @@ export default async function handler(req, res) {
                   platform, format: rec.adFormat || '', company: rec.company || '',
                   hasImage, isVideo: !!rec.isVideo, apiKey: process.env.ANTHROPIC_API_KEY,
                 });
+                const s = out.stats || { calls: 0, tokIn: 0, tokOut: 0, byDeterministic: 0, byModel: 0, byTrim: 0 };
+                // Flag the record once, whatever the outcome (repaired, already clean, or tried),
+                // so a later open never re-checks or re-calls: the saved value is the cache.
+                rec.fixkit_lazy = RULES_VERSION;
                 if (out.changed) {
-                  rec.fixkit_lazy = RULES_VERSION;
                   rec.fixkit_lazy_backup = out.before; // original over-limit values
                   rec.fixkit_lazy_ts = new Date().toISOString();
-                  await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 });
-                  console.log(`[AdRoast] fixkit-lazy id=${id} repaired=${out.repaired.length} leftover=${out.leftover} calls=${out.usage.calls} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
-                } else if (out.reason === 'within-limits') {
-                  // Clean old roast: flag it so we never re-validate it on future opens.
-                  rec.fixkit_lazy = RULES_VERSION;
-                  try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
                 }
-                if (out.usage && out.usage.calls > 0) {
-                  try { await redis.incrby(dayKey, out.usage.calls); await redis.expire(dayKey, 60 * 60 * 48); } catch (e) {}
+                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+                if (out.changed) {
+                  console.log(`[AdRoast] fixkit-lazy id=${id} repaired=${out.repaired.length} det=${s.byDeterministic} model=${s.byModel} trim=${s.byTrim} leftover=${out.leftover} calls=${s.calls} tok_in=${s.tokIn} tok_out=${s.tokOut}`);
+                }
+                if (s.calls > 0) {
+                  try { await redis.incrby(dayKey, s.calls); await redis.expire(dayKey, 60 * 60 * 48); } catch (e) {}
                 }
               } catch (e) {
                 console.error('[AdRoast] fixkit-lazy error', e && e.message);
