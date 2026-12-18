@@ -11010,21 +11010,30 @@
       send(payload);
       /* DM -> entry -> board (Marina, 10 dic 2026): quien abre /b/<dominio> ve primero su entry page /r/<dominio> si ya la
          tenemos. Corre DESPUES del beacon de arriba, asi la apertura del DM queda contada igual (sendBeacon sobrevive a
-         la navegacion). Sin dato (HEAD 404), con ?from=entry o con la marca lpseen-<dominio> (30 dias), sigue al board como
-         siempre. Sub-rutas /b/<dom>/linkedin etc. no se tocan. HEAD a un estatico: 0 funciones. */
+         la navegacion). Sub-rutas /b/<dom>/linkedin etc. pasan con ?to=.
+         18 dic 2026 (Marina, pedido-1218-entry-email-verificado): el board de una empresa con entry page se abre SOLO con
+         la sesion de un email verificado (link del mail o Google). Sin sesion se vuelve a la entry, y si ya venia de ahi
+         (?from=entry) la entry abre directo el paso del email (?open=board). Ya no alcanza con la marca lpseen ni con
+         ?from=entry. Sin dato (HEAD 404) el board abre como siempre (vista limitada). HEAD a un estatico y un /api/auth?action=me
+         que el board ya hace: 0 funciones nuevas, mismo costo de tokens (el board no se puntua distinto). */
       try {
-        if (entry === 'board' && !q.get('from') && /^\/(?:b|board)\/[^\/?#]+(?:\/(?:linkedin|google|meta))?\/?$/.test(p) && !navigator.webdriver) {
+        if (entry === 'board' && /^\/(?:b|board)\/[^\/?#]+(?:\/(?:linkedin|google|meta))?\/?$/.test(p) && !navigator.webdriver) {
           var dom = slug.toLowerCase().replace(/^www\./, '');
-          var seenAt = 0; try { seenAt = parseInt(localStorage.getItem('lpseen-' + dom) || '0', 10) || 0; } catch (e) {}
-          if (/^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$/.test(dom) && !(seenAt && Date.now() - seenAt < 30 * 864e5)) {
+          if (/^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$/.test(dom)) {
+            var hideUntil = function (on) { try { document.documentElement.style.visibility = on ? 'hidden' : ''; } catch (e) {} };
             fetch('/r-data/' + encodeURIComponent(dom) + '.json', { method: 'HEAD' }).then(function (r) {
               if (!r || !r.ok) return;
-              var o = new URLSearchParams();
-              ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { if (q.get(k)) o.set(k, q.get(k)); });
-              if (!o.get('utm_source')) { o.set('utm_source', 'dm'); o.set('utm_medium', 'entry'); }
-              var sub = (p.match(/\/(linkedin|google|meta)\/?$/) || [])[1]; if (sub) o.set('to', sub);
-              location.replace('/r/' + encodeURIComponent(dom) + '?' + o.toString());
-            }).catch(function () {});
+              hideUntil(true);
+              return fetch('/api/auth?action=me', { credentials: 'same-origin' }).then(function (me) { return me && me.ok; }, function () { return false; }).then(function (signedIn) {
+                if (signedIn) { hideUntil(false); return; }
+                var o = new URLSearchParams();
+                ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { if (q.get(k)) o.set(k, q.get(k)); });
+                if (!o.get('utm_source')) { o.set('utm_source', 'dm'); o.set('utm_medium', 'entry'); }
+                var sub = (p.match(/\/(linkedin|google|meta)\/?$/) || [])[1]; if (sub) o.set('to', sub);
+                if (q.get('from') === 'entry') o.set('open', 'board');
+                location.replace('/r/' + encodeURIComponent(dom) + '?' + o.toString());
+              });
+            }).catch(function () { hideUntil(false); });
           }
         }
       } catch (e) {}
