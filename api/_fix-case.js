@@ -24,7 +24,7 @@
    function (underscore prefix). */
 
 export const FIX_CASE_VERSION = 'fc1';
-export const FIX_CASE_CUTS = { good: 5, bad: 4, lowMatch: 5, usable: 2, strong: 7 };
+export const FIX_CASE_CUTS = { good: 5, bad: 4, lowMatch: 5, usable: 2, strong: 6 };
 /* Marina, 11 dic 2026: a piece scoring 7 or more is KEPT and only the other one is made, for it.
    The scale is compressed (p90 = 7), so a strong piece also counts the other as "low" when it is 5
    or less (2+ points below); 5/6 against 7 stays a normal pair. */
@@ -52,8 +52,8 @@ export function classifyFixCase(adScore, landingScore, alignmentScore) {
   if (ad == null || landing == null || match == null || ad < C.usable || landing < C.usable || match < C.usable) {
     return { ...base, case: 'none', keep: 'none', recommended_path: 'fix_each', paths: null, note: NOTES.missing, reason: 'missing_score' };
   }
-  /* CUT 7 (Marina, 11 dic 2026, card pedido-1211-fix-segun-caso-ad-landing: "Ok, pero corte 7"):
-     the suggestion appears only when a piece scores 7 or more. Both pieces <= 4 is still d. */
+  /* CUT 6 (Marina, 18 dic 2026: her requests are approved; card option "Ok, alcance liviano + corte 6", was cut 7 on 11 dic):
+     the suggestion appears only when a piece scores 6 or more. Both pieces <= 4 is still d. */
   const adStrong = ad >= C.strong, lpStrong = landing >= C.strong;
   if (ad <= C.bad && landing <= C.bad) return { ...base, case: 'd', keep: 'none', recommended_path: 'both_new_matched', paths: null, note: NOTES.d };
   if (adStrong && !lpStrong && landing <= C.good) return { ...base, case: 'a', keep: 'ad', recommended_path: 'new_landing_for_ad', paths: null, note: NOTES.a };
