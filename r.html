@@ -230,6 +230,23 @@ body.one .pf{display:none}
 @media(max-width:760px) and (max-height:720px){body.one .gl,body.one .lead{display:none}body.one .adimg img{max-height:70px}
 body.one .th{width:76px!important}body.one .th .im{height:36px!important}
 }
+
+/* Reference layout (Clover/Redrover report, Marina 19 dic 2026): ad on the left, list of ads on the right, all in one screen */
+@media(min-width:761px){
+body.one .rk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;padding:12px}
+body.one .rk .adc{grid-column:1;grid-row:1;grid-template-columns:1fr;box-shadow:none}
+body.one .adimg{border-right:0!important;border-bottom:1px solid var(--edge);height:auto}body.one .adimg img{max-height:clamp(80px,calc(100vh - 690px),160px)}
+body.one .rk .strip{grid-column:2;grid-row:1;flex-direction:column;flex-wrap:nowrap;max-width:none!important;margin:0!important;padding:0!important;gap:7px;overflow:hidden;justify-content:flex-start;align-content:flex-start}
+body.one .strip .th{width:100%!important;display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:6px 10px 8px;text-align:left;border-radius:12px;flex:none}
+body.one .strip .th .im{grid-row:1;width:52px;height:36px!important;border-radius:8px;border:1px solid var(--edge)}
+body.one .strip .th .ft2{grid-column:2;grid-row:1;padding:0;font-size:13px}
+body.one .strip .th .bd{position:static;grid-column:3;grid-row:1;font-size:12px}
+body.one .strip .th .nw{display:none}
+body.one .strip .th .bar{position:absolute;left:0;right:0;bottom:0;height:3px}
+body.one .th:hover,body.one .th:focus-visible{transform:translateX(3px) scale(1.01)!important}
+body.one .pf{display:none}
+}
+@media(min-width:761px) and (max-height:760px){body.one .gl{display:none}body.one .strip .th{padding:3px 10px 5px}body.one .strip .th .im{height:30px!important}body.one .rk .strip{gap:5px}}
 </style></head><body>
 <header><div class="logo"><img src="/favicon.png" alt="">AdRoast<span class="crumb">Your Ad Review</span></div><div class="hr" style="grid-column:2/4;justify-content:flex-end"><nav class="menu" id="menu" aria-label="Steps"></nav><div class="gift" id="gift"></div><button class="pill hide-m" id="tdb">Example teardowns</button><button class="pill p" id="b1">Book a call</button></div></header><div id="ov"></div>
 <main id="m"><p class="lead">Loading…</p></main>
