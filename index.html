@@ -11021,16 +11021,20 @@
           var dom = slug.toLowerCase().replace(/^www\./, '');
           if (/^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$/.test(dom)) {
             var hideUntil = function (on) { try { document.documentElement.style.visibility = on ? 'hidden' : ''; } catch (e) {} };
+            /* 19 dic 2026 (Marina: "Porque? Fix it. And double check if everything works correctly in all the boards"):
+               tambien las empresas SIN entry page (menos de 3 anuncios a arreglar) piden el email verificado. Sin entry,
+               /r/<dom>?open=board muestra solo el paso del email. Solo un error de red deja pasar. */
             fetch('/r-data/' + encodeURIComponent(dom) + '.json', { method: 'HEAD' }).then(function (r) {
-              if (!r || !r.ok) return;
+              if (!r) return;
               hideUntil(true);
+              var hasEntry = r.ok;
               return fetch('/api/auth?action=me', { credentials: 'same-origin' }).then(function (me) { return me && me.ok; }, function () { return false; }).then(function (signedIn) {
                 if (signedIn) { hideUntil(false); return; }
                 var o = new URLSearchParams();
                 ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { if (q.get(k)) o.set(k, q.get(k)); });
                 if (!o.get('utm_source')) { o.set('utm_source', 'dm'); o.set('utm_medium', 'entry'); }
                 var sub = (p.match(/\/(linkedin|google|meta)\/?$/) || [])[1]; if (sub) o.set('to', sub);
-                if (q.get('from') === 'entry') o.set('open', 'board');
+                if (q.get('from') === 'entry' || !hasEntry) o.set('open', 'board');
                 location.replace('/r/' + encodeURIComponent(dom) + '?' + o.toString());
               });
             }).catch(function () { hideUntil(false); });

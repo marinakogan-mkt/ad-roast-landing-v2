@@ -352,6 +352,12 @@ ${gateHtml()}
 async function main(){
   document.getElementById('b1').onclick=bookModal;document.getElementById('tdb').onclick=drawer;
   try{const r=await fetch('/r-data/'+encodeURIComponent(slug())+'.json');if(!r.ok)throw 0;D=await r.json()}catch(e){
+    /* Sin entry page (menos de 3 anuncios a arreglar): si viene de un link de board (?open=board) solo se muestra el paso del email (19 dic 2026). */
+    if(new URLSearchParams(location.search).get('open')==='board'&&/^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$/.test(slug())){
+      const dom=slug(),m=document.getElementById('m');D={company:dom,domain:dom,shown:[],to_fix:0};
+      const draw=()=>{m.innerHTML=`<h1>Open the board for ${esc(dom)}</h1><p class="lead">Every live ad we scored, with its diagnosis and fix.</p>${gateHtml('')}`;bindGate(m,'')};
+      ME='loading';draw();
+      fetch('/api/auth?action=me',{credentials:'same-origin'}).then(x=>x.ok?x.json():false).catch(()=>false).then(v=>{ME=v;draw()});return}
     document.getElementById('m').innerHTML='<h1>We have not reviewed this one yet.</h1><p class="lead">Paste any ad and get the same review free.</p><p style="text-align:center"><a class="btn" href="https://www.adroast.in">Roast an ad</a></p>';return}
   try{TD=await (await fetch((window.LP_API||'')+'/r-teardowns.json')).json()}catch(e){TD=[]}
   {const ok=D.shown.filter(x=>!x.blk);if(ok.length)D.shown=ok}
