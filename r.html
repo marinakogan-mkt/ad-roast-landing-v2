@@ -201,6 +201,35 @@ input[type=email]:hover{border-color:#9ca3af}
 .row:focus-visible,.btn:focus-visible,.pill:focus-visible,.th:focus-visible{outline:0;box-shadow:0 0 0 4px rgba(10,102,194,.18)}
 @media(prefers-reduced-motion:reduce){main>*,.gc,.pf .p1,.pc,.tdc2,.stat,.cell,.sbar i,.th .bar{animation:none!important;opacity:1!important;width:auto}.th .bar{width:100%!important}.scb:hover,.vb:hover,.vc:hover,.gc:hover,.pf .p1:hover,.pc:hover,.tdc2:hover{transform:none!important}}
 [data-board]{cursor:pointer}.gc[data-board]:focus-visible,.p1[data-board]:focus-visible,.pc[data-board]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media(min-width:761px) and (max-height:760px){body.one .adx .tags{display:none}body.one .adx .scb{padding:4px 12px;margin:0 0 4px}body.one .pf{margin-top:6px}body.one .th .im{height:30px!important}body.one .rk{padding:8px}body.one .co{margin:0}}
+@media(max-width:760px) and (max-height:720px){body.one .adimg img{max-height:36px!important}body.one .adimg{padding:4px}body.one .th .ft2{display:none}body.one .th .im{height:26px!important}body.one main{padding-top:6px}}
+/* one-screen first step (Marina, 19 dic 2026): the verdict step fits in one viewport, no scroll */
+body.one main{padding-top:12px;padding-bottom:96px}
+body.one .co{margin:0 0 4px}body.one .co img{width:34px;height:34px;padding:4px;border-radius:10px}body.one .co b{font-size:17px}body.one .co small{font-size:12px}
+body.one .eyebrow,body.one .sec,body.one .taphint,body.one .src{display:none}
+body.one h1{font-size:clamp(22px,2.6vw,30px);margin:0 0 4px;line-height:1.15}
+body.one .lead{margin:0 0 10px}body.one .lead span{display:inline;font-size:14px;font-weight:500;color:var(--slate)}body.one .lead .l1{font-weight:600;color:var(--ink-light);margin:0 6px 0 0}
+body.one .gl{gap:10px;margin:0 0 10px}
+body.one .gc{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:12px;flex-wrap:wrap}body.one .gc .tg{margin:0;font-size:10px;padding:2px 8px}body.one .gc .n{font-size:26px;margin:0;line-height:1}body.one .gc .n small{font-size:13px}body.one .gc p{display:none}
+body.one .rk{padding:10px;border-radius:14px}
+body.one .adimg{min-height:0;height:auto;padding:8px}body.one .adimg img{max-height:clamp(110px,calc(100vh - 590px),230px)}body.one .adimg .undr{display:none}
+body.one .adx{padding:12px 16px;gap:6px}body.one .adx .fld{display:none}body.one .adx .scb{padding:8px 12px;margin:0 0 8px}body.one .adx .scn{font-size:34px}
+body.one .adx .dx p{font-size:13.5px;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}body.one .adx .btn{padding:9px 16px;font-size:15px;margin-top:2px}body.one .adx .btnnote{display:none}
+body.one .strip{padding:8px 2px 2px!important;gap:8px;flex-wrap:nowrap;overflow-x:auto;max-width:none}
+body.one .strip .th,body.one .th{width:92px!important}body.one .th .im{height:44px!important}body.one .th .ft2{font-size:10px}
+body.one .pf{gap:10px;margin:8px 0 0}body.one .pf .p1{padding:8px 14px;gap:0;border-radius:12px;flex-direction:row;align-items:center}body.one .pf .pt{display:none}body.one .pf .ph1{width:100%}
+@media(max-width:760px){
+body.one main{padding:10px 14px 96px}
+body.one h1{font-size:21px}body.one .lead{margin-bottom:8px}
+body.one .gl{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}body.one .gc{padding:6px 8px;gap:2px;display:block;text-align:center}body.one .gc .tg{display:none}body.one .gc .n{font-size:22px}body.one .gc .n small{display:block;font-size:10px}
+body.one .adimg{height:auto}body.one .adimg img{max-height:clamp(56px,calc(100vh - 780px),100px)}
+body.one .adx{padding:10px 12px}body.one .adx .scb{padding:6px 10px;margin:0 0 6px}body.one .adx .scn{font-size:28px}body.one .adx .dx p{-webkit-line-clamp:2;font-size:13px}body.one .adx .tags{display:none}
+body.one .pf{display:none}
+}
+@media(max-width:760px) and (max-height:720px){body.one .gl,body.one .lead{display:none}body.one .adimg img{max-height:70px}
+body.one .th{width:76px!important}body.one .th .im{height:36px!important}
+}
 </style></head><body>
 <header><div class="logo"><img src="/favicon.png" alt="">AdRoast<span class="crumb">Your Ad Review</span></div><div class="hr" style="grid-column:2/4;justify-content:flex-end"><nav class="menu" id="menu" aria-label="Steps"></nav><div class="gift" id="gift"></div><button class="pill hide-m" id="tdb">Example teardowns</button><button class="pill p" id="b1">Book a call</button></div></header><div id="ov"></div>
 <main id="m"><p class="lead">Loading…</p></main>
@@ -341,6 +370,7 @@ ${gateHtml()}
     ft.innerHTML=foot(6,null,'teardowns');
   }
   if(step==='review')loadMe();
+  document.body.classList.toggle('one',step==='verdict');
   m.innerHTML=h;
   fitH1();
   document.querySelectorAll('main [data-go],footer [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
