@@ -2213,6 +2213,10 @@
       // target URL (param p=) so the blocked hostnames never appear literally in the proxy URL -
       // otherwise a substring filter (Brave/uBlock) matches "googlesyndication"/"licdn" in the
       // query and blocks the proxy request too, exactly as it blocks the original hotlink.
+      /* Real video for ads that are videos (Marina, 19 dic 2026: "if it's a video, it should be a video"):
+         /video-map.json maps a creative's cover picture to its public mp4 (built by landing-empresa/videos.py). */
+      window.__VM = window.__VM || {};
+      window.__VMP = window.__VMP || fetch('/video-map.json').then(r => r.ok ? r.json() : {}).then(m => { Object.keys(m).forEach(k => { const v = m[k]; if (v && v.mp4 && v.poster) window.__VM[String(v.poster).split('?')[0]] = v.mp4; }); }).catch(() => {});
       const IMG = (u) => {
         if (!u || !/^https?:\/\//.test(u)) return u;
         try { return '/api/icp?p=' + btoa(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -2223,6 +2227,8 @@
          showing just the platform icon with no creative. */
       const AdCreative = ({ ad, maxH = 260 }) => {
         const [tries, setTries] = React.useState(0);
+        const [, _vmTick] = React.useState(0);
+        React.useEffect(() => { window.__VMP.then(() => _vmTick(x => x + 1)); }, []);
         const [dead, setDead] = React.useState(false);
         const [dim, setDim] = React.useState(null); // { w, h, clip } once the image is measured
         const base = IMG(ad && ad.img);
@@ -2287,6 +2293,7 @@
             </div>
           );
         }
+        { const _mp4 = window.__VM[String(ad.img || '').split('?')[0]]; if (_mp4) return <video src={_mp4} poster={src} controls muted playsInline preload="metadata" style={{ maxWidth: '100%', maxHeight: maxH, width: 'auto', height: 'auto', borderRadius: 8 }} />; }
         return <img src={src} alt={ad.head || 'creative'} loading="lazy" onError={() => { if (tries < 2) setTimeout(() => setTries(t => t + 1), 500); else setDead(true); }} style={{ maxWidth: '100%', maxHeight: maxH, width: 'auto', height: 'auto', display: 'block', borderRadius: 8, boxShadow: '0 1px 4px rgba(11,15,26,.12)' }} />;
       };
 
