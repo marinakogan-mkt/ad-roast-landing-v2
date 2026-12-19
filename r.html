@@ -272,7 +272,12 @@ function bindGate(root,pl){const f=root.querySelector('#f');if(!f)return;f.onsub
     try{const x=await fetch('/api/auth?action=roast-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,next:boardUrl(pl)})});const j=await x.json().catch(()=>({}));
       if(!x.ok){g.textContent=j.error||'Please check the email and try again.';if(j.code==='email_delivery'){const a=root.querySelector('.alt');if(a){a.style.fontWeight='700';a.style.fontSize='15px'}}return}
       /* El lead se guarda recien cuando hace clic en el link del mail (api/auth.js verify), no aca (Marina, 18 dic 2026). */
-      g.className='msg ok';g.textContent='Check your inbox: the link signs you in and opens your board (expires in 15 min).';f.style.display='none'}catch(err){g.textContent='Something failed. Try again in a minute.'}}}
+      g.className='msg ok';g.textContent='Check your inbox: click the link and your board opens (expires in 15 min).';f.style.display='none'}catch(err){g.textContent='Something failed. Try again in a minute.'}}}
+// Pop-up copy: email only, about opening the board (Marina, 19 dic 2026). ?copy=a|b|c shows each variant in preview.
+const GCS={a:{h:'Enter your email to open the full board',p:'We send you a one-click link. No password and nothing to fill in.',b:'Email me the board link',note:'Just your email: we send a one-click link.'},
+b:{h:'Where do we send your board?',p:'Put your email and tap the link we send. The full board opens right away.',b:'Send me the link',note:'We email you a link that opens it.'},
+c:{h:'Your full board is one click away',p:'Confirm your email and it opens. Nothing else to set up.',b:'Open my board',note:'Confirm your email and it opens.'}};
+const GC=GCS[new URLSearchParams(location.search).get('copy')]||GCS.a;
 const PLN={linkedin:'LinkedIn',google:'Google',meta:'Meta'};
 function boardModal(pl){pl=/^(linkedin|google|meta)$/.test(pl||'')?pl:'';MPL=pl;fire('lp-click',{what:'board'+(pl?'-'+pl:'')});const ov=document.getElementById('ov');
   const draw=()=>{ov.innerHTML=`<div class="scrim" id="sc"><div class="modal"><button class="close" id="cx">✕</button><h2 style="margin:0 0 4px;font-size:18px">Open the ${pl?PLN[pl]+' ':''}board for ${esc(D.company)}</h2><p style="color:var(--slate);font-size:13px;margin:0 0 6px">${pl?'It opens on the '+PLN[pl]+' ads.':'Every live ad we scored, with its diagnosis and fix.'}</p>${gateHtml(pl)}</div></div>`;
@@ -309,7 +314,7 @@ const PI=p=>p==='LinkedIn'?'<svg class="pi" viewBox="0 0 24 24" aria-label="Link
 const phold=(a)=>a.img?`<img src="${esc(img(a.img))}" alt="${esc(a.title)}" loading="lazy" onerror="this.style.display='none'">`:`<span>${PI(a.plat)}<br>${esc(a.plat)} ad<br>(no image captured)</span>`;
 const buyerShort=()=>{let b=String((D&&D.buyer)||'').trim();const k=b.indexOf(' at ');if(k>20)b=b.slice(0,k);if(b.length>170){b=b.slice(0,170);b=b.slice(0,b.lastIndexOf(' '))+'…'}return b.replace(/[.\s]+$/,'')+'.'};
 const VAR=(location.hash.replace('#','')||new URLSearchParams(location.search).get('v')||'a').slice(0,1);
-const adBtn=cta=>cta===false?'':`<button class="btn" data-board="">Open the full board for this ad →</button><small class="btnnote">You create a free AdRoast account to open it.</small>`;
+const adBtn=cta=>cta===false?'':`<button class="btn" data-board="">Open the full board for this ad →</button><small class="btnnote">${GC.note}</small>`;
 const adTags=a=>a.tags&&a.tags.length?`<div class="tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:'';
 const adCardB=(a,cta)=>{const c=barc(a.score),said=(a.head||'').trim(),ttl=(a.title||'').trim();
   return `<div class="vb"><div class="vbh" style="background:${c}"><div class="vbs">${a.score}<small>/10</small></div><div class="vbt"><span>Ad score from the roast</span><b>${esc(a.verdict)}</b></div></div><div class="vbb"><div class="vbi">${phold(a)}${said?`<div class="undr"><span class="fl">Headline under the ad</span><b>${esc(said)}</b></div>`:''}</div><div class="vbr"><div class="fld"><span class="fl">Platform</span><span class="fv" data-board="${esc(String(a.plat||'').toLowerCase())}" role="button" tabindex="0" style="cursor:pointer">${PI(a.plat)}${esc(a.plat)}</span></div>${ttl&&ttl!==said?`<div class="fld col"><span class="fl">Ad title in the ad library</span><span class="fv2">${esc(ttl)}</span></div>`:''}${adTags(a)}${a.fix?`<div class="dx"><b>Fix</b><p>${esc(a.fix)}</p></div>`:''}${adBtn(cta)}</div></div></div>`};
@@ -322,14 +327,14 @@ const adCardA=(a,cta)=>{const said=(a.head||'').trim(),ttl=(a.title||'').trim(),
 ${ttl&&ttl!==said?`<div class="fld col"><span class="fl">Ad title in the ad library</span><span class="fv2">${esc(ttl)}</span></div>`:''}
 <div class="dx urg" style="--c:${sc2}"><b>Diagnosis</b><p>${esc(a.verdict)}</p>${a.tags&&a.tags.length?`<div class="tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}</div>
 ${a.fix?`<div class="dx"><b>Fix</b><p>${esc(a.fix)}</p></div>`:''}
-${cta===false?'':`<button class="btn" data-board="${esc(String(a.plat||'').toLowerCase())}">Open the full board for this ad →</button><small class="btnnote">You create a free AdRoast account to open it.</small>`}</div></div>`};
+${cta===false?'':`<button class="btn" data-board="${esc(String(a.plat||'').toLowerCase())}">Open the full board for this ad →</button><small class="btnnote">${GC.note}</small>`}</div></div>`};
 const adCard=(a,cta)=>VAR==='b'?adCardB(a,cta):VAR==='c'?adCardC(a,cta):adCardA(a,cta);
 const barc=s=>s<=3?'#dc2626':s<=6?'#d97706':'#0a66c2';
 const strip=(selIdx,clickable)=>`<div class="strip" style="--n:${Math.min(D.shown.length,5)}">${D.shown.slice(0,7).map((x,k)=>`<button class="th ${k===selIdx?'sel':''}" data-sel="${k}"><span class="im" style="background-image:url('${esc(img(x.img))}')"></span>${x.fresh?'<span class="nw">New</span>':''}<span class="bd ${sc(x.score)}">${x.score}/10</span><span class="ft2">${PI(x.plat)}${esc(x.plat)}</span><span class="bar" style="display:block;background:${barc(x.score)}"></span></button>`).join('')}</div>`;
 const gateHtml=(pl)=>{const em=ME&&ME.session&&ME.session.email;
   if(ME==='loading'||ME===undefined)return `<div class="gate"><h2>Your board is ready</h2><p>Checking your account…</p></div>`;
   if(em)return `<div class="gate"><h2>Your board is ready</h2><p>You are signed in as ${esc(em)}. Open it with one click.</p><a class="btn" href="${boardUrl(pl)}" data-open>Open your full board →</a></div>`;
-  return `<div class="gate"><h2>Create your free AdRoast account to open your board</h2><p>Already have an account? Use the same email: the link signs you in and takes you straight to your board.</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">Email me the link</button></form><div class="msg" id="msg"></div><p class="alt">Or <a href="/api/auth?action=google-start&mode=roast&next=${encodeURIComponent(boardUrl(pl))}">continue with Google</a>.</p></div>`};
+  return `<div class="gate"><h2>${GC.h}</h2><p>${GC.p}</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">${GC.b}</button></form><div class="msg" id="msg"></div><p class="alt">Or <a href="/api/auth?action=google-start&mode=roast&next=${encodeURIComponent(boardUrl(pl))}">continue with Google</a>.</p></div>`};
 // Nombre para el titulo: sin el parentesis largo (ICONICS (Mitsubishi Electric ...) -> ICONICS).
 const shortCo=n=>String(n||'').replace(/\s*\([^)]*\)\s*/g,' ').trim()||String(n||'');
 // Titulo en UNA linea en escritorio (Marina, 9 dic): se achica la letra hasta que entre, piso 22 px. En celular puede partirse.
