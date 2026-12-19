@@ -20,39 +20,18 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQEcyPO2o2Me9w/videocover-high/B56aEwNQFdJYAw-/0/1791810144474?e=2147483647&v=beta&t=lBelKDueHGUL7Y5N9XTibuNr4fbncFKyEZGUxhkCQuA"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "AI Not Enough, Build Confidence",
-   "head": "AI alone isn't enough to succeed in today's crowded media landscape. Build confi",
-   "score": 6,
-   "verdict": "Hook challenges AI hype.",
-   "tags": [
-    "Sharp Hook",
-    "Vague Offer",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQErRG6GLUcKHA/videocover-high/B56aEwNT46HMAo-/0/1791810159491?e=2147483647&v=beta&t=EHeevEtXAofM0FLvJCu0AwKYdey45PIFWfM0voqtK6Y",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Unified Platform Content Insights",
-   "head": "With CreatorIQ’s unified platform, you gain valuable content insights and standa",
-   "score": 6,
-   "verdict": "Platform benefit is clear but 'valuable insights' and 'standardized measurement' are generic without a proof point.",
-   "tags": [
-    "ICP Fit",
-    "Generic Hook",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQHPsGN6ZOmheA/videocover-high/B56aEwNqQFLAAo-/0/1791810252213?e=2147483647&v=beta&t=QrXyjafu03OwkjoHDWLCwOPZAZklbWuOBabKSUU6kRw",
-   "blk": true
   }
  ],
- "hidden": [],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -110,6 +89,6 @@
   "cd01c252",
   "e47a0c2a"
  ],
- "sig": "de237f9fdc19c745",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "12fc031c968f503d",
+ "gen": "2026-12-19T09:30:21Z"
 }

@@ -9,51 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Full compliance. Seamless communication.",
-   "head": "Full compliance. Seamless communication. Explore the features built to simplify ",
-   "score": 4,
-   "verdict": "Generic compliance promise with no specific pain, proof, or reason to click over any rival.",
-   "tags": [
-    "Generic Hook",
-    "No Proof",
-    "No Differentiator"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHFO9sR5fDXoA/videocover-high/B4EZ1tSRNEIwBk-/0/1775655001503/Fullcompliance--seamlesscommunicationmp4?e=2147483647&v=beta&t=L1JUerC3unFuebZ6WKJn4Wm9rtzj4sMT-7AmKa8Ms94",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Dedicated AI Assistant for Customs",
-   "head": "A dedicated AI assistant in your customs process. Discover the features that sim",
-   "score": 6,
-   "verdict": "Copy names the right buyer and outcome but 'simplify declarations' is too vague to differentiate or compel a click.",
-   "tags": [
-    "Vague Offer",
-    "No Proof",
-    "Weak Hook"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGGFWmu8G239w/videocover-high/B4EZ1tSRZRG8Bk-/0/1775655001778/AdedicatedAIassistantinyourcustomsprocess-mp4?e=2147483647&v=beta&t=XTLLvoEl7ss3z_44vyQishrmhu79qjaWHSDafA8Yf4s",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Human-assisted AI for customs",
-   "head": "Human-assisted AI, built for customs. Explore the features that simplify every d",
-   "score": 6,
-   "verdict": "Copy is on-ICP but 'simplify every declaration' is generic with no specific proof or outcome.",
-   "tags": [
-    "Clear ICP Fit",
-    "Vague Offer",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE5PrCny-ywfw/videocover-high/B4EZ1tSR1uIkBo-/0/1775655003687/HumanassistedAImp4?e=2147483647&v=beta&t=-wmMqDFBilEtSVC7B7aMESpCyeAekIskEXR-7wX3GhU",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
    "title": "One platform, full visibility",
    "head": "One platform, full visibility",
    "score": 5,
@@ -67,7 +22,20 @@
    "img": ""
   }
  ],
- "hidden": [],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 4
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -134,6 +102,6 @@
   "d9ef1b94",
   "e9402dce"
  ],
- "sig": "c33a204a809750a3",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "497fa1c89d1529de",
+ "gen": "2026-12-19T09:30:21Z"
 }

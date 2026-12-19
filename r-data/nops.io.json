@@ -9,21 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Governance is a zero-day activity",
-   "head": "“Governance is a zero-day activity.” I liked this framing from Omkar Gokhale. AI",
-   "score": 5,
-   "verdict": "Thought-leadership framing with ICP-adjacent topic but no product offer or CTA visible in copy.",
-   "tags": [
-    "Weak Hook",
-    "No CTA",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQEVmeLvpSxw-w/videocover-high/B56aBd2paVIwAo-/0/1788281062282?e=2147483647&v=beta&t=M1QexdnOchs6VkOeKZTcq82lQvL5AcV1c906rMxsQRs",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Last Week in FinOps September 1",
    "head": "☁️ Last Week in FinOps — September 1 ☁️ A wave of launches dropped this week — h",
    "score": 5,
@@ -91,12 +76,26 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQFe_2wEIBC4TA/image-shrink_1280/B4EaDzHEcYKsAc-/0/1790785112173?e=2147483647&v=beta&t=K1SGFhiklatStCWwQa3LNZzGjIR3sZMUCkf4X7MBDSQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "CFO's Guide to AI FinOps",
+   "head": "CFO’s Guide to AI FinOps",
+   "score": 6,
+   "verdict": "Right buyer, right topic, but the stat hook stays abstract with no savings outcome promised.",
+   "tags": [
+    "Sharp Role Signal",
+    "Weak Hook",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFSbvLuCZFEuw/image-shrink_1280/B4EaE2NL55JkAc-/0/1791910789080?e=2147483647&v=beta&t=TJCH8m1osCnLGhVkJLDf7Koq_oM0fwJ8gBuqT-8boVI"
   }
  ],
  "hidden": [
   {
    "plat": "LinkedIn",
-   "score": 6
+   "score": 5
   }
  ],
  "platforms": [
@@ -164,6 +163,6 @@
   "c8b84497",
   "ce23913d"
  ],
- "sig": "65e9bd5ed17fa5b6",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "01ca9dc93f67d447",
+ "gen": "2026-12-19T09:30:21Z"
 }

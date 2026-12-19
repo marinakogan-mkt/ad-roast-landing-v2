@@ -8,20 +8,6 @@
  "avg": 6.1,
  "shown": [
   {
-   "plat": "LinkedIn",
-   "title": "Visibility Into Credential Risks",
-   "head": "What sets a password manager apart? Visibility into credential risks. Control to",
-   "score": 6,
-   "verdict": "Strong ICP framing but copy cuts off before landing the value or CTA.",
-   "tags": [
-    "Sharp Hook",
-    "No CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQHolKUfEtcDeg/videocover-high/B56aHW56ahKABI-/0/1794606872328?e=2147483647&v=beta&t=kwHq_wYXPjf7367z2l72vnSqpmEKQZLs0qR5mPQdv0o",
-   "blk": true
-  },
-  {
    "plat": "Google",
    "title": "Bitwarden Passwort-Manager",
    "head": "Bitwarden Passwort-Manager",
@@ -50,6 +36,20 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/1144330203800682491"
   },
   {
+   "plat": "Google",
+   "title": "Manage Passwords Syncs Across All Devices",
+   "head": "Manage Passwords Syncs Across All Devices",
+   "score": 5,
+   "verdict": "Device-sync headline skews personal rather than enterprise, diluting ICP fit despite business-oriented sitelinks.",
+   "tags": [
+    "Wrong Buyer Signal",
+    "Mixed Messages",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7255507451545055772"
+  },
+  {
    "plat": "Meta",
    "title": "99/100 G2 Satisfaction Score",
    "head": "99/100 G2 satisfaction score",
@@ -65,20 +65,6 @@
   },
   {
    "plat": "Google",
-   "title": "Manage Passwords Syncs Across All Devices",
-   "head": "Manage Passwords Syncs Across All Devices",
-   "score": 5,
-   "verdict": "Device-sync headline skews personal rather than enterprise, diluting ICP fit despite business-oriented sitelinks.",
-   "tags": [
-    "Wrong Buyer Signal",
-    "Mixed Messages",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/7255507451545055772"
-  },
-  {
-   "plat": "Google",
    "title": "Bitwarden Password Manager Open Source",
    "head": "Bitwarden Password Manager - Open Source Password Manager",
    "score": 5,
@@ -89,11 +75,25 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/1244547302646884299"
+  },
+  {
+   "plat": "Google",
+   "title": "Bitwarden Password Manager Encrypted URLs",
+   "head": "Bitwarden Password Manager Encrypted URLs",
+   "score": 6,
+   "verdict": "Enterprise angle is present but headline feature 'Encrypted URLs' is obscure and body stays at category level.",
+   "tags": [
+    "Weak Hook",
+    "Vague Value",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16872409231100942680"
   }
  ],
  "hidden": [
   {
-   "plat": "Google",
+   "plat": "LinkedIn",
    "score": 6
   },
   {
@@ -193,6 +193,6 @@
   "d2d003b1",
   "ff9acc8f"
  ],
- "sig": "42f120cc40a8c785",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "8439031d8f1f0d4a",
+ "gen": "2026-12-19T09:30:21Z"
 }

@@ -23,21 +23,6 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "Crew Behind the Scenes",
-   "head": "The winner stands in victory lane, but it’s the crew behind the scenes that gets",
-   "score": 5,
-   "verdict": "Relatable fleet-team analogy builds warmth but no product hook or outcome lands in the copy.",
-   "tags": [
-    "Good Analogy",
-    "No POV",
-    "No Bridge"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGo0M1cl2W2xw/videocover-high/B4EaGnV8byKIAs-/0/1793808925968?e=2147483647&v=beta&t=h78QSZM7WzRYm6Z_oHxJGUzSEOAP1r6tqGvyhQ1Vw8E",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Bring assets, maintenance, costs together",
    "head": "Bring assets, maintenance and costs together.",
    "score": 5,
@@ -49,6 +34,20 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQEBmZynx4Mljw/videocover-high/B4DaDUV5.OKQBI-/0/1790268908545?e=2147483647&v=beta&t=sZavvXvkMZt4QJjvJAQeV50ts4F-Pel_H8Kt1ZSuTt8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your fleet's new pit crew",
+   "head": "“Meat” Your Fleet’s New Pit Crew",
+   "score": 6,
+   "verdict": "Seasonal gift incentive with a clear demo CTA works, but the meat pun overshadows any product value signal.",
+   "tags": [
+    "Gift Incentive",
+    "Strong CTA",
+    "No Value Prop"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGPzogsRbp9Jw/image-shrink_1280/B4DaHvlIQ2KcAY-/0/1795020850624/Butcherbox-Option-3png?e=2147483647&v=beta&t=QbKWjrOamTgZVMgwzb3XwQM3ifvBwJTR1iV95_9aOmw"
   },
   {
    "plat": "Google",
@@ -96,7 +95,7 @@
  "hidden": [
   {
    "plat": "LinkedIn",
-   "score": 6
+   "score": 5
   },
   {
    "plat": "LinkedIn",
@@ -182,6 +181,6 @@
   "e796874a",
   "f8bc8ce9"
  ],
- "sig": "c601486aff3fcf81",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "ff6b0e3cb06f3d41",
+ "gen": "2026-12-19T09:30:21Z"
 }

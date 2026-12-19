@@ -23,18 +23,17 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "AI Productivity Shift Report",
-   "head": "AI adoption is easy to survey. Impact is harder to measure. The AI Productivity ",
+   "title": "Focus Is the New KPI",
+   "head": "Time Tracking Software For Employees",
    "score": 6,
-   "verdict": "Intriguing hook on AI impact measurement but the asset and its findings are not previewed enough to earn the click.",
+   "verdict": "Punchy POV line lands well for ops leaders, but 'webinar recap' framing and vague 'Get takeaways' CTA reduce urgency.",
    "tags": [
-    "Relevant Hook",
-    "No Preview",
-    "Weak Asset Tease"
+    "Sharp Hook",
+    "Weak CTA",
+    "Light Bridge"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQE5l2UNLC1QAw/videocover-high/B56aHVd9fZHgBI-/0/1794582765750?e=2147483647&v=beta&t=IyMTOTCARPWQkwytaQeEpzjBc_-oy21-pNNLKGs62lg",
-   "blk": true
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFbZZDEEtsuUw/image-shrink_1280/B56aGfGzNQHQAc-/0/1793670722614/Hubstaff_focus-new-kpi_1080x1080jpg?e=2147483647&v=beta&t=XIA7ymknQn2Cc5GeAi6wMkA5F54g59TWx9PQ6m8-XGw"
   },
   {
    "plat": "Google",
@@ -101,6 +100,10 @@
   {
    "plat": "Meta",
    "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
   },
   {
    "plat": "Google",
@@ -200,6 +203,6 @@
   "e8c71505",
   "ef998197"
  ],
- "sig": "487b871ca3865f70",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "0aac06f559631dfe",
+ "gen": "2026-12-19T09:30:21Z"
 }

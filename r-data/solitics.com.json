@@ -9,21 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Journeys, Gamification and Predictive AI",
-   "head": "Journeys, omnichannel messaging, gamification and predictive AI, all on one plat",
-   "score": 5,
-   "verdict": "Capability list lands well for the ICP but no proof, no outcome, and the CTA is a vague 'pick your industry' prompt.",
-   "tags": [
-    "Feature List",
-    "No Proof",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFjNELt6sYvEQ/videocover-high/B4DaFOoftpI8BI-/0/1792320605992?e=2147483647&v=beta&t=NTRE7t2RrBYk47rEXDeBzGNepyCIqhxlb3NY9CniM8Y",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Say Hello to Your Team",
    "head": "Until now, Solitics has provided an AI marketing teammate named Saai. Now Saai i",
    "score": 5,
@@ -35,21 +20,6 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQECVfoSug05Iw/feedshare-shrink_1280/B4EaEpn0b7GQAM-/0/1791699666923?e=2147483647&v=beta&t=5NOOBQnB7vWRu8EvwKG7sY04AJVfYt5n2XV7JDvdRQU"
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Reach Players Where They Went Quiet",
-   "head": "SMS, email, WhatsApp, push and on-site widgets, all in one journey. Reach player",
-   "score": 6,
-   "verdict": "Strong ICP pain hook but no proof, outcome number, or CTA to act on.",
-   "tags": [
-    "Sharp Hook",
-    "No Proof",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG6ZC2OXkYg6w/videocover-high/B4DaFOofuIIcBM-/0/1792320603809?e=2147483647&v=beta&t=3qQFdYoVxCriL7rT9CCTcAZkjLwg16m9lsLXHnzbmDU",
-   "blk": true
   },
   {
    "plat": "Google",
@@ -92,15 +62,43 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/10892435490483924206"
+  },
+  {
+   "plat": "Google",
+   "title": "Gamified iGaming Platform",
+   "head": "Gamified iGaming Platform",
+   "score": 6,
+   "verdict": "Missions, levels and rewards are specific but no proof, no CTA, and no outcome number.",
+   "tags": [
+    "Vertical Fit",
+    "Feature Specific",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7892284110420171737"
+  },
+  {
+   "plat": "Google",
+   "title": "Omnichannel Banking Solution",
+   "head": "Omnichannel Banking Solution - Connect All Banking Channels",
+   "score": 6,
+   "verdict": "Real-time behaviour trigger angle is sharp for banking segment but no proof or hard CTA.",
+   "tags": [
+    "Good Segment Fit",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7069438981879225876"
   }
  ],
  "hidden": [
   {
-   "plat": "Google",
-   "score": 6
+   "plat": "LinkedIn",
+   "score": 5
   },
   {
-   "plat": "Google",
+   "plat": "LinkedIn",
    "score": 6
   },
   {
@@ -174,6 +172,6 @@
   "e8891e06",
   "ed8b80bf"
  ],
- "sig": "113b0f5a1886e7a4",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "0d490b5d7aeb7156",
+ "gen": "2026-12-19T09:30:21Z"
 }

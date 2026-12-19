@@ -22,21 +22,6 @@
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQEfdJPHrdYv8w/feedshare-shrink_1280/B4EaAP1rP8HYAQ-/0/1786972124613?e=2147483647&v=beta&t=0J3HxgvALTu71WwU1cLlXSVE_oF0JigkuWeBwfU022Y"
   },
   {
-   "plat": "LinkedIn",
-   "title": "Dinner Table Deal, Polar Signals",
-   "head": "🍷 This deal started at a dinner table in Berlin. Frederic Branczyk and I had cr",
-   "score": 6,
-   "verdict": "Personal origin story is a strong thought-leader hook but the buyer benefit of the Polar Signals deal is never stated in the copy.",
-   "tags": [
-    "Human Hook",
-    "No Bridge",
-    "No Buyer Benefit"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D05AQFXhkBbyf1YrA/videocover-high/B4DaAAwlgGKIBQ-/0/1786719143179?e=2147483647&v=beta&t=JK5BnaIUs2xJgeFMwcTyUodWIMgwcE7qMwpplErm-PU",
-   "blk": true
-  },
-  {
    "plat": "Google",
    "title": "#1 Observability Solution",
    "head": "#1 Observability Solution",
@@ -51,7 +36,12 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/10585722555057863518"
   }
  ],
- "hidden": [],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -116,6 +106,6 @@
   "958a24f3",
   "9f73d9d1"
  ],
- "sig": "4cf403274b060eb1",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "f110ce4d87f76682",
+ "gen": "2026-12-19T09:30:21Z"
 }

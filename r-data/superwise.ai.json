@@ -9,36 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "AI Governance Not One Size Fits All",
-   "head": "AI governance isn't one-size-fits-all. That's why SUPERWISE built solutions for ",
-   "score": 5,
-   "verdict": "Role-aware framing is promising, killing the message.",
-   "tags": [
-    "Good Angle",
-    "No Proof",
-    "Weak Creative"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5605AQGKGVUwutZnJw/videocover-high/B56aBZqCvqGUBM-/0/1788210590234?e=2147483647&v=beta&t=PROjiUMq18oYGPReRwuznEh1YvXCjP_bZAAj-LurORU",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Managed AI Transformation Post Go-Live",
-   "head": "Managed AI transformation means we don't disappear after go-live. Governance run",
-   "score": 5,
-   "verdict": "Governance continuity angle is real but vague, no specific outcome or buyer role named to earn the click.",
-   "tags": [
-    "Vague Offer",
-    "No Proof",
-    "Weak Hook"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5605AQH8GXtwZttu_Q/videocover-high/B56aA.yGhiKkBM-/0/1787759717835?e=2147483647&v=beta&t=SMtJjY7DUWf_ips3YUm66lTknm_C8-WmneNHMLW1BHk",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Welcome New Followers Brand Post",
    "head": "To Every New Follower: Welcome You're Here Because Ungoverned AI Isn't An Option",
    "score": 5,
@@ -67,21 +37,6 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "Retrospective Flags vs Real Governance",
-   "head": "Most AI governance tooling tells you what happened. Request volume. Cost by team",
-   "score": 6,
-   "verdict": "Sharp contrast hook but creative is a blank dark image, killing scroll-stop power.",
-   "tags": [
-    "Strong POV",
-    "No Visual Hook",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5605AQEAxvlSqk36bg/videocover-high/B56Z_8ZKH1GgBQ-/0/1786645882674?e=2147483647&v=beta&t=0agP1fwKAmCv0cVRG9qZgkpqi79YQHNSWaxvOT4Gcng",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Run Agents Boldly With Guardrails",
    "head": "Run agents boldly, because AMP has the guardrails. Most teams slow down their AI",
    "score": 6,
@@ -92,9 +47,31 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5605AQEA4veUfLE5PA/videocover-high/B56Z.Lxjv4HUBM-/0/1784756453731?e=2147483647&v=beta&t=J6j_0ENoEExdxSQbwGluF2RoNVcmUFP05zB7TMcmv0U"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Control AI Trust the Outcome",
+   "head": "SUPERWISE | Control AI. Trust the Outcome.",
+   "score": 6,
+   "verdict": "Scary agent incident hook in body is strong but the creative headline is a generic tagline with no specific proof or CTA.",
+   "tags": [
+    "Generic Tagline",
+    "Strong Body Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQHHj2g28efQwQ/articleshare-shrink_1280_800/B56aA57ffFI0AY-/0/1787678293205?e=2147483647&v=beta&t=14XNWVPuPpr_0v0KOaDOfJO0tQkq1kZNu2aqF0-jnp0"
   }
  ],
  "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -160,6 +137,6 @@
   "e7849bac",
   "f0daf175"
  ],
- "sig": "5c3658f893eb8d4c",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "0559dd53fb6e0201",
+ "gen": "2026-12-19T09:30:21Z"
 }

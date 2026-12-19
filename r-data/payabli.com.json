@@ -9,36 +9,6 @@
  "shown": [
   {
    "plat": "LinkedIn",
-   "title": "Move Up or Down Whenever",
-   "head": "Move up or move down whenever you need to with a payabl. business account. Multi",
-   "score": 3,
-   "verdict": "Flexible pricing angle speaks to SMB account shoppers, not embedded-payments platform builders.",
-   "tags": [
-    "Wrong Buyer",
-    "Vague Value",
-    "Generic Hook"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGydEglLE05aw/videocover-high/B4DaGUabjNGcBI-/0/1793491320283?e=2147483647&v=beta&t=aLDXyWB6Mgpf72qq_KHFJgJ4tMw0zRamGc3TtN4OqoA",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Account That Does More",
-   "head": "Your business growth strategy deserves an account that does more. Open a payabl.",
-   "score": 3,
-   "verdict": "Growth-strategy framing is too vague and still targets the wrong buyer for this ICP.",
-   "tags": [
-    "Wrong Buyer",
-    "Vague Value",
-    "Generic Hook"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHzs5b9dCb1fA/videocover-high/B4DaGUbFfEKkBI-/0/1793491492217?e=2147483647&v=beta&t=s97YlPQ8DJuaVzy3nA_fAXpZnmeWC0RtfL4ENA4R9Jc",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Get an extra virtual card free",
    "head": "Get a free virtual card with a payabl. business account",
    "score": 3,
@@ -53,36 +23,6 @@
   },
   {
    "plat": "LinkedIn",
-   "title": "Improve your virtual card strategy",
-   "head": "Improve your virtual card strategy. Get a free additional card when you open a b",
-   "score": 3,
-   "verdict": "Virtual card strategy pitch misses the embedded payments infrastructure buyer entirely.",
-   "tags": [
-    "Wrong Buyer",
-    "Vague Value",
-    "Weak Hook"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHSyV36OWMTxw/videocover-high/B4DaGUZ.BKIMBM-/0/1793491199408?e=2147483647&v=beta&t=2qK7OvjAsoGz-LktDQ3MQZD2sM5ct4gQHiOBoCbfitE",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Only pay for what you use",
-   "head": "Open a payabl. business account and only pay for what you use. Everything your b",
-   "score": 3,
-   "verdict": "Pay-as-you-go pricing hook is SMB-facing and skips the platform embedding pain entirely.",
-   "tags": [
-    "Wrong Buyer",
-    "Vague Value",
-    "No Differentiator"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFSnT7DtEfj5w/videocover-high/B4DaGUaqqDJgBI-/0/1793491382296?e=2147483647&v=beta&t=UnqdqhUHGV6e8mQLSZZRx_eE9OzMUI0pI3e618aoHek",
-   "blk": true
-  },
-  {
-   "plat": "LinkedIn",
    "title": "Make the switch to payabl. account",
    "head": "Make the switch to a payabl. business account",
    "score": 3,
@@ -94,9 +34,77 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQE3x8E3HwpLXA/image-shrink_1280/B4DaGUWiAdJ4Ac-/0/1793490297211/05-1200x1200png?e=2147483647&v=beta&t=Gjlgk5WEgEf42sfPVWfJ_pOu03Ahb1VsV-j5j8WqvTw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Get an extra virtual card free",
+   "head": "Get a free virtual card with a payabl. business account",
+   "score": 3,
+   "verdict": "Deadline-driven free card offer is a retail acquisition tactic with no signal for embedded-payments platform buyers.",
+   "tags": [
+    "Wrong Buyer",
+    "Weak Hook",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEtTUgmrPfpgw/image-shrink_1280/B4DaGUVezyLEAc-/0/1793490021980/02-1200x1200png?e=2147483647&v=beta&t=yfgc1U04CFj_T7uCdYVy4VWcgFUymGGNawLIQBGJ7_o"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Go live in days, no lengthy onboarding",
+   "head": "Make the switch to a payabl. business account",
+   "score": 4,
+   "verdict": "'Days not weeks' onboarding is a real pain point but targets generic business accounts, not platform builders.",
+   "tags": [
+    "Wrong Buyer",
+    "Weak Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEFeaX-3DNmIA/image-shrink_1280/B4DaGUWLQlHIAc-/0/1793490204023/04-628x1200png?e=2147483647&v=beta&t=F34F_mStRP3476ucZDhO2U1BLEpSXDYKSNAM5_tZRPo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "One dashboard, clear view of every balance",
+   "head": "Start with payabl. business accounts and expand when you're ready",
+   "score": 4,
+   "verdict": "Multi-currency dashboard visual is relevant but targets a finance ops user, not a platform builder embedding payments.",
+   "tags": [
+    "Wrong Buyer",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGDJ0V4O-FuFA/image-shrink_1280/B4DaGUXevLIMAc-/0/1793490545853/07-628x1200png?e=2147483647&v=beta&t=45W5lNrOV3HOCkKDKB5E3B3Ejk7syqSi0vC7P_sZrLY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "One Business Account Complete Control",
+   "head": "Switch to payabl. business accounts",
+   "score": 3,
+   "verdict": "Generic business account pitch misses the embedded-payments ICP entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
  "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 3
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 3
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 3
+  },
   {
    "plat": "LinkedIn",
    "score": 3
@@ -175,6 +183,6 @@
   "f83b64ba",
   "fb68297b"
  ],
- "sig": "11f98804455e7220",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "fd71a640244c9a9d",
+ "gen": "2026-12-19T09:30:21Z"
 }
