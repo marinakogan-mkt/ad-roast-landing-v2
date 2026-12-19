@@ -36,20 +36,6 @@
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQHdSn-raHlseg/image-shrink_1280/B4DZ.K4wUWKsAg-/0/1784741561917/10png?e=2147483647&v=beta&t=tVz9U4suAfS3SQFqZOXIQtVK1Ny87jpSqQBfglgOXq0"
   },
   {
-   "plat": "LinkedIn",
-   "title": "Four Ways to Partner",
-   "head": "Four ways to partner",
-   "score": 6,
-   "verdict": "Listing all four tracks is useful but no outcome or revenue hook gives a reseller a reason to pick a path now.",
-   "tags": [
-    "Clear Structure",
-    "No Outcome",
-    "Weak Urgency"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFWdmNl1v0CYg/image-shrink_1280/B4DaCIEh_eHcAc-/0/1788989284581/Anuncio_3_09Sep2026?e=2147483647&v=beta&t=M3Lx5vhGIq4TRwvBJ4ENrB0GSGcNrza1EQCk_x_gVg0"
-  },
-  {
    "plat": "Google",
    "title": "Fleet Platform for Small Teams",
    "head": "Fleet Platform for Small Teams",
@@ -75,20 +61,6 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/6605874015039929863"
-  },
-  {
-   "plat": "Google",
-   "title": "Easy to Use ELD Solutions",
-   "head": "Easy to Use ELD Solutions - In-Cab...",
-   "score": 5,
-   "verdict": "Feature description with no outcome, no proof, and no CTA leaves the buyer with nothing to act on.",
-   "tags": [
-    "Vague Value",
-    "No Proof",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/11339084723175249269"
   },
   {
    "plat": "Meta",
@@ -123,6 +95,14 @@
   {
    "plat": "Google",
    "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
   },
   {
    "plat": "Google",
@@ -208,6 +188,6 @@
   "efe52dfe",
   "f14057ad"
  ],
- "sig": "dc55891b83501853",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "1ebc3e8be0c9d852",
+ "gen": "2026-12-19T09:26:16Z"
 }

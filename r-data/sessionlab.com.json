@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQETkcwHVKL1AQ/image-shrink_1280/B4EaCm3.FKKcAc-/0/1789506085452/sof-qrpng?e=2147483647&v=beta&t=sHDGju5jyYr6HHV5OGzc-My7lV92aCSlqK6973vcHUo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "World of Learning Birmingham 2026",
+   "head": "World of Learning Birmingham 2026 is over! And what a ride it was 🙌🎉 I had a c",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Recap",
+    "Brand Play",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQEUhwhqlHN7rQ/feedshare-shrink_1280/B4DaEgXfdrKsAM-/0/1791544391790?e=2147483647&v=beta&t=ZEjs5alJMhxCjLooXrQA7BoqX6dopIHDTA_GSd6z_ow"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "State of Facilitation Survey Growth Edition",
+   "head": "Every year, we ask facilitators around the world the same underlying question: h",
+   "score": 6,
+   "verdict": "Survey report hits the right audience but asks for effort with no clear payoff stated.",
+   "tags": [
+    "ICP Fit",
+    "Weak CTA",
+    "No Value Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGcP3jBZOki6A/image-shrink_800/B4DaBB6V_gK8Ag-/0/1787812209180?e=2147483647&v=beta&t=EX-oCGDHwYtIT4zWYal6gUzYOKixEtg40DjaPbATsRM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Facilitation Ops: deliver business impact",
+   "head": "Get your exhibition ticket for free and join the seminar",
+   "score": 6,
+   "verdict": "Seminar invite hits the right topic but the CTA is event logistics, not a product reason to click.",
+   "tags": [
+    "Right ICP",
+    "Weak CTA",
+    "Event Promo"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEfUbwoTMUGxQ/image-shrink_1280/B4EaC2IsK7IIAg-/0/1789762126823/SessionLab-World-of-Learning-Facilitation-operationspng?e=2147483647&v=beta&t=hPr6qX72oK0aAbRr9QXHpf6CQNI02Lbc1H7Reb37_3w"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -128,6 +158,6 @@
   "f95e58f9",
   "f9f338fa"
  ],
- "sig": "2b4e7a74b918aec1",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "5c755b80d0947d6a",
+ "gen": "2026-12-19T09:26:16Z"
 }

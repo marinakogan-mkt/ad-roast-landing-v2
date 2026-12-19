@@ -76,13 +76,22 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/7641665811216490730"
+  },
+  {
+   "plat": "Google",
+   "title": "Den kompletta ATS-losningen",
+   "head": "Den kompletta ATS-losningen - Rekrytera snabbare",
+   "score": 5,
+   "verdict": "Speed promise is on-target but 'extremt intuitivt' is a self-claim with no proof.",
+   "tags": [
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15930009997087149157"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 6
@@ -166,6 +175,6 @@
   "f765f465",
   "f7dd56ae"
  ],
- "sig": "5162ffd59d5473b9",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "c7ea57223a3ae1d6",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,6 +48,20 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQFIjDw7b_NMVA/image-shrink_1280/B4EaFGccs2IQAg-/0/1792183225368/context2026-img10-calixpng?e=2147483647&v=beta&t=weLgqJiO53fCIZ1p8TbnHiwWpWJsF7acrxXiZTA2UwM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The state of context engineering",
+   "head": "Register free: CONTEXT 2026 virtual summit, November 4",
+   "score": 6,
+   "verdict": "Thought-leadership topic with analyst credibility but no specific pain or outcome to pull the ICP buyer in.",
+   "tags": [
+    "Thought Leadership",
+    "No Pain Hook",
+    "Analyst Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGwRHdPhYpJTQ/image-shrink_1280/B4EaFGcHyzKUAk-/0/1792183139727/context2026-img8-stateofcontextpng?e=2147483647&v=beta&t=E9fk4BfuZn9_Yhy_PLraaGrN_guoAvBMds8dTUZiDsY"
   }
  ],
  "hidden": [],
@@ -111,6 +125,6 @@
   "f9a3ad75",
   "fc668c09"
  ],
- "sig": "8a92002e652d131c",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "00e3604761e80ea3",
+ "gen": "2026-12-19T09:26:16Z"
 }

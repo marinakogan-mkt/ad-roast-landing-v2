@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQGt7L4U6cRyAw/feedshare-shrink_1280/B4EZm6acsBGYAs-/0/1759769120280?e=2147483647&v=beta&t=S4cOL_91yaAw1DNTkXu6hxudHNDHnEoZnjQCrPm1eXw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Quidi Lifts the Burden of Manual Entry",
+   "head": "LEARN MORE ➡️ https://lnkd.in/en5iWRXn Quidi's AP Automation Solution lifts the ",
+   "score": 5,
+   "verdict": "Right pain named but benefits list is generic and no proof or specific outcome is given.",
+   "tags": [
+    "ICP Vertical",
+    "Generic Benefits",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEDmtOoesxHqA/feedshare-shrink_1280/B4EZ1jhqi_JIAM-/0/1775491262924?e=2147483647&v=beta&t=Z9S97mp7egMqcyXVF-NDqOij2lTlQRZ8AdSoqqvpygQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Meet the Team Scott Card Leadership",
+   "head": "Let's talk about how Quidi can save you time and money ➡️ https://lnkd.in/eZ8NNy",
+   "score": 5,
+   "verdict": "Brand and culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQG0b4caOgn7lA/feedshare-shrink_1280/B4EZomTtv.HgA8-/0/1761579296693?e=2147483647&v=beta&t=Aen3g8Sc25FUE-z2S6cNdMaeOT5qY0ESYWd1BZIiuhA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "We Are Automation Experts",
+   "head": "LEARN MORE ➡️ https://lnkd.in/eZ8NNyYe Quidi is an Intelligent Document Processi",
+   "score": 5,
+   "verdict": "25-year credibility claim is solid but copy stays vendor-centric with no buyer pain or specific outcome.",
+   "tags": [
+    "Vendor Centric",
+    "No Pain Hook",
+    "Generic Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFUO-ka7v-YLw/feedshare-shrink_1280/B4EZyL6iQMGsAc-/0/1771873904143?e=2147483647&v=beta&t=h9i1G2qYx_gM9lsdPEMrSQtEUHktrBC2YCGXPI680sc"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -141,6 +171,6 @@
   "e0983b2a",
   "f6818ad1"
  ],
- "sig": "8584825efe81a6e2",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "5ade4ab5a9fbdbc3",
+ "gen": "2026-12-19T09:26:16Z"
 }

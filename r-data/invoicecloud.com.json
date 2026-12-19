@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQE6tD-X64sVvA/image_627_1200/B4DaCwgxD7HcAU-/0/1789667774912?e=2147483647&v=beta&t=RFE3qDK5hacUDDeq3sjIREOZf_A1grVPwIKFOAZ7eYs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Welcome New CMO Madi Castillo",
+   "head": "Please join us in welcoming Madilynn Castillo to InvoiceCloud as our new Chief M",
+   "score": 5,
+   "verdict": "Brand post announcing a hire, not a demand-gen ad; judge on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "No Buyer Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHU0XtCAnyLmg/image-shrink_1280/B4EaCv2phzHMAc-/0/1789656734333?e=2147483647&v=beta&t=b4CvfdwJ4eO9mj6gMnQhU1aVwkDB1BScj72Oev3AOEM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "HEMIC Paper to Digital Webinar",
+   "head": "More than a conversation. A practical look at how HEMIC moved employers from pap",
+   "score": 6,
+   "verdict": "Named customer case study earns credibility but employer premium payments sit outside the core utility and P&C billing ICP.",
+   "tags": [
+    "Named Proof",
+    "Narrow Segment",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHdYsg-DaCheQ/image-shrink_1280/B4EaDzsKcOH4Ac-/0/1790794836298?e=2147483647&v=beta&t=E7RfErZDu_IZHCksd6SmPIlPszSv9NTUpxQFQk38ZgI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Operational Proof Not Promises Insurers",
+   "head": "Make the Switch",
+   "score": 6,
+   "verdict": "Insurer-specific framing and proof promise are solid but no concrete stat or outcome is named.",
+   "tags": [
+    "Vertical Signal",
+    "Vague Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEMkt-MbDKnrg/image_627_1200/B56aA1fzKKIYAQ-/0/1787603923758?e=2147483647&v=beta&t=7zmE7w4bVbHMscPDDIikr5udB0drC2UlG0JOLzK3gbA"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -140,6 +170,6 @@
   "f6c3fa8a",
   "f9a4f608"
  ],
- "sig": "bf84d78a462dc197",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "1b9c67eabfe9bccd",
+ "gen": "2026-12-19T09:26:16Z"
 }

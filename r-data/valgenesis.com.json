@@ -1,0 +1,178 @@
+{
+ "slug": "valgenesis.com",
+ "company": "ValGenesis",
+ "domain": "valgenesis.com",
+ "buyer": "Buyers are Validation Engineers, Validation Managers, Directors of Validation, Compliance Managers, IT Computer System Validation Managers, QbD and CMC leaders, and Quality Assurance heads at pharmaceutical manufacturers, biotech companies,",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Map Your Next Phase of NOVA Validation",
+   "head": "Map Your Next Phase of NOVA Validation",
+   "score": 5,
+   "verdict": "Before/after visual is clear but the offer and next step are too vague to convert.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFppITV67D3EQ/image-shrink_1280/B4EaI3oKLTIIAY-/0/1796229604296?e=2147483647&v=beta&t=ykdiTuVxaj_KdHRUEOF6sWN19sh9WeXBex0Qa3HM-bw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Extend Merck's validation foundation",
+   "head": "Extend the value of your validation foundation",
+   "score": 6,
+   "verdict": "Named account framing is solid but value stays abstract with no outcome or CTA.",
+   "tags": [
+    "Account Specific",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGR0qSUF824Wg/image-shrink_1280/B4EaI3c1gFI8AY-/0/1796226636137?e=2147483647&v=beta&t=w6Wxw21cNH1Cn2oiu41rXGIe9k8JcP9wzChdpiakghI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Connect Validation Knowledge Novartis-Switzerland",
+   "head": "Make approved knowledge work across your network",
+   "score": 6,
+   "verdict": "Named customer is strong but outcome is vague and CTA is missing.",
+   "tags": [
+    "Named Customer",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEuoneypWpIUg/image-shrink_1280/B4EaI3fnBQHEAY-/0/1796227363258?e=2147483647&v=beta&t=EMuF1WRAuQoqQWJ6B8yEXEnIsMHPWVQiRXAj9TEBfhc"
+  },
+  {
+   "plat": "Google",
+   "title": "See Product Datasheet Template Risk Management",
+   "head": "See Product Datasheet Template Risk Management",
+   "score": 5,
+   "verdict": "Headline mixes a datasheet asset with a software pitch, creating a split promise that confuses the offer.",
+   "tags": [
+    "Split Promise",
+    "Vague Offer",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2486695819006548990"
+  },
+  {
+   "plat": "Google",
+   "title": "Computer System Validation",
+   "head": "Computer System Validation",
+   "score": 5,
+   "verdict": "Names the right product and buyer pain but delivers no outcome or reason to click over a competitor.",
+   "tags": [
+    "Query Match",
+    "Thin Outcome",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16341734589726950201"
+  },
+  {
+   "plat": "Google",
+   "title": "R&D to Manufacturing Tech Transfer Pharma",
+   "head": "R&D to Manufacturing Tech Transfer Pharma",
+   "score": 6,
+   "verdict": "Query-relevant headline and specific workflows, but mixed-language body fragments undercut clarity.",
+   "tags": [
+    "On Query",
+    "Specific Outcome",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5834269319076066630"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "On Query",
+   "n": 2
+  },
+  {
+   "t": "No Outcome",
+   "n": 1
+  }
+ ],
+ "board_created": "2026-12-19T10:02:42",
+ "known": [
+  "1ddb1250",
+  "3331fb28",
+  "41a93c57",
+  "4c3a8cf5",
+  "4f93bc23",
+  "7c327998",
+  "845d2464",
+  "88fcbe0d",
+  "8c6369e9",
+  "b0271392",
+  "b217464f",
+  "bf917a6f",
+  "c78adfd4",
+  "ca877e56",
+  "da5be37d",
+  "db383e8a",
+  "f593e7ab",
+  "faa20e60"
+ ],
+ "sig": "3519b7c6f2b9b2c5",
+ "gen": "2026-12-19T09:26:16Z"
+}

@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E12AQHZeV6q9lqV7A/article-cover_image-shrink_720_1280/B4EaDJIn73KEAQ-/0/1790080876588?e=2147483647&v=beta&t=_Y8Y8lvSlTKC7WUkYWEWYzYYL_bP-VKgukEp8q0LuEQ"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Don't Just Control the Tool, Govern the Action",
+   "head": "Control AI Actions Before They Execute",
+   "score": 5,
+   "verdict": "Allow-confirm-escalate-deny mechanic is crisp but targets AI agent governance buyers, not messaging middleware teams.",
+   "tags": [
+    "Wrong Buyer",
+    "No ICP Signal",
+    "Clear Mechanic"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGHysXF1gwo-w/image-shrink_1280/B4DaDS.Te9KUAc-/0/1790245943517/AgentIQ1920x10802png?e=2147483647&v=beta&t=5iQC30KLfzNcWCFR1gl5S5HFi9Rg09ITXZm1trKcyRo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "2 Minutes. A Clearer View of Your Modernization ROI",
+   "head": "Do you know the real operational impact of your messaging & streaming environment?",
+   "score": 6,
+   "verdict": "Modernization ROI angle is relevant but softer hook and hedged CTA copy reduce urgency for the ICP buyer.",
+   "tags": [
+    "Relevant Angle",
+    "Weak Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEF-9cP6bnfXg/image-shrink_1280/B56aCKpiswJwAg-/0/1789032541420/ROICalculator-02jpg?e=2147483647&v=beta&t=LjAWCZpxr9TABtRHyD39c0hvMFuMKGpbSD27m60uB1c"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -121,6 +140,6 @@
   "d0ed3ccf",
   "dd3c4797"
  ],
- "sig": "e7da372bbe72ea7b",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "27a50594576a8ca0",
+ "gen": "2026-12-19T09:26:16Z"
 }

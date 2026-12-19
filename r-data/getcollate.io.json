@@ -62,13 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/14421794408749362359"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "What's Happening in Europe",
+   "head": "For our latest episode of Ask the Experts, Collate Founding Account Executive Pi",
+   "score": 5,
+   "verdict": "Geo-market update framing gives no buyer pain or product value signal to earn a click from a data platform leader.",
+   "tags": [
+    "Weak Hook",
+    "No Value Signal",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHXKniEXxPMlQ/videocover-high/B56aE1k.1SKoAo-/0/1791900263399?e=2147483647&v=beta&t=1bJu4359moPDbGPwzn_RJF4UIW8f6rG2WPc7J4LZaVY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Open Lakehouse & AI Meetup",
+   "head": "Open Lakehouse & AI Meetup · Luma",
+   "score": 5,
+   "verdict": "Brand / event post, not a demand-gen ad; judge it on brand lift and community reach, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "Brand Play",
+    "No Product Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH4kugrukRRIg/image-shrink_800/B56aEb1F7qHIAg-/0/1791468265478?e=2147483647&v=beta&t=HhHUHKosPKXTgJHhCLwrM9SsjQ7LDrjOfqpunXT_9mw"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
   {
    "plat": "LinkedIn",
    "score": 5
@@ -144,6 +168,6 @@
   "f99fe6df",
   "fd02eeff"
  ],
- "sig": "c470f926804af5f6",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "e699f3f83bcc67c6",
+ "gen": "2026-12-19T09:26:16Z"
 }

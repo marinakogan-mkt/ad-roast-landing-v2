@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQHmd0WeJoVOLg/image-shrink_1280/B4DaB4L.3PHUAg-/0/1788722802565/7commissionstructuresAd3-1200pxpng?e=2147483647&v=beta&t=iKKsELuEp1wErLekfR_gw8SWT0mJ4T6_YvZi2sW3Occ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "7 Commission Structures Guide",
+   "head": "Your guide to the right commission structure.",
+   "score": 6,
+   "verdict": "Top-of-funnel guide attracts the right topic but stops short of a pain-driven reason to click.",
+   "tags": [
+    "Weak Hook",
+    "Vague Offer",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHCduWDFeldPw/image-shrink_1280/B4DaB4LRWcIoAc-/0/1788722615972/7commissionstructuresAd1-1200pxpng?e=2147483647&v=beta&t=tzQBPi1gwyMTbgtCqrRSeszj8vXdX5oM8ndn6HaZaAg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI in Sales Compensation Webinar",
+   "head": "Most AI demos show you a finished agent. On October 27, we're building ours from",
+   "score": 6,
+   "verdict": "Webinar topic is relevant to RevOps but the live-build angle skews toward tech curiosity rather than the comp manager's core pain.",
+   "tags": [
+    "Niche Audience",
+    "Weak Pain Signal",
+    "Event Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQH-nX25JwpC-g/image_627_1200/B4DaEYSAxgHgAQ-/0/1791408737675?e=2147483647&v=beta&t=QTXwPgEKGVhBedF66HwYt5cIZcFugjTP0m99p5QudAA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Reports Map Themselves Datasheet",
+   "head": "Get the data sheet and see how reporting maps itself",
+   "score": 6,
+   "verdict": "Solid pain hook on double-mapping but the offer is a datasheet, a low-urgency CTA for a cold feed.",
+   "tags": [
+    "Clear Pain",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHMC3sX1XO-nQ/image-shrink_1280/B4DaEOScnTKMAc-/0/1791241079527/StructuredPlanBuilderAd3B-1200pxpng?e=2147483647&v=beta&t=UiyZlEwmk2HUXJgaZ7CMp2qpv9228XwJCT3TclLflKY"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -146,6 +176,6 @@
   "eb51065b",
   "f3432545"
  ],
- "sig": "eabed8eda7afe9d5",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "38439331a06d7b88",
+ "gen": "2026-12-19T09:26:16Z"
 }

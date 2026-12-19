@@ -48,22 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQHcSBSkpScRyg/image-shrink_1280/B4DaCQQnZuK8Ag-/0/1789126670296/PIAnuncio2Singlev3png?e=2147483647&v=beta&t=E7yq1H9BdSfS8f_K88Azr3O8XsKqvCYeIjCy9-nZbZ4"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 1
   },
   {
    "plat": "LinkedIn",
-   "score": 5
+   "title": "Campaña de Promotores Perfecta Ebook",
+   "head": "Una campaña de promotores es como una receta. Puedes tener buenos ingredientes: ",
+   "score": 1,
+   "verdict": "Promoter campaign marketing content, completely outside payments ICP.",
+   "tags": [
+    "Wrong Buyer",
+    "No ICP Signal",
+    "Wrong Vertical"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFOQ1dKjqeLuQ/image-shrink_1280/B4DaCQXkhbHwAc-/0/1789128493448/PIAnuncio4Singlev2png?e=2147483647&v=beta&t=dHPtVPi2x81xGDV2aBcbPb-ZZS6A_1TbCX56dOqh6LM"
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Technical Complexity Was the Easy Part",
+   "head": "Turn payment complexity into business value",
+   "score": 5,
+   "verdict": "Cryptic creative line buries the outcome and leaves the ICP guessing what Lime actually achieved.",
+   "tags": [
+    "Vague offer",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFW0ALNcfORHQ/image-shrink_1280/B4EaCQFSttJ8Ac-/0/1789123701916/LIMEpng?e=2147483647&v=beta&t=M7HeLrwlVYAiJr5EgUB6aNDx1QqdajW2CDE3ZUnHl9c"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AppsFlyer Bad Checkout Story",
+   "head": "Build a checkout customers expect",
+   "score": 6,
+   "verdict": "Named customer proof lands but the hook stays emotional, not operational, missing the auth-rate pain.",
+   "tags": [
+    "Weak Hook",
+    "Thin Outcome",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE3yjuWLYHMmw/image-shrink_1280/B4EaCQFSu5J0Ac-/0/1789123701989/APPSFLYERpng?e=2147483647&v=beta&t=J0zKihTmGfdYxKq5NCueC_4psLCpHRELswulKu41R1E"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -125,6 +154,6 @@
   "cc8883f6",
   "f7a91a06"
  ],
- "sig": "ca498127caa2955f",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "588fcaf86e9c699e",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -76,13 +76,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/14304124166194005306"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "One Easy-to-Use Platform One Login",
+   "head": "𝗢𝗻𝗲 𝗘𝗮𝘀𝘆-𝘁𝗼-𝘂𝘀𝗲 𝗣𝗹𝗮𝘁𝗳𝗼𝗿𝗺, 𝗢𝗻𝗲 𝗟𝗼𝗴𝗶𝗻",
+   "score": 5,
+   "verdict": "Feature map creative shows breadth well but copy stays generic with no outcome or CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEB4t3oj8jCxA/image-shrink_1280/B56ZZbgjpvGcAQ-/0/1745291986231/All-In-One-Upscale1jpg?e=2147483647&v=beta&t=P6WwCVpRVtPLXLdomlWNcjiP8ZLNKRAC2jBu6tKXVO8"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -152,6 +162,6 @@
   "e4ea520f",
   "f080ee21"
  ],
- "sig": "182e45ad573931be",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "bc7a1fd2a2cb92ab",
+ "gen": "2026-12-19T09:26:16Z"
 }

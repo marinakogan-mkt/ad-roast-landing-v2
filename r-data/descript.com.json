@@ -62,14 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/524314300595050686"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Stop Waiting for Handoffs",
+   "head": "Video that actually scales. Watch the Free Training.",
+   "score": 6,
+   "verdict": "'Stop waiting for handoffs' is a sharp, specific pain hook and the workflow diagram shows the product clearly, but 'best video editing API' again signals a developer audience while the headline speaks to content teams.",
+   "tags": [
+    "Sharp Hook",
+    "Audience Mismatch",
+    "Clear Visual"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGce53O7K1jVg/image-shrink_1280/B56Z_2yA4WIsAc-/0/1786551734043/API-Campaign_M2_Linkedin-Static_1080x1080_LearnMore1png?e=2147483647&v=beta&t=-XBMIcNN1zku3GCZvdfsZl-Ajm6llDmzjhcpPniVue4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make More Video Same Team",
+   "head": "See how smart teams feed the algorithm.",
+   "score": 6,
+   "verdict": "Creative line lands well but the ad copy leans on algorithm humor without connecting to Descript's specific output-speed value.",
+   "tags": [
+    "Decent Hook",
+    "Weak Bridge",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHtMZeWreZ52Q/image-shrink_1280/B56Z3Q4ggJJ0Ac-/0/1777325967828/Brand-digital-v1_sharesjpg?e=2147483647&v=beta&t=EdJIk_GxL3u3U-yRK09TszHXuGHwnQFznXL9CIdqIx8"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -136,6 +159,6 @@
   "ec5282d9",
   "f4159bc3"
  ],
- "sig": "77dd5b4720eb35cd",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "efdf123cc5c0f5ed",
+ "gen": "2026-12-19T09:26:16Z"
 }

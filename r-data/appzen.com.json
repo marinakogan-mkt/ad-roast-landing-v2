@@ -76,14 +76,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/12941238931075322000"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "How to build an agentic AP Inbox Service Center",
+   "head": "Download the Whitepaper",
+   "score": 6,
+   "verdict": "Solid AP pain point but no proof, outcome, or urgency to pull the click.",
+   "tags": [
+    "Clear ICP Pain",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFCMaUKx3s0Nw/image-shrink_1280/B56aAiI1MvGsAc-/0/1787279135801/Surface02-Contactgrounded2x1png?e=2147483647&v=beta&t=HM5BP5o9pdyF8AklddrBabAd_DKePy0_bc0Oz3AXezc"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -143,6 +152,6 @@
   "83c3e44e",
   "9760f58a"
  ],
- "sig": "3c03366a61d1becc",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "784ccaffde5d80cb",
+ "gen": "2026-12-19T09:26:16Z"
 }

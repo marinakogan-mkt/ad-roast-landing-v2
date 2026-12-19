@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQEok9-OLyK40w/feedshare-shrink_1280/B4EaDS0DX_HAAU-/0/1790243256913?e=2147483647&v=beta&t=_nvbRPoJgpxzT_psXOlHPorkactJ3TqtgVNjcqyoYzk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Skills You'll Need to Stay Relevant in 2027",
+   "head": "The L&D professional of the future",
+   "score": 5,
+   "verdict": "Webinar for learning professionals is on-audience but the topic is generic future-skills, not the measurable behaviour-change pain the ICP owns.",
+   "tags": [
+    "Right Audience",
+    "Generic Hook",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D24AQHxGSpBZj1VZA/video-liveannouncement-shrink_1280_720/B4DZ.o3ricHEAI-/0/1785244598637?e=2147483647&v=beta&t=PPTcQLAPTwCbcbygLQyNHdFsYQmB5lfb-NTaUu7ur40"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Are Your Trainers Delivering Consistently",
+   "head": "If you're responsible for delivering live training, you'll know how tough it can",
+   "score": 6,
+   "verdict": "Hits trainer consistency pain but stops short of the ROI and behaviour-change proof the ICP needs to act.",
+   "tags": [
+    "Weak Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQHyu2kWdF3_rA/feedshare-shrink_1280/B56aCllUCyHIAM-/0/1789484417507?e=2147483647&v=beta&t=gCBpe3yIm93vOboDCMnauT0ZFgmE1X_zNT8b33DaDDI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Making Every Training Session Count",
+   "head": "You can't sit in on every training session. So how do you know your trainers are",
+   "score": 6,
+   "verdict": "Pain is real for L&D buyers but stops at trainer consistency, missing the ROI and behaviour-change proof the ICP needs.",
+   "tags": [
+    "Relevant Pain",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFOoMnuNsQIXg/ads-document-cover-images_480/B4EaDzFBEkG8Aw-/0/1790784578279/MakingEveryTrainingSessionCountpdf?e=2147483647&v=beta&t=nQHwYJU0qbH2mqAPh4-FrAgB-awK_Z_3wNX_Xs3CGFQ"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -144,6 +174,6 @@
   "e91fe4f0",
   "f0f4d209"
  ],
- "sig": "4d2b93ee5cb627fa",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "c98a7a415e11bd35",
+ "gen": "2026-12-19T09:26:16Z"
 }

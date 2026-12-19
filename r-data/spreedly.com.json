@@ -62,6 +62,34 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/13739274492803962305"
+  },
+  {
+   "plat": "Google",
+   "title": "Connect 140 Payment Services One API",
+   "head": "Spreedly",
+   "score": 6,
+   "verdict": "140-service breadth is a real differentiator but the headline is just the brand name with no hook.",
+   "tags": [
+    "Relevant Pain",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8950614200329040412"
+  },
+  {
+   "plat": "Google",
+   "title": "Connect to 140 payment services",
+   "head": "Spreedly",
+   "score": 6,
+   "verdict": "Specific network breadth is a real hook but no routing, auth rate, or pain angle to close the deal.",
+   "tags": [
+    "Clear Offer",
+    "Vague Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9273887266069249243"
   }
  ],
  "hidden": [],
@@ -128,6 +156,6 @@
   "da46509f",
   "f626e8d7"
  ],
- "sig": "df2f84ac68d3fe78",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "56c5a61a87216471",
+ "gen": "2026-12-19T09:26:16Z"
 }

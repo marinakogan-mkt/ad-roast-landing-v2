@@ -46,6 +46,20 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/17502576551225042038"
   },
   {
+   "plat": "Meta",
+   "title": "Permits Handled Anywhere You Work",
+   "head": "Permitting Across Jurisdictions. Simplified.",
+   "score": 6,
+   "verdict": "Jurisdiction pain is on target but no specific outcome or proof stops it from being forgettable.",
+   "tags": [
+    "Good ICP Visual",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent.fdmm3-1.fna.fbcdn.net/v/t39.35426-6/792917720_1094879359860070_6621376809458900273_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=sJVbuXgaxMMQ7kNvwFrdWKD&_nc_oc=AdqE8puFu4LSmIoIasPfF22aJ5De_Zq15PwfeA97E8-iD2JOq2oLLJNJ30rMh_sxklqK3h4I_YMQZGIzvqPOguwZ&_nc_zt=14&_nc_ht=scontent.fdmm3-1.fna&_nc_gid=yDOudy6a2YQUmFGvl-NN7w&_nc_ss=70180&oh=00_AQSHN5W28Nyf_Tl2t1YrIXOzcpwB83Srz-62Lqh_rBqVxw&oe=6B01F325"
+  },
+  {
    "plat": "Google",
    "title": "Simplify Permit Process",
    "head": "Simplify Permit Process",
@@ -60,25 +74,21 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/6583883463131929762"
   },
   {
-   "plat": "Meta",
-   "title": "Permits Handled Anywhere You Work",
-   "head": "Permitting Across Jurisdictions. Simplified.",
-   "score": 6,
-   "verdict": "Jurisdiction pain is on target but no specific outcome or proof stops it from being forgettable.",
+   "plat": "Google",
+   "title": "No More Missed Deadlines",
+   "head": "No more missed deadlines. Avoid delays with PermitFlow.",
+   "score": 5,
+   "verdict": "Pain is real but 'improve turnaround' is vague and 'Contact Us' is a cold, low-intent CTA for a display ad.",
    "tags": [
-    "Good ICP Visual",
     "Vague Value",
+    "Weak CTA",
     "No Proof"
    ],
    "fix": "",
-   "img": "https://scontent.fdmm3-1.fna.fbcdn.net/v/t39.35426-6/792917720_1094879359860070_6621376809458900273_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=sJVbuXgaxMMQ7kNvwFrdWKD&_nc_oc=AdqE8puFu4LSmIoIasPfF22aJ5De_Zq15PwfeA97E8-iD2JOq2oLLJNJ30rMh_sxklqK3h4I_YMQZGIzvqPOguwZ&_nc_zt=14&_nc_ht=scontent.fdmm3-1.fna&_nc_gid=yDOudy6a2YQUmFGvl-NN7w&_nc_ss=70180&oh=00_AQSHN5W28Nyf_Tl2t1YrIXOzcpwB83Srz-62Lqh_rBqVxw&oe=6B01F325"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14329533274244800918"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -184,6 +194,6 @@
   "e6f7bddf",
   "ea09b569"
  ],
- "sig": "6eaee6522c1c69c6",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "226bc182cb05a151",
+ "gen": "2026-12-19T09:26:16Z"
 }

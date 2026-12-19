@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQE0UVyBhedV7g/image-shrink_1280/B4DaD39bPyIoAc-/0/1790866472002/Screenshot2026-09-29at113214png?e=2147483647&v=beta&t=xKxSHvIteP-DljgsEo11GI-UdiVMv9f4akndRISH9Z4"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Stream Force autonomous cloud defense",
+   "head": "One live model. The whole kill chain. Zero stitching.",
+   "score": 6,
+   "verdict": "'Stream Force' mascot creative is memorable but the playful tone may undercut CISO-level credibility.",
+   "tags": [
+    "Brand Awareness",
+    "Weak ICP Signal",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHM_NdaQawvVg/image-shrink_1280/B4DZ_GPqFHKgAg-/0/1785737422022/Screenshot2026-08-03at91005png?e=2147483647&v=beta&t=Hu8pYJIE8W0OWarqhdi8YJkJ3Qf5TZIK65do1mcQc5Y"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your Tools. Your Cloud. Your Agents.",
+   "head": "🚀 New in StreamForce: Bring Your Own Plugins You can now extend any StreamForce",
+   "score": 6,
+   "verdict": "Custom plugin extensibility is a real differentiator but speaks to builders, not the CISO or SOC lead buying on outcomes.",
+   "tags": [
+    "Wrong Buyer",
+    "Feature Focus",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQHAw7nvSVZz7Q/feedshare-shrink_1280/B4DZ_RwddoHgAQ-/0/1785930570025?e=2147483647&v=beta&t=xNaKjW_-R8MYAQGv4ZjQAbJCejzMBA-Q5zrhydEopuU"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -125,6 +144,6 @@
   "e1327081",
   "edeb479c"
  ],
- "sig": "c6cb2988e6f1efbf",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "c9c0e14150190249",
+ "gen": "2026-12-19T09:26:16Z"
 }

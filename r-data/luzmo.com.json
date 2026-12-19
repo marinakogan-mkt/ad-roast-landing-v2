@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQEKoEez7RytSg/image-shrink_1280/B4DaDN0PWGHwAc-/0/1790159419004/02-fromto-dark-squarepng?e=2147483647&v=beta&t=CMPrGmyBGh6pKbyEzxTypEuFJ4EB-dBIKDnpjXZTA6A"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Dashboards AI Chat Get Answers Survey",
+   "head": "Where do people actually go when they need an answer from your product data? A d",
+   "score": 6,
+   "verdict": "Sharp ICP question but the ask is a survey, not a product demo, limiting buyer intent.",
+   "tags": [
+    "Strong Hook",
+    "Right Buyer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEw_3LJOlzrmw/image_627_1200/B56aC0FJpPGwAU-/0/1789727644904?e=2147483647&v=beta&t=7r5csP91ckQFLTpWB-PKdrLHcjMawHhXH4zo5qUhDZw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Where Users Get Answers Survey",
+   "head": "𝗪𝗵𝗲𝗿𝗲 𝗱𝗼 𝘆𝗼𝘂𝗿 𝘂𝘀𝗲𝗿𝘀 𝗮𝗰𝘁𝘂𝗮𝗹𝗹𝘆 𝗴𝗼 𝗳𝗼𝗿 𝗮𝗻𝘀𝘄𝗲𝗿𝘀 ",
+   "score": 6,
+   "verdict": "Crisp ICP framing and strong visual but the survey CTA caps conversion potential versus a product offer.",
+   "tags": [
+    "Strong Hook",
+    "Right Buyer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGoEQ5fxcifRA/feedshare-shrink_1280/B4EaCglsMiKgAM-/0/1789400630329?e=2147483647&v=beta&t=Ru1KQk9q1XtRJECwam7wn5-xdA1tKWEW3-zaYhTbmIk"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -121,6 +140,6 @@
   "c6f31ef4",
   "da2081f4"
  ],
- "sig": "b9304a21d91fc940",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "d5725d482c1d9e62",
+ "gen": "2026-12-19T09:26:16Z"
 }

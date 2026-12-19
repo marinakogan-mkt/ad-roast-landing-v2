@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/12698584635057547379"
+  },
+  {
+   "plat": "Google",
+   "title": "Book a Demo, SmartRequestAI",
+   "head": "Book a Demo",
+   "score": 5,
+   "verdict": "CTA is clear but 'be the first to experience' is vague novelty with no outcome or pain hook to earn the click.",
+   "tags": [
+    "Vague Offer",
+    "No Outcome",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14079710526262989659"
+  },
+  {
+   "plat": "Google",
+   "title": "Book a Demo, SmartRequestAI Launch",
+   "head": "Book a Demo",
+   "score": 5,
+   "verdict": "Identical to ad 4 with a different embedded thumbnail; novelty framing still lacks a concrete outcome to justify the demo ask.",
+   "tags": [
+    "Vague Offer",
+    "No Outcome",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5658205883998694323"
+  },
+  {
+   "plat": "Google",
+   "title": "Got A Feature Request?",
+   "head": "Got A Feature Request?",
+   "score": 5,
+   "verdict": "Engaging hook but the body pivots to a vague brand promise with no specific outcome or reason to click now.",
+   "tags": [
+    "Engaging Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14247387410962210461"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -150,6 +180,6 @@
   "db31ab0b",
   "deee8577"
  ],
- "sig": "40d85d5dc6a9c581",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "36e7728f5a941077",
+ "gen": "2026-12-19T09:26:16Z"
 }

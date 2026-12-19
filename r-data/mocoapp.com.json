@@ -48,22 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/1386191273067649155"
-  }
- ],
- "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
   },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Unterschiede zwischen E-Rechnung XRechnung ZUGFeRD",
+   "head": "Unterschiede zwischen E-Rechnung, XRechnung, ZUGFeRD?",
+   "score": 6,
+   "verdict": "Informational hook targets a real German compliance pain but stays educational, not conversion-focused.",
+   "tags": [
+    "Relevant Pain",
+    "Weak CTA",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17398674768805395912"
   },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Create Invoices and Billing Templates MOCO",
+   "head": "Create Invoices & Billing Templates | MOCO",
+   "score": 6,
+   "verdict": "Billing headline mismatches a time-tracking query URL, weakening relevance for buyers searching time tracking specifically.",
+   "tags": [
+    "Off Query",
+    "Vague Offer",
+    "Weak ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5892639728256645776"
+  },
+  {
+   "plat": "Google",
+   "title": "Wer denkt im Urlaub ans Büro",
+   "head": "Wer denkt im Urlaub ans Büro?",
+   "score": 6,
+   "verdict": "Relatable hook for agency ops but stops short of proof or a clear CTA.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4116853086946778110"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -128,6 +157,6 @@
   "cc70b54d",
   "dfc41e74"
  ],
- "sig": "9d6cfc388df836a6",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "40a38ca9461e2038",
+ "gen": "2026-12-19T09:26:16Z"
 }

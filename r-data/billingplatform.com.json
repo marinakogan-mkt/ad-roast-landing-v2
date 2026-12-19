@@ -48,14 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQH9DJvjS9gA5Q/image-shrink_1280/B56aBkUS_4GsAc-/0/1788389437671/recent-funding-verticalpng?e=2147483647&v=beta&t=L6nWBkkltGe5_eLanTQla2qR21JhREW7DAmbue3vojM"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Funded for growth? Upgrade revenue management",
+   "head": "Get the Guide: Growth through Monetization",
+   "score": 6,
+   "verdict": "Funding trigger targets the right moment but copy stays generic with no specific outcome or proof.",
+   "tags": [
+    "Relevant Trigger",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEAFWn4qTThwg/image-shrink_1280/B56aBkUl7WJAAc-/0/1788389515219/recent-funding-squarepng?e=2147483647&v=beta&t=MdH4itlGrTh0qRBB4IYkD8RE42ScYuO9L0VKNYJaeWM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The Flexibility Every Acquisition Needs",
+   "head": "Download the Datasheet Today",
+   "score": 6,
+   "verdict": "Disconnected billing systems pain is on-ICP but headline stays vague and datasheet CTA is low-commitment for a cold audience.",
+   "tags": [
+    "Relevant Trigger",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGbhnAUAprYmA/image-shrink_1280/B56aBlL2NzKEAc-/0/1788403999854/mergers-flexible-squarepng?e=2147483647&v=beta&t=ATPxeqV1Y7_AY5wiBr_OOH98S4KL-8VJKgCHsgiaa5s"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -113,6 +136,6 @@
   "ad9c63f4",
   "bc6a3255"
  ],
- "sig": "ce6a8cb3a499142e",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "0a366bcea82c03d1",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -44,21 +44,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQFqFYl2d7wdHQ/image-shrink_1280/B4EaFYQruwIsAc-/0/1792482131156/1080x1080StaticJoeypng?e=2147483647&v=beta&t=IcNrd-o6Agg-z5JhJPlmvl4H6KBVs-DaKH6XUL2l02g"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Member Relationship Isn't One Channel",
+   "head": "For a mutual or building society, the member relationship isn't one channel amon",
+   "score": 5,
+   "verdict": "Thought-leader framing fits the segment but the creative repeats the event attendance message with no distinct POV or draw.",
+   "tags": [
+    "Segment Fit",
+    "No Reason To Meet",
+    "Weak Draw"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG59TrABa5fDg/image-shrink_1280/B4EaF9mFEpGkAc-/0/1793108497176?e=2147483647&v=beta&t=tq4pNe2ZUPmZYgEi03GOXx4leKF8hC1KZaBuAaAb0XM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Salesforce Downgraded by Morgan Stanley",
+   "head": "Salesforce (CRM) Downgraded by Morgan Stanley, Shares Drop 3.6%",
+   "score": 5,
+   "verdict": "Newsjacking hook is attention-grabbing but the Salesforce logo creative creates confusion about whose ad this is.",
+   "tags": [
+    "Newsjack Hook",
+    "Brand Confusion",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQHqSf349gcRwQ/articleshare-shrink_480/B4EZ.I7k3GIAAY-/0/1784708747120?e=2147483647&v=beta&t=Xegq4MRiomlmTqny1AXHswOmjiTmLPZDSR1E0uxUTf0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Building societies losing next generation?",
+   "head": "Are building societies losing the next generation to challenger banks? | Salocin Group",
+   "score": 6,
+   "verdict": "Sharp segment stat hooks the right reader.",
+   "tags": [
+    "Sharp Hook",
+    "Strong Stat",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQEn6Pe8ud7j_g/articleshare-shrink_1280_800/B4EZ_RDOQpI0Ag-/0/1785918712288?e=2147483647&v=beta&t=CIJChFATUo2pHpAdj3YRb88boXFuIqtoBdt2J57XqDk"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -141,6 +171,6 @@
   "eeb14b19",
   "f3f6d1de"
  ],
- "sig": "e191dd205cdc202b",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "8b9c95c0bd532aca",
+ "gen": "2026-12-19T09:26:16Z"
 }

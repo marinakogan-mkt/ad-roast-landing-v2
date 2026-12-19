@@ -48,21 +48,50 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/16362229140046224642"
+  },
+  {
+   "plat": "Google",
+   "title": "Data Testing Made Easy, Solution",
+   "head": "Data Testing Made Easy - Data Testing Solution...",
+   "score": 6,
+   "verdict": "70% time-cut metric is solid.",
+   "tags": [
+    "Specific Metric",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16138883624953067996"
+  },
+  {
+   "plat": "Google",
+   "title": "iceDQ Test, Monitor and Observe",
+   "head": "iceDQ Test, Monitor and Observe",
+   "score": 6,
+   "verdict": "'100% of migrated data' is a strong differentiator but 'Visit Site' CTA wastes the conversion moment on a display ad.",
+   "tags": [
+    "Strong Differentiator",
+    "Weak CTA",
+    "Product Screenshot"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1719984134487378963"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered Data Testing Tool",
+   "head": "AI-Powered Data Testing Tool - Data Testing & Monitoring Tool",
+   "score": 6,
+   "verdict": "Strong query match and sitelinks, but no outcome or differentiator beyond connector count.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Value",
+    "Good Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11455884349844146537"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -135,6 +164,6 @@
   "ddc43262",
   "ed613aa3"
  ],
- "sig": "352f1a329e83bd94",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "4fd36582c6f5bc23",
+ "gen": "2026-12-19T09:26:16Z"
 }

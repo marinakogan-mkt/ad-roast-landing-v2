@@ -62,17 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/7857391548711081024"
+  },
+  {
+   "plat": "Google",
+   "title": "Fraudulent Document Detection Forged Docs",
+   "head": "Fraudulent Document Detection Forged Docs",
+   "score": 6,
+   "verdict": "Headline matches high-intent query well but body copy is generic and adds no specific outcome or differentiator.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2692223361128439150"
+  },
+  {
+   "plat": "Google",
+   "title": "Catch Fraud With AI Results 20 Sec",
+   "head": "Catch Fraud With AI Results 20 Sec",
+   "score": 6,
+   "verdict": "'Results in 20 sec' is the only specific proof point but the headline is too generic to stand out on a high-intent query.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6456768105361809163"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -151,6 +171,6 @@
   "dd7c6853",
   "fa3d7561"
  ],
- "sig": "bd13d2804c1d8889",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "20fec6e274a5e457",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -58,17 +58,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/798270532592196876"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "32% Nordic Domains Monitored",
+   "head": "Nordic teams monitor less than a third of their attack surface",
+   "score": 6,
+   "verdict": "Striking data point hits the coverage blind-spot pain but geo-narrows the ICP and offers no next step beyond the report.",
+   "tags": [
+    "Sharp Stat",
+    "Geo Narrow",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGgJnrnjouQCQ/image-shrink_1280/B4EaD8hLmTI8Ag-/0/1790942952152/chi-ad-nordics-1-monitoringpng?e=2147483647&v=beta&t=8pposf2JJNMOPBYm7ggBCK_8bSUI972J6T5AEBb39ls"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Nordic Backlog Paradox Data",
+   "head": "Nordic teams resolve the most, yet have the stalest backlog",
+   "score": 6,
+   "verdict": "Counterintuitive tension between resolution rate and stale criticals is compelling but stays Nordic-specific and stops at the report.",
+   "tags": [
+    "Sharp Hook",
+    "Geo Narrow",
+    "No Product Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGjAaKiLqm7Nw/image-shrink_1280/B4EaD8hw1SKoAc-/0/1790943104587/chi-ad-nordics-2-resolve-vs-backlogpng?e=2147483647&v=beta&t=0SEayxX8zo5TH9RBpC9iCHvETmGi2Q9dzf25HF4lkLU"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -140,6 +160,6 @@
   "fc2670f7",
   "ffb08604"
  ],
- "sig": "91d4fdcb13dc81aa",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "b97c79bd7b45b852",
+ "gen": "2026-12-19T09:26:16Z"
 }

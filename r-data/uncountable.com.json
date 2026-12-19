@@ -48,14 +48,23 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQEbCjxOZJfLYA/image-shrink_1280/B56Z6PIv3tJQAg-/0/1780517895885/720x900-ABM-1jpg?e=2147483647&v=beta&t=Z3bgl3sd-1aea3JGxzn6koSF6OfamRY6OV8NKuzH00M"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Unified R&D Data for Sustainable Product Development",
+   "head": "Transform R&D with Digitalization and Sustainability Insights",
+   "score": 6,
+   "verdict": "Beiersdorf proof is solid but headline leans on buzzwords and sustainability angle dilutes the core data-unification pain.",
+   "tags": [
+    "Named Proof",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQERZJIdZu9gOQ/image-shrink_800/B56Z6PIv11JsAg-/0/1780517895803/720x900-ABM-5jpg?e=2147483647&v=beta&t=s4UTeYWRhA7LJBO9bjOYM_CtcY3XU2HseIZ74WijpTU"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -121,6 +130,6 @@
   "ddca0ea9",
   "ff43f68f"
  ],
- "sig": "129427a5173dd5e5",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "2443689ea904fe44",
+ "gen": "2026-12-19T09:26:16Z"
 }

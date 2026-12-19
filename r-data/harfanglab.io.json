@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/sync/v2/D4E27AQE-yOQyG0jNJw/articleshare-shrink_1280_800/B4EaCgmW0ZIgAg-/0/1789400805467?e=2147483647&v=beta&t=euy2RYWQ_AHX90LBVxtQxOnaVdBNzWbYYm5FOz7D8lk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "HarfangLab and IKARUS at IT-SA",
+   "head": "🇩🇪 HarfangLab and IKARUS are joining forces at it-sa 2026. From October 27- 29",
+   "score": 5,
+   "verdict": "Brand / event post, not a demand-gen ad; judge it on awareness and pipeline at the booth, not buyer fit.",
+   "tags": [
+    "Event Promo",
+    "Brand Awareness",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE8l_19_K3dfg/image_627_1200/B56aDUOazOJIAQ-/0/1790266944917/ITSA26png?e=2147483647&v=beta&t=601w7nNnvelzVtc6GXxLI2X3vrQ_XzTBcq6rjibEU8o"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Everyone is a CISO today, but are they?",
+   "head": "🎙️ New Let's Talk About Sec podcast episode ! Before we're heading to the weeke",
+   "score": 5,
+   "verdict": "Brand / thought-leadership podcast post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Thought Leadership",
+    "CISO Audience",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQGNkh2ioLu4zg/feedshare-shrink_1280/B56aDZBn85HQAM-/0/1790347477315?e=2147483647&v=beta&t=f6Z8lhYgq7gdOYzMgY2DiRpfgYajtzgRPbX63oAL4AU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make Your Security Stack Work Together",
+   "head": "See Workspace Detection & Response in action",
+   "score": 6,
+   "verdict": "Open API integration angle is relevant but the hook is generic and no European data-residency or compliance proof is present.",
+   "tags": [
+    "Relevant Pain",
+    "Generic Hook",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFTSeMHXE3dYg/image-shrink_1280/B4EaC1R0v.KEAc-/0/1789747744096/WDR-EN5ForresterADS1png?e=2147483647&v=beta&t=lOV3Aik5GfE6kEpsCzZxYGGV9sR9Nyiqrtl-mpohGXs"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -137,6 +167,6 @@
   "f4d9089f",
   "f80cb53b"
  ],
- "sig": "3acf3ed4d83b5460",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "1011e2318bae9d9f",
+ "gen": "2026-12-19T09:26:16Z"
 }

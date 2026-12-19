@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5605AQENe6p7m1lryw/videocover-high/B56aE4ddsGJEBM-/0/1791948617522?e=2147483647&v=beta&t=fWm-jbNNFzLjaG7uGXxdvtJP1x0aAJKMXpZTmWlcucU"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Q3 Flight Report 43% ARR Growth",
+   "head": "Exciting week at 11x ! Yesterday, we shared our expanded vision. Today, I’m shar",
+   "score": 6,
+   "verdict": "Momentum numbers build trust but speak to investors more than pipeline-constrained GTM buyers.",
+   "tags": [
+    "Clear Proof",
+    "Wrong Buyer",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQF5nhhEp9id_A/feedshare-image-high-res/B56aE8yLYhLAAU-/0/1792021149511?e=2147483647&v=beta&t=4WX-gX04tdjZx0GborrNVNrvxUk1kUp5FuHTFANB_jY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Outbound success and Alice Knowledge Base",
+   "head": "After talking to thousands of GTM teams at 11x , we've realized how much outboun",
+   "score": 6,
+   "verdict": "Outbound training insight is relevant but the copy trails off without a concrete offer or proof point.",
+   "tags": [
+    "Weak Hook",
+    "No Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQGmp_zDM1FbOA/videocover-high/B4EZxIlXMQK8BU-/0/1770744284898?e=2147483647&v=beta&t=FPGHJGhMWeLrrVeTLjEq54Rh6wdhPawiikC1-YHPlH0"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -126,6 +145,6 @@
   "e7db5f9b",
   "f373846f"
  ],
- "sig": "fafc4b6cc9ed9f98",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "a06bad45266d5a6f",
+ "gen": "2026-12-19T09:26:16Z"
 }

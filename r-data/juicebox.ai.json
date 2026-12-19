@@ -48,17 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/18197733404224046190"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered ATS + Sourcing",
+   "head": "AI-Powered ATS + Sourcing",
+   "score": 6,
+   "verdict": "All-in-one claim is credible but generic with no outcome or differentiator to earn the click.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5544631387939960736"
+  },
+  {
+   "plat": "Google",
+   "title": "Save 15% with Juicebox",
+   "head": "Save 15% with Juicebox™",
+   "score": 6,
+   "verdict": "Cost savings hook lands but 'every profile' claim needs proof to convert skeptical buyers.",
+   "tags": [
+    "Vague Offer",
+    "Weak Proof",
+    "Price Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5041609175033615740"
+  },
+  {
+   "plat": "Google",
+   "title": "Best AI Recruiting Tool",
+   "head": "Best AI Recruiting Tool",
+   "score": 6,
+   "verdict": "All-in-one promise is relevant but 'Best' headline is a self-claim with no proof to back it.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9372163992224315947"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -127,6 +161,6 @@
   "ad7c8094",
   "d0452c48"
  ],
- "sig": "3990558ced6af2c4",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "06e3fcb2e49ef93d",
+ "gen": "2026-12-19T09:26:16Z"
 }

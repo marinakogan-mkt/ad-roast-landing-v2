@@ -48,21 +48,43 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQGu2NGIDqwuXw/image-shrink_1280/B4EZ_XHnK5HoAg-/0/1786020525174/Cutyourstack-1A-Square39png?e=2147483647&v=beta&t=h4QTUzC-GuTdZuA3AyqFMjNKC3UNEbPnBRGSoLU12Dc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "lemlist Brand Rebrand Announcement",
+   "head": "Today is a big day: we're announcing a new face for lemlist First, why is lemlis",
+   "score": 5,
+   "verdict": "Brand story post about a name origin, not a demand-gen pitch to outbound buyers.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "Wrong Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQFQqT-a_Y5ptg/videocover-high/B4EaDKCQSSIsBM-/0/1790095985663?e=2147483647&v=beta&t=SsV7CpjmHiZb9jyEF0GCqa8a5Nb-zCM-CSQnbpjeDPM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Lemlist Rebrand Polymarket Creative",
+   "head": "In every CMO job description you'll find this task: \"Handle a complete rebrandin",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFPPC2zzZTwoA/feedshare-image-high-res/B4EaDJos0jHIAU-/0/1790089285241?e=2147483647&v=beta&t=RG4XzEv7u8mVJi3mI6GXiFRJbJd6hmNoBXdj9jwDKiU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Four Months Rebranding Lemlist",
+   "head": "We spent four months rebranding lemlist. And I'll never be able to prove the ROI",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQEZ50wIbokT8g/videocover-high/B4EaDM23CyHQBM-/0/1790143330138?e=2147483647&v=beta&t=xiGk9y6U3OIfjvoMe766CpvMNJhb4kA6rZJQx6VigwE"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
   {
    "plat": "LinkedIn",
    "score": 5
@@ -143,6 +165,6 @@
   "fb7bdfd7",
   "ffbc2a86"
  ],
- "sig": "2c313b79a38ae9f2",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "1e8d3f7851d0b7d7",
+ "gen": "2026-12-19T09:26:16Z"
 }

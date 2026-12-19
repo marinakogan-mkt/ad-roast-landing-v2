@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/4027815880161494261"
+  },
+  {
+   "plat": "Google",
+   "title": "Zero-Cost Referral, 10x Traffic",
+   "head": "Mention Me: Referral Made Easy - Mention Me - Zero-Cost Referral...",
+   "score": 5,
+   "verdict": "'10x more referral traffic' is a bold claim but unsourced, and 'Zero-Cost Referral' headline is misleading for a paid platform.",
+   "tags": [
+    "Unbacked Claim",
+    "Misleading Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/84701056873897617"
+  },
+  {
+   "plat": "Google",
+   "title": "Online Referral Programs, Reduce CPA",
+   "head": "Referral Program - Online Referral Programs",
+   "score": 5,
+   "verdict": "CPA pain hook is right but 'referral channel that compounds' is repeated and generic with no proof or specific outcome.",
+   "tags": [
+    "On-Pain Hook",
+    "Generic Body",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8268393923892106831"
+  },
+  {
+   "plat": "Google",
+   "title": "Turn Customers Into Growth",
+   "head": "Turn Customers Into Growth",
+   "score": 6,
+   "verdict": "Outcome-led headline and vertical sitelinks match the ICP well.",
+   "tags": [
+    "Clear Outcome",
+    "Vertical Sitelinks",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18327062119842219300"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -142,6 +172,6 @@
   "e0e2a0a1",
   "ff1221fe"
  ],
- "sig": "ff8b21d9793a9161",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "95996ba396c1de49",
+ "gen": "2026-12-19T09:26:16Z"
 }

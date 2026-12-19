@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/17592709083573002063"
+  },
+  {
+   "plat": "Google",
+   "title": "Bring Accounting and Finance Together",
+   "head": "Bring Accounting and Finance Together",
+   "score": 5,
+   "verdict": "Relevant pain but 'team sport culture' framing is too soft to compel a CFO or Controller click.",
+   "tags": [
+    "Weak Hook",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4536036430235113169"
+  },
+  {
+   "plat": "Google",
+   "title": "Transform Your Finance Team With AI",
+   "head": "Transform Your Finance Team With AI",
+   "score": 6,
+   "verdict": "Correct buyer and topic but 'efficiency and accuracy' is generic without a specific pain or proof.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13037316972854301243"
+  },
+  {
+   "plat": "Google",
+   "title": "Continuous Planning eBook",
+   "head": "Ready to revolutionize your approach to finance?",
+   "score": 6,
+   "verdict": "Relevant topic for FP&A buyers but 'revolutionize' is vague and no pain or proof anchors the click.",
+   "tags": [
+    "Vague Hook",
+    "Weak Proof",
+    "ICP Adjacent"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/775021585965526300"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -135,6 +165,6 @@
   "fa0612ea",
   "fbfa87f2"
  ],
- "sig": "07a844d72f05d1f5",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "8f390fcd2a20e3c5",
+ "gen": "2026-12-19T09:26:16Z"
 }

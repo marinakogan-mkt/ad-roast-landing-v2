@@ -48,24 +48,54 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/16268546080142281114"
+  },
+  {
+   "plat": "Google",
+   "title": "Better Targeting, Smarter Channels",
+   "head": "Better Targeting, Smarter Channels",
+   "score": 4,
+   "verdict": "Vague competitive-edge promise with no specific outcome; 'educate' signals content but sends to homepage with no clear offer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8672610324892717328"
+  },
+  {
+   "plat": "Google",
+   "title": "B2B Sales Intelligence",
+   "head": "B2B Sales Intelligence",
+   "score": 5,
+   "verdict": "Outcome line is directionally right but too vague to differentiate from any sales tool.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2527122430968060413"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered ABM Tech",
+   "head": "AI-Powered ABM Tech",
+   "score": 5,
+   "verdict": "Category-level claim with no specific outcome or differentiator; stock photo and generic body copy make it forgettable against intent-data rivals.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14177600765089297224"
   }
  ],
  "hidden": [
   {
    "plat": "Google",
    "score": 4
-  },
-  {
-   "plat": "Google",
-   "score": 4
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
   },
   {
    "plat": "Google",
@@ -163,6 +193,6 @@
   "e3630446",
   "eb0f574f"
  ],
- "sig": "87c49a74a49223f7",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "fdfa16016ddbd136",
+ "gen": "2026-12-19T09:26:16Z"
 }

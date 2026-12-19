@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQHcIKs6yQeFUg/image-shrink_800/B4EaBuaDogIIAg-/0/1788558719798/WS-Ad-Sq-Guide-8png?e=2147483647&v=beta&t=rxiuVrBrMeu_BuffZx5CYOQiWozY4MQ067aQP3ojArM"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Automated Verdict Engine Alert Queue",
+   "head": "Conquer the queue with Wirespeed.",
+   "score": 6,
+   "verdict": "Alert-queue pain is real but 'automated verdict engine' is jargon that needs a concrete outcome.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGiHDVi8h_oEQ/image-shrink_800/B56Z63Pgv8IQAk-/0/1781190757657/WS-Ad-Sq-6png?e=2147483647&v=beta&t=uph78rBchDptBwdMFvKtT074y2yU3OPLx3nAfWMK3Nc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Automation to Stop Attacks Milliseconds",
+   "head": "See the Wirespeed Webinar on AI and Automation",
+   "score": 6,
+   "verdict": "Millisecond claim is on-ICP but 'AI analysis to be even better' is vague and undercuts the message.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFjcBP4kBQ_Lg/image-shrink_800/B56aBtok_LKIAg-/0/1788545749198/WS-Ad-Vertical-Web-1bpng?e=2147483647&v=beta&t=7PSN6Ib93GBqaEOS1sjuN8-CZLhDCIq7uy1QM5TScVk"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -121,6 +140,6 @@
   "e56f5edf",
   "f3253f44"
  ],
- "sig": "28a0ff15d78f6cd5",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "a154975bb67d3e74",
+ "gen": "2026-12-19T09:26:16Z"
 }

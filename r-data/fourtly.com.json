@@ -48,14 +48,23 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQGZYpVGEv_ERg/image-shrink_1280/B4EaDx_nD2HMAg-/0/1790766379506/2png?e=2147483647&v=beta&t=w5kv151i3FSUNeZFsI4ZtmAYImeOg1EtJnoXXudeSV0"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Personalizovaný obsah pro vaše zákazníky",
+   "head": "Nejlepší kampaně jsou ty na míru",
+   "score": 6,
+   "verdict": "Sports-fan use case and ROI badge are relevant but the creative stays generic without a metric.",
+   "tags": [
+    "Relevant Segment",
+    "Weak Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGXT2GcAFG0ig/image-shrink_1280/B4EaDx_nBRHoAc-/0/1790766379344/1png?e=2147483647&v=beta&t=o_7Kg3XPbEVlgcd1PHqdv5eT8yUpo5c8m1mVNKVbeLk"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -120,6 +129,6 @@
   "ea75f1f1",
   "eef2268e"
  ],
- "sig": "c9f09020dfbf9a4f",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "70f54a63d1e7333d",
+ "gen": "2026-12-19T09:26:16Z"
 }

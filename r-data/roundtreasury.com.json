@@ -48,22 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D22AQF9ejJXMQNnuQ/feedshare-image-high-res/B4DZ2kw0VzKAAc-/0/1776585754330?e=2147483647&v=beta&t=V_RzXXYamyJpJriepHiE6n44pRs9GApyLCXrlMof14k"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "We read every G2 review",
+   "head": "We read every one of our G2 reviews this week. Here's what Round Treasury custom",
+   "score": 6,
+   "verdict": "Social proof is real but the hook buries the customer insight behind a process story.",
+   "tags": [
+    "Clear Proof",
+    "Weak Hook",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQHzPupcKHWBDA/feedshare-shrink_1280/B4EaCpW551HYAM-/0/1789547750028?e=2147483647&v=beta&t=NvD1-j9dochqi96rKLGz7pysj0ADhAo3XixJQdsgeGI"
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Round now captures receipts to ERP",
+   "head": "Round now captures receipts and posts them directly to your ERP Today we’re roll",
+   "score": 6,
+   "verdict": "Solves a real finance pain but receipt capture skews toward expense management, not the core treasury or idle-cash trigger.",
+   "tags": [
+    "Relevant Feature",
+    "Wrong Pain",
+    "No Outcome Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFmbp7qnLQJLw/feedshare-shrink_1280/B4EZ3YTPUvK0AM-/0/1777450415713?e=2147483647&v=beta&t=qZZAsbAkEzlBs6ZbjsJJYqcyAbPGDf5WfjReBcBYI6g"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Statements are now live",
+   "head": "Not the flashiest launch we'll do this year. But the one finance teams have aske",
+   "score": 6,
+   "verdict": "Finance-team-requested framing builds goodwill but a statements launch is a hygiene feature, not a compelling yield or efficiency hook.",
+   "tags": [
+    "Relevant Audience",
+    "Weak Offer",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGC4AXZ0EZliA/feedshare-image-high-res/B4EZ75H3IQIcAY-/0/1782296048380?e=2147483647&v=beta&t=TuhepUUEnHPpkLAMKj98gGhu_BmFUQjSasH8cCsB4rU"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -128,6 +157,6 @@
   "e1c6578c",
   "e9eaeea6"
  ],
- "sig": "70bf9f0f418462a2",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "8fa2516d21786659",
+ "gen": "2026-12-19T09:26:16Z"
 }

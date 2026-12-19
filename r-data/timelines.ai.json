@@ -48,22 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D22AQFmJvnJQwp8GA/feedshare-image-high-res/B4DaDcTJp6JUAU-/0/1790402403491?e=2147483647&v=beta&t=W-QqV0kHxDkOhWdE73_BrnNyUyOQ7GI9RFNEAjRInl0"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Your AI Can Work Your WhatsApp Inbox",
+   "head": "We shipped a WhatsApp MCP server. One command. Sign in with OAuth. Then ask your",
+   "score": 5,
+   "verdict": "MCP and Claude/Cursor/Codex framing targets developers, not the sales manager or rev-ops buyer.",
+   "tags": [
+    "Wrong Buyer Signal",
+    "Tech Jargon",
+    "Relevant Pain Buried"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFdt6KNzTj-qQ/image_627_1200/B56aE05UbjIEAQ-/0/1791888803745?e=2147483647&v=beta&t=m1hk66hYl_QEFQizmTG0XWUwUVyG3zyea3_bzTR-7-M"
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Is Your WhatsApp CRM Flow Fast Enough?",
+   "head": "Your CRM may not be the reason deals move slowly. The bottleneck may be the gap ",
+   "score": 6,
+   "verdict": "Diagnostic framing is interesting but assumes existing TimelinesAI users, shrinking cold-audience relevance.",
+   "tags": [
+    "Weak Hook",
+    "Wrong Buyer",
+    "No Pain Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQHMf3Orwegblg/feedshare-shrink_1280/B4DaD7MsYYLIAQ-/0/1790920804127?e=2147483647&v=beta&t=Eqqvw3pxKbblFNowL7SfTQtnjfP45Ya7yLJf8U3pNPY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Get a Dedicated WhatsApp Number",
+   "head": "Get a dedicated WhatsApp number — no second SIM needed. Today we launched Number",
+   "score": 6,
+   "verdict": "Solves the personal-phone problem but 'See the code live' step signals a developer, not a sales manager.",
+   "tags": [
+    "Relevant Pain",
+    "Wrong Buyer Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQH6_wuazbxGRQ/feedshare-shrink_1280/B4EaCAojqyJgAM-/0/1788864510904?e=2147483647&v=beta&t=vXXUdLUqS3b7n4lH9A4AZtqI9NAh4RU4NQSux7Dj6M8"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -131,6 +160,6 @@
   "c60bc545",
   "d09576be"
  ],
- "sig": "762f229c00131803",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "78479debeec5ea15",
+ "gen": "2026-12-19T09:26:16Z"
 }

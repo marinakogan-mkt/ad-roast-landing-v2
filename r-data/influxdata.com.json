@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/345744680359091512"
-  }
- ],
- "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
   },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Open Source Database",
+   "head": "Open Source Database",
+   "score": 5,
+   "verdict": "Time series angle is present but no specific throughput, cost, or use-case proof to earn the click.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5369766371867722539"
+  },
+  {
+   "plat": "Google",
+   "title": "Open Source Database",
+   "head": "Open Source Database",
+   "score": 6,
+   "verdict": "Time series signal is present but 'simplified' and 'seamless' are vague, no performance proof.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/30109754182622787"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -122,6 +141,6 @@
   "f587dbbf",
   "ff378a3c"
  ],
- "sig": "13b1886519ddc2bf",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "9d34cd2b98582028",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -1,0 +1,196 @@
+{
+ "slug": "smartcat.com",
+ "company": "Smartcat",
+ "domain": "smartcat.com",
+ "buyer": "The core buyers are Localization Managers, L&D Managers, Marketers, Product Managers, and Legal/Compliance leads at mid-market to large enterprise companies (Fortune 500 and below) that operate across multiple countries and languages and mu",
+ "to_fix": 14,
+ "scored": 20,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "See Smartcat In Action Today",
+   "head": "See Smartcat In Action Today",
+   "score": 5,
+   "verdict": "Generic demo pitch with no specific outcome or proof to earn the click.",
+   "tags": [
+    "Weak Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQE78MfUhnkzQg/image-shrink_1280/B56aJ.TAZoJgAY-/0/1797415241541?e=2147483647&v=beta&t=wgGgePwnaLgKNHFcdTjzu12NIKNjlz_-XI_kJoGeejI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Enterprise-Grade Security, Any Language",
+   "head": "Enterprise-Grade Security, Any Language",
+   "score": 6,
+   "verdict": "Compliance proof is strong but no outcome or CTA closes the case.",
+   "tags": [
+    "Clear Differentiator",
+    "No Offer CTA",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGDHUkvUqh5Ig/image-shrink_1280/B56aJ.TftkIQAY-/0/1797415369997?e=2147483647&v=beta&t=rCQxJOBB5Ldx6K4G_SSalpGYugeGcQBtfHdMeTDcJnU"
+  },
+  {
+   "plat": "Google",
+   "title": "Smartcat Translation Platform",
+   "head": "Smartcat Translation Platform - Content Translation & Creation",
+   "score": 5,
+   "verdict": "Broad category claim covers every content type but names no specific outcome or proof.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7515966896956711748"
+  },
+  {
+   "plat": "Google",
+   "title": "E-Learning AI Translator 280 Languages",
+   "head": "E-Learning AI Translator",
+   "score": 5,
+   "verdict": "Relevant query match and scale claim, but no CTA or proof to drive the click.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11808048310010579704"
+  },
+  {
+   "plat": "Meta",
+   "title": "Autopulente, Intelligente, Sicura",
+   "head": "Autopulente, Intelligente, Sicura",
+   "score": 5,
+   "verdict": "Empathetic guilt angle is resonant but the product and CTA never land in visible copy.",
+   "tags": [
+    "Empathy Hook",
+    "No Differentiator",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent-sjc3-1.xx.fbcdn.net/v/t39.35426-6/595010308_1187272096164584_3117095677336400150_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=dRpl5s7D_HgQ7kNvwHeWmmR&_nc_oc=AdrfL6WrH3w__tlH1q3Plp6-9Sww3LeEfx-Om3oJiC0-Qe8RxuCtZjsXVPwW6rp3zpUSYslqqu0w3jQXUHXXvKAe&_nc_zt=14&_nc_ht=scontent-sjc3-1.xx&_nc_gid=0U1ckQ-Uoyz6PyQcpgChog&_nc_ss=70389&oh=00_AQW7z7qUmeLXK8vNpNk-v7Png7kMemBqS_BBXEoqUTEa8g&oe=6B13F0CF"
+  },
+  {
+   "plat": "Meta",
+   "title": "Piu Tempo per Te, Piu Igiene",
+   "head": "Più Tempo per Te, Più Igiene in Casa",
+   "score": 6,
+   "verdict": "Relatable pain hook is solid but the offer and CTA are not visible in the copy shown.",
+   "tags": [
+    "Strong Pain Hook",
+    "No CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://scontent-sjc3-1.xx.fbcdn.net/v/t39.35426-6/580547829_1519275549398304_6146791349886612907_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=aJM1DSm5npMQ7kNvwFv2J5i&_nc_oc=AdqgF3h3BmhnKTmd7GKeLExjPYwBegYd5YyushVFpHH0btH-eP4xHo7klZ27M0RJO40v5rvyAK35OZZJteiuEiCU&_nc_zt=14&_nc_ht=scontent-sjc3-1.xx&_nc_gid=0U1ckQ-Uoyz6PyQcpgChog&_nc_ss=70389&oh=00_AQUNi14BkcqHFP24Y5aByHQsDP4o9DTBvg33EkP3fY0ZTQ&oe=6B13FAD3"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 9,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 2,
+   "fix": 2,
+   "best": 6
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 9
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-19T10:02:42",
+ "known": [
+  "0dabd6db",
+  "1904c316",
+  "32555ea2",
+  "35c82175",
+  "4d3f447f",
+  "63e042c0",
+  "6f6e1583",
+  "7d2aecef",
+  "85c1241e",
+  "930a3d3a",
+  "a59ecfa1",
+  "b190ba3b",
+  "bf5a27c1",
+  "c41a40c3",
+  "c54431ab",
+  "c7897c79",
+  "cd95aee2",
+  "ea8df0c0",
+  "ee94c9d0",
+  "faf6a266"
+ ],
+ "sig": "561e79cb17689b74",
+ "gen": "2026-12-19T09:26:16Z"
+}

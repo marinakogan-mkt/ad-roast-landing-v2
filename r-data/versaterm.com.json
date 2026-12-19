@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/5428642292358844196"
+  },
+  {
+   "plat": "Google",
+   "title": "911 Dispatch Triage System",
+   "head": "911 Dispatch Triage System - 911 Non Emergency Call Triage - 911...",
+   "score": 5,
+   "verdict": "Query match is solid but 'Get Your Guide' signals a lead magnet, not a clear demo or product CTA.",
+   "tags": [
+    "Weak CTA",
+    "Vague Offer",
+    "Query Match"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/721630475590105787"
+  },
+  {
+   "plat": "Google",
+   "title": "First Responder Wellness",
+   "head": "First Responder Wellness",
+   "score": 5,
+   "verdict": "Addresses a real ICP pain point but the URL path '/mental-wellness/guide' suggests a gated asset while the ad reads like a product page, creating mixed intent.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15119994430363646960"
+  },
+  {
+   "plat": "Google",
+   "title": "911 Dispatch CAD Systems",
+   "head": "911 Dispatch CAD Systems - CAD 911",
+   "score": 5,
+   "verdict": "Matches the query but offers no specific outcome or proof beyond a category claim.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6578591289765045760"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -146,6 +176,6 @@
   "e7f7a3f9",
   "f59abedd"
  ],
- "sig": "b28ab55341deb587",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "8a611a00984a61ce",
+ "gen": "2026-12-19T09:26:16Z"
 }

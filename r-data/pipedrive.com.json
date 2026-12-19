@@ -15,8 +15,7 @@
    "verdict": "Vague line with no brand cues; could run unchanged for any competitor.",
    "tags": [],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEo_U353olOyA/videocover-high/B4DaJk5ngIGYBU-/0/1796989158992?e=2147483647&v=beta&t=iY7x8FMoAzC0Q5K06eVdUFAKfpGa-RYqRAtytZpy6Ig",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEo_U353olOyA/videocover-high/B4DaJk5ngIGYBU-/0/1796989158992?e=2147483647&v=beta&t=iY7x8FMoAzC0Q5K06eVdUFAKfpGa-RYqRAtytZpy6Ig"
   },
   {
    "plat": "LinkedIn",
@@ -30,23 +29,7 @@
     "No CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQExedzG4GAfmg/videocover-high/B4DaJkx0IRI4BI-/0/1796987112599?e=2147483647&v=beta&t=Pdbtbl5uR2C9BCEuJwixhEGmPhrhJxncUNwDBMJcdNk",
-   "fresh": true
-  },
-  {
-   "plat": "LinkedIn",
-   "title": "Half of sales time on admin",
-   "head": "Around half of a sales team’s time goes on admin. SoftwareScope digs in.",
-   "score": 6,
-   "verdict": "Pain hook is sharp but no product bridge or CTA lands the point.",
-   "tags": [
-    "Sharp Hook",
-    "No Bridge",
-    "No CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEILdmQ6apvRw/videocover-high/B4DaJkvidTHIBI-/0/1796986515354?e=2147483647&v=beta&t=uGR6g9VJHAV5wwR1CpCX_LVdDEnQmRzGRFwR8_AKrFY",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQExedzG4GAfmg/videocover-high/B4DaJkx0IRI4BI-/0/1796987112599?e=2147483647&v=beta&t=Pdbtbl5uR2C9BCEuJwixhEGmPhrhJxncUNwDBMJcdNk"
   },
   {
    "plat": "Google",
@@ -60,8 +43,7 @@
     "No Proof"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/10794443899514477601",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10794443899514477601"
   },
   {
    "plat": "Google",
@@ -75,23 +57,7 @@
     "No Proof"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/17044714861593730362",
-   "fresh": true
-  },
-  {
-   "plat": "Google",
-   "title": "Pipedrive Nederland Pipeline",
-   "head": "Pipedrive Nederland",
-   "score": 4,
-   "verdict": "Lists three generic features with no outcome, proof, or offer to drive a click.",
-   "tags": [
-    "Vague Value",
-    "No Proof",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/2831604901023412987",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17044714861593730362"
   },
   {
    "plat": "Meta",
@@ -120,26 +86,20 @@
    ],
    "fix": "",
    "img": "https://scontent.frec15-1.fna.fbcdn.net/v/t39.35426-6/855436783_2040926339958853_3518996104687656450_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=TDzoVTLjFx0Q7kNvwG2UsbP&_nc_oc=AdphgFsPhWt2jkop3W6CzeTEKPDrMxACReIsndca-frun5nee3_VNwPHCXmZex9YXcU&_nc_zt=14&_nc_ht=scontent.frec15-1.fna&_nc_gid=I6szqEBr0-BhAysB1jqpyw&_nc_ss=70389&oh=00_AQWGQ2ptYVkL0X2-p23td_bgpqfV7JN08Vm7_lJLJNiaNQ&oe=6B1A5B78"
-  },
-  {
-   "plat": "Meta",
-   "title": "Klärheit statt Komplexität",
-   "head": "Bereit für klügere Vertriebsentscheidungen?",
-   "score": 6,
-   "verdict": "Clarity-vs-complexity angle is on-ICP but generic, no specific outcome or proof beyond the tagline.",
-   "tags": [
-    "Weak Proof",
-    "Generic Hook",
-    "Vague Value"
-   ],
-   "fix": "",
-   "img": "https://scontent.frec15-1.fna.fbcdn.net/v/t39.35426-6/802120194_2000721820625091_992134532304869795_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=QQXM7JvXeqcQ7kNvwH-OyqS&_nc_oc=AdqKtEpPb3N9V82X9M6MG5mG9WgbCvkMZLNyS0WTehdhUxPorgCPtSrgQyWAslHj6Ks&_nc_zt=14&_nc_ht=scontent.frec15-1.fna&_nc_gid=I6szqEBr0-BhAysB1jqpyw&_nc_ss=70389&oh=00_AQW__z_P7Xze4zycx3sI9_SwTxZ0fC7SqvU3iuswFshkDw&oe=6B1A4553"
   }
  ],
  "hidden": [
   {
    "plat": "Google",
+   "score": 4
+  },
+  {
+   "plat": "Google",
    "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
   },
   {
    "plat": "LinkedIn",
@@ -155,6 +115,10 @@
   },
   {
    "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
    "score": 6
   }
  ],
@@ -233,6 +197,6 @@
   "f34a8e6d",
   "fde00de9"
  ],
- "sig": "799cbb9dad502c0e",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "29f8ab2190c39f2b",
+ "gen": "2026-12-19T09:26:16Z"
 }

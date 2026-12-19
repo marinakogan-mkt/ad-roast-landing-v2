@@ -76,14 +76,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/14566434326034171960"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Like Google Translate, for PMs",
+   "head": "Start Now | It's Free",
+   "score": 6,
+   "verdict": "Clever analogy and free CTA land well but no proof and body copy dilutes the hook.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHzcjJLl2BsOw/image-shrink_1280/B4DZ_drStmIcAc-/0/1786130541890/6png?e=2147483647&v=beta&t=Ud1SO971bj6sAOkNqIlUewB6VZwnjPrx4sf1w9SSFwc"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -142,6 +151,6 @@
   "b48e610a",
   "b6efdcb4"
  ],
- "sig": "faf7212ec87e9be9",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "d5c9143d9eaaadab",
+ "gen": "2026-12-19T09:26:16Z"
 }

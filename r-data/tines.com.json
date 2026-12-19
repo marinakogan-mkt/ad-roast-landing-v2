@@ -19,8 +19,7 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/15126481263863276865",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15126481263863276865"
   },
   {
    "plat": "Google",
@@ -34,8 +33,7 @@
     "No Role Signal"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/5831833543150971747",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5831833543150971747"
   },
   {
    "plat": "Google",
@@ -49,23 +47,52 @@
     "No Proof"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/2490284647889293366",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2490284647889293366"
+  },
+  {
+   "plat": "Google",
+   "title": "Built for Every Team",
+   "head": "Built for Every Team",
+   "score": 5,
+   "verdict": "Broad hook and vague outcome miss the high-intent search moment.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5810665258161288299"
+  },
+  {
+   "plat": "Google",
+   "title": "Secure DevOps Automation",
+   "head": "Secure DevOps Automation",
+   "score": 5,
+   "verdict": "DevOps framing narrows to a secondary audience and the tagline adds no specific outcome to justify a sign-up.",
+   "tags": [
+    "Narrow Segment",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6297335718358076032"
+  },
+  {
+   "plat": "Google",
+   "title": "Secure AI Workflow Platform",
+   "head": "Secure AI Workflow Platform",
+   "score": 6,
+   "verdict": "'Secure foundation' lands the governance angle but no proof or specific outcome seals it.",
+   "tags": [
+    "Clear Category",
+    "Thin Outcome",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6143299910519536781"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -144,6 +171,6 @@
   "fa7c92ad",
   "fcac82e6"
  ],
- "sig": "00b8d1d0c3348651",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "5be1dff9ca4cf034",
+ "gen": "2026-12-19T09:26:16Z"
 }

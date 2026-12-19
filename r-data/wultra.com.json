@@ -48,14 +48,23 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D22AQFNfS7T1t3q9w/feedshare-image-high-res/B4DaA329uFKUAU-/0/1787643550889?e=2147483647&v=beta&t=vhSmuluUl3YBvoJ0UydYkN9hpULXHB50LhZcoFSsg3g"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Mobile Auth Should Not Be Only Option",
+   "head": "The challenge is not mobile authentication itself, but relying on it as the only",
+   "score": 6,
+   "verdict": "Thought-provoking POV for the right buyer but whitepaper offer lacks urgency or compliance hook.",
+   "tags": [
+    "Good ICP Signal",
+    "No Urgency",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQEFmDCIflWnkA/feedshare-image-high-res/B4DaCLq65XKQAU-/0/1789049679873?e=2147483647&v=beta&t=Z10sgZZIoACSrzxV6cAzcg60RL4yHhr40oDaJ0UxXcw"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -120,6 +129,6 @@
   "f3d45dba",
   "f4ac8a56"
  ],
- "sig": "bdf7d4b3fccea284",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "0ac16e13a33731b1",
+ "gen": "2026-12-19T09:26:16Z"
 }

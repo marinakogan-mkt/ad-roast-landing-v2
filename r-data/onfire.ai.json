@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D22AQGrFFUE5y2CTA/feedshare-shrink_1280/B4DaEcjp4WHoAQ-/0/1791480471365?e=2147483647&v=beta&t=GxOZokrlBoLBYiu7pgZZz1YINKOkSWoHvo86b-yOZjg"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Ten years ago Avshalom Chai",
+   "head": "Ten years ago Avshalom Chai was the guy I went to when I did not understand some",
+   "score": 5,
+   "verdict": "Brand/culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Brand Post",
+    "No Offer",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQFtbQreRaYbRg/feedshare-shrink_1280/B4DaEHAOdjKYAM-/0/1791118862672?e=2147483647&v=beta&t=wCuG_2HuBWo9aqNfmPfZrKGh31Jt-nVz6Xwo_-uy1Zs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Stop guessing who your champion is",
+   "head": "Get 50 verified cybersecurity leads free.",
+   "score": 6,
+   "verdict": "Champion-finding angle is relevant but the dart-board visual and vague 'enriched champions' offer dilute the technical-signal story.",
+   "tags": [
+    "Relevant Pain",
+    "Vague Offer",
+    "Weak Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQF5qahLLT4svw/image-shrink_1280/B4DaDiVCmDJ0Ac-/0/1790503562013/champion_mock7png?e=2147483647&v=beta&t=6PUKv1mdwB1qoEeUnlqkHM5IRYtAA6CHBkcs9_X1QNg"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -116,6 +135,6 @@
   "82c3f96a",
   "f17f8efd"
  ],
- "sig": "03bb2d229151e564",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "16f0238553533a6c",
+ "gen": "2026-12-19T09:26:16Z"
 }

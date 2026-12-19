@@ -48,6 +48,48 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D1FAQEOTSo0JrCDTQ/feedshare-document-cover-images_480/B4DaEQbbw_KUBA-/0/1791276990941?e=2147483647&v=beta&t=yqcPVyeDJtGNqec7pob0EiPb4NZuoKmdlgAPxYcl6tk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Offerte Utility complesse?",
+   "head": "Gestisci la complessità delle tariffe Utility",
+   "score": 6,
+   "verdict": "Tight vertical targeting on utility complexity, but no specific outcome or CTA to convert intent.",
+   "tags": [
+    "Vertical Fit",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQF-A2b3QWsTaQ/image-shrink_1280/B4DZ7563iuIIAc-/0/1782309419419/19png?e=2147483647&v=beta&t=8guTfT61ARzBGkOvYsD7vFEv-P-DFM83sqHEC0lTIng"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Hai i dati sui clienti?",
+   "head": "Raccogliere customer data è solo uno degli step di un programma loyalty. Il valo",
+   "score": 6,
+   "verdict": "Named internal expert and clear data-to-results framework, but no outcome number to justify the click.",
+   "tags": [
+    "Real Person",
+    "Clear Framework",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFqlgo1I9q5Dw/feedshare-image-high-res/B4EaD3bL9YGwAY-/0/1790857494686?e=2147483647&v=beta&t=Lix4Nnxm9mn5mgPrmMUrnoCNCghIBLW8hgpA2K1cyOU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "+50.000 partecipanti, non fermarti qui",
+   "head": "Contest, coupon, instant win e gamification possono generare grandi picchi di pa",
+   "score": 6,
+   "verdict": "Strong proof number but no CTA or next step to convert the engaged reader.",
+   "tags": [
+    "Sharp Hook",
+    "Clear Proof",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQF3VoXnzF5zZQ/feedshare-image-high-res/B4EaD3a5lrIcAU-/0/1790857419413?e=2147483647&v=beta&t=fkNQMISY-os2HXi4U50T30XLakH_8niBTchEr0zeiTE"
   }
  ],
  "hidden": [
@@ -62,18 +104,6 @@
   {
    "plat": "LinkedIn",
    "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
@@ -159,6 +189,6 @@
   "f6fb94a0",
   "f9f41bfa"
  ],
- "sig": "f2003b5c8a89e66c",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "56f47ff13c099190",
+ "gen": "2026-12-19T09:26:16Z"
 }

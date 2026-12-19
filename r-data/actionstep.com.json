@@ -31,20 +31,6 @@
    "img": "https://media.licdn.com/dms/image/v2/D5610AQGcH2PsZVrrTQ/image-shrink_1280/B56aGIVNNHIsAc-/0/1793288623149/Webinar-ILTA_LKPost1png?e=2147483647&v=beta&t=FzaMgo7z-npRIPvJH7QXyL9Ojcil6Dazw5ujYa9CrpQ"
   },
   {
-   "plat": "LinkedIn",
-   "title": "Find What You Need Without Digging",
-   "head": "Find what you need without the digging",
-   "score": 6,
-   "verdict": "Pain is real and product is named but no proof, no outcome number, and no CTA to act on.",
-   "tags": [
-    "Clear Pain",
-    "No Proof",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQFRKHOWTWR8rQ/image-shrink_1280/B56Z841MKNGcAc-/0/1783364895696/ASGDDesktop1200x628png?e=2147483647&v=beta&t=1uBv2mKnIX6h1ltZOSg3Ic-mAusqDLcsE6C4wZmOnLQ"
-  },
-  {
    "plat": "Google",
    "title": "Actionstep Legal Accounting rebrand",
    "head": "Actionstep Legal Accounting rebrand",
@@ -73,20 +59,6 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/420663849121477605"
   },
   {
-   "plat": "Google",
-   "title": "Actionstep Login",
-   "head": "Actionstep Login",
-   "score": 5,
-   "verdict": "Login page headline wastes high-intent traffic; sitelinks save it with sharp comparison and segment hooks.",
-   "tags": [
-    "Weak Headline",
-    "Strong Sitelinks",
-    "Vague Offer"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/18440770801799169491"
-  },
-  {
    "plat": "Meta",
    "title": "Practical Precedents For Estate Planning Lawyers",
    "head": "Practical Precedents For Estate Planning Lawyers",
@@ -99,9 +71,27 @@
    ],
    "fix": "",
    "img": "https://scontent.fsan1-2.fna.fbcdn.net/v/t39.35426-6/820431555_2233824184147872_4921450339473231869_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=8hCis-w6RSQQ7kNvwEOwPnr&_nc_oc=AdosHLLxrKV4Ijbhal0CrcGHoTWpXyvGz0kZxoUcP6kvGZdptcnOmdnkLTUlijzV53taVFSVcS-mTFBKeaSiPSm7&_nc_zt=14&_nc_ht=scontent.fsan1-2.fna&_nc_gid=RDAMMBZVvWaqidmwIMh5nA&_nc_ss=70389&oh=00_AQUXEZN3SzjDDNmyHQ7Lby8mBrYMbfFqmnqMdWa5nnITZw&oe=6B17CDE0"
+  },
+  {
+   "plat": "Google",
+   "title": "Actionstep Login",
+   "head": "Actionstep Login",
+   "score": 5,
+   "verdict": "Login page headline wastes high-intent traffic; sitelinks save it with sharp comparison and segment hooks.",
+   "tags": [
+    "Weak Headline",
+    "Strong Sitelinks",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18440770801799169491"
   }
  ],
  "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -193,6 +183,6 @@
   "e88fc482",
   "eb4bf490"
  ],
- "sig": "30c18a882f5e4f47",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "3dc02a6789d1758b",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/11557953285981994175"
+  },
+  {
+   "plat": "Google",
+   "title": "Générateur de mots de passe",
+   "head": "Générateur de mots de passe - LastPass",
+   "score": 5,
+   "verdict": "Captures a free-tool query well but drives to a utility page, not a conversion, limiting demand-gen value.",
+   "tags": [
+    "Off Query",
+    "Weak CTA",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2501115222466419495"
+  },
+  {
+   "plat": "Google",
+   "title": "Bester Passwort-Safe",
+   "head": "Bester Passwort-Safe",
+   "score": 5,
+   "verdict": "Generic category claim with no differentiator or outcome beyond basic storage.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13137219858473501375"
+  },
+  {
+   "plat": "Google",
+   "title": "Find Any Password in 2 Seconds",
+   "head": "Find Any Password in 2 Seconds - Say Goodbye To Passwords",
+   "score": 5,
+   "verdict": "Specific speed claim is a decent hook but the contradictory tagline and dynamic location token muddy the message.",
+   "tags": [
+    "Specific Claim",
+    "Mixed Message",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10697374830023111600"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -152,6 +182,6 @@
   "ee8332f7",
   "ef50e422"
  ],
- "sig": "c751c20cf01945ab",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "7798d52b70aa9a7e",
+ "gen": "2026-12-19T09:26:16Z"
 }

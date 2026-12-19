@@ -48,17 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/14290398275860159321"
+  },
+  {
+   "plat": "Google",
+   "title": "When Omnichannel Doesn't Mean Omni-Chaos",
+   "head": "#1 Content Management Platform",
+   "score": 5,
+   "verdict": "Clever omnichannel hook but '#1' claim is unbacked and 'Learn More' CTA is too soft for a display ad.",
+   "tags": [
+    "Unbacked Claim",
+    "Weak CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11680351980302703319"
+  },
+  {
+   "plat": "Google",
+   "title": "Content Platform For Growth",
+   "head": "Content Platform For Growth - Create Connected Experiences",
+   "score": 5,
+   "verdict": "Migration hook is strong but body stays vague and sitelinks scatter intent across too many destinations.",
+   "tags": [
+    "Vague Offer",
+    "Weak Sitelinks",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9943610421515617555"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered Content Delivery",
+   "head": "AI-Powered Content Delivery",
+   "score": 5,
+   "verdict": "Matches the query but offers no specific outcome or proof to differentiate from any headless CMS.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Value",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8635933605563076071"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -157,6 +191,6 @@
   "eb40e335",
   "f2c563c7"
  ],
- "sig": "4946adffd8da49e8",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "bc54db0070454d73",
+ "gen": "2026-12-19T09:26:16Z"
 }

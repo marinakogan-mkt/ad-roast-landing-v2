@@ -48,22 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/3831824905278872143"
-  }
- ],
- "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
   },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Go.AI Private Secure AI",
+   "head": "Go.AI Private Secure AI",
+   "score": 6,
+   "verdict": "Zero Egress sitelink is the strongest signal but body copy stays generic.",
+   "tags": [
+    "Sharp Sitelinks",
+    "Vague Body",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/859851232124043745"
   },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Go1MAX On-Prem AI Hardware",
+   "head": "Go1MAX On-Prem AI Hardware",
+   "score": 6,
+   "verdict": "Scale claim lands but compliance angle and proof are absent.",
+   "tags": [
+    "Clear Capacity Claim",
+    "No Compliance Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12689036456299925219"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Infrastructure for Banking Healthcare",
+   "head": "AI infrastructure for banking, healthcare, and insurance",
+   "score": 6,
+   "verdict": "Hits the right verticals but promotes guides, not a product or outcome.",
+   "tags": [
+    "Vertical Signal",
+    "Teaser Only",
+    "No POV"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -128,6 +157,6 @@
   "bb23105b",
   "cc473f52"
  ],
- "sig": "2c29c4145a6c7876",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "3fef69fa0cd488aa",
+ "gen": "2026-12-19T09:26:16Z"
 }

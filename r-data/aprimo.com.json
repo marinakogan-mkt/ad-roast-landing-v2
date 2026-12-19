@@ -19,8 +19,7 @@
     "Generic Hook"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/9421304966835322422",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9421304966835322422"
   },
   {
    "plat": "Google",
@@ -48,23 +47,52 @@
     "Weak Hook"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/5008092807849076516",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5008092807849076516"
+  },
+  {
+   "plat": "Google",
+   "title": "DAM Platforms and Solutions",
+   "head": "DAM Platforms & Solutions",
+   "score": 5,
+   "verdict": "Solid pain-point body but the headline is a generic category label with no differentiator.",
+   "tags": [
+    "Generic Hook",
+    "Clear Pain",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9707961042116507525"
+  },
+  {
+   "plat": "Google",
+   "title": "Enterprise DAM",
+   "head": "Enterprise DAM",
+   "score": 6,
+   "verdict": "Three concrete outcomes land well for the ICP but no proof or CTA to close the click.",
+   "tags": [
+    "Thin Outcome",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17183896394172828309"
+  },
+  {
+   "plat": "Google",
+   "title": "Compare Top DAM Platforms",
+   "head": "Compare Top DAM Platforms",
+   "score": 6,
+   "verdict": "Captures comparison-intent query well but Aprimo never asserts why it wins the comparison.",
+   "tags": [
+    "Off Query",
+    "Unbacked Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15671130422720535055"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -137,6 +165,6 @@
   "d0c14349",
   "ec35d21a"
  ],
- "sig": "e1da15b81ebe4dc0",
- "gen": "2026-12-18T17:31:01Z"
+ "sig": "b13043e27724ef88",
+ "gen": "2026-12-19T09:26:16Z"
 }

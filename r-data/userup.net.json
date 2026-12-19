@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQEeyf7iSE_4zQ/videocover-high/B4EZy48VQwGcBk-/0/1772629360578/LV_EU_Data_Act_v2mp4?e=2147483647&v=beta&t=38X-nqUDLy3oHlpCVsOH1lIq9QbG5OmtOfGtuRY88-Q"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Stoppt euren Churn",
+   "head": "Was genutzt wird, wird verlängert.",
+   "score": 4,
+   "verdict": "Churn and retention framing targets SaaS operators, not product discovery or UX research teams.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGMsCtVGR_bTw/image-shrink_1280/B4EaBSKmICH8Ac-/0/1788084904887/UserUpAdBestandskunden-selectionpng?e=2147483647&v=beta&t=1xv1v-xJWoJl7dHQwVMgnXUDK8II2rucZ-sS7sv6ax8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Dieser Satz ist teuer",
+   "head": "Der teuerste Satz in SaaS: \"Unsere Kunden kommen schon klar.\" Von außen sieht al",
+   "score": 4,
+   "verdict": "Customer assumption pain is adjacent but aimed at software vendors broadly, not product discovery buyers.",
+   "tags": [
+    "Wrong Buyer",
+    "Weak Hook",
+    "No ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG9GOlbdS09NQ/videocover-high/B4EZxBsAG9IIBk-/0/1770628581872/VAS_SaaS1_Hook1mp4?e=2147483647&v=beta&t=6hE2Bw9uXkJH1xeb3ou3wENOfCf0u9XLpnvO201csrY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Kunden, die euer Produkt wirklich nutzen",
+   "head": "Aus Kunden werden High Impact User.",
+   "score": 4,
+   "verdict": "Speaks to SaaS vendor adoption goals, not the product discovery or research-to-backlog pain the ICP buyer feels.",
+   "tags": [
+    "Wrong Pain",
+    "Partial ICP Fit",
+    "No Discovery Angle"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHhe2bq2WUjrw/image-shrink_1280/B4EZ.frVHbHkAk-/0/1785090364164/meme1png?e=2147483647&v=beta&t=485pL5KTdlA8_GlEm7KNni6K_MuPMKuT0WEie1p0EBA"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 4
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 4
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 4
-  },
   {
    "plat": "LinkedIn",
    "score": 4
@@ -166,6 +196,6 @@
   "cbf17933",
   "dd9dff73"
  ],
- "sig": "3ff0f01e399ee23e",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "8474530918687e72",
+ "gen": "2026-12-19T09:26:16Z"
 }

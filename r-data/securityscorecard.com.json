@@ -62,18 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/6996864677777734092"
-  }
- ],
- "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
   },
   {
    "plat": "Google",
-   "score": 6
+   "title": "STRIKE CanOworms Report",
+   "head": "STRIKE's Latest Findings - CanOworms Report from…",
+   "score": 6,
+   "verdict": "Nation-state and RAT angle is a strong hook.",
+   "tags": [
+    "Strong Hook",
+    "Specific Finding",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12478216569977522567"
+  },
+  {
+   "plat": "Google",
+   "title": "Why IP Blocklists Keep Failing",
+   "head": "Why IP Blocklists Keep Failing - Get the full report",
+   "score": 6,
+   "verdict": "Specific technical hook and named methodology, but asset value and buyer role are unclear.",
+   "tags": [
+    "Sharp Hook",
+    "No Role Signal",
+    "Vague Asset"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7227653690421990964"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -129,6 +148,6 @@
   "9e7b3088",
   "cfaab6a9"
  ],
- "sig": "67de36ca04c63232",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "d3edbd28be2f0223",
+ "gen": "2026-12-19T09:26:16Z"
 }

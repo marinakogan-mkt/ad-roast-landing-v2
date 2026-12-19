@@ -49,21 +49,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D22AQHpXc-918R4Sw/feedshare-image-high-res/B4DaDExRomHwAY-/0/1790007647168?e=2147483647&v=beta&t=f352TErUskaks5KVpusGcO7T54mCt72GxaLTK-_Y8J4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "CFO's Guide AI FinOps Part 4",
+   "head": "cfo 4",
+   "score": 5,
+   "verdict": "Hidden AI spend angle is intriguing.",
+   "tags": [
+    "Right Buyer",
+    "Weak Hook",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEsqdaSheblWQ/image-shrink_1280/B56aClsm6OJkAc-/0/1789486329823?e=2147483647&v=beta&t=y5jDzXR_-lrH9UNzttFj-1Uj1BriWzc5OPvzqNcQeKk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "CFO's Guide to AI FinOps Part 2",
+   "head": "Part 2 CFO",
+   "score": 6,
+   "verdict": "CFO-targeted AI pricing content is on-ICP but the headline is a bare internal label, not real ad copy.",
+   "tags": [
+    "Right Buyer",
+    "Gated Content",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG4wLfVr3Ha6A/image-shrink_1280/B4EaBdx3XGIkAg-/0/1788279748332?e=2147483647&v=beta&t=Mm_27A5x-lZkDVpGThjp_vOxJScFWpKxAmSo2wPlvsY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "CFO's Guide to AI FinOps Part 6",
+   "head": "ChatGPT Image Sep 30, 2026, 09_17_54 AM",
+   "score": 6,
+   "verdict": "AI spend forecasting topic squarely hits CFO and FinOps buyers but the headline is a bare internal label.",
+   "tags": [
+    "Right Buyer",
+    "Relevant Topic",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFe_2wEIBC4TA/image-shrink_1280/B4EaDzHEcYKsAc-/0/1790785112173?e=2147483647&v=beta&t=K1SGFhiklatStCWwQa3LNZzGjIR3sZMUCkf4X7MBDSQ"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -134,6 +164,6 @@
   "c8b84497",
   "ce23913d"
  ],
- "sig": "c41f2db9ede8163d",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "65e9bd5ed17fa5b6",
+ "gen": "2026-12-19T09:26:16Z"
 }

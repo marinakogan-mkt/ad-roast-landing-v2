@@ -50,6 +50,16 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/5168580107086367342"
   },
   {
+   "plat": "Meta",
+   "title": "Disruption to Durability Supply Chain",
+   "head": "Strengthen Your Supply Chain Data",
+   "score": 4,
+   "verdict": "Clear point of view, but no specific insight beyond the category claim.",
+   "tags": [],
+   "fix": "",
+   "img": "https://scontent-dus1-1.xx.fbcdn.net/v/t39.35426-6/853582547_2304636747003055_6438870910412633731_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=X3No0UJv7moQ7kNvwF8SKQj&_nc_oc=AdppCdThKi4uQZz_hnH7nh8caRm9NHdROxyvVJqPX_7sZXRGyTWkr8i4tIUjhsrNbZurYbV6mnoniTbgDcr3ASoN&_nc_zt=14&_nc_ht=scontent-dus1-1.xx&_nc_gid=a5thMZNJrqnq54le3L1Caw&_nc_ss=70180&oh=00_AQQ3TxHWrH2wCwZxrCtf7XUCPUamtYAC5i3rYYGBLg4CTA&oe=6B02217A"
+  },
+  {
    "plat": "Google",
    "title": "Edit PDFs Effortlessly Buy Now",
    "head": "Edit PDFs. Effortlessly.",
@@ -64,21 +74,21 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/11820038927683451065"
   },
   {
-   "plat": "Meta",
-   "title": "Disruption to Durability Supply Chain",
-   "head": "Strengthen Your Supply Chain Data",
+   "plat": "Google",
+   "title": "Automate Complex Processes",
+   "head": "Automate Complex Processes",
    "score": 4,
-   "verdict": "Clear point of view, but no specific insight beyond the category claim.",
-   "tags": [],
+   "verdict": "Capability claim matches the ICP problem but lacks any proof, outcome, or CTA to convert a high-intent searcher.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
    "fix": "",
-   "img": "https://scontent-dus1-1.xx.fbcdn.net/v/t39.35426-6/853582547_2304636747003055_6438870910412633731_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=X3No0UJv7moQ7kNvwF8SKQj&_nc_oc=AdppCdThKi4uQZz_hnH7nh8caRm9NHdROxyvVJqPX_7sZXRGyTWkr8i4tIUjhsrNbZurYbV6mnoniTbgDcr3ASoN&_nc_zt=14&_nc_ht=scontent-dus1-1.xx&_nc_gid=a5thMZNJrqnq54le3L1Caw&_nc_ss=70180&oh=00_AQQ3TxHWrH2wCwZxrCtf7XUCPUamtYAC5i3rYYGBLg4CTA&oe=6B02217A"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12631322758087574931"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 4
-  },
   {
    "plat": "Google",
    "score": 5
@@ -158,6 +168,6 @@
   "bc05d281",
   "d9be514c"
  ],
- "sig": "62e4680856d69337",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "5dbf90cd18fd323b",
+ "gen": "2026-12-19T09:26:16Z"
 }

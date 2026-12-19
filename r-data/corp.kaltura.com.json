@@ -48,18 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQFQdTXJnlxnHw/image-shrink_1280/B56aEbKKLFIEAg-/0/1791457010567/600x3001png?e=2147483647&v=beta&t=9apdFOn3_klCmTPtfe4wkdsKMIYEjV76FMoH8rmb6fU"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "The customer journey is disappearing",
+   "head": "Download the guide",
+   "score": 5,
+   "verdict": "Provocative hook but zero preview of what the guide actually contains.",
+   "tags": [
+    "Sharp Hook",
+    "No Preview",
+    "Generic Asset"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH8C9Vxb3B7sg/image-shrink_1280/B56aEp2D0vIAAg-/0/1791703399936/ad220png?e=2147483647&v=beta&t=GI2_B13rbUYpCs46EzBGq57cqkpaqgh9Km2QB3mKpkY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Who Owns the Buyer Journey",
+   "head": "Register now →",
+   "score": 5,
+   "verdict": "Webinar topic is provocative but no speaker, agenda, or concrete draw is given.",
+   "tags": [
+    "No Reason To Meet",
+    "Venue Only",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGnK_8PMsXgCA/image-shrink_1280/B56aF3ZKBPJkAc-/0/1793004445966/ad420png?e=2147483647&v=beta&t=tE8BfgL06sk4Hh3-_e_4LgGHGXbAuiTA_mGE4DsYfcE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "What Comes After the Website",
+   "head": "Watch on demand",
+   "score": 6,
+   "verdict": "Intriguing provocation but the Kaltura-to-video-platform bridge is thin for the ICP.",
+   "tags": [
+    "Sharp Hook",
+    "Weak Bridge",
+    "No POV Preview"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFAaWDfi6iuGg/image-shrink_1280/B56aEbHNdAIsAc-/0/1791456237631/ad12png?e=2147483647&v=beta&t=OER-A900eaF8b59OOIjohiHCL_4oiYot9ObkFXCoy-k"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -123,6 +156,6 @@
   "e107366c",
   "efa9b03e"
  ],
- "sig": "078932bf388c29e3",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "4d19c19ea27d5629",
+ "gen": "2026-12-19T09:26:16Z"
 }

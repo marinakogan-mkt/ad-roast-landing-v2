@@ -62,13 +62,33 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/5979078528297810444"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Every Session. One Registration.",
+   "head": "Missed Accelerate? Watch the Sessions On Demand",
+   "score": 5,
+   "verdict": "Thought-leadership or brand post with no product pitch, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGksWu1wTH2VQ/image-shrink_1280/B56aEw_96GK8Ac-/0/1791823437707/Accelerate26On-DemandPre-reigstrationDarkGreenAd2png?e=2147483647&v=beta&t=-ZmZDOANUfoZ2dITj1uiVWLky1ZlMJRYDlunochgyoA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Turn Pricing Conversations Into Quota Relief",
+   "head": "Turn Pricing Conversations Into Quota Relief",
+   "score": 5,
+   "verdict": "Clearly aimed at SAP sellers, not pricing buyers, so it misses the core ICP entirely by design.",
+   "tags": [
+    "Wrong Buyer",
+    "Channel Play",
+    "SAP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFbCpRsoTaubQ/image-shrink_1280/B56aCHmGpkI8Ac-/0/1788981308313/SAPSellersAdImage2026-Darkwithlinegraphicpng?e=2147483647&v=beta&t=XAkcSQZI7NlTSYH156MAMB8GH8NVBcMM5q5PS4ZQNGw"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -138,6 +158,6 @@
   "cfc90228",
   "d63a7c65"
  ],
- "sig": "8f3dec5e1ffe0e6c",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "99236a7619462123",
+ "gen": "2026-12-19T09:26:16Z"
 }

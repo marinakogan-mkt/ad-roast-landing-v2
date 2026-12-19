@@ -48,14 +48,23 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQGsLIrdTNuevA/image-shrink_1280/B56aDm34q4IgAc-/0/1790579805127/90png?e=2147483647&v=beta&t=GkpJQbV6oonzQdx4ZYiTK7vfsUOGQWZJyFDj9VkjDcM"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Controls in place to controls proven",
+   "head": "Move from controls in place to controls proven",
+   "score": 6,
+   "verdict": "Memorable contrast line resonates with compliance leads but 'learn how we can help' CTA is too soft.",
+   "tags": [
+    "Sharp Hook",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEE2TRZlxVxbQ/image-shrink_1280/B56aDm3w1mHQAc-/0/1790579772999/89png?e=2147483647&v=beta&t=Ybz49Y3RgWcQiCjrpzFzFQ_nurqZVWOW60zXTVk47UE"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -119,6 +128,6 @@
   "e8ff6a7a",
   "f57933da"
  ],
- "sig": "5dcfa6dc2c508539",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "faceebb091b824a8",
+ "gen": "2026-12-19T09:26:16Z"
 }

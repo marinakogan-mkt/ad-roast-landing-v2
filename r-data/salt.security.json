@@ -48,14 +48,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/12124964380312083274"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Enterprise AI Governance Tool",
+   "head": "Enterprise AI Governance Tool",
+   "score": 6,
+   "verdict": "Agentic AI angle is on-ICP but 'governance tool' is vague and the CTA offers no concrete next step.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "Right Buyer Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10080518420200595743"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -119,6 +128,6 @@
   "ec8b0e05",
   "f01f1d24"
  ],
- "sig": "139324248978103c",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "5fc6edf3e1fc7089",
+ "gen": "2026-12-19T09:26:16Z"
 }

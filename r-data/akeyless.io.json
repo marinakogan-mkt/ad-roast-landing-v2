@@ -48,14 +48,23 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQH8ZCN4jdUOrQ/image-shrink_1280/B4DaFV3LTnIAAk-/0/1792441890332/1080x1080light18png?e=2147483647&v=beta&t=aH7xfcNfVn7v13jrhDunKS5jR8JiiNXm9ojcOp9OpNg"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "One Platform Securing Identity Secrets Access",
+   "head": "One Platform for Securing Identity, Secrets, and Access.",
+   "score": 6,
+   "verdict": "Broad platform claim covers the right category but lacks a specific pain or proof point.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Right Category"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQH6FXX_Jxy7tw/videocover-high/B4DZ7.5RHfK8BM-/0/1782392888759?e=2147483647&v=beta&t=1W6h1LxzJqwCBGVnltvMeKy4gB9dnZj44BB324q0tQA"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -123,6 +132,6 @@
   "d2dfe978",
   "e3f61ed7"
  ],
- "sig": "85921e745204496b",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "960c3c65680ef341",
+ "gen": "2026-12-19T09:26:16Z"
 }

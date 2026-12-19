@@ -62,17 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/379400480328934920"
+  },
+  {
+   "plat": "Google",
+   "title": "ESG for Enterprise Confident Decisions",
+   "head": "ESG for Enterprise Confident Decisions",
+   "score": 6,
+   "verdict": "Headline and sitelinks cover the right territory but body stays generic with no specific outcome.",
+   "tags": [
+    "Right Buyer",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15244268690886700513"
+  },
+  {
+   "plat": "Google",
+   "title": "Structured ESG Evidence-Based Decisions",
+   "head": "Structured ESG Evidence-Based Decisions",
+   "score": 6,
+   "verdict": "Demo CTA is present but headline is a double label and body repeats the same generic descriptors twice.",
+   "tags": [
+    "Strong CTA",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3835444551144412438"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -145,6 +165,6 @@
   "e2d5de32",
   "ff332608"
  ],
- "sig": "9e0a641681f79945",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "9a7ebbee8ea85b7e",
+ "gen": "2026-12-19T09:26:16Z"
 }

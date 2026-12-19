@@ -1,0 +1,186 @@
+{
+ "slug": "altahq.com",
+ "company": "Alta",
+ "domain": "altahq.com",
+ "buyer": "Buyers are VP Sales, Head of Sales Development, RevOps leaders, Head of Marketing, and Growth or Acquisition leads at B2B companies ranging from scaling startups to mid-market and enterprise, particularly those running or trying to build an",
+ "to_fix": 11,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "AI Voice Call",
+   "head": "AI Voice Call",
+   "score": 4,
+   "verdict": "Generic category definition with no outcome, proof, or reason to click.",
+   "tags": [
+    "Vague Offer",
+    "No Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6971877817369879884"
+  },
+  {
+   "plat": "Google",
+   "title": "AI-Powered Outbound Automation",
+   "head": "AI-Powered Outbound Automation - Full Outbound Motion With AI",
+   "score": 5,
+   "verdict": "Covers the full motion but 'Maximize ROI' and '#1 Alternative' are unsupported claims.",
+   "tags": [
+    "Unbacked Claim",
+    "Generic Hook",
+    "Good Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16246042063950077439"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Cold Calling",
+   "head": "AI Cold Calling",
+   "score": 5,
+   "verdict": "Matches the query but delivers a generic category definition, not a value hook.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18347249884168856313"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Sales Automation Software",
+   "head": "AI Sales Automation Software",
+   "score": 5,
+   "verdict": "Describes the category clearly but offers no differentiator or reason to click over rivals.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/166827875815722077"
+  },
+  {
+   "plat": "Google",
+   "title": "The #1 Alternative, One Source of Truth",
+   "head": "The # 1 Alternative - One Source of Truth, Finally",
+   "score": 6,
+   "verdict": "Social proof and sitelinks are solid but rival is unnamed, weakening the objection.",
+   "tags": [
+    "Unnamed Rival",
+    "Has Social Proof",
+    "Good Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14341918024234810335"
+  },
+  {
+   "plat": "Google",
+   "title": "Meet Katie, Your New AI SDR Agent",
+   "head": "Meet Katie - Your New AI SDR Agent",
+   "score": 6,
+   "verdict": "Clear ICP hook and calendar visual but no proof or specific outcome shown.",
+   "tags": [
+    "Clear Role Signal",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/440706113112312215"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 18,
+   "fix": 11,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Good Sitelinks",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-19T10:02:42",
+ "known": [
+  "0110d3fa",
+  "1581e034",
+  "1ade70fd",
+  "354c07c5",
+  "3d252b2a",
+  "4bc9af61",
+  "5c1dca97",
+  "5d6d3f77",
+  "77ca3a94",
+  "850dee62",
+  "86174322",
+  "96cbe473",
+  "9e13b455",
+  "a3e22cec",
+  "b54a0f0c",
+  "c51694b6",
+  "e365e0c4",
+  "eb2030fd"
+ ],
+ "sig": "a78db9b9880b5eaf",
+ "gen": "2026-12-19T09:26:16Z"
+}

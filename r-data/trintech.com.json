@@ -32,20 +32,6 @@
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQFFWznOfuuVog/image-shrink_1280/B4EaJCTFWFKMAg-/0/1796408628867/AIMovesFastAB_v11200x1200png?e=2147483647&v=beta&t=ugR7Lx0bDd6xRVKoUZGH__HGUl5oGSrswWYi_m4ukCc"
   },
   {
-   "plat": "LinkedIn",
-   "title": "Agentic AI for the Financial Close",
-   "head": "Download the content now",
-   "score": 5,
-   "verdict": "Asset sounds important but no teaser finding or chapter preview to earn the download.",
-   "tags": [
-    "No Preview",
-    "Generic Hook",
-    "Vague Offer"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGMX3pjDL6z-Q/image-shrink_1280/B4EaHPVm5_HwAc-/0/1794479910806/AgenticAIforthefinancialclose?e=2147483647&v=beta&t=LEOTCcsrFuGqwUlGgH24ukWDV0k-M2CWzOeh9XLsqZk"
-  },
-  {
    "plat": "Google",
    "title": "Automate Accounting with Adra",
    "head": "Adra Company - Automate Accounting with Adra - Financial Close Automation",
@@ -74,20 +60,6 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/3680648528264864383"
   },
   {
-   "plat": "Google",
-   "title": "KI in der Buchhaltung",
-   "head": "KI in der Buchhaltung - Optimiere den Finanzabschluss",
-   "score": 5,
-   "verdict": "Relevant query match for German market but 'save time and money' is too generic to stand out.",
-   "tags": [
-    "Thin Outcome",
-    "Vague Offer",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/8855876496478509560"
-  },
-  {
    "plat": "Meta",
    "title": "Agentic AI for the Financial Close",
    "head": "AI-ready finance starts here",
@@ -100,9 +72,27 @@
    ],
    "fix": "",
    "img": "https://scontent-arn2-1.xx.fbcdn.net/v/t39.35426-6/901072961_3559918040862981_3499471252533327153_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=OIG0lmn8EG4Q7kNvwFIEMd8&_nc_oc=AdrFaaR53lGyAmsgSCjfzj9krhBmemsedRBU_Dl10yw5A1MFFHw021DDFCtRpk7HY8w&_nc_zt=14&_nc_ht=scontent-arn2-1.xx&_nc_gid=A3BNTx7JR0ViOomjk8St1g&_nc_ss=70389&oh=00_AQUnlnyqggfCoWktr9tzXdtcLnCYTxM3UwIkScfuY0AaKg&oe=6B1E52BC"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Agentic AI for the Financial Close",
+   "head": "Download the content now",
+   "score": 5,
+   "verdict": "Asset sounds important but no teaser finding or chapter preview to earn the download.",
+   "tags": [
+    "No Preview",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGMX3pjDL6z-Q/image-shrink_1280/B4EaHPVm5_HwAc-/0/1794479910806/AgenticAIforthefinancialclose?e=2147483647&v=beta&t=LEOTCcsrFuGqwUlGgH24ukWDV0k-M2CWzOeh9XLsqZk"
   }
  ],
  "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
   {
    "plat": "Google",
    "score": 5
@@ -197,6 +187,6 @@
   "f54a7f29",
   "fb6e2fc2"
  ],
- "sig": "54223c236e83cff8",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "2578171e51dea881",
+ "gen": "2026-12-19T09:26:16Z"
 }

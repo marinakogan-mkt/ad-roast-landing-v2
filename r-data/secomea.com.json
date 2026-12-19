@@ -76,13 +76,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/83869088513910373"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Control third-party OT access anywhere",
+   "head": "Control third-party OT access anywhere",
+   "score": 5,
+   "verdict": "Copy is on-ICP but the work-from-home creative mismatches the industrial OT buyer context.",
+   "tags": [
+    "Creative Mismatch",
+    "Weak Hook",
+    "On-ICP Copy"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFgJBV4S0-9Cw/image_627_1200/B4DaFdXT7oLEAg-/0/1792567754659?e=2147483647&v=beta&t=HTcgkTjMs7jNjdy4C7z2HytOdO7kAqRfkcVBi2LB5Mw"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -153,6 +163,6 @@
   "f22cbc5e",
   "ff850729"
  ],
- "sig": "095a88b4c5640968",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "24cecae4513ff047",
+ "gen": "2026-12-19T09:26:16Z"
 }

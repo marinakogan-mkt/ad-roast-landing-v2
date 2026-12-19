@@ -51,14 +51,23 @@
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQE5PrCny-ywfw/videocover-high/B4EZ1tSR1uIkBo-/0/1775655003687/HumanassistedAImp4?e=2147483647&v=beta&t=-wmMqDFBilEtSVC7B7aMESpCyeAekIskEXR-7wX3GhU",
    "blk": true
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 5
+   "title": "One platform, full visibility",
+   "head": "One platform, full visibility",
+   "score": 5,
+   "verdict": "Audit trail mention is relevant but 'product data and customer follow-up' frames a CRM, not a customs ops tool.",
+   "tags": [
+    "Generic Hook",
+    "Wrong Buyer Signal",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -125,6 +134,6 @@
   "d9ef1b94",
   "e9402dce"
  ],
- "sig": "7ee0147b37d6cec6",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "c33a204a809750a3",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,21 +48,50 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQGvhWnOjSROJQ/image-shrink_1280/B56aEtMT6qHMAc-/0/1791759564974?e=2147483647&v=beta&t=scmJ1AolEFpwK5fvfRYoQY_H9NlH_Yrh60lFjLYYaVc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Default helps Newsela's reps win more districts",
+   "head": "Default helps Newsela's reps win more districts.",
+   "score": 6,
+   "verdict": "Vertical-specific framing is clever but Newsela sells to K-12, a stretch from the B2B SaaS and tech ICP, diluting relevance.",
+   "tags": [
+    "Named Proof",
+    "Segment Stretch",
+    "Weak Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFu3ulM4OS7Wg/image-shrink_1280/B56aEtLxvxIAAc-/0/1791759424881?e=2147483647&v=beta&t=HqjN7yrkNLjuOHVba8dyhB4xSKZKVQf5DXk21UJC9bw"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Dentrix books the patients, Default books the meetings",
+   "head": "Dentrix books the patients, Default books the meetings.",
+   "score": 6,
+   "verdict": "Clever analogy earns attention but dental-practice context sits far outside the B2B SaaS and tech RevOps ICP.",
+   "tags": [
+    "Sharp Hook",
+    "Segment Stretch",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGe3Vp3uQFY5g/image-shrink_1280/B56aEtLgvKHkAc-/0/1791759355066?e=2147483647&v=beta&t=Bos7qy05exAMnxT0LvCPKZXyfZ6QB79iDMAVg-jixU4"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Automate Newsela's inbound motion with Default",
+   "head": "Automate Newsela's inbound motion with Default.",
+   "score": 6,
+   "verdict": "Ops-language headline is closer to the buyer role, but Newsela's K-12 vertical is a weak fit for the core B2B SaaS ICP.",
+   "tags": [
+    "Segment Stretch",
+    "Named Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEgg9lSTicd4Q/image-shrink_1280/B56aEtLuXdG4Ag-/0/1791759410867?e=2147483647&v=beta&t=La-TxC61clnf3s_M8zKVo1QSuwlSyriWKAClEgvJsIw"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -143,6 +172,6 @@
   "e85d2fe3",
   "f9313236"
  ],
- "sig": "a9a69da3ba9d6ed3",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "9672d397be8536e4",
+ "gen": "2026-12-19T09:26:16Z"
 }

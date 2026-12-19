@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQH0MeJUtJg9SQ/image_627_1200/B4DZ.pkfuVGkAU-/0/1785256345057/li_apc-hunt_1200x627png?e=2147483647&v=beta&t=xhWRMXQ0zjV9C0EWa0Alt0iWaxA9jl7__rL5LOyasLE"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Guide to BloodHound Unleashed Championship",
+   "head": "Think you've got what it takes to top the leaderboard? The #BloodHoundUnleashed ",
+   "score": 6,
+   "verdict": "Community engagement play with clear branding but no buying signal or pain-point hook for the security leader.",
+   "tags": [
+    "Community Play",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGnYPkJbJ_wLg/ads-document-cover-images_480/B56Z.kp7Y8HcAw-/0/1785173883504?e=2147483647&v=beta&t=CKdY6h33LJdsLlkZFmf7aDp-WafL_X982R4zqmw8JDE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Red Team Operations Full Kill Chain",
+   "head": "Red Team Operations: the full kill chain",
+   "score": 6,
+   "verdict": "Speaks directly to red team leads but is event promotion with no outcome or proof to pull in the CISO buyer.",
+   "tags": [
+    "Narrow Audience",
+    "Event Promo",
+    "No Outcome"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -126,6 +145,6 @@
   "d8034547",
   "d946d370"
  ],
- "sig": "9310608db567e454",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "b0065013ad87d1bb",
+ "gen": "2026-12-19T09:26:16Z"
 }

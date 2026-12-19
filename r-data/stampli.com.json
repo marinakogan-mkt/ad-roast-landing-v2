@@ -1,0 +1,186 @@
+{
+ "slug": "stampli.com",
+ "company": "Stampli",
+ "domain": "stampli.com",
+ "buyer": "The core buyers are CFOs, Controllers, AP Managers, and AP Teams at mid-market to enterprise companies running 500 to 5,000 employees across multiple locations or legal entities, who already operate a major ERP (NetSuite, SAP ECC, SAP S/4HA",
+ "to_fix": 10,
+ "scored": 22,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Your Finance Work, Connected",
+   "head": "Your finance work, connected.",
+   "score": 5,
+   "verdict": "Category claim with no specific outcome or proof to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGpGUBlAx7iWw/image-shrink_1280/B4EaJfZtuMHEAY-/0/1796896906471?e=2147483647&v=beta&t=xI-vEhS-YTPVxFBLbIOrbhgZLmda8qBAkHi45PoO9d8"
+  },
+  {
+   "plat": "Google",
+   "title": "Stress-free Finance Operations",
+   "head": "Stress-free Finance Operations",
+   "score": 4,
+   "verdict": "Category tagline with no specific outcome or proof; 'stress-free' is too vague to earn a click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16134241846529314751"
+  },
+  {
+   "plat": "Google",
+   "title": "Expense Management Secure Employee Spend",
+   "head": "Expense Management - Secure Employee Spend - Real-Time",
+   "score": 5,
+   "verdict": "Query-matched headline and a concrete benefit, but the outcome stays narrow and the CTA is missing.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4046018201456533417"
+  },
+  {
+   "plat": "Meta",
+   "title": "Turn finance questions into focused analysis",
+   "head": "Turn finance questions into focused analysis",
+   "score": 4,
+   "verdict": "Vague AI promise with no specific outcome or reason to act now.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent.fers2-1.fna.fbcdn.net/v/t39.35426-6/846613319_2135547287044717_4751278770949407139_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=BhGaOl8HnlMQ7kNvwH2RJkw&_nc_oc=Adpcel_ehtrFMxEvv3jNvY6z7qUDtfVbSunrpjd4RJPObmo1xNeEZjKwoI90d48iFV8&_nc_zt=14&_nc_ht=scontent.fers2-1.fna&_nc_gid=EdWbOrlKY3VljKrn3v1aLA&_nc_ss=70389&oh=00_AQX_tFUmoVZptxsCozoiIMgli2MOxeB2z8icKqGvJXrEFQ&oe=6B2B830A"
+  },
+  {
+   "plat": "Meta",
+   "title": "The Intelligent Procure-to-Pay Platform",
+   "head": "Your finance work, connected.",
+   "score": 5,
+   "verdict": "Category positioning with G2 badge but no specific outcome or reason to click now.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "G2 Badge"
+   ],
+   "fix": "",
+   "img": "https://scontent.fers2-1.fna.fbcdn.net/v/t39.35426-6/845681430_1660456725441450_832753921580260941_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=3PBPHzTxcVkQ7kNvwF-HSfh&_nc_oc=AdoSDyLGj94A_Sc-rNeuftdA2qN19GKX96kFAA8vLgoRXHGPlr_35-CJ_zn-8hKePic&_nc_zt=14&_nc_ht=scontent.fers2-1.fna&_nc_gid=LXIV7Qa4N7uSixqIzW4t5Q&_nc_ss=70389&oh=00_AQUh4gMeHxu-IgL3ofACuc-LTIQFkiSyzpkjVN1I0i_J2g&oe=6B2B7A48"
+  },
+  {
+   "plat": "Google",
+   "title": "End the Procurement Headaches",
+   "head": "End the Procurement Headaches",
+   "score": 5,
+   "verdict": "Pain-led hook lands but 'award-winning platform' is generic and no specific outcome is promised.",
+   "tags": [
+    "Good Hook",
+    "Vague Value",
+    "Weak Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6495768789219607715"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 2,
+   "fix": 1,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 9,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 11,
+   "fix": 4,
+   "best": 8
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Vague Value",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "No CTA",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-19T10:02:42",
+ "known": [
+  "07138168",
+  "079f76cf",
+  "0cf05e1e",
+  "36b40074",
+  "45319408",
+  "4c8b6476",
+  "50ff3a9f",
+  "5227a5f4",
+  "55bee711",
+  "75bc5aca",
+  "79e39cec",
+  "8102b65b",
+  "9005a925",
+  "ac93dbd4",
+  "af817947",
+  "c20b9388",
+  "d828ac5b",
+  "dd5b8116",
+  "e7c2a1ad",
+  "e9ed442a",
+  "fd789051",
+  "feb06837"
+ ],
+ "sig": "965c980c64936854",
+ "gen": "2026-12-19T09:26:16Z"
+}

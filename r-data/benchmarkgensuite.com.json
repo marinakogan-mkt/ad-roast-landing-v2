@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQF5eGVI_pnp7Q/image-shrink_1280/B4DaCgUlsxKIAA-/0/1789396147268/AIMaturityQuizRetargeting3png?e=2147483647&v=beta&t=djCSDc-pf0pZaShCsDzX1mqTTP20M12a9_bC9wlfaSA"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Could AI Be Your Digital Co-Worker",
+   "head": "Meet the Digital Co-worker for EHS",
+   "score": 6,
+   "verdict": "Intriguing framing but the subline is too abstract to convert a skeptical EHS buyer without a concrete use case.",
+   "tags": [
+    "Weak Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHjdGCo1yKPYQ/image_627_1200/B56aERhbbKIMAQ-/0/1791295338394/EU-AgenticAI-LinkedIn4png?e=2147483647&v=beta&t=PXa2TaIlPhzpTQvi4SoqEYbhDWpmieJDc2D_1rD0I6M"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "EHS Program AI Maturity Scorecard",
+   "head": "Easily Scale Your AI for EHS Planning",
+   "score": 6,
+   "verdict": "Scorecard tool is a solid lead magnet but AI maturity framing is a secondary concern for compliance-driven EHS buyers.",
+   "tags": [
+    "Clear Offer",
+    "Wrong Priority",
+    "Weak Pain Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHdfIY-wsKQXw/image_627_1200/B4DaChQXp.JsAQ-/0/1789411818448/AIMaturityQuizRetargeting5png?e=2147483647&v=beta&t=K_N8pTSv5IOHTN-MPbTSKL-UJ5vlIpxIUosf80JIx7c"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -126,6 +145,6 @@
   "b9aa9519",
   "dac66752"
  ],
- "sig": "56b24699cf7957b1",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "b1da1e80cf6b0768",
+ "gen": "2026-12-19T09:26:16Z"
 }

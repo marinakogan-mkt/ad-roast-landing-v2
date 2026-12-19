@@ -62,17 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/1563854040852261307"
+  },
+  {
+   "plat": "Google",
+   "title": "CaptivateIQ Commission Tool",
+   "head": "CaptivateIQ™ - Commission Tool - CaptivateIQ™",
+   "score": 6,
+   "verdict": "Solid sitelinks cover the full funnel but the headline is a redundant brand repeat and the hook is weak.",
+   "tags": [
+    "Weak Hook",
+    "Strong Sitelinks",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5390143024950840401"
+  },
+  {
+   "plat": "Google",
+   "title": "Request a Free Demo Today",
+   "head": "Commission Tracking Software - Request a Free Demo Today",
+   "score": 6,
+   "verdict": "'10x Better' claim is punchy but unbacked, and '#1 Sales Commission Platform' repeats the same unproven superlative.",
+   "tags": [
+    "Clear CTA",
+    "Unbacked Claim",
+    "Query Match"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1681725415170050623"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -149,6 +169,6 @@
   "f5947aae",
   "faec3328"
  ],
- "sig": "39a5469252096de4",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "8852871e53096b9d",
+ "gen": "2026-12-19T09:26:16Z"
 }

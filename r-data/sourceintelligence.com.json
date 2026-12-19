@@ -61,19 +61,38 @@
     "Vague Value"
    ],
    "fix": "",
-   "img": "https://scontent.fpnz4-1.fna.fbcdn.net/v/t39.35426-6/939106459_1709992120559367_4441437097028567741_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=rYPE34dg1oAQ7kNvwGFwVa9&_nc_oc=Adp2DuOaMUktMcjmcxvGWCPameXzfuPzjQTW7Q5iFWUxzsHscXEShwBlkeHIh-11cmc&_nc_zt=14&_nc_ht=scontent.fpnz4-1.fna&_nc_gid=9Vewb0pwld2gve6lA8Bogw&_nc_ss=70389&oh=00_AQXoJ-KMfPF9LgSE9ZphR1V4Tx_F2GyDwBhMM_Vvgrcoww&oe=6B2379E2",
-   "fresh": true
+   "img": "https://scontent.fpnz4-1.fna.fbcdn.net/v/t39.35426-6/939106459_1709992120559367_4441437097028567741_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=rYPE34dg1oAQ7kNvwGFwVa9&_nc_oc=Adp2DuOaMUktMcjmcxvGWCPameXzfuPzjQTW7Q5iFWUxzsHscXEShwBlkeHIh-11cmc&_nc_zt=14&_nc_ht=scontent.fpnz4-1.fna&_nc_gid=9Vewb0pwld2gve6lA8Bogw&_nc_ss=70389&oh=00_AQXoJ-KMfPF9LgSE9ZphR1V4Tx_F2GyDwBhMM_Vvgrcoww&oe=6B2379E2"
+  },
+  {
+   "plat": "Google",
+   "title": "EPR Compliance Made Easy",
+   "head": "EPR Compliance Made Easy",
+   "score": 5,
+   "verdict": "'Made Easy' is a generic promise and the body adds scope but no outcome or differentiator.",
+   "tags": [
+    "On Query",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13751943195411132947"
+  },
+  {
+   "plat": "Google",
+   "title": "Best EPR Compliance Software",
+   "head": "Best EPR Compliance Software",
+   "score": 6,
+   "verdict": "Hard CTA and regulation match are good, but 'Best' is an unbacked superlative that weakens credibility.",
+   "tags": [
+    "Query Match",
+    "Unbacked Claim",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5086887528459556569"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -163,6 +182,6 @@
   "ea893db3",
   "f02036a5"
  ],
- "sig": "3a8d20faf765291f",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "a5a6c7b7cfc386bc",
+ "gen": "2026-12-19T09:26:16Z"
 }

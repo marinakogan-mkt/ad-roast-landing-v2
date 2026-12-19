@@ -50,6 +50,50 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQFi2d3Ezg_zng/image_627_1200/B56aGUWqlYIkAg-/0/1793490332248/02-1200x628png?e=2147483647&v=beta&t=kCfH4pGFDJfg3JStrmIidQHfuCBn4iDN7Ej8ztnA3OQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Improve your virtual card strategy",
+   "head": "Improve your virtual card strategy. Get a free additional card when you open a b",
+   "score": 3,
+   "verdict": "Virtual card strategy pitch misses the embedded payments infrastructure buyer entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHSyV36OWMTxw/videocover-high/B4DaGUZ.BKIMBM-/0/1793491199408?e=2147483647&v=beta&t=2qK7OvjAsoGz-LktDQ3MQZD2sM5ct4gQHiOBoCbfitE",
+   "blk": true
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Only pay for what you use",
+   "head": "Open a payabl. business account and only pay for what you use. Everything your b",
+   "score": 3,
+   "verdict": "Pay-as-you-go pricing hook is SMB-facing and skips the platform embedding pain entirely.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFSnT7DtEfj5w/videocover-high/B4DaGUaqqDJgBI-/0/1793491382296?e=2147483647&v=beta&t=UnqdqhUHGV6e8mQLSZZRx_eE9OzMUI0pI3e618aoHek",
+   "blk": true
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make the switch to payabl. account",
+   "head": "Make the switch to a payabl. business account",
+   "score": 3,
+   "verdict": "Flexible plans and no lock-ins speak to SMB switchers, not embedded-payments platform builders.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQE3x8E3HwpLXA/image-shrink_1280/B4DaGUWiAdJ4Ac-/0/1793490297211/05-1200x1200png?e=2147483647&v=beta&t=Gjlgk5WEgEf42sfPVWfJ_pOu03Ahb1VsV-j5j8WqvTw"
   }
  ],
  "hidden": [
@@ -60,22 +104,6 @@
   {
    "plat": "LinkedIn",
    "score": 3
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 3
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 3
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 3
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 4
   },
   {
    "plat": "LinkedIn",
@@ -147,6 +175,6 @@
   "f83b64ba",
   "fb68297b"
  ],
- "sig": "ac6525fc3d75330e",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "11f98804455e7220",
+ "gen": "2026-12-19T09:26:16Z"
 }

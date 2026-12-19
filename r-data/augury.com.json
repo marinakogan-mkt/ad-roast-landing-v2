@@ -62,17 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/5877283606963717169"
+  },
+  {
+   "plat": "Google",
+   "title": "Advanced Machine Monitoring",
+   "head": "Advanced Machine Monitoring",
+   "score": 5,
+   "verdict": "Generic headline and body lack any specific outcome or differentiator for the ICP.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5917625430164353845"
+  },
+  {
+   "plat": "Google",
+   "title": "Machine Health Monitoring",
+   "head": "Machine Health Monitoring",
+   "score": 5,
+   "verdict": "Roles named correctly but 'empower' and 'precise diagnostics' are category claims with no outcome or proof.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5672982322077785855"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -156,6 +176,6 @@
   "f5dc889d",
   "f90a1bec"
  ],
- "sig": "cc3bd5f92914e794",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "fc6ca535ba3234b1",
+ "gen": "2026-12-19T09:26:16Z"
 }

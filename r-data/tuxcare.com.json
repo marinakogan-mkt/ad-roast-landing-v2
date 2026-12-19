@@ -58,17 +58,35 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/14588682652824311322"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Patched Package Still Never Installs",
+   "head": "🔍 A patched package can be available in your registry and still never make it i",
+   "score": 6,
+   "verdict": "Concrete scenario hooks the right engineer.",
+   "tags": [
+    "Sharp Hook",
+    "No Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEKwJ6lWml-wA/image-shrink_1280/B56aF.v4duJkAc-/0/1793127843913?e=2147483647&v=beta&t=9oWgqwXyupsRHDsv44R2BidpNADX_8pBbauzEOZqLpM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Secure the Source, Not Just the Package",
+   "head": "Secure the Source, Not Just the Package",
+   "score": 6,
+   "verdict": "Sharp hook on provenance blind spot.",
+   "tags": [
+    "Sharp Hook",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQFk2kyqRVl3aQ/articleshare-shrink_1280_800/B56aF.A0JCIsAg-/0/1793115511499?e=2147483647&v=beta&t=wibcRyoXLOpNI6phZGf9Tdhu0y0sAb_cLRqO6liHzZs"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -148,6 +166,6 @@
   "cdf69d09",
   "f5ee8ae9"
  ],
- "sig": "ab5c0d94074e89a9",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "d2c3578acf50f677",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -19,8 +19,7 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/10407036618005748538",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10407036618005748538"
   },
   {
    "plat": "Google",
@@ -34,8 +33,7 @@
     "Generic Hook"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/14129851298716431025",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14129851298716431025"
   },
   {
    "plat": "Google",
@@ -50,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/10143675368675995889"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Document Control Platform",
+   "head": "AI Document Control Platform",
+   "score": 5,
+   "verdict": "AI label and M365 sitelink are relevant but body copy is a bare category list.",
+   "tags": [
+    "Relevant Segment",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9887617490077212041"
+  },
+  {
+   "plat": "Google",
+   "title": "Offizielle Website von M-Files",
+   "head": "Offizielle Website von M-Files",
+   "score": 5,
+   "verdict": "Context-driven DMS message is on-point but the headline is a bare brand label with no hook.",
+   "tags": [
+    "Weak Hook",
+    "Thin Outcome",
+    "On-ICP Topic"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5898584018230877642"
+  },
+  {
+   "plat": "Google",
+   "title": "Kontextdriven dokumenthantering",
+   "head": "M-Files",
+   "score": 5,
+   "verdict": "Context-driven positioning is on-brand but headline is just the brand name with no hook or CTA.",
+   "tags": [
+    "Generic Hook",
+    "No CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11983790167429248519"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 6
@@ -124,7 +152,7 @@
    "n": 1
   }
  ],
- "board_created": "2026-12-17T01:40:42",
+ "board_created": "2026-12-19T00:00:16",
  "known": [
   "1b981553",
   "2ab2d2ce",
@@ -144,6 +172,6 @@
   "f2527b23",
   "fdb4062a"
  ],
- "sig": "438770d98cff922d",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "0f6ecde4e856f1a2",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,22 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5605AQE_craxeJ9ung/videocover-high/B56aE_0psZGkBM-/0/1792085571318?e=2147483647&v=beta&t=_frB4cMRO8ebIXFgW9lssX2vBIT4b2B6Jt7-CKd2Ops"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Continuous vs point in time series",
+   "head": "Next up in the Future of Offensive Security series: continuous vs point in time.",
+   "score": 5,
+   "verdict": "Thought-leadership series post with no offer or CTA; brand lift play, not a demand-gen click driver.",
+   "tags": [
+    "No CTA",
+    "No Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQGbd2kPzdnqwg/feedshare-shrink_1280/B56Z88QnJXGQAM-/0/1783422415753?e=2147483647&v=beta&t=j0GDLlyWfXf6OE2p8UWSOrHxBvChkndnelrAxGKWP5w"
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "The AI Native Cybersecurity Podcast",
+   "head": "“12 minutes and 42 seconds.” That’s how long one attacker took to go from zero a",
+   "score": 6,
+   "verdict": "Amazon CISO guest adds real credibility but this promotes a podcast, not a product or demo.",
+   "tags": [
+    "Strong Social Proof",
+    "No Product CTA",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQFIr-gIzsQ2Gw/feedshare-image-high-res/B4EaFZUQLEJsAU-/0/1792499844079?e=2147483647&v=beta&t=F7PV5ns-xN-Uj1sqkfgrpiQUAKVqg3CaS2fGylBvFa8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Amazon CISO: AI Cybersecurity New Approach",
+   "head": "Amazon CISO CJ Moses: Why AI Cybersecurity Requires a New Approach",
+   "score": 6,
+   "verdict": "Amazon CISO name is strong proof but the offer is a podcast episode, not a product or demo.",
+   "tags": [
+    "Strong Social Proof",
+    "No Product CTA",
+    "Thought Leadership"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4D27AQHs8fIE9GO0Zg/articleshare-shrink_800/B4DaFZeHwKJ0AY-/0/1792502431172?e=2147483647&v=beta&t=6xkAIRv08Ifp3aY2DDPPDgWnBgr9WBKeUVExUHCxyh0"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -127,6 +156,6 @@
   "e7a4ea53",
   "f00de7ce"
  ],
- "sig": "73e738d30ebc969d",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "40c3ac3a9b52663a",
+ "gen": "2026-12-19T09:26:16Z"
 }

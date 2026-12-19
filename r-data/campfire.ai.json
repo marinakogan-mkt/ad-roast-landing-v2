@@ -62,17 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/17978763116389367820"
+  },
+  {
+   "plat": "Google",
+   "title": "Best General Ledger Software",
+   "head": "Best General Ledger Software",
+   "score": 5,
+   "verdict": "Matches the query well but 'AI-native ERP' body copy drifts from the GL hook with no specific outcome or proof.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8485739505480441184"
+  },
+  {
+   "plat": "Google",
+   "title": "Automates Work Nobody Wants",
+   "head": "Automates Work Nobody Wants",
+   "score": 5,
+   "verdict": "Relatable hook but zero specifics on what is automated or why Campfire wins.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10729388469102630192"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 6
@@ -153,6 +173,6 @@
   "f456826f",
   "f4f18427"
  ],
- "sig": "80bc6e33d1621293",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "e8a3d33392686ffd",
+ "gen": "2026-12-19T09:26:16Z"
 }

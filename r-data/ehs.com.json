@@ -1,0 +1,165 @@
+{
+ "slug": "ehs.com",
+ "company": "VelocityEHS",
+ "domain": "ehs.com",
+ "buyer": "Primary buyers are EHS Managers, EHS Directors, VP of EHS, Safety Specialists, Industrial Hygienists, and Operational Risk leaders at organizations with physical worksites, manufacturing floors, warehouses, or field operations where worker ",
+ "to_fix": 6,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Get More From Your EHS Investment",
+   "head": "Build on Your EHS Investment",
+   "score": 5,
+   "verdict": "Ebook label and download CTA are clear, but the asset promise is too vague to earn an email.",
+   "tags": [
+    "Generic Asset",
+    "No Preview",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGIlthAw092jQ/image-shrink_1280/B4EaHp3K0yJwAg-/0/1794924916341/Ebook_Accelerate-Future-Proof-Your-Investment_1200x1200_LI-Ad-Set-1_Dpng?e=2147483647&v=beta&t=yMN-ycTjRFscYgjhA0RoHpjkGvT1D03sW8OVf6mwyy8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "From Reacting to Anticipating Risk",
+   "head": "From reacting to anticipating risk, see how your EHS program can keep improving.",
+   "score": 6,
+   "verdict": "Benefit headline is solid but no preview of what the video delivers or why to watch now.",
+   "tags": [
+    "Sharp Hook",
+    "No Preview",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHWQpVlhFy0IA/videocover-high/B4EaGsbgaEHwBQ-/0/1793894255696?e=2147483647&v=beta&t=Hb6P_QWjmAz-i-gYpcf5Ik-ATYAUO8_-2VFP99HG8NI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "See Risk Clearly, Act Faster",
+   "head": "See Risk Clearly. Act on It Faster.",
+   "score": 6,
+   "verdict": "Repeats the same JSA creative with no new proof or differentiator to justify a second click.",
+   "tags": [
+    "Duplicate Message",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQH2Pnbvxmou7A/image-shrink_1280/B4EaDEPAUyIYAg-/0/1789998663322/JSA-Demo-Vid_LI_1200x1200_LI-Ad-Set-1_Bpng?e=2147483647&v=beta&t=GFlPJxmDIIPR2gUaTkmmVBoRcpoGUkqk4rnD_7bBc9Q"
+  },
+  {
+   "plat": "Google",
+   "title": "VelocityEHS Chemical Processes",
+   "head": "VelocityEHS Chemical Processes",
+   "score": 4,
+   "verdict": "Brand-name headline with no specific offer or outcome gives searchers no reason to click over competitors.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7094748870933940884"
+  },
+  {
+   "plat": "Google",
+   "title": "VelocityEHS Teams Protected",
+   "head": "VelocityEHS Teams Protected",
+   "score": 4,
+   "verdict": "Identical to ad 6, brand-only headline with a generic body and no CTA or offer to differentiate.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6711388790051328549"
+  },
+  {
+   "plat": "Google",
+   "title": "VelocityEHS Safety Management Solution",
+   "head": "VelocityEHS Safety Management - VelocityEHS Safety Solution",
+   "score": 4,
+   "verdict": "Generic category claim with no specific outcome or proof to differentiate.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10058598096781933747"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Preview",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-19T10:02:42",
+ "known": [
+  "1e170c34",
+  "21d9e985",
+  "2951f408",
+  "2bf50b74",
+  "3a251d7f",
+  "55f1f9cf",
+  "74d21eba",
+  "7d1caf9e",
+  "838ae9e6",
+  "85c7acb6",
+  "cdbb72e9",
+  "d1bdde25",
+  "d9d6473a",
+  "ea0b63f4",
+  "f0cea237",
+  "f4c1eb36",
+  "feb48f82",
+  "fef6f8d6"
+ ],
+ "sig": "8c2fe6a5ec000ca8",
+ "gen": "2026-12-19T09:26:16Z"
+}

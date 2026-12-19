@@ -48,6 +48,48 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/13455189021892684347"
+  },
+  {
+   "plat": "Google",
+   "title": "Schedule A MikMak Demo Today",
+   "head": "Schedule A MikMak Demo Today",
+   "score": 4,
+   "verdict": "Pure brand-name CTA with no value proposition or pain point to earn the click.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14976375096761615817"
+  },
+  {
+   "plat": "Google",
+   "title": "Unlock MikMak Insights",
+   "head": "Unlock MikMak Insights",
+   "score": 5,
+   "verdict": "'Map shopper behavior and improve eCommerce performance' is directionally right but too generic to compel a click over rivals.",
+   "tags": [
+    "Vague Value",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5986337402510473816"
+  },
+  {
+   "plat": "Google",
+   "title": "Activez le commerce partout",
+   "head": "Activez le commerce partout",
+   "score": 5,
+   "verdict": "Category-level value claim with no proof or specific outcome for the buyer.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Strong CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6390490274177069918"
   }
  ],
  "hidden": [
@@ -58,18 +100,6 @@
   {
    "plat": "Google",
    "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
   },
   {
    "plat": "Google",
@@ -158,6 +188,6 @@
   "f12d5a77",
   "fd0a0f04"
  ],
- "sig": "598d42d452722fd6",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "56b82c01913d170c",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQHEXS-RwQHSDQ/image-shrink_800/B56ZyOyOr1HYAo-/0/1771922058235/Sanstitre-165png?e=2147483647&v=beta&t=zJmuihl7xOdQHKURIQ1S1NEbmTmc7CUmVdmFVXgSUOU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "La Matinale Facture Electronique",
+   "head": "Inscrivez-vous et venez poser toutes vos questions sur la Facture Electronique !",
+   "score": 6,
+   "verdict": "E-invoicing compliance topic is relevant to the ICP but the recurring-show format dilutes urgency and the offer is thin.",
+   "tags": [
+    "Relevant Topic",
+    "Weak Urgency",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHt-4PA2roAvg/image-shrink_1280/B4EaE0r_k4GYAc-/0/1791885310486/FR_BUSINESS_EXPERT_Matinale-FE-Visuel-gnriquepng?e=2147483647&v=beta&t=rHgIhmyO-bEkJrw7ip6q3iRGiOAwFF0mbYjK9W6iZo0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Descifrando la Orden Ministerial",
+   "head": "👉 Inscribite ahora",
+   "score": 6,
+   "verdict": "Timely compliance hook for Spanish market finance teams, but no AP efficiency pain or product proof.",
+   "tags": [
+    "Compliance Hook",
+    "Event CTA",
+    "No Product Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEMVQWaxJ-TTA/image-shrink_1280/B56aE1N2J1K0Ag-/0/1791894184769/template-claves-1png?e=2147483647&v=beta&t=lnB8Joxlo1CxmacA_v6neGzqGw40XXUGd9eO8k4tYI8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Facturation electronique cas d'usage",
+   "head": "Les principaux cas d’usage 👇",
+   "score": 6,
+   "verdict": "Named expert adds credibility but replay offer is passive and no AP pain is surfaced.",
+   "tags": [
+    "Named Proof",
+    "Compliance Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEUNFBF_npokg/image-shrink_1280/B4EaERDdhtI8Ac-/0/1791287482711/Capturedcran2026-10-06134929png?e=2147483647&v=beta&t=BwKpa7TXqwY4N8M6-MyI3YMld6AeFm75oiUnWtaY-Zk"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -142,6 +172,6 @@
   "f3bbb4b6",
   "f7405a35"
  ],
- "sig": "ff77f98f028d8c69",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "72d56f9c88cf2f65",
+ "gen": "2026-12-19T09:26:16Z"
 }

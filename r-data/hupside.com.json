@@ -48,22 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQGtyufM0Bta1Q/articleshare-shrink_1280_800/B56aCk89h1IQAk-/0/1789473839858?e=2147483647&v=beta&t=vgrwcwjaz-lPovQUXtDfvEcVKnX_q8fFsAc8ftDImn0"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Polished Output Sounds Like Everyone",
+   "head": "AI made it easy to write a polished paper, resume or cover letter. It also made ",
+   "score": 6,
+   "verdict": "Copy names the core AI commoditization pain clearly but stops short of a buyer-role hook or proof.",
+   "tags": [
+    "Sharp Hook",
+    "No Role Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFAB8EtgHHjwQ/videocover-high/B56aDEASa4I4BI-/0/1789994806232?e=2147483647&v=beta&t=RSl_epplzvlOngSQLT5wSqiNUZmaEcuVeOoAWlGojqA"
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "AI Pulls Toward Statistical Average",
+   "head": "Corporate use of AI pulls everyone toward the statistical average. If we aren’t ",
+   "score": 6,
+   "verdict": "Strong philosophical POV on AI homogenization but stays abstract with no evaluator role or offer signal.",
+   "tags": [
+    "Sharp Hook",
+    "No POV Payoff",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQHtfckCOy85bg/feedshare-shrink_1280/B56aCL4t34KMAY-/0/1789053297001?e=2147483647&v=beta&t=ku2eDbYhOH38P6U9dvWo5v4lWwPx8SfX60IsuxorFeU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "What Makes Your Writing Yours",
+   "head": "What makes your writing yours?",
+   "score": 6,
+   "verdict": "Reframe from detection to contribution is on-point conceptually but speaks to individual writers, not evaluating leaders.",
+   "tags": [
+    "Sharp Reframe",
+    "No Role Signal",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -121,6 +150,6 @@
   "d60ef8d2",
   "da8fc7e7"
  ],
- "sig": "7c49a0e323daf732",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "f1ee52fea722f8a1",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -40,18 +40,37 @@
    "tags": [],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQFxnpUBtA_wkA/videocover-high/B56Z0ueoQOKwBk-/0/1774601277538/SnowwhiteSquaremp4?e=2147483647&v=beta&t=txiYbD2OFBIiv2kuBe2KLN7Px3IsWsaFkpFql9V4QIA"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 3
   },
   {
    "plat": "LinkedIn",
-   "score": 4
+   "title": "Request an AI Consultation",
+   "head": "Make your business AI native. No guesswork.",
+   "score": 3,
+   "verdict": "Vague AI pitch with no connection to interactive content, lead gen, or marketer pain.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": ""
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Smart Symptom Checker Quizzes for Patients",
+   "head": "Healthcare ops wasting 3 hrs daily?",
+   "score": 4,
+   "verdict": "Targets healthcare ops buyers, not marketing managers who build interactive lead-gen content.",
+   "tags": [
+    "Wrong Buyer",
+    "Vertical Niche",
+    "No Demand-Gen Hook"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -108,6 +127,6 @@
   "c0bd2fd9",
   "f99eda5c"
  ],
- "sig": "aa84e3c8a3c837cf",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "7b7ac3b4b2a2b2c7",
+ "gen": "2026-12-19T09:26:16Z"
 }

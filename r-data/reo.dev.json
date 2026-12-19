@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5622AQGrh-QMHXd8rw/feedshare-image-high-res/B56aEbufZGG4AY-/0/1791466534795?e=2147483647&v=beta&t=Gwx5fJS97tZtrkaeEwQr2_kZtQuqDp2qExavZ5i0xSo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Reo Agents Free Playground Launch",
+   "head": "Try it for free, and get $50 for your feedback →",
+   "score": 6,
+   "verdict": "Free trial incentive is compelling but 'Technical GTM' jargon.",
+   "tags": [
+    "Weak Hook",
+    "Vague Offer",
+    "Low-friction CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGypUujcM-UHg/image-shrink_1280/B56aDzFaaCIcAc-/0/1790784686247/feedbackgif?e=2147483647&v=beta&t=6jxAOlpHteHcH9iV-ehiJElTESKofwXZ2h80WIgW6wU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI Sales Agent for CTOs",
+   "head": "Try it for free now →",
+   "score": 6,
+   "verdict": "Free trial lowers friction but 'Technical GTM' is vague and CTO framing misses the SDR/AE buyer seeing this ad.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEecShd5ypL4g/image-shrink_1280/B56aDzFRp3K0Ac-/0/1790784653140/no-feedbackgif?e=2147483647&v=beta&t=ENx1yzpr8Wdybj0b8lDiebJk75lMx2fYdNoPjt-5ykk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Largest Agent Library Technical GTM",
+   "head": "Launching the largest library of AI agents for technical prospecting! 🚀🚀🚀 We’",
+   "score": 6,
+   "verdict": "Headline and stats are on-ICP but launch hype and founder photo dilute the demand-gen signal for a cold buyer.",
+   "tags": [
+    "ICP Fit",
+    "Weak Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQGZfIP4_Ry-UA/feedshare-image-high-res/B56aERTbCeIEAU-/0/1791291667000?e=2147483647&v=beta&t=9vbKT3JRs0JY1aUtQUia_rC-LDKg_AaXaMPZbNCrYt8"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -134,6 +164,6 @@
   "e81cb345",
   "f4f99047"
  ],
- "sig": "8185188eef153b2f",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "89ea11cb9da874a7",
+ "gen": "2026-12-19T09:26:16Z"
 }

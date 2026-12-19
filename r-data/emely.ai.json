@@ -48,17 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQFjNG1kgsrywQ/image-shrink_1280/B4DZ3ewWaWJAAg-/0/1777558710239/2563ef46595ad687eaa2f8539c022a6657b5721b33982f94315c3aed035e6f5bpng?e=2147483647&v=beta&t=U7ZsoWoryNFRBjCEsOY02icM9vFIKyQf7WmieS1wCME"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Alem Das Estruturas Genericas de IA",
+   "head": "Sua vantagem competitiva na era da AI",
+   "score": 4,
+   "verdict": "Vague positioning claim with no specific pain, proof, or offer for the ICP buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGfSPg9f7Cbzg/image-shrink_1280/B4DZxX1c37J8Ac-/0/1771000156015/Beyond_Generic_AI_Frameworks_version_7png?e=2147483647&v=beta&t=_A0sXFZa3Qn-X-d124aQY1TIrG7XWgeBPQ1TNKACyIs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Missoes Criticas AI Architecture",
+   "head": "Seu parceiro no desenvolvimento de Inteligência artificial",
+   "score": 5,
+   "verdict": "Mission-critical framing is directionally right but too abstract to earn a click from a compliance buyer.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHv2-XtDvILDQ/image-shrink_1280/B4DZxX1CmKJEAc-/0/1771000048351/Beyond_Generic_AI_Frameworks_version_7png?e=2147483647&v=beta&t=1Jf3R0fzx0_s-5cyxYj5CLOGwK3v3KCWhsSq0HKmBec"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Plataforma de Dados Humanos e IA",
+   "head": "Sua plataforma de dados opensource",
+   "score": 5,
+   "verdict": "Broad data platform pitch touches security but skips private AI, RBAC, and compliance triggers entirely.",
+   "tags": [
+    "Vague Offer",
+    "No Role Signal",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGvWnXJGFmTXQ/image-shrink_1280/B4DZ3e0VfqKAAc-/0/1777559755019/af92ed004280362e084691d9baa4c3c468199c7df34dd1942dc616d16a10ef0fpng?e=2147483647&v=beta&t=XHUj0MfmWsYq_XpTaixCZ55X-TKcfEJ5G0iIcpxuk6s"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 4
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -129,6 +163,6 @@
   "7f6416c7",
   "c7efa5b9"
  ],
- "sig": "fc3d8cb2a5712739",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "5469af3d0d7565a9",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -62,14 +62,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/6374126117322352478"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "How far should AI go in treasury?",
+   "head": "How far should AI be allowed to go in treasury?",
+   "score": 6,
+   "verdict": "Thought-leadership hook lands on-ICP but stops short of a concrete offer or reason to click.",
+   "tags": [
+    "Sharp Hook",
+    "No Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQHz10h88AZGEQ/article-cover_image-shrink_720_1280/B4EaDysilkJkAQ-/0/1790778161873?e=2147483647&v=beta&t=rokcyJmCCnnkhfeaW2FCwMPpWS-SaWfzGQlvZYNGOVI"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -137,6 +146,6 @@
   "dcadf1a4",
   "ddd7f4a8"
  ],
- "sig": "e3982330fd125984",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "c30f2a0bff52f1b8",
+ "gen": "2026-12-19T09:26:16Z"
 }

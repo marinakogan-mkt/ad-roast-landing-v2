@@ -50,21 +50,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5605AQGIqEpugPQ-rg/videocover-high/B56Z_JgENhK0BM-/0/1785792055392?e=2147483647&v=beta&t=mizF4xAR4H6slOXv_tBy5C6GW78mpCZFf4NqDp4yxdM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Agents Are Not Junior Employees",
+   "head": "Nobody wants to be the manager who reads every email and sits in on every call. ",
+   "score": 6,
+   "verdict": "Clever analogy earns attention but the creative shows only mascot robots with no copy, leaving the value proposition unanchored.",
+   "tags": [
+    "Strong Hook",
+    "No Proof",
+    "Weak Creative"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQHC8xO0RZjBDw/videocover-high/B56Z_TtE_AJ8BM-/0/1785963238730?e=2147483647&v=beta&t=pVnYfWZVKgUyNR6ekpypCccDUT_4E8buU0f8Drg0UNY"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Retrospective Flags vs Real Governance",
+   "head": "Most AI governance tooling tells you what happened. Request volume. Cost by team",
+   "score": 6,
+   "verdict": "Sharp contrast hook but creative is a blank dark image, killing scroll-stop power.",
+   "tags": [
+    "Strong POV",
+    "No Visual Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQEAxvlSqk36bg/videocover-high/B56Z_8ZKH1GgBQ-/0/1786645882674?e=2147483647&v=beta&t=0agP1fwKAmCv0cVRG9qZgkpqi79YQHNSWaxvOT4Gcng",
+   "blk": true
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Run Agents Boldly With Guardrails",
+   "head": "Run agents boldly, because AMP has the guardrails. Most teams slow down their AI",
+   "score": 6,
+   "verdict": "Agent guardrails angle fits AI engineering leads but the copy cuts off before naming the one blocker it teases.",
+   "tags": [
+    "ICP Fit",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQEA4veUfLE5PA/videocover-high/B56Z.Lxjv4HUBM-/0/1784756453731?e=2147483647&v=beta&t=J6j_0ENoEExdxSQbwGluF2RoNVcmUFP05zB7TMcmv0U"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -130,6 +160,6 @@
   "e7849bac",
   "f0daf175"
  ],
- "sig": "2fa29cdc008a1418",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "5c3658f893eb8d4c",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,24 +48,54 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/6491530711776040266"
+  },
+  {
+   "plat": "Google",
+   "title": "Food Safety Quality Maturity Assessment",
+   "head": "Food Safety Quality Maturity Assessment",
+   "score": 4,
+   "verdict": "Narrow food-safety framing misses most franchise ops buyers and the CTA is buried.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15353613309859819440"
+  },
+  {
+   "plat": "Google",
+   "title": "Expand Locations, Request A Demo",
+   "head": "Expand Locations - Request A Demo",
+   "score": 5,
+   "verdict": "Demo CTA is right but 'single view of growth' is a vague category claim with no specific outcome for the buyer.",
+   "tags": [
+    "Weak Value",
+    "Generic Hook",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3354098185755482869"
+  },
+  {
+   "plat": "Google",
+   "title": "FranConnect Franchise Training Platform",
+   "head": "FranConnect Franchise Training - FranConnect Training Platform",
+   "score": 5,
+   "verdict": "Retargeting body copy wastes the slot on a generic comeback line instead of a specific training outcome.",
+   "tags": [
+    "Weak Value",
+    "Generic Hook",
+    "Retargeting Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12204421730327748127"
   }
  ],
  "hidden": [
   {
    "plat": "Google",
    "score": 4
-  },
-  {
-   "plat": "Google",
-   "score": 4
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
   },
   {
    "plat": "Google",
@@ -163,6 +193,6 @@
   "e682500e",
   "f3417028"
  ],
- "sig": "b13d6b5492f84df3",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "0fa8e2f2d3acc4c6",
+ "gen": "2026-12-19T09:26:16Z"
 }

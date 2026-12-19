@@ -62,6 +62,34 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/5775289244525251129"
+  },
+  {
+   "plat": "Google",
+   "title": "Be seen before you sell",
+   "head": "Be seen before you sell.",
+   "score": 5,
+   "verdict": "Leaderboard format strips the tagline, leaving only the hook with nothing to act on.",
+   "tags": [
+    "Sharp Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4812676877051706235"
+  },
+  {
+   "plat": "Google",
+   "title": "Be Seen Before You Sell",
+   "head": "Be seen before you sell.",
+   "score": 5,
+   "verdict": "Tagline resonates with the ICP pain but 'allbound B2B growth platform' is a category label with no proof or CTA.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Category",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9938904676081874602"
   }
  ],
  "hidden": [],
@@ -123,6 +151,6 @@
   "b7d23f89",
   "f70ee19e"
  ],
- "sig": "f4004a0c909e7bf3",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "61f03f4c4a40951e",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/6753763809004752259"
+  },
+  {
+   "plat": "Google",
+   "title": "Salesforce Email Specialist",
+   "head": "Salesforce Email Specialist",
+   "score": 6,
+   "verdict": "Platform-specific headline targets the right buyer but no outcome or proof to justify the click.",
+   "tags": [
+    "Platform Signal",
+    "Thin Outcome",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/154229920237304013"
+  },
+  {
+   "plat": "Google",
+   "title": "Marketing Cloud Agency SFMC Email",
+   "head": "Marketing Cloud Agency - SFMC Email Marketing Agency",
+   "score": 6,
+   "verdict": "Client count adds proof but 'fully utilize features' is too vague to win the click.",
+   "tags": [
+    "Weak Value",
+    "Some Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8153724495358025306"
+  },
+  {
+   "plat": "Google",
+   "title": "Pro Salesforce Email Marketing",
+   "head": "Pro Salesforce Email Marketing",
+   "score": 6,
+   "verdict": "Outcome language is present but no proof, no CTA, and 'AI-driven' is now table stakes.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/59247642826474210"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -143,6 +173,6 @@
   "eb14108b",
   "fae98410"
  ],
- "sig": "c297f770d77cfe21",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "742caa20e28e1a5e",
+ "gen": "2026-12-19T09:26:16Z"
 }

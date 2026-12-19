@@ -78,13 +78,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/10251072524273536367"
+  },
+  {
+   "plat": "Google",
+   "title": "Learn Real Life Use Cases Airflow",
+   "head": "Learn Real Life Use Cases. Download your free copy to make the most of Apache Airflow.",
+   "score": 5,
+   "verdict": "Airflow use-case framing is on-topic but 'make the most of' is vague and no pain or outcome is named.",
+   "tags": [
+    "Vague Offer",
+    "No Pain Signal",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16493095817912229439"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -168,6 +178,6 @@
   "f49b08bf",
   "ff453138"
  ],
- "sig": "eba2be7bf60730c9",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "fb63fcfb9cd6540a",
+ "gen": "2026-12-19T09:26:16Z"
 }

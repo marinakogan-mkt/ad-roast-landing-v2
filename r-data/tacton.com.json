@@ -48,20 +48,54 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/1023872207759874304"
+  },
+  {
+   "plat": "Google",
+   "title": "Automate Quotes With Tacton",
+   "head": "Automate Quotes With Tacton",
+   "score": 5,
+   "verdict": "Same headline and stat body as ad 3 with no CTA upgrade; the insight teases but never converts.",
+   "tags": [
+    "Weak CTA",
+    "Split Promise",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15210090708533236056"
+  },
+  {
+   "plat": "Google",
+   "title": "Top-Rated CPQ Precision Manufacturing",
+   "head": "Top-Rated CPQ | Tacton - CPQ | Precision Manufacturing",
+   "score": 6,
+   "verdict": "Hits the right query and buyer but 'Top-Rated' is unanchored.",
+   "tags": [
+    "On Query",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16685461803736159516"
+  },
+  {
+   "plat": "Google",
+   "title": "Automate Complex Quotes Fast",
+   "head": "Automate Complex Quotes Fast",
+   "score": 6,
+   "verdict": "Headline is punchy and on-query but body adds no proof or specific outcome beyond restating the headline.",
+   "tags": [
+    "Good Query Match",
+    "Thin Outcome",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5176781672833287047"
   }
  ],
  "hidden": [
   {
    "plat": "Google",
    "score": 3
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
   },
   {
    "plat": "Google",
@@ -130,6 +164,6 @@
   "e6e15c08",
   "fa118386"
  ],
- "sig": "8cc19159408dbc0a",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "059396b549e42c1e",
+ "gen": "2026-12-19T09:26:16Z"
 }

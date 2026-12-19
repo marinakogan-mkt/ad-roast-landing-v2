@@ -62,18 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/3701609736331503803"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Lia Agentic Product Growth Launch",
+   "head": "We’ve launched Lia, our first step toward fully agentic product growth. Understa",
+   "score": 6,
+   "verdict": "Product UI screenshot shows capability breadth but copy stays abstract, missing a concrete pain or outcome to pull the buyer in.",
+   "tags": [
+    "Vague Offer",
+    "No Pain Hook",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQHnQZxkdH_7Mw/feedshare-shrink_800/B56aDJhWvvJ4Ac-/0/1790087360584?e=2147483647&v=beta&t=ki6TMK5NfenGe-mg-JBjhTkvppJzbj3mn93dIrd2QsU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Meet Userpilot AI Agent Lia Webinar",
+   "head": "After our recent MCP release, we've gone and shipped something bigger: Userpilot",
+   "score": 6,
+   "verdict": "Adoption-gap subheadline is on-ICP but the ad leads with a product name reveal, diluting urgency for a cold audience.",
+   "tags": [
+    "Weak Hook",
+    "On-ICP Message",
+    "Soft CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D22AQHappu3QlyhYg/feedshare-shrink_1280/B4DaCLx5p4HUAM-/0/1789051509902?e=2147483647&v=beta&t=YQ7AOzb8JurnhAUhoOmR97gjIvCGLZ_-WQ6HlrMExU4"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -140,6 +159,6 @@
   "e03c5479",
   "ef3c1521"
  ],
- "sig": "cc6af9033e3aa011",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "9703064737f6b95a",
+ "gen": "2026-12-19T09:26:16Z"
 }

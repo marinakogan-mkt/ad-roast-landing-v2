@@ -64,20 +64,6 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/3172715916388638670"
   },
   {
-   "plat": "Google",
-   "title": "Litify All-In-One Legal Software",
-   "head": "Litify All-In-One Legal Software",
-   "score": 4,
-   "verdict": "Headline is just the brand name and body is a generic category claim with no outcome, proof, or CTA to act on.",
-   "tags": [
-    "Vague Offer",
-    "Thin Outcome",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/8804106938547994316"
-  },
-  {
    "plat": "Meta",
    "title": "Last Legal Platform You Need",
    "head": "Unleash Your Legal Team's Full Potential",
@@ -85,8 +71,7 @@
    "verdict": "Slogan-driven brand line; generic phrasing with little distinct identity.",
    "tags": [],
    "fix": "",
-   "img": "https://scontent.fctg2-1.fna.fbcdn.net/v/t39.35426-6/857437406_1428256102728596_7323662403387662587_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=SKlWSDLuzawQ7kNvwEgchUj&_nc_oc=AdopBypD8v6GVduxm6eJN07QVThqy0wtb0QPDqJGZxmJDbcMz3dnZqgHiq-DDlGvLYo&_nc_zt=14&_nc_ht=scontent.fctg2-1.fna&_nc_gid=vs1EAt1Loqjr_vI26yfVpg&_nc_ss=70389&oh=00_AQWR5FVNY5zqTWRHWxDlWfRDf3ZanCv2mfO9wHy4K7_-8A&oe=6B2889D9",
-   "fresh": true
+   "img": "https://scontent.fctg2-1.fna.fbcdn.net/v/t39.35426-6/857437406_1428256102728596_7323662403387662587_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=SKlWSDLuzawQ7kNvwEgchUj&_nc_oc=AdopBypD8v6GVduxm6eJN07QVThqy0wtb0QPDqJGZxmJDbcMz3dnZqgHiq-DDlGvLYo&_nc_zt=14&_nc_ht=scontent.fctg2-1.fna&_nc_gid=vs1EAt1Loqjr_vI26yfVpg&_nc_ss=70389&oh=00_AQWR5FVNY5zqTWRHWxDlWfRDf3ZanCv2mfO9wHy4K7_-8A&oe=6B2889D9"
   },
   {
    "plat": "Meta",
@@ -100,11 +85,14 @@
     "No Proof"
    ],
    "fix": "",
-   "img": "https://scontent.fctg2-1.fna.fbcdn.net/v/t39.35426-6/900031637_1841729996867453_6052020031714638474_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=1c5bFG3J1vUQ7kNvwFpE1tv&_nc_oc=AdoZh1vlNtIqYnP599ie_2idDn5vYdwDnk8Qi2sHit93wWvENLz7QQsIk98JMyq5qAY&_nc_zt=14&_nc_ht=scontent.fctg2-1.fna&_nc_gid=vs1EAt1Loqjr_vI26yfVpg&_nc_ss=70389&oh=00_AQUSEBiH-NOjgWKXwN9ERr18feNnPucf_ZSQpnpgZUv1PQ&oe=6B2897C9",
-   "fresh": true
+   "img": "https://scontent.fctg2-1.fna.fbcdn.net/v/t39.35426-6/900031637_1841729996867453_6052020031714638474_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=1c5bFG3J1vUQ7kNvwFpE1tv&_nc_oc=AdoZh1vlNtIqYnP599ie_2idDn5vYdwDnk8Qi2sHit93wWvENLz7QQsIk98JMyq5qAY&_nc_zt=14&_nc_ht=scontent.fctg2-1.fna&_nc_gid=vs1EAt1Loqjr_vI26yfVpg&_nc_ss=70389&oh=00_AQUSEBiH-NOjgWKXwN9ERr18feNnPucf_ZSQpnpgZUv1PQ&oe=6B2897C9"
   }
  ],
  "hidden": [
+  {
+   "plat": "Google",
+   "score": 4
+  },
   {
    "plat": "Google",
    "score": 5
@@ -198,6 +186,6 @@
   "d6ca727c",
   "d87133c4"
  ],
- "sig": "e4055ea48dff17ee",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "4ae7f15caf32ca05",
+ "gen": "2026-12-19T09:26:16Z"
 }

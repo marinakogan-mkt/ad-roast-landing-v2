@@ -46,30 +46,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E05AQFZX-vKstPuYw/videocover-high/B4EaDsbFfJKIBU-/0/1790672926215?e=2147483647&v=beta&t=2OQjovpmBuCVGw9ZX9zaOZ1uw2iqjsTk9jewdTFde1I"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The best of employee experience",
+   "head": "Watch Unite 26 on demand, from anywhere",
+   "score": 6,
+   "verdict": "On-ICP topic with real content proof but no pain hook to pull in a cold buyer.",
+   "tags": [
+    "ICP Relevant",
+    "Content Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFzcPGUU_1PBQ/image-shrink_1280/B4DaES690HJAAg-/0/1791318810223/unite3png?e=2147483647&v=beta&t=-zRk3LGGfStBCuPL666AMiRgM36y28bm1NMOS2cIh5E"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Closer Look at Content Studio",
+   "head": "What You Missed at Unite 26: A Closer Look at Content Studio",
+   "score": 6,
+   "verdict": "Product-specific webinar is relevant but alignment framing is vague and the CTA is passive.",
+   "tags": [
+    "ICP Relevant",
+    "Vague Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E1EAQHLUY2xPhqzwA/event-background-image-crop_720_1280/B4EaELgOw_GwAQ-/0/1791194362132?e=2147483647&v=beta&t=e-LC7M3DTHCQLUnguSpd3nva3jBK9Fde1zuoyKZTSiI"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Speed without trust creates more noise",
+   "head": "In today’s workplace, speed matters. But speed without trust creates more noise,",
+   "score": 6,
+   "verdict": "Relatable pain hook but no vertical signal, proof, or clear offer to anchor the click.",
+   "tags": [
+    "Weak Hook",
+    "No Proof",
+    "No Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E05AQHWESt7K5-h9w/videocover-high/B4EaDsrV8.JMBM-/0/1790677194160?e=2147483647&v=beta&t=9a9FqIO8WRrZJZKGsvNtWCsu1by2HXOHagCUjO8y6FU"
   }
  ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  }
- ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -136,6 +157,6 @@
   "e790facb",
   "f4d0e0e3"
  ],
- "sig": "58a8085d3b092303",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "faa58e3fb890b111",
+ "gen": "2026-12-19T09:26:16Z"
 }

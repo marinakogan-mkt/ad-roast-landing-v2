@@ -1,0 +1,185 @@
+{
+ "slug": "kahua.com",
+ "company": "Kahua",
+ "domain": "kahua.com",
+ "buyer": "Capital Program Leaders, Program and Project Managers, Real Estate and Facilities Executives, General Contractors, Specialty Contractors, Defense Contractors, and IT, Finance, and Compliance teams at organizations that own, fund, or deliver",
+ "to_fix": 11,
+ "scored": 17,
+ "avg": 5.9,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "See Every Infrastructure Project",
+   "head": "See Every Infrastructure Project",
+   "score": 5,
+   "verdict": "Right segment, but 'clearer capital reporting' is a category claim with no proof or specific outcome.",
+   "tags": [
+    "Segment Fit",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFynC455-Nr-Q/image-shrink_1280/B4DaJV72IoH4AY-/0/1796738081629/Infrastructure_Ad_1png?e=2147483647&v=beta&t=LjUuXRkZawMNL0vnJE8--Ejcu_D8Clp0orEbjoHoW2s"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Keep Opening Dates in View",
+   "head": "Keep Opening Dates in View",
+   "score": 5,
+   "verdict": "Retail segment pain is real but the value stops at visibility with no proof or outcome.",
+   "tags": [
+    "Good Segment Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGOZi0RnX_6xA/image-shrink_1280/B4DaJV6XgZGYAY-/0/1796737693924/Commercial_Ad_1png?e=2147483647&v=beta&t=PxXJzZtAFHWHzKGDL-Zvdv2ANAiaN8z1Q9JpRJ3TUCk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Protect Construction Margins",
+   "head": "Protect Construction Margins",
+   "score": 5,
+   "verdict": "Pain is real for GC segment but 'Built for builders' is generic with no differentiator or proof.",
+   "tags": [
+    "Good Segment Hook",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFB4JyEuPgxOw/image-shrink_1280/B4DaJV5HGqGcAc-/0/1796737364671/GC_Ad_1png?e=2147483647&v=beta&t=Wpc19C7ZiCQ1BmrO0lvQQkYgihkdEkqwh13Z2oKGU14"
+  },
+  {
+   "plat": "Google",
+   "title": "Project Management Platform Build Smarter",
+   "head": "Project Management Platfrom - Build Smarter With Kahua - Learn The",
+   "score": 4,
+   "verdict": "Typo in headline and generic 'easy-to-implement' copy undercut credibility with capital program buyers.",
+   "tags": [
+    "Typo",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8509842949705936880"
+  },
+  {
+   "plat": "Google",
+   "title": "Kahua Smart Construction Management",
+   "head": "Kahua - Smart Construction Management",
+   "score": 5,
+   "verdict": "Covers costs, documents, and risks but stays at category level with no differentiating hook.",
+   "tags": [
+    "Vague Offer",
+    "Generic Hook",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6556256172630113373"
+  },
+  {
+   "plat": "Google",
+   "title": "Civil Construction Smart Management",
+   "head": "Civil Construction Software - Smart Construction Management",
+   "score": 5,
+   "verdict": "Broad category claim with no specific outcome or proof to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4901247605515958404"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 7,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 6
+  },
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
+  },
+  {
+   "t": "Segment Fit",
+   "n": 3
+  }
+ ],
+ "board_created": "2026-12-19T10:02:42",
+ "known": [
+  "05a1b921",
+  "248bc9d4",
+  "26dd3e43",
+  "286c4079",
+  "44447d76",
+  "48bcba8a",
+  "54cf9ca6",
+  "a4852b69",
+  "c83d5d7b",
+  "d622c263",
+  "d763a8a3",
+  "d81e81a6",
+  "d8dc569a",
+  "de0928c9",
+  "ecca975a",
+  "f1a64a94",
+  "fe34668e"
+ ],
+ "sig": "384d20960cd3fe4d",
+ "gen": "2026-12-19T09:26:16Z"
+}

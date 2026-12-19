@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/13448419785461853405"
-  }
- ],
- "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
   },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Best Card Payment Processing",
+   "head": "Credit, debit, prepaid-virtual - Best card payment processing",
+   "score": 6,
+   "verdict": "Card issuing breadth is on-ICP but outcome claims stay generic with no proof or specifics.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4147948768632044102"
+  },
+  {
+   "plat": "Google",
+   "title": "Cash-In and Cash-Out Wallets",
+   "head": "Cash-In and Cash-Out Wallets - Mobile Financial Services",
+   "score": 6,
+   "verdict": "Wallet use-case is squarely on-ICP but body copy is too generic to compel a platform decision.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/34800105416097003"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -117,6 +136,6 @@
   "cbd5c194",
   "e2969da8"
  ],
- "sig": "2ad13be8698b6a2c",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "c72e11dde48b4d6b",
+ "gen": "2026-12-19T09:26:16Z"
 }

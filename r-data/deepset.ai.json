@@ -48,14 +48,23 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQHG7b7uTkgwyg/image-shrink_1280/B56aCRVQBgGUAg-/0/1789144662984/3A-Directorcostcontrolpng?e=2147483647&v=beta&t=tdZqopG3FlN8EXIqb_ms5ZzIisZcOqU0ohoXR9BVcG4"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Curb runaway AI costs",
+   "head": "Get long term ROI from AI systems with Haystack",
+   "score": 6,
+   "verdict": "Cost control is a real pain but leads with CFO framing, not the architectural lock-in angle that drives this technical ICP.",
+   "tags": [
+    "Wrong Buyer Angle",
+    "Weak Hook",
+    "No Sovereignty Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFjW-B6jm8p9A/image-shrink_1280/B56aCRVvBtLAAc-/0/1789144789996/3B-Directorcostcontrolpng?e=2147483647&v=beta&t=QRZjCjedT18ZmnSxnvDIehrhYnHIa0mw7UQ3XSypQfY"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -119,6 +128,6 @@
   "ed54c1de",
   "f6bbd8e8"
  ],
- "sig": "3a6799af8e9ba277",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "5cc02f146094f1aa",
+ "gen": "2026-12-19T09:26:16Z"
 }

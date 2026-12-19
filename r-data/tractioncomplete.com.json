@@ -62,17 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/4692772745435217504"
+  },
+  {
+   "plat": "Google",
+   "title": "Better Data. Better Decisions.",
+   "head": "Better Data. Better Decisions - Purpose-Built For Salesforce",
+   "score": 6,
+   "verdict": "Pain framing and Salesforce specificity are right but the value claim stays generic with no proof.",
+   "tags": [
+    "Pain Framing",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/134662922935600889"
+  },
+  {
+   "plat": "Google",
+   "title": "Book a Personalized Demo",
+   "head": "Book a Personalized Demo",
+   "score": 6,
+   "verdict": "Covers all the right capabilities but no proof or specific outcome to earn the click.",
+   "tags": [
+    "Clear CTA",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18107873607482882241"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -124,7 +144,7 @@
    "n": 1
   }
  ],
- "board_created": "2026-12-17T01:46:00",
+ "board_created": "2026-12-19T00:01:06",
  "known": [
   "15452703",
   "1b83442b",
@@ -144,6 +164,6 @@
   "f47f310d",
   "fd9e95a4"
  ],
- "sig": "459b7f363fea4a1f",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "f66845f9f9b94caf",
+ "gen": "2026-12-19T09:26:16Z"
 }

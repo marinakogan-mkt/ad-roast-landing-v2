@@ -48,14 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQGlQ7znAx95Ng/image-shrink_1280/B4EZuQI5gnIMAc-/0/1767649811373/EN-Ads-ABMV2png?e=2147483647&v=beta&t=psiPq1vFTue2wIiGjet4Zy3ftOZ2ko_okDxm8xqO6QU"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "38% des marketeurs webinar leads",
+   "head": "38 % des marketeurs ne savent pas si leurs participants webinar valent mieux que",
+   "score": 6,
+   "verdict": "Provocative stat hooks the right buyer but the asset and its contents are not previewed enough to earn the download.",
+   "tags": [
+    "Strong Stat Hook",
+    "Weak Preview",
+    "Right Buyer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG4Tq0Fo5oZwA/ads-document-cover-images_480/B4EaC63aJgIgAw-/0/1789841503690/ProuvezleROIdevosWebinarsavecHubSpotpdf?e=2147483647&v=beta&t=hORBJn2ab9L-aSispiN5gNlSTAQllp33KZ_dVWA3CIE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Guide to ABM Play that Actually Works",
+   "head": "Build a high-impact ABM strategy",
+   "score": 6,
+   "verdict": "Solid asset preview with named contributors, but ABM strategy is a weak bridge to a webinar platform.",
+   "tags": [
+    "Good Asset Preview",
+    "Named Contributors",
+    "Weak Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFKL3BSwMboIw/image-shrink_1280/B4EZuQFtorJ4Ac-/0/1767648976343/EN-Ads-ABMV1png?e=2147483647&v=beta&t=ZJdTI27ddS9Qu9Nrn-T89jMsEkoPQ-6oWwYahQnMdPw"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -119,6 +142,6 @@
   "fc37de07",
   "fc69dab8"
  ],
- "sig": "639e7b388c87eb1b",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "69ed081b1c688db6",
+ "gen": "2026-12-19T09:26:16Z"
 }

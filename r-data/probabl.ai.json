@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/9841707850637012233"
+  },
+  {
+   "plat": "Google",
+   "title": "Scikit-learn Certification",
+   "head": "Scikit-learn Certification",
+   "score": 4,
+   "verdict": "Certification offer is real but no outcome, no proof, and 'Visit Site' CTA wastes high-intent search.",
+   "tags": [
+    "Vague Offer",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1696237534455365530"
+  },
+  {
+   "plat": "Google",
+   "title": "Scikit-learn Certification",
+   "head": "Scikit-learn Certification",
+   "score": 5,
+   "verdict": "Credible source claim but too thin on what the certification delivers or why the buyer needs it now.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4903574481549262324"
+  },
+  {
+   "plat": "Google",
+   "title": "Pro Certification for Data Science Teams",
+   "head": "Pro Certification for Data Science Teams",
+   "score": 5,
+   "verdict": "Packs too many offers into one body, certification plus Skore plus embedded engineering, diluting each individual value prop.",
+   "tags": [
+    "Mixed Messages",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13490555113549380675"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 4
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 6
@@ -149,6 +179,6 @@
   "d4ce9765",
   "e8a884c4"
  ],
- "sig": "47349700d36d7901",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "280886d2998c353f",
+ "gen": "2026-12-19T09:26:16Z"
 }

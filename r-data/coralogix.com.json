@@ -62,17 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/1978134008868989389"
+  },
+  {
+   "plat": "Google",
+   "title": "Coralogix Pricing",
+   "head": "Coralogix Pricing",
+   "score": 5,
+   "verdict": "Pricing headline targets high-intent buyers but body ignores cost or value angle entirely.",
+   "tags": [
+    "High Intent Query",
+    "Vague Offer",
+    "No Cost Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14524437729590344514"
+  },
+  {
+   "plat": "Google",
+   "title": "Coralogix Pricing Full-Stack",
+   "head": "Coralogix Pricing",
+   "score": 5,
+   "verdict": "Pricing headline targets high-intent buyers but body still skips any cost or savings hook.",
+   "tags": [
+    "High Intent Query",
+    "Vague Offer",
+    "No Cost Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10955446032334924218"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 6
@@ -152,6 +172,6 @@
   "e2a8db5c",
   "e7f345a3"
  ],
- "sig": "a9cb998160ecab73",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "2c1404650be8ecf3",
+ "gen": "2026-12-19T09:26:16Z"
 }

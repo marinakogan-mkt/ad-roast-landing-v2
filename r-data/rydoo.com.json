@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/9074083484009516177"
+  },
+  {
+   "plat": "Google",
+   "title": "Expense Software Control and Compliance",
+   "head": "Expense Software That Works - Ensure Control and Compliance - Learn How",
+   "score": 5,
+   "verdict": "Control and compliance framing fits the ICP but 'works' and 'paper trails' stay generic with no specific outcome or proof.",
+   "tags": [
+    "Vague Value",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2621646892714686873"
+  },
+  {
+   "plat": "Google",
+   "title": "Onkosten? Rydoo Helpt",
+   "head": "Onkosten? Rydoo Helpt - Start Met Rydoo - Vraag Een Demo Ann",
+   "score": 5,
+   "verdict": "Matches expense query and offers demo, but value stays generic with no specific outcome or proof.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10765150213752161785"
+  },
+  {
+   "plat": "Google",
+   "title": "Expense Made Easy #1 App",
+   "head": "Rydoo: Expense Made Easy - The #1 Expense Management App",
+   "score": 5,
+   "verdict": "Unsubstantiated '#1' claim and 'highest-rated' badge carry no named proof, leaving the value proposition generic.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6169703994337855804"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 6
@@ -139,6 +169,6 @@
   "e9de883b",
   "ed097ef2"
  ],
- "sig": "994775862093c38c",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "5abef1028be2b786",
+ "gen": "2026-12-19T09:26:16Z"
 }

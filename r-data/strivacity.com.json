@@ -48,22 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/8966141712518396981"
-  }
- ],
- "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
   },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Why This Matters Right Now",
+   "head": "Strivacity - Why This Matters Right Now",
+   "score": 6,
+   "verdict": "Forrester report lends credibility but vague headline wastes the hook for high-intent searchers.",
+   "tags": [
+    "Third-party Proof",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2737555655648300310"
   },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Stop Account Takeover",
+   "head": "Stop account takeover",
+   "score": 6,
+   "verdict": "Relevant pain but no proof, no differentiator, and no CTA to separate it from any CIAM vendor.",
+   "tags": [
+    "Clear Pain",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10754684648734127860"
+  },
+  {
+   "plat": "Google",
+   "title": "Stop Account Takeover",
+   "head": "Stop account takeover",
+   "score": 6,
+   "verdict": "Relevant pain but no proof, no differentiator, and no CTA to separate it from any CIAM vendor.",
+   "tags": [
+    "Clear Pain",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7993851824671515974"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -130,6 +159,6 @@
   "ebdaad70",
   "f166e796"
  ],
- "sig": "80423d4bd00aed07",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "7159f593a982e16f",
+ "gen": "2026-12-19T09:26:16Z"
 }

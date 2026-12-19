@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQHZC7ZwPjP1Vg/image-shrink_1280/B4DZ_7KjnHIIAg-/0/1786625276781/Portal-Image1dashboardpng?e=2147483647&v=beta&t=iFH1v9hGcntq0RpHqIn6HVFjF0L_qyIBhANTa4Utwes"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Flexible data-driven reporting built on allocation calculations",
+   "head": "Flexible, data-driven reporting built directly on your allocation calculations",
+   "score": 6,
+   "verdict": "Reporting-on-calculations angle is relevant but the headline leads with a feature benefit rather than the audit or LP scrutiny pain that drives urgency.",
+   "tags": [
+    "Feature-Led",
+    "Weak Hook",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFvCVVOOrSWaQ/image-shrink_1280/B4DZ_7MDW6JsAc-/0/1786625669004/Reporting-Image1png?e=2147483647&v=beta&t=lSV2YB92nbXT6KSpMTsOOyukmJy1CMd1j3vjlEkE9B0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Turn into a tech-enabled fund admin",
+   "head": "Turn into a tech-enabled fund admin",
+   "score": 6,
+   "verdict": "Correct segment but 'increasingly expect' is vague corporate speak with no concrete outcome or differentiator.",
+   "tags": [
+    "Right Segment",
+    "Corporate Speak",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEh7T6xK2TV2g/image-shrink_1280/B4DZ_7QUPDIIAg-/0/1786626786672/AllocationCalculationEngineImage1png?e=2147483647&v=beta&t=esnc3TZ5xLenC5xc_NHjwhV1z3tCvYKRGlgXx09ehaM"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -127,6 +146,6 @@
   "daa2cef9",
   "e978b14f"
  ],
- "sig": "b337eed0824a5e18",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "5eb14c242d646d32",
+ "gen": "2026-12-19T09:26:16Z"
 }

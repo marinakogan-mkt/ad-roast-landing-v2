@@ -47,22 +47,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQGESFIWO9v6hQ/feedshare-shrink_1280/B4EaCkNi2gHQAM-/0/1789461410326?e=2147483647&v=beta&t=GeSbNDL945ShsfkGtae-u5FcUitltPV97bE8zTXgZM0"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "From Seeing to Knowing",
+   "head": "From Seeing to Knowing!",
+   "score": 5,
+   "verdict": "Newsletter-detour framing is brand content, not demand-gen; the creative illustrates IAM policy confidence gaps but makes no product offer.",
+   "tags": [
+    "Brand Content",
+    "No Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQE66vz60lpdlA/article-cover_image-shrink_720_1280/B4EZ88VbEUIAAQ-/0/1783423680808?e=2147483647&v=beta&t=fYxK129Sdh1Y_N86Xa6g4e0vzgl5v1FideNVZPlbtxs"
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Your AI Agents Are Multiplying",
+   "head": "Your AI Agents Are Multiplying and Nobody's Counting | Techspective: A Unique Perspective on Technology",
+   "score": 6,
+   "verdict": "Thought-leadership hook on ungoverned AI agents is relevant but lands as a media article, not a product offer.",
+   "tags": [
+    "Relevant Angle",
+    "No Product Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQGwIcJuKWIb1A/articleshare-shrink_1280_800/B56aBnXC54JAAk-/0/1788440490243?e=2147483647&v=beta&t=RNMucOfPOT93t8aQ3wvD6yZxg6O2t-vvA7qnUaVcpVs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Redefining IAM Not a New Model",
+   "head": "Redefining IAM: More Than a Marketing Slogan",
+   "score": 6,
+   "verdict": "Skeptic framing resonates with jaded IAM buyers but stops at the problem without showing what Orchid does differently.",
+   "tags": [
+    "Good POV",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5612AQGKnR2TF_USbw/article-cover_image-shrink_720_1280/B56Z.VHLz7G4AQ-/0/1784913120021?e=2147483647&v=beta&t=WfDFnoLKm6Y6Pn-Oh-2y52hZxYvlzOQxG6bzw63u47o"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -130,6 +159,6 @@
   "ea21a453",
   "ec5e23d0"
  ],
- "sig": "b81d93ee372b0c95",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "baee8271255b17f0",
+ "gen": "2026-12-19T09:26:16Z"
 }

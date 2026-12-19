@@ -48,6 +48,20 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/6703444345284594072"
+  },
+  {
+   "plat": "Google",
+   "title": "Car Rental Revenue Management",
+   "head": "Car Rental Revenue Management",
+   "score": 6,
+   "verdict": "Headline nails the buyer role but body copy reverts to generic booking software framing.",
+   "tags": [
+    "Strong Headline",
+    "Weak Body",
+    "Right Vertical"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7387444661687493318"
   }
  ],
  "hidden": [],
@@ -107,6 +121,6 @@
   "bc964629",
   "e40a9c6a"
  ],
- "sig": "7134f0bbe683d2f3",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "d0ab5f6a1df9f996",
+ "gen": "2026-12-19T09:26:16Z"
 }

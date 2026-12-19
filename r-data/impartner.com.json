@@ -62,13 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/13182269821457322139"
+  },
+  {
+   "plat": "Google",
+   "title": "What Is Partner Relationship Management?",
+   "head": "What Is Partner Relationship Management? | Impartner",
+   "score": 5,
+   "verdict": "Glossary-page query capture with no conversion offer; sitelinks add product depth but the main body stays educational.",
+   "tags": [
+    "Off Query",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18322681745685593123"
+  },
+  {
+   "plat": "Google",
+   "title": "What Is a Partner Ecosystem Platform?",
+   "head": "What Is a Partner Ecosystem Platform?",
+   "score": 5,
+   "verdict": "Definitional headline targets early-stage researchers, not buyers ready to act.",
+   "tags": [
+    "Off Query",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6521136226860713623"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -160,6 +184,6 @@
   "f74e4c54",
   "f77c0d02"
  ],
- "sig": "1f1f2fa5c5f1db83",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "5b007b56597a2447",
+ "gen": "2026-12-19T09:26:16Z"
 }

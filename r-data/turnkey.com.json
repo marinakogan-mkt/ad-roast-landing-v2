@@ -47,18 +47,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5605AQGio4gIchgqkQ/videocover-high/B56aDKGGY8H0BQ-/0/1790096993285?e=2147483647&v=beta&t=8YNGGi-LYrbu2wuNsBtVsH7-hxqQTrVDTk9yq7Dt-6w"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Turnkey Earn yield on idle balances",
+   "head": "Turnkey Earn allows platforms to let their users generate yield on idle balances",
+   "score": 6,
+   "verdict": "Relevant use case for fintech builders but copy stays at feature level with no infrastructure or integration hook.",
+   "tags": [
+    "ICP Adjacent",
+    "Feature Not Benefit",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQE1jeGa5Vu1Uw/videocover-high/B56aDzlojdHMBM-/0/1790793127368?e=2147483647&v=beta&t=FfPbbrp9nWUw9vhvyrxrmP4s4AW7t7B-x2Sv5EDKH8o"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Turnkey Swaps native asset trading",
+   "head": "A bit more on Turnkey Swaps 🔄 Let your users trade assets natively, right insid",
+   "score": 6,
+   "verdict": "On-ICP product feature but truncated copy leaves the builder value prop unfinished with no differentiation.",
+   "tags": [
+    "ICP Adjacent",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQGhju7oPs0sSw/videocover-high/B56aCqvS3FJABM-/0/1789570921560?e=2147483647&v=beta&t=XSLq1PK26UOCUzCujyCkCGgDz5kwIDF93hOQ9ebFtWM"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -118,6 +137,6 @@
   "f098458e",
   "f6b026ae"
  ],
- "sig": "408172d02a147103",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "fa264c44c54c64a7",
+ "gen": "2026-12-19T09:26:16Z"
 }

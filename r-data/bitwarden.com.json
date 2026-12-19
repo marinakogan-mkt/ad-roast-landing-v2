@@ -50,6 +50,20 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/1144330203800682491"
   },
   {
+   "plat": "Meta",
+   "title": "99/100 G2 Satisfaction Score",
+   "head": "99/100 G2 satisfaction score",
+   "score": 6,
+   "verdict": "G2 score is strong proof but the reviewer quote targets personal use, weakening enterprise credibility.",
+   "tags": [
+    "Strong Score",
+    "Wrong Reviewer",
+    "Clear CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent-lga3-2.xx.fbcdn.net/v/t39.35426-6/868406266_1004391559373088_4798060115580267478_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=dafev_vDJxgQ7kNvwFnZI_L&_nc_oc=Adq1A73YmXR1Bkw9JHODLxxDPm03NeqbNeg0HKMzV6_Msaz747BfSMjda3Z4jOjvPFU&_nc_zt=14&_nc_ht=scontent-lga3-2.xx&_nc_gid=yWKGh3nf5jxJWvFv2EA8lA&_nc_ss=70180&oh=00_AQSYl2cynCQ-90OMzH9tc-cJh1xcq9rJdFcT5x7FMVaqvQ&oe=6B07142F"
+  },
+  {
    "plat": "Google",
    "title": "Manage Passwords Syncs Across All Devices",
    "head": "Manage Passwords Syncs Across All Devices",
@@ -64,25 +78,20 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/7255507451545055772"
   },
   {
-   "plat": "Meta",
-   "title": "99/100 G2 Satisfaction Score",
-   "head": "99/100 G2 satisfaction score",
-   "score": 6,
-   "verdict": "G2 score is strong proof but the reviewer quote targets personal use, weakening enterprise credibility.",
+   "plat": "Google",
+   "title": "Bitwarden Password Manager Open Source",
+   "head": "Bitwarden Password Manager - Open Source Password Manager",
+   "score": 5,
+   "verdict": "Body copy opens with a strong enterprise hook, and mixed Spanish sitelinks suggest audience targeting inconsistency.",
    "tags": [
-    "Strong Score",
-    "Wrong Reviewer",
-    "Clear CTA"
+    "Mixed Audience",
+    "Vague Offer"
    ],
    "fix": "",
-   "img": "https://scontent-lga3-2.xx.fbcdn.net/v/t39.35426-6/868406266_1004391559373088_4798060115580267478_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=dafev_vDJxgQ7kNvwFnZI_L&_nc_oc=Adq1A73YmXR1Bkw9JHODLxxDPm03NeqbNeg0HKMzV6_Msaz747BfSMjda3Z4jOjvPFU&_nc_zt=14&_nc_ht=scontent-lga3-2.xx&_nc_gid=yWKGh3nf5jxJWvFv2EA8lA&_nc_ss=70180&oh=00_AQSYl2cynCQ-90OMzH9tc-cJh1xcq9rJdFcT5x7FMVaqvQ&oe=6B07142F"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1244547302646884299"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 6
@@ -184,6 +193,6 @@
   "d2d003b1",
   "ff9acc8f"
  ],
- "sig": "00f9a149d61ea2e0",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "42f120cc40a8c785",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,21 +48,50 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/117644699233621496"
+  },
+  {
+   "plat": "Google",
+   "title": "Managed PostgreSQL Free Tier",
+   "head": "Managed PostgreSQL Database - Get Started with a Free Tier",
+   "score": 6,
+   "verdict": "Free tier and AI-optimisation angle are solid hooks but value stays generic with no specific outcome.",
+   "tags": [
+    "Clear Offer",
+    "Vague Value",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15403277066794746119"
+  },
+  {
+   "plat": "Google",
+   "title": "Fully Managed PostgreSQL No Credit Card",
+   "head": "Fully Managed PostgreSQL - No Credit Card Needed",
+   "score": 6,
+   "verdict": "No-credit-card hook lowers friction well but 'see why developers are switching' promises a reason it never delivers.",
+   "tags": [
+    "Low Friction",
+    "Vague Value",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15838992104689562381"
+  },
+  {
+   "plat": "Google",
+   "title": "PostgreSQL for Analytics $5/month",
+   "head": "PostgreSQL for Analytics $5/month",
+   "score": 6,
+   "verdict": "Price anchor and comparison hook are strong.",
+   "tags": [
+    "Price Anchor",
+    "Comparison Signal"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/749079121754755340"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -134,6 +163,6 @@
   "e15feea7",
   "e3035fad"
  ],
- "sig": "20242e6834f77e54",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "9b450bbeda865aad",
+ "gen": "2026-12-19T09:26:16Z"
 }

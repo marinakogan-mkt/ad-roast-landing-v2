@@ -48,14 +48,23 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQEM3e0xlchzYQ/videocover-high/B56aBAFIgFIwAo-/0/1787781486243?e=2147483647&v=beta&t=J_pCb-5mz0LEM5q0DCMgJSGkhYNQFZY8-uoUoAMC8nE"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Your CFO isn't in culture conversations",
+   "head": "Your CFO probably isn't in your culture conversations. And that's a problem. How",
+   "score": 6,
+   "verdict": "C-suite buy-in angle is relevant but this is thought leadership, not a product offer.",
+   "tags": [
+    "Relevant Pain",
+    "No Product Offer",
+    "Thought Leadership"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQH-UNd_WxKH4w/videocover-high/B56aBkOryNHUBM-/0/1788387970279?e=2147483647&v=beta&t=w3eTL0mHV_UrSVHR7TG76vG3VqIYZv9mb0GBVSTybHc"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -119,6 +128,6 @@
   "c9df1cd5",
   "ff6c6ca2"
  ],
- "sig": "1c2fd7511047ee6b",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "4ab0ef3d466bec9e",
+ "gen": "2026-12-19T09:26:16Z"
 }

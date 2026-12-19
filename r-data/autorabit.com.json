@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQE_QMiKtHiSzA/image-shrink_1280/B56aDaX_xFJ4Ac-/0/1790370119028/GTMCampaign_ScaleDevSecOps_Linkedin_Direction2_Version1png?e=2147483647&v=beta&t=QFAeknmxsTtohMfk7gV_tyoLbzph2qj-bRo1ounxESg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your Integrations Are the Blind Spot",
+   "head": "Protect Critical Workflows From Hidden Integration Dependencies",
+   "score": 6,
+   "verdict": "Integration blind-spot framing resonates but stays too broad, missing the Salesforce-specific and compliance context the ICP needs.",
+   "tags": [
+    "Relevant Pain",
+    "No Salesforce Signal",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGm47Jd3tNauQ/image-shrink_1280/B56aDaWdsiJ4Ac-/0/1790369717333/GTMCampaign_GovernAPIs_Linkedin_Direction2_Version2png?e=2147483647&v=beta&t=pu-FlxHkZk-SyESHkvJLB6vy1Qw9CpEJ0hI5WP8SYxs"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Stop Scaling Bad Processes",
+   "head": "Help More Salesforce Teams Deliver Without Creating More Chaos",
+   "score": 6,
+   "verdict": "Relatable pain for platform leaders but drops compliance and security entirely, weakening ICP fit for regulated enterprises.",
+   "tags": [
+    "Relevant Pain",
+    "No Compliance Signal",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEjA-9AdRD8vw/image-shrink_1280/B56aDaX7qLJQAc-/0/1790370102201/GTMCampaign_ScaleDevSecOps_Linkedin_Direction1_Version2png?e=2147483647&v=beta&t=3SRIblGf0RYfMtSrodQMcsrIpU7YWJgeWquEOpnPEe0"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your APIs Are Outgrowing Your Controls",
+   "head": "See the Dependencies That Can Turn One Change Into a Bigger Problem",
+   "score": 6,
+   "verdict": "API governance angle is relevant but too generic, lacking Salesforce specificity and any proof to earn the click.",
+   "tags": [
+    "Relevant Pain",
+    "No Salesforce Signal",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGB2S0r6FQw6A/image-shrink_1280/B56aDaWLVeIEAg-/0/1790369642130/GTMCampaign_GovernAPIs_Linkedin_Direction1_Version2png?e=2147483647&v=beta&t=38vU17H4WOf1wyiVjZLHr-7oW1s0hQywNMj7eBBXCgk"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -147,6 +177,6 @@
   "e4f89c85",
   "ea2a4687"
  ],
- "sig": "a9958410729a5b65",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "e649eb600898b114",
+ "gen": "2026-12-19T09:26:16Z"
 }

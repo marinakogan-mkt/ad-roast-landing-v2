@@ -48,21 +48,50 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/12150742309902664443"
+  },
+  {
+   "plat": "Google",
+   "title": "Employee Gifting Deliver Gifts",
+   "head": "Sendoso: Employee Gifting - Deliver Gifts...",
+   "score": 5,
+   "verdict": "HR and people-ops segment is on-ICP.",
+   "tags": [
+    "Right Segment",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3325042353396883353"
+  },
+  {
+   "plat": "Google",
+   "title": "Goody? Meet Sendoso",
+   "head": "Goody? Meet Sendoso",
+   "score": 5,
+   "verdict": "Comparison hook names a rival but the body reverts to a generic value line with no differentiator or CTA.",
+   "tags": [
+    "Named Rival",
+    "Generic Body",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8305190556807657470"
+  },
+  {
+   "plat": "Google",
+   "title": "Sendoso #1 Gifting Software",
+   "head": "Sendoso, #1 Gifting Software",
+   "score": 5,
+   "verdict": "Number-one claim is unattributed and the body is a generic value line shared across multiple ads, so no proof or CTA lands.",
+   "tags": [
+    "Unbacked Claim",
+    "Generic Body",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5054168265737651729"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 6
@@ -158,6 +187,6 @@
   "f06afa4d",
   "f8ecf133"
  ],
- "sig": "774177eeb970809a",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "8726775b8c56f9f9",
+ "gen": "2026-12-19T09:26:16Z"
 }

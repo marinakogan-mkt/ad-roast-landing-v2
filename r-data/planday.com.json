@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/10463259271225972801"
+  },
+  {
+   "plat": "Google",
+   "title": "Ledelsesoppgaver pa ett sted",
+   "head": "Ledelsesoppgaver pa ett sted",
+   "score": 5,
+   "verdict": "Time tracking and payroll export are relevant but the headline is vague and no CTA or proof is present.",
+   "tags": [
+    "Vague Headline",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16059878559692487894"
+  },
+  {
+   "plat": "Google",
+   "title": "Planday online schema Personalhantering",
+   "head": "Planday - Planday online schema - Personalhantering ett stalle",
+   "score": 5,
+   "verdict": "Market-leader claim is unsubstantiated and body stays generic despite good sitelink depth.",
+   "tags": [
+    "Unbacked Claim",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14358142615352161856"
+  },
+  {
+   "plat": "Google",
+   "title": "Vaktliste",
+   "head": "Vaktliste",
+   "score": 5,
+   "verdict": "Headline matches the query but body is a generic market-leader claim with no specific outcome.",
+   "tags": [
+    "Query Match",
+    "Generic Hook",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13927870420656596446"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -154,6 +184,6 @@
   "ea743b7d",
   "f3b47678"
  ],
- "sig": "daec30eae32c6bd4",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "064a21a160c8dd2d",
+ "gen": "2026-12-19T09:26:16Z"
 }

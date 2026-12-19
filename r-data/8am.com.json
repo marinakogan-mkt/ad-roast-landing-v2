@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/8680800672439108179"
+  },
+  {
+   "plat": "Google",
+   "title": "Law Firm Management Software",
+   "head": "Law Firm Management Software",
+   "score": 4,
+   "verdict": "CRM angle is plausible but no CTA, no proof, and no specific outcome leave the ad flat.",
+   "tags": [
+    "Weak CTA",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9140203330079276323"
+  },
+  {
+   "plat": "Google",
+   "title": "8am Legal Billing Software",
+   "head": "8am Legal Billing Software",
+   "score": 5,
+   "verdict": "Hits the right buyer but value prop stays generic with no specific outcome or proof.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8499910944415472180"
+  },
+  {
+   "plat": "Google",
+   "title": "Start Using Legal AI",
+   "head": "Start Using Legal AI - Trusted by Law Firms",
+   "score": 5,
+   "verdict": "Proof section is vague and anonymous, and the AI value claim lacks a specific outcome.",
+   "tags": [
+    "Vague Value",
+    "Anonymous Proof",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6645152668740897983"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 4
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -175,6 +205,6 @@
   "eee02025",
   "ef796066"
  ],
- "sig": "f8ded3c8a22fa9e8",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "e1bc3cada4335171",
+ "gen": "2026-12-19T09:26:16Z"
 }

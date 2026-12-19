@@ -36,20 +36,6 @@
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQEgF76fjXXl4w/image-shrink_1280/B4DaGxkyr8LUAY-/0/1793980574696/3-1080x1080png?e=2147483647&v=beta&t=LXDa1VDCEKXcK0ayN4aqZ7Yc-p2pTJe4KNfSw4Joj2M"
   },
   {
-   "plat": "LinkedIn",
-   "title": "Temporada de evaluacion de desempeno",
-   "head": "Tu próximo ciclo de evaluación, más simple.",
-   "score": 6,
-   "verdict": "Pain framing is relatable but 'agilizas el proceso' is vague and no outcome metric or proof backs the claim.",
-   "tags": [
-    "Relatable Pain",
-    "Vague Value",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFL2npAMjtMTw/image-shrink_1280/B4DaGxor2cHIAY-/0/1793981595241/5-1080x1080png?e=2147483647&v=beta&t=izw61mHrt5fXzzy-cBmbK2-jmtl0e8D_BkKRAJaGNG0"
-  },
-  {
    "plat": "Google",
    "title": "Sistema de RRHH para empresas",
    "head": "Sistema de RRHH para empresas",
@@ -78,19 +64,6 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/8191331734438902395"
   },
   {
-   "plat": "Google",
-   "title": "Plataforma HR Humand App",
-   "head": "Plataforma HR Humand - App Humand - Construye una...",
-   "score": 5,
-   "verdict": "Modular pitch and AI mention add some differentiation.",
-   "tags": [
-    "Vague Value",
-    "Weak Sitelinks"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/8859776230824778228"
-  },
-  {
    "plat": "Meta",
    "title": "Agende sua demo gratuita",
    "head": "Agende sua demo gratuita",
@@ -103,12 +76,29 @@
    ],
    "fix": "",
    "img": "https://scontent-lga3-2.xx.fbcdn.net/v/t39.35426-6/731131392_1230636780124500_3367005144615130912_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=4tx_gM8Mlw0Q7kNvwFFM2Vm&_nc_oc=Adp6CHgrEINPqBjcZkF000HKtQB_R653PniDXQCaXG3_h6GP4C51KnwjBGW8pbl2ESF7KophBhLePBzq_MvCa1Hc&_nc_zt=14&_nc_ht=scontent-lga3-2.xx&_nc_gid=yLfRFGWd_OXQFSh82Rx2Zw&_nc_ss=70180&oh=00_AQR2sBZXUvOiFbxeBKJDV7E85s2ZReE0LnuSW9kCm7L4yw&oe=6B03F60B"
+  },
+  {
+   "plat": "Google",
+   "title": "Plataforma HR Humand App",
+   "head": "Plataforma HR Humand - App Humand - Construye una...",
+   "score": 5,
+   "verdict": "Modular pitch and AI mention add some differentiation.",
+   "tags": [
+    "Vague Value",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8859776230824778228"
   }
  ],
  "hidden": [
   {
    "plat": "Google",
    "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
   },
   {
    "plat": "Google",
@@ -185,6 +175,6 @@
   "f2a734ab",
   "fbb48f21"
  ],
- "sig": "b101a1f3cfeb0d7e",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "40656b112c4aafbe",
+ "gen": "2026-12-19T09:26:16Z"
 }

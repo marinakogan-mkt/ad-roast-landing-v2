@@ -76,14 +76,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/3922415108348996877"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Real-time Analytics No Compromises",
+   "head": "Every great team has a secret weapon.",
+   "score": 6,
+   "verdict": "Creative value prop is sharp but the text headline is generic and in-ad proof is absent on a cold LinkedIn feed.",
+   "tags": [
+    "No Proof",
+    "Generic Hook",
+    "Sharp Creative"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHt5QlFBDG4AQ/image-shrink_1280/B56aA_GEZXI0Ac-/0/1787764950852/image692png?e=2147483647&v=beta&t=kacuAq4BTpbttXidHy29ecateIZUyiLOlMyF_OKl9e4"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -149,6 +158,6 @@
   "fe3155e2",
   "ffdea4c2"
  ],
- "sig": "2505a4bd5d76af42",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "623a00ab00f23b97",
+ "gen": "2026-12-19T09:26:16Z"
 }

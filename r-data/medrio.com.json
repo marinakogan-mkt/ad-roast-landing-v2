@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/4033967487579747676"
+  },
+  {
+   "plat": "Google",
+   "title": "Clinical Data Management Leading",
+   "head": "Clinical Data Management - Leading...",
+   "score": 5,
+   "verdict": "Right category, right buyer.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10300078391258793649"
+  },
+  {
+   "plat": "Google",
+   "title": "All-in-One Platform Schedule Demo",
+   "head": "All-in-One Platform - See How We're Different - Schedule a Demo",
+   "score": 5,
+   "verdict": "High-intent demo CTA is right but 'streamlined, cost-effective, integrated suite' is category-generic with no specific outcome or differentiator for the EDC buyer.",
+   "tags": [
+    "Vague Value",
+    "Weak Sitelinks",
+    "Strong CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12769338543676173809"
+  },
+  {
+   "plat": "Google",
+   "title": "RTSM Clinical Trial System",
+   "head": "RTSM Clinical Trial System - Best RTSM for Clinical Trials",
+   "score": 5,
+   "verdict": "Tenure claim and feature bullets are present but no concrete outcome or specific differentiator lifts this above category-level copy.",
+   "tags": [
+    "Thin Outcome",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9002383881135797560"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -163,6 +193,6 @@
   "e7552e5a",
   "e7cd070f"
  ],
- "sig": "4071a60b2f9c4889",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "257e4c83b7d07106",
+ "gen": "2026-12-19T09:26:16Z"
 }

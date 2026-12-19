@@ -18,8 +18,7 @@
     "Vague Offer"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHx0aW-D_FE7w/videocover-high/B4EaDICWAQIMBI-/0/1790062458548?e=2147483647&v=beta&t=wn0miZxkWTnaz31FphRnTqhME_doERCIMEOTJW4B9XA",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHx0aW-D_FE7w/videocover-high/B4EaDICWAQIMBI-/0/1790062458548?e=2147483647&v=beta&t=wn0miZxkWTnaz31FphRnTqhME_doERCIMEOTJW4B9XA"
   },
   {
    "plat": "Google",
@@ -47,8 +46,27 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/10706155835270840484",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10706155835270840484"
+  },
+  {
+   "plat": "Meta",
+   "title": "AI CRM for Houston",
+   "head": "The AI CRM for Houston",
+   "score": 3,
+   "verdict": "Local-market CRM pitch, but no concrete outcome or CTA to act on.",
+   "tags": [],
+   "fix": "",
+   "img": "https://scontent-bos5-1.xx.fbcdn.net/v/t39.35426-6/830467502_2002064090503990_982128458842043960_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=b5ImOz_wed4Q7kNvwGHlzLz&_nc_oc=AdoOkga1edR-hepieT6qx66DgR7kM12keSFIV92BEF9PxYqTBmTQ1MBcUcL_uVR30gwrAYwSF3mDUJBQv9YJGnoM&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=eIQMYqopTxW8u6vySrgsrg&_nc_ss=70389&oh=00_AQVx1eHwHflJ3atDMxNQZJupJITrnA8OpB6gH4kWZ7b-SQ&oe=6B28BD19"
+  },
+  {
+   "plat": "Meta",
+   "title": "Houston Builds. Reevo Helps.",
+   "head": "Houston Builds. Reevo Helps.",
+   "score": 4,
+   "verdict": "Local civic-pride slogan, not a true false positive: forgettable brand play with no offer.",
+   "tags": [],
+   "fix": "",
+   "img": "https://scontent-bos5-1.xx.fbcdn.net/v/t39.35426-6/825267388_1092103593813433_3068834521336419639_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=375iPXZ0jJ4Q7kNvwGR981I&_nc_oc=AdrWf_mYhPs4sljbhFh1LsLX6naB0xNDSENme39ticQ3mJI5EG4iflYb2jmdHf6sSofSTQH65Xf1AmMNxLpU4Mkn&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=Ngjn0ZJTeL7TFME5xNjl_Q&_nc_ss=70389&oh=00_AQXXjXgeKPq7HHi_RHF6LsXytzpPzKpoSoguCvJlPxJ8Mw&oe=6B28C292"
   },
   {
    "plat": "Google",
@@ -62,50 +80,16 @@
     "Right Pain"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/13601753036827093001",
-   "fresh": true
-  },
-  {
-   "plat": "Meta",
-   "title": "AI CRM for Houston",
-   "head": "The AI CRM for Houston",
-   "score": 3,
-   "verdict": "Local-market CRM pitch, but no concrete outcome or CTA to act on.",
-   "tags": [],
-   "fix": "",
-   "img": "https://scontent-bos5-1.xx.fbcdn.net/v/t39.35426-6/830467502_2002064090503990_982128458842043960_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=b5ImOz_wed4Q7kNvwGHlzLz&_nc_oc=AdoOkga1edR-hepieT6qx66DgR7kM12keSFIV92BEF9PxYqTBmTQ1MBcUcL_uVR30gwrAYwSF3mDUJBQv9YJGnoM&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=eIQMYqopTxW8u6vySrgsrg&_nc_ss=70389&oh=00_AQVx1eHwHflJ3atDMxNQZJupJITrnA8OpB6gH4kWZ7b-SQ&oe=6B28BD19",
-   "fresh": true
-  },
-  {
-   "plat": "Meta",
-   "title": "Houston Builds. Reevo Helps.",
-   "head": "Houston Builds. Reevo Helps.",
-   "score": 4,
-   "verdict": "Local civic-pride slogan, not a true false positive: forgettable brand play with no offer.",
-   "tags": [],
-   "fix": "",
-   "img": "https://scontent-bos5-1.xx.fbcdn.net/v/t39.35426-6/825267388_1092103593813433_3068834521336419639_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=375iPXZ0jJ4Q7kNvwGR981I&_nc_oc=AdrWf_mYhPs4sljbhFh1LsLX6naB0xNDSENme39ticQ3mJI5EG4iflYb2jmdHf6sSofSTQH65Xf1AmMNxLpU4Mkn&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=Ngjn0ZJTeL7TFME5xNjl_Q&_nc_ss=70389&oh=00_AQXXjXgeKPq7HHi_RHF6LsXytzpPzKpoSoguCvJlPxJ8Mw&oe=6B28C292",
-   "fresh": true
-  },
-  {
-   "plat": "Meta",
-   "title": "Stop Spending on CRMs",
-   "head": "Stop spending on CRMs. Start earning with Reevo.",
-   "score": 5,
-   "verdict": "Provocative hook is undercut by vague outcome claims with no proof or specifics.",
-   "tags": [
-    "Sharp Hook",
-    "Vague Offer",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://scontent-bos5-1.xx.fbcdn.net/v/t39.35426-6/937031129_2047137365959700_408227832125061912_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=M4yGG7DiuiYQ7kNvwEa3slD&_nc_oc=AdognN41ZicreH7W3FxUltlIzAwBz44ms65shoTSq217fdPInn2V0DF1oN72ozBIA7jQrpKX4oJNsV3Om2XNsBhM&_nc_zt=14&_nc_ht=scontent-bos5-1.xx&_nc_gid=KUnZihy-huBHZhkNMN7SWA&_nc_ss=70389&oh=00_AQVpq_nRR3Ms9ROmxKz8DEgjFTZAD2MNPiSh93MWGOuVjg&oe=6B28AAE6",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13601753036827093001"
   }
  ],
  "hidden": [
   {
    "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Meta",
    "score": 5
   },
   {
@@ -175,7 +159,7 @@
    "n": 2
   }
  ],
- "board_created": "2026-12-17T01:43:59",
+ "board_created": "2026-12-19T00:00:29",
  "known": [
   "0d44bdd2",
   "0e26db08",
@@ -204,6 +188,6 @@
   "ea7eb606",
   "f19c7039"
  ],
- "sig": "07238cfa69d35f49",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "74312e5dd3ed8af5",
+ "gen": "2026-12-19T09:26:16Z"
 }

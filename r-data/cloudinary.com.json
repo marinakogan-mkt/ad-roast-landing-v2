@@ -36,20 +36,6 @@
    "img": "https://media.licdn.com/dms/image/v2/D5610AQHOmU4SYDRgYg/image-shrink_1280/B56aGhyji6JcAc-/0/1793715747300/Fast_Win_adLinkedin03png?e=2147483647&v=beta&t=4kct5mQGRyuwn2HoBbyUPS7dMRK997amyPDYCDc8u7E"
   },
   {
-   "plat": "LinkedIn",
-   "title": "Looks Sharp, Loads Fast",
-   "head": "Looks Sharp, Loads Fast",
-   "score": 6,
-   "verdict": "Catchy headline and UI proof of delivery pipeline, but no conversion metric or customer name to justify the click.",
-   "tags": [
-    "Sharp Hook",
-    "Product Shown",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQFpFkKa2HmGwQ/image-shrink_1280/B56aGhyjZkHQAc-/0/1793715746694/Fast_Win_adLinkedin02png?e=2147483647&v=beta&t=aKqtlYc4SlwtXX0a68egvtTgYHq7TwQoikAoH4520cM"
-  },
-  {
    "plat": "Google",
    "title": "Free AI Cartoon Generator",
    "head": "Free AI Cartoon Generator - Try It Free Online",
@@ -78,20 +64,6 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/11583376264164728985"
   },
   {
-   "plat": "Google",
-   "title": "Upload Images Get Links",
-   "head": "Upload Images, Get Links - Free Image Hosting",
-   "score": 3,
-   "verdict": "Free image hosting for developers is adjacent but misses the enterprise scale and transformation value prop.",
-   "tags": [
-    "Wrong Buyer",
-    "Thin Outcome",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/1262356551827312514"
-  },
-  {
    "plat": "Meta",
    "title": "Four Million Build with Cloudinary",
    "head": "🎉 Four million of you now build with Cloudinary. Thank you. 💙",
@@ -104,6 +76,20 @@
    ],
    "fix": "",
    "img": "https://scontent-lhr11-1.xx.fbcdn.net/v/t39.35426-6/850210772_1773102521488649_4787894903335029836_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=9twV6L32ZIEQ7kNvwGx23h_&_nc_oc=AdrbkX_OlUrlj29x-r2HE9TUkMUNTTsl02RYK1zwGadmeTuK8aAh347I87OgYMOoPBkiv_ICQhHP-uyjta7vF7lH&_nc_zt=14&_nc_ht=scontent-lhr11-1.xx&_nc_gid=OxBQEc0WZbchZSIgGzK1JA&_nc_ss=70389&oh=00_AQWIaLp96rUUNoR8-Vju-O-f-L4KmAIWTaRAmLHG2t02Ug&oe=6B1438A6"
+  },
+  {
+   "plat": "Google",
+   "title": "Upload Images Get Links",
+   "head": "Upload Images, Get Links - Free Image Hosting",
+   "score": 3,
+   "verdict": "Free image hosting for developers is adjacent but misses the enterprise scale and transformation value prop.",
+   "tags": [
+    "Wrong Buyer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1262356551827312514"
   }
  ],
  "hidden": [
@@ -126,6 +112,10 @@
   {
    "plat": "Google",
    "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
   }
  ],
  "platforms": [
@@ -194,6 +184,6 @@
   "df5addf9",
   "e4e51388"
  ],
- "sig": "ad13d63ce5989803",
- "gen": "2026-12-18T17:31:01Z"
+ "sig": "e20c5caa0ae4740f",
+ "gen": "2026-12-19T09:26:16Z"
 }

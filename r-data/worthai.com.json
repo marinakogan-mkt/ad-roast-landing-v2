@@ -62,6 +62,20 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/4356751348889635385"
+  },
+  {
+   "plat": "Google",
+   "title": "Instant Decision-Making with Worth Score",
+   "head": "Instant Decision-Making with Worth Score™",
+   "score": 6,
+   "verdict": "Score visual is compelling but no data proof or ICP pain named to earn the click.",
+   "tags": [
+    "Clear CTA",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3052014915618424041"
   }
  ],
  "hidden": [],
@@ -130,6 +144,6 @@
   "c3f277cb",
   "e9750dc3"
  ],
- "sig": "8af16ac88c47aca0",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "49893c7f390b5b54",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/17599327062080520996"
+  },
+  {
+   "plat": "Google",
+   "title": "Employer of Record Italy",
+   "head": "Employer of Record Italy",
+   "score": 6,
+   "verdict": "Query match is tight but no differentiator or proof separates Rivermate from any rival.",
+   "tags": [
+    "Strong Query Match",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8973802951820923916"
+  },
+  {
+   "plat": "Google",
+   "title": "Employer of Record Lithuania",
+   "head": "Employer of Record Lithuania",
+   "score": 6,
+   "verdict": "Query match is tight but value stops at category description with no differentiator or proof.",
+   "tags": [
+    "On Query",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13465565933095590269"
+  },
+  {
+   "plat": "Google",
+   "title": "Hire Remotely in 150 Countries",
+   "head": "Hire Remotely in 150 Countries",
+   "score": 6,
+   "verdict": "Matches the query and covers scope, but '100% locally compliant' is the only differentiator and no outcome or proof sharpens it.",
+   "tags": [
+    "Clear Scope",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4705947853055279223"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -151,6 +181,6 @@
   "f27ecab4",
   "f5719ba3"
  ],
- "sig": "fa21a58f1972a06f",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "8bd0ff352ee018f8",
+ "gen": "2026-12-19T09:26:16Z"
 }

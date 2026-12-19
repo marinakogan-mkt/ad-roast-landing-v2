@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQEHZPEaw2bpNw/feedshare-shrink_1280/B4EaFdgaSPHAAM-/0/1792570140091?e=2147483647&v=beta&t=YKg49mE00hyp4-iwMIrxvdmmhd_5lVBQqgzVXMjGlLo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "What's next for your business",
+   "head": "Subscription & payment experts on what’s changing in subscriptions",
+   "score": 6,
+   "verdict": "Expert social proof panel is credible but the hook is too broad to stop a subscription-business buyer cold.",
+   "tags": [
+    "Social Proof",
+    "Generic Hook",
+    "Weak Role Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQG_60nJi2d8QQ/image-shrink_1280/B4EaFT0n1gKEAc-/0/1792407666313?e=2147483647&v=beta&t=ccfleFv9MQsEbe5Oe5ZKIMIjKMxt2rVg1PEoI5dIIxc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Benchmark Européen des Modèles par Abonnement",
+   "head": "Notre rapport de Benchmark Européen des Modèles d'Abonnements est disponible ! I",
+   "score": 6,
+   "verdict": "Report announcement with a credibility hook but no specific data point to sharpen the click impulse.",
+   "tags": [
+    "Vague Hook",
+    "Clear Offer",
+    "Strong CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQEKN1JZKTIfXg/feedshare-shrink_1280/B56aFZMcThHAAM-/0/1792497796634?e=2147483647&v=beta&t=jqzflE3q2R5qDBuDjtFLUPh77sb9sIM981S3zk_XfJQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "6 Assumptions About Subscription Businesses",
+   "head": "We tested subscription assumptions with surprising result",
+   "score": 6,
+   "verdict": "Curiosity framing is solid but the creative is busy and no single surprising finding is surfaced to compel the click.",
+   "tags": [
+    "Generic Hook",
+    "Weak First Words",
+    "Clear Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEarTdmb2-kgw/image-shrink_1280/B4EaFT0mbfGQAg-/0/1792407660573?e=2147483647&v=beta&t=W5Gq9YKgOLGzV9u5LkA0BT7Gud8gKFfIisql6KGFdAc"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
-  },
   {
    "plat": "LinkedIn",
    "score": 6
@@ -135,6 +165,6 @@
   "fb918f4f",
   "fd8e18fd"
  ],
- "sig": "85dae1b253809059",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "2d21c57da3a6417c",
+ "gen": "2026-12-19T09:26:16Z"
 }

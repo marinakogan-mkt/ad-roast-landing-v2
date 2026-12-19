@@ -62,14 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/10254415786845168461"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 5
+   "title": "Fake Faces Out, Real Customers In",
+   "head": "Fake faces out. Real customers in.",
+   "score": 5,
+   "verdict": "Crisp deepfake-detection line fits the ICP pain but the creative shows only the venue with no product detail.",
+   "tags": [
+    "Sharp Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEfo4cn-B4cbA/image_627_1200/B56aErTC6HJQAQ-/0/1791727775585/LinkedIn_banners_Money_2020_USA_2026_1200x628_-_2png?e=2147483647&v=beta&t=bBYk4fnlU0tlgfy9CFi8aW_X99gjWec3_1zxyl7htwU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Fraud Never Sees Us Coming",
+   "head": "Fraud never sees us coming.",
+   "score": 5,
+   "verdict": "Punchy villain framing lands on-ICP but no specific capability or outcome is named before the meeting CTA.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Weak Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQH_CTLfQSVjqg/image-shrink_1280/B4EaErR8d2JAAc-/0/1791727487059/LinkedIn_banners_Money_2020_USA_2026_1200x628_-_3png?e=2147483647&v=beta&t=kfIsNtpjJHA70P0VK6s2_5vDfrZup2RQyAHqnwCeLzI"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -136,6 +159,6 @@
   "f39cac30",
   "fee0806c"
  ],
- "sig": "b0f1dcf63942bb44",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "7016863b83f29341",
+ "gen": "2026-12-19T09:26:16Z"
 }

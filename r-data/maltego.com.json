@@ -62,17 +62,37 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/14049021755426932190"
+  },
+  {
+   "plat": "Google",
+   "title": "Be More Efficient With Maltego",
+   "head": "Be More Efficient With Maltego - Learn about OSINT Tools online",
+   "score": 5,
+   "verdict": "Efficiency promise is generic and 'Learn about OSINT Tools online' signals awareness intent, not conversion.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15535458646869400760"
+  },
+  {
+   "plat": "Google",
+   "title": "Maltego Community CTF",
+   "head": "Maltego Community CTF",
+   "score": 6,
+   "verdict": "Body copy nails the core pain with a concrete time claim but the CTF headline creates a confusing mismatch with the product pitch.",
+   "tags": [
+    "Split Promise",
+    "Strong Value Line",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17017389915821481629"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -150,6 +170,6 @@
   "e0491789",
   "ef9fcb8a"
  ],
- "sig": "dc3f4f07ed09cd0d",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "1f8fb3da5f105bc8",
+ "gen": "2026-12-19T09:26:16Z"
 }

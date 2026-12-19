@@ -48,6 +48,48 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/14717071123786860040"
+  },
+  {
+   "plat": "Google",
+   "title": "One Workspace for Outbound",
+   "head": "One Workspace for Outbound",
+   "score": 5,
+   "verdict": "Consolidation pain is real for ICP but two thin bullets without proof or CTA leave it forgettable.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13471076882631237443"
+  },
+  {
+   "plat": "Google",
+   "title": "One Workspace for Outbound",
+   "head": "One Workspace for Outbound",
+   "score": 5,
+   "verdict": "Consolidation angle fits ICP but single benefit shown is too thin to earn a click.",
+   "tags": [
+    "Vague Offer",
+    "Thin Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10459533394977228522"
+  },
+  {
+   "plat": "Google",
+   "title": "One Workspace for Outbound",
+   "head": "One Workspace for Outbound",
+   "score": 5,
+   "verdict": "Consolidation angle fits ICP but single benefit shown is too thin to earn a click.",
+   "tags": [
+    "Vague Offer",
+    "Thin Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13329778922880875176"
   }
  ],
  "hidden": [
@@ -118,6 +160,6 @@
   "f5eb5434",
   "fb7394f5"
  ],
- "sig": "f783af74b797aae6",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "23f0bcaf8416cc24",
+ "gen": "2026-12-19T09:26:16Z"
 }

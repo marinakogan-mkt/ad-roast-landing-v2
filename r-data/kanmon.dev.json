@@ -48,14 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5622AQHImnibCutLHQ/feedshare-image-high-res/B56aBnihuBIwAU-/0/1788443499646?e=2147483647&v=beta&t=U8DjJnb53cghcJgy6skhPuEUMqBtFK-bjne9fH4N6zc"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Your supplier gets paid before payout lands",
+   "head": "Bridge the cash timing behind cross-border orders.",
+   "score": 6,
+   "verdict": "Crisp cash-timing pain for cross-border marketplaces, but speaks to the merchant not the platform builder embedding the product.",
+   "tags": [
+    "Specific Pain",
+    "Wrong Buyer Level",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH7eX4ud-GJtQ/image-shrink_1280/B56aCMvy69JIAc-/0/1789067735018/Cross-BorderMarketplaceSellersCash-flowtensionpng?e=2147483647&v=beta&t=rmoGAKBYVSwaeGEU1WcIBjn9vBhNvBw7o728qsQ3P1k"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "What opportunities are your customers missing",
+   "head": "Do your merchant customers lose opportunities because they don't have the cash o",
+   "score": 6,
+   "verdict": "'Your customers' framing correctly addresses the platform builder, but the question is too broad with no proof or offer to close.",
+   "tags": [
+    "Right Buyer Frame",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQHm0To_D8yIWw/feedshare-shrink_1280/B56aBdJcs5KEAM-/0/1788269153445?e=2147483647&v=beta&t=zZLMQ7Cf7SjRgv2MHp_OK0N5JBMS6qaY96ZdXNQ-ME4"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -119,6 +142,6 @@
   "e3b083ad",
   "ed513992"
  ],
- "sig": "69658930d8ad9fb9",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "e6f8dee26d88bd3c",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/1110720194225624382"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Agent Observability",
+   "head": "AI Agent Observability",
+   "score": 5,
+   "verdict": "Technically specific enumeration matches the ICP query but reads like a feature list with no outcome or CTA.",
+   "tags": [
+    "On Query",
+    "Thin Outcome",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17613383486260280696"
+  },
+  {
+   "plat": "Google",
+   "title": "Detect Model Drift Easily",
+   "head": "Detect Model Drift Easily",
+   "score": 5,
+   "verdict": "Generic 'award-winning' claim with no named award or number, and 'any model, any cloud' reads as filler rather than proof.",
+   "tags": [
+    "Vague Offer",
+    "Unbacked Claim",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17126854301582627978"
+  },
+  {
+   "plat": "Google",
+   "title": "Monitor and Analyze LLMs",
+   "head": "Fiddler AI Observability - Monitor and Analyze LLMs",
+   "score": 5,
+   "verdict": "Matches the query well but value stops at category claims with no specific outcome.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1941864508625053675"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -158,6 +188,6 @@
   "e7598209",
   "fc238081"
  ],
- "sig": "d7193ea79723fe2f",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "0102bbe29de3620f",
+ "gen": "2026-12-19T09:26:16Z"
 }

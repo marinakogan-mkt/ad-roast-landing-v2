@@ -48,17 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/5175770682325147626"
+  },
+  {
+   "plat": "Google",
+   "title": "Guide to Scale GTM Strategy",
+   "head": "The Guide to Sales Enablement - Scale Your GTM Strategy",
+   "score": 5,
+   "verdict": "Broad topic matches the query but body copy trails into a category list with no specific outcome.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3467370259864794340"
+  },
+  {
+   "plat": "Google",
+   "title": "Sales Enablement Resources and Templates",
+   "head": "Sales Enablement Resources, Guides and Templates - Highspot",
+   "score": 5,
+   "verdict": "Resource hub headline matches a broad search but no specific asset or finding is previewed to earn the click.",
+   "tags": [
+    "Vague Offer",
+    "No Preview",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1916820173895008988"
+  },
+  {
+   "plat": "Google",
+   "title": "Sales Playbooks and Plays Category",
+   "head": "Sales Playbooks and Plays Category - Highspot",
+   "score": 5,
+   "verdict": "Captures a relevant search query but the category-page framing and 'and more' body offer no specific insight to pull the reader in.",
+   "tags": [
+    "Teaser Only",
+    "No POV",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9359950222222321982"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -162,6 +196,6 @@
   "eb9482c6",
   "f12de5ff"
  ],
- "sig": "da4c4f0f5c5dfce5",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "a021d66af05546e2",
+ "gen": "2026-12-19T09:26:16Z"
 }

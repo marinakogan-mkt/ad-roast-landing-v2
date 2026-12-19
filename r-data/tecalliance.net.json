@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5610AQHqWn3wkpQXGA/image-shrink_1280/B56aBihUvpHMAc-/0/1788359298325/MakeorBuyPOV3ENpng?e=2147483647&v=beta&t=v3_KYesPM-wiJqLUts_UsifmNJOaNcm5K_NLkXzTcJk"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Make or Buy? Time-to-Market bestimmt",
+   "head": "👉 Lesen Sie den Artikel und erfahren Sie mehr im vollständigen Whitepaper.",
+   "score": 6,
+   "verdict": "Time-to-market angle is relevant but the hook stays generic without a specific proof point or number.",
+   "tags": [
+    "Relevant Pain",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQH05yVI-lf8Ug/image-shrink_1280/B56aBidYIOHMAc-/0/1788358263587/MakeorBuyPOV3DEpng?e=2147483647&v=beta&t=xilLTtdF8ED5C6o4SrbTEwjW1QpIsBcE_rD2Symr0LA"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make your products easier to find",
+   "head": "Read more",
+   "score": 6,
+   "verdict": "Benefit is real but the hook is too generic and no proof or specificity separates it from any catalogue tool.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEq0J-EhYG17Q/image-shrink_1280/B56aDJGlWMG0Ac-/0/1790080341635/Productvisibilitypng?e=2147483647&v=beta&t=GR6v4TIOrbDKpa50_Sm6Yf4VC3sY_EmudtpL3ulDa-g"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -127,6 +146,6 @@
   "dd5d6663",
   "fab00d1a"
  ],
- "sig": "576dfd2700dcafa2",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "26cb106f084bb60a",
+ "gen": "2026-12-19T09:26:16Z"
 }

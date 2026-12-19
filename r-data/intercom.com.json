@@ -76,20 +76,26 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/5458034306776048257"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Customer Service",
+   "head": "AI Customer Service",
+   "score": 5,
+   "verdict": "Broad headline and unsubstantiated 'best-performing' claim offer no proof or CTA to earn the click.",
+   "tags": [
+    "Vague Offer",
+    "Unbacked Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3154609043333849786"
   }
  ],
  "hidden": [
   {
    "plat": "Google",
    "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
   },
   {
    "plat": "Google",
@@ -178,6 +184,6 @@
   "f94e9dcf",
   "ff5e7b49"
  ],
- "sig": "4e37c3c8ae347e0b",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "76f5cd8af2ff1a89",
+ "gen": "2026-12-19T09:26:16Z"
 }

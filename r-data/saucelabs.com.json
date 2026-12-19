@@ -48,25 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/13596330389075043326"
+  },
+  {
+   "plat": "Google",
+   "title": "Scalable Test Automation Try Free",
+   "head": "Scalable Test Automation Try Free",
+   "score": 5,
+   "verdict": "Headline is a pure category label with no hook; body copy is identical to other ads, making this the weakest differentiator in the set.",
+   "tags": [
+    "Generic Hook",
+    "Thin Outcome",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16848650540467942140"
+  },
+  {
+   "plat": "Google",
+   "title": "Cross-Browser Testing Try Free",
+   "head": "Cross-Browser Testing",
+   "score": 5,
+   "verdict": "Category-level headline with no differentiator or outcome beyond 'scalable and reliable'.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2811868105307055642"
+  },
+  {
+   "plat": "Google",
+   "title": "Cross-Browser Testing Try Free",
+   "head": "Cross-Browser Testing",
+   "score": 5,
+   "verdict": "Identical copy to ad #1, category-level claim with no specific outcome or proof.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17705296761505604393"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -155,6 +181,6 @@
   "d59321a8",
   "fc3a709d"
  ],
- "sig": "468aebc836e06ce5",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "9e2f27986333d26d",
+ "gen": "2026-12-19T09:26:16Z"
 }

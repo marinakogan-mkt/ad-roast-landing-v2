@@ -32,20 +32,6 @@
    "img": "https://media.licdn.com/dms/image/v2/D5610AQHk6jrPwGfDbg/image-shrink_1280/B56Zp5S1UxIYAM-/0/1762971573116/CFOGuideAd_1080x1080_Bpng?e=2147483647&v=beta&t=a1S5nbNlr4e_dlNPHjBj_EQKGKK4C7TPZe2Tmi1KZQM"
   },
   {
-   "plat": "LinkedIn",
-   "title": "The Controller's Guidebook",
-   "head": "Measure your close, then speed it up",
-   "score": 6,
-   "verdict": "Controller-specific title and KPI angle are on-point but 'Accounting Excellence in Unprecedented Times' is vague and no teaser finding is shared.",
-   "tags": [
-    "Right Buyer",
-    "No Preview",
-    "Vague Subtitle"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQG3Dm-FHreRJw/image-shrink_1280/B56Zp5j5jJJ4AU-/0/1762976047081/ControllersGuidebook_1080x1080_Bpng?e=2147483647&v=beta&t=WYZ-P_rqusg3EFla7ikXzeN82BfiANvL8rXDVUnG058"
-  },
-  {
    "plat": "Google",
    "title": "End-to-End Bank Reconciliation Tech",
    "head": "End-to-End Reconciliations - Bank Reconciliation Tech",
@@ -73,20 +59,6 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/17072514663477136106"
   },
   {
-   "plat": "Google",
-   "title": "Automate Financial Processes FloQast",
-   "head": "Automate Financial Processes - Consolidate Tech with FloQast",
-   "score": 5,
-   "verdict": "Platform breadth message is coherent but generic, no specific outcome, no proof.",
-   "tags": [
-    "Generic Value",
-    "No Proof",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/16843778526199927556"
-  },
-  {
    "plat": "Meta",
    "title": "Two Extra Weeks Each Year",
    "head": "More time saved, less manual work with FloQast.",
@@ -99,6 +71,20 @@
    ],
    "fix": "",
    "img": "https://scontent.fmxp5-1.fna.fbcdn.net/v/t39.35426-6/627528129_759826086722005_3749112921570840630_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=hjbK77Ey_wAQ7kNvwHtHaFF&_nc_oc=Adp6Io3YEJ_Q6Qb_asV4H4dCxBPsosc5uYgednIjbe4y9_6PXCzrpQA5b64B_1n68No&_nc_zt=14&_nc_ht=scontent.fmxp5-1.fna&_nc_gid=pdVCVg2c9-18anzEPjqB7Q&_nc_ss=70389&oh=00_AQWbqbQW9rtD6LkMRCm2HKYlEEnIvgYudCWhoa80EhzciA&oe=6B11A705"
+  },
+  {
+   "plat": "Google",
+   "title": "Automate Financial Processes FloQast",
+   "head": "Automate Financial Processes - Consolidate Tech with FloQast",
+   "score": 5,
+   "verdict": "Platform breadth message is coherent but generic, no specific outcome, no proof.",
+   "tags": [
+    "Generic Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16843778526199927556"
   }
  ],
  "hidden": [
@@ -120,6 +106,10 @@
   },
   {
    "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
    "score": 6
   },
   {
@@ -195,6 +185,6 @@
   "f07b69cf",
   "fb87ed9c"
  ],
- "sig": "01773944e01438ae",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "54c302f7bae8b0dd",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQF7zrapow2C7g/feedshare-shrink_480/B4EaDsfEFcI8Ao-/0/1790673961608?e=2147483647&v=beta&t=m-1FjDog4sddYKS7GSeS_tYKBYkJN1jeD2jC15KZ0zQ"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Delta and Hyatt exclusive loyalty partnership",
+   "head": "Delta and Hyatt didn't just announce a partnership last week. They announced tha",
+   "score": 6,
+   "verdict": "Sharp loyalty exclusivity angle speaks to ICP fear of being locked out, but Caravelo's role never appears.",
+   "tags": [
+    "Strong Hook",
+    "ICP Relevant",
+    "No POV"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEh3ncCB_lYew/feedshare-shrink_1280/B4EaCpTD3LIIAM-/0/1789546741883?e=2147483647&v=beta&t=QEqeZWIhoANHpqYT-A-O6AKAt70_T-hiU3_Yd_90OQ8"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Does your airline status still count",
+   "head": "Does your airline status still count when you fly the same group's low-cost airl",
+   "score": 6,
+   "verdict": "Thought-leadership hook lands with the right buyer but stops short of a product offer or CTA.",
+   "tags": [
+    "Sharp Hook",
+    "No CTA",
+    "No Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEw7LI9FAJGRQ/feedshare-shrink_1280/B4EaEMrAk1G0AM-/0/1791213964282?e=2147483647&v=beta&t=u2ZMzYqF7NqAXWjLS6oXQ6w7Rk_N5AxTJNbHpW9J3YQ"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -120,6 +139,6 @@
   "f809affd",
   "fc163a6f"
  ],
- "sig": "552e7f738693be02",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "7d5541bacba6ed3e",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQENDdkhMLnVcw/articleshare-shrink_1280_800/B56Z1vVqycJ8Ac-/0/1775689445374?e=2147483647&v=beta&t=3b-bO4Y3o8_EkuzE8ehYwIMYeAaMoF7cGRK9ejspqdk"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Tour the Platform",
+   "head": "One Platform for Safe Enterprise AI - See it in Action",
+   "score": 6,
+   "verdict": "Unified platform framing is right but 'safe to use and deploy' is too generic to compel a CISO click.",
+   "tags": [
+    "Clear ICP Fit",
+    "Vague Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQGxMIJLJ9YdkA/image-shrink_1280/B56Z3f7GHAKgAk-/0/1777578304207/WIT-SocialAssets_Interactive_demo_5?e=2147483647&v=beta&t=WF4R0XX1uc6AusVE4wlBYRzaR_FDqZRjfd5et9pV4ec"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "AI ROI Starts With Visibility",
+   "head": "You Can’t Measure AI ROI If You Can’t See AI Usage",
+   "score": 6,
+   "verdict": "ROI angle broadens appeal to executives but drifts from the security and governance pain that drives this ICP to buy.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHx9Eg_EPjjcA/image-shrink_1280/B56Z3acgwBJ0Ag-/0/1777486401394/WAI-AIROI1?e=2147483647&v=beta&t=xVyIo-zbcR9uFwUl2Hdj5OROaUBeNpHt4764p2uC7vc"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -126,6 +145,6 @@
   "e47342de",
   "f858ab53"
  ],
- "sig": "5325d62f22b4aa3b",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "ba8be8b1f8a7e268",
+ "gen": "2026-12-19T09:26:16Z"
 }

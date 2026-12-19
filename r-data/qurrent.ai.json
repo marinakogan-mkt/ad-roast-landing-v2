@@ -48,18 +48,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/sync/v2/D5627AQEhaandTTT1zQ/articleshare-shrink_1280_800/B56ZomXqRUJoAQ-/0/1761580328707?e=2147483647&v=beta&t=0WObfLsPEzvPcRd6TUX0Xd4t9h8OrSMm_xYvIffKZ6Q"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Your Next BPO Is Qurrent",
+   "head": "Qurrent - Reliable Digital Workforces",
+   "score": 6,
+   "verdict": "Landing page screenshot as ad creative buries the strong headline and proof logos behind a confusing format.",
+   "tags": [
+    "Strong Differentiator",
+    "Clear Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/sync/v2/D4D27AQE7k1vJe_-xRA/articleshare-proxy-image-offsite-ads_627_1200/B56Z5xQ8sBHwAI-/0/1780016731485?e=2147483647&v=beta&t=3NaS44jjeV3LLPYW_6qj8PtvaZNGWLRTVqnq7EJ8CQE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Finance Operations Run For You",
+   "head": "Agentic BPO for Finance Operations",
+   "score": 6,
+   "verdict": "Same core promise as ad 0 but slightly shorter creative copy reduces differentiation weight.",
+   "tags": [
+    "Clear Positioning",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFXy2B0ZAvrIA/image-shrink_1280/B56aCnMLHWGcAc-/0/1789511381681/Financeoperationsrunforyou_V1png?e=2147483647&v=beta&t=XCqeScc-Cl1PIaCuTmQu_HEEVNh1XFFvv09ZG2VU91Q"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -121,6 +140,6 @@
   "ef8ed37d",
   "f92de2b8"
  ],
- "sig": "356f0b91e6a3a6d0",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "b17c80c40b9a887d",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -40,14 +40,23 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQGxwlvh0n4wUA/image-shrink_1280/B4EaCqgJ1SHYAc-/0/1789566951048/Ad1RetailloyaltyLoyaltyManagerEcommerceManagerpng?e=2147483647&v=beta&t=RCXzZb1dmOnK4jgoraBD3LFjg45Nyfp_a9ilxTYXGow"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Hummel Gamification Big Commercial Difference",
+   "head": "Read the full customer story 👇",
+   "score": 6,
+   "verdict": "Quote is vague with no metric, and 'big commercial difference' without a number leaves the outcome dimension weak.",
+   "tags": [
+    "Named Customer",
+    "No Outcome Number",
+    "Vague Quote"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFmXVXQbVaQuQ/image-shrink_1280/B4EZ_w.OmcKwAc-/0/1786454272891/StaticSquareNordicHummelCaseStudyAd_yellowpng?e=2147483647&v=beta&t=C8TfYxPviRUyfYd-QRySQ1b7MMSY4SCsogQnJ9ozOck"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -109,6 +118,6 @@
   "d9f76e0b",
   "dea53a90"
  ],
- "sig": "9fd73f333fadf3af",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "1e8e875f6083db47",
+ "gen": "2026-12-19T09:26:16Z"
 }

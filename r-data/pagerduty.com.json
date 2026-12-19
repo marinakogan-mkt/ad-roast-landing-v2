@@ -62,17 +62,37 @@
    ],
    "fix": "",
    "img": "https://scontent.fbts12-1.fna.fbcdn.net/v/t39.35426-6/857141838_1117799680735870_6506603503877336807_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Sh7lj7zcv3kQ7kNvwHyYyxa&_nc_oc=AdqtHX5UDNZRZkZ0s26g7h3WESrUTiGkeCtRO762M6MsTkWNnb44EdWa8u6Kyv3K-zg&_nc_zt=14&_nc_ht=scontent.fbts12-1.fna&_nc_gid=I6SxvLE5LNv1I1CeNzfV2w&_nc_ss=70389&oh=00_AQS2wRLYTEa2X1cS2o8xCstGZrftkMto89IipHARHZ7ZVA&oe=6B0B32BF"
+  },
+  {
+   "plat": "Google",
+   "title": "Built for SMB Engineering Teams",
+   "head": "Built for SMB Engineering Teams",
+   "score": 5,
+   "verdict": "SMB framing directly contradicts the mid-market to enterprise ICP, limiting relevance for the primary buyer.",
+   "tags": [
+    "Wrong Buyer",
+    "Clear Segment",
+    "Free Trial CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8809715642145284249"
+  },
+  {
+   "plat": "Google",
+   "title": "Contact PagerDuty On-Call Small Businesses",
+   "head": "Contact PagerDuty On-Call Small Businesses",
+   "score": 5,
+   "verdict": "SMB and startup targeting misses the enterprise ICP.",
+   "tags": [
+    "Wrong Buyer",
+    "Vague Offer",
+    "Free Trial CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16311521504037869524"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 6
@@ -137,6 +157,6 @@
   "dfe52a7b",
   "e614bb6b"
  ],
- "sig": "6bfefdadddd3e130",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "3eb580581d3ab648",
+ "gen": "2026-12-19T09:26:16Z"
 }

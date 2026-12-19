@@ -48,17 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E10AQEEoe3aPIYXZg/image-shrink_1280/B4EaFV0bE1IQAc-/0/1792441168625/Recreate_for_new_image_size_2K_20261018045400jpg?e=2147483647&v=beta&t=P7fSCupcDhocA8gbHpYKOmPv_3H8jTIYPO6MvnTbx_k"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Better People Performance. Better Business Results.",
+   "head": "Better People Performance. Better Business Results.",
+   "score": 4,
+   "verdict": "Identical to ad 5 in copy and structure, same generic tagline with no proof or CTA to differentiate or convert.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHYuISHyBtWpQ/image-shrink_1280/B4EaA96_EzGoAc-/0/1787745268285/Manager_and_employee_reviewing_p_2026082108532jpeg?e=2147483647&v=beta&t=CWFLzQ1No86wBhkCiP21XYraDxgE0bOyJTpbF6IZrIg"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "When Your People Grow",
+   "head": "When Your People Grow, Your Business Grows.",
+   "score": 4,
+   "verdict": "Aspirational headline lands on the right buyer but no proof, no specific outcome.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEBjANRmmghwQ/image-shrink_1280/B4EaFV2Q7DIwAc-/0/1792441651263/Recreate_for_new_image_size_2K_20261018045346jpg?e=2147483647&v=beta&t=Yx9ls9NnKbJcPcIJeNQrWyflPhYTNxgM2IGEnySkk34"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "One Platform. Better Performance.",
+   "head": "One Platform. Better Performance.",
+   "score": 5,
+   "verdict": "Pain of disconnected tools is named well but no proof, no specific outcome, and no CTA to convert the interest.",
+   "tags": [
+    "Clear Pain",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEE_t1ck_ebtw/image-shrink_1280/B4EaBC7tOzG8Ac-/0/1787829343409/Remove_copy_keep_logo_2026082615572jpeg?e=2147483647&v=beta&t=ZD0jVc7fCDTCoAKsgWEVPgY0yGpt8vTRmPJFh618ghw"
   }
  ],
  "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 4
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 5
-  },
   {
    "plat": "LinkedIn",
    "score": 5
@@ -126,6 +160,6 @@
   "dd1ba6f8",
   "f4d24fca"
  ],
- "sig": "e4699a343f8aa104",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "d6dca22740d32b9c",
+ "gen": "2026-12-19T09:26:16Z"
 }

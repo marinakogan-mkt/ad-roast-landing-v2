@@ -46,18 +46,37 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D22AQGV2Ol_VCEUXg/feedshare-shrink_1280/B4DaFYyiFKLEAM-/0/1792491004993?e=2147483647&v=beta&t=GXRj3njp9xYsUD2y1LbfnW4Q8Qr_1IIkAfHf4C9kObg"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "I'm Attending ADIPEC 2026",
+   "head": "Cenosco is exhibiting at ADIPEC 2026, and I will be on the floor with the team. ",
+   "score": 5,
+   "verdict": "Brand / culture post, not a demand-gen ad; judge it on brand lift, not buyer fit.",
+   "tags": [
+    "Event Awareness",
+    "No Offer",
+    "Brand Play"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGoO9nuG41F8w/feedshare-image-high-res/B4EaFaGPZHKoAY-/0/1792512948057?e=2147483647&v=beta&t=zCytL6HwOE1csCz1vJVEes8t-2sIRQLX9znGQfgeyQE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "API RBI 581 or S-RBI: Which Methodology?",
+   "head": "Two engineers can look at the same corroding pipe, run two different Risk-Based ",
+   "score": 6,
+   "verdict": "Good methodology framing but the closing line is a truism that softens the hook.",
+   "tags": [
+    "Clear Role Signal",
+    "Vague Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D1FAQH2hmJFyw2AGg/feedshare-document-cover-images_480/B4DaFYPbiHJcBA-/0/1792481804432?e=2147483647&v=beta&t=4DDMj1oRMEf22vgWP6a7Y8rKDFq97s_LJIXo526FQEY"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -125,6 +144,6 @@
   "f01d154e",
   "f3be3282"
  ],
- "sig": "310452324760faad",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "8898c1a7205443ca",
+ "gen": "2026-12-19T09:26:16Z"
 }

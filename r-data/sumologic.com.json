@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/648789090537109833"
+  },
+  {
+   "plat": "Google",
+   "title": "Govern AI with Sumo Logic",
+   "head": "Govern AI with Sumo Logic",
+   "score": 5,
+   "verdict": "Relevant pain but generic brand headline and no CTA or proof to drive a click.",
+   "tags": [
+    "Generic Hook",
+    "No CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/589550383021799271"
+  },
+  {
+   "plat": "Google",
+   "title": "Get The Demo, Logs to Insights",
+   "head": "Get The Demo - Hobart, Tasmania",
+   "score": 5,
+   "verdict": "Clean value line on log-to-insight speed, but geo token in headline and zero proof leave it generic.",
+   "tags": [
+    "Thin Outcome",
+    "No Proof",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11347877244420231453"
+  },
+  {
+   "plat": "Google",
+   "title": "What is agentic AI",
+   "head": "What is agentic AI",
+   "score": 5,
+   "verdict": "Educates on agentic AI but the bridge to Sumo Logic's SIEM value is thin and the CTA is passive.",
+   "tags": [
+    "No Bridge",
+    "Weak CTA",
+    "Teaser Only"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1521278188770622205"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
   {
    "plat": "Google",
    "score": 5
@@ -151,6 +181,6 @@
   "d56a1972",
   "ef9b3b54"
  ],
- "sig": "c392b3f60677c055",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "898a4890364a76c8",
+ "gen": "2026-12-19T09:26:16Z"
 }

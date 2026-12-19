@@ -19,8 +19,7 @@
     "No Proof"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGKrU3kGQRnug/image-shrink_1280/B4DaGcg9WpH4Ac-/0/1793627248352/Basic-plan-page-graphic-1-1png?e=2147483647&v=beta&t=_n9lDThJyTqrw3XgrrreLQiNv2b2ikO9_HW3CrA6AFw",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGKrU3kGQRnug/image-shrink_1280/B4DaGcg9WpH4Ac-/0/1793627248352/Basic-plan-page-graphic-1-1png?e=2147483647&v=beta&t=_n9lDThJyTqrw3XgrrreLQiNv2b2ikO9_HW3CrA6AFw"
   },
   {
    "plat": "LinkedIn",
@@ -34,8 +33,7 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHhy4e_e8nPmg/image-shrink_1280/B4DZ_Ofhr3JsAc-/0/1785875799104/fa_dpa_linkedin-ads-r2-1200x1200-1jpg?e=2147483647&v=beta&t=JWWFfTHHduEm_BpdVef-d3ur-CCvLO5ffgyDgI_BaAs",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHhy4e_e8nPmg/image-shrink_1280/B4DZ_Ofhr3JsAc-/0/1785875799104/fa_dpa_linkedin-ads-r2-1200x1200-1jpg?e=2147483647&v=beta&t=JWWFfTHHduEm_BpdVef-d3ur-CCvLO5ffgyDgI_BaAs"
   },
   {
    "plat": "Google",
@@ -78,13 +76,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/8942307143926083264"
+  },
+  {
+   "plat": "Google",
+   "title": "Online Form Builder Process Payments",
+   "head": "Online Form Builder - Process Payments within Forms",
+   "score": 4,
+   "verdict": "Feature list targets generic form-builder queries, missing Salesforce and compliance signals the ICP searches for.",
+   "tags": [
+    "Off Query",
+    "Feature List",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11050083158579923867"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 4
-  },
   {
    "plat": "Google",
    "score": 4
@@ -160,7 +168,7 @@
    "n": 2
   }
  ],
- "board_created": "2026-12-17T01:45:48",
+ "board_created": "2026-12-19T00:00:54",
  "known": [
   "1089a5be",
   "177d897e",
@@ -181,6 +189,6 @@
   "fae58d21",
   "fe5d7d42"
  ],
- "sig": "53fcaa62ec66435e",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "35c5995b6eb1c4ba",
+ "gen": "2026-12-19T09:26:16Z"
 }

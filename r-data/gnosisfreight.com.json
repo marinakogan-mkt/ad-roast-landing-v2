@@ -48,22 +48,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQF4Yr8CtjoU-g/feedshare-shrink_1280/B4EaAVYROZH8AQ-/0/1787065078991?e=2147483647&v=beta&t=5DBxMgvZJUZ-sfDPZ8xoKK6nKyO-koLH3El220zp_Ek"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 5
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "How Supply Chain Leaders Should Approach AI Investment",
+   "head": "Only 30% of surveyed logistics professionals have implemented AI and seen measur",
+   "score": 6,
+   "verdict": "Research whitepaper with a relevant stat earns attention but stays broad on AI readiness rather than Gnosis's specific execution value.",
+   "tags": [
+    "Gated Content",
+    "Relevant Stat",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQEhngP7kOA7tg/ads-document-cover-images_480/B4DaDUQK9SJgA0-/0/1790267405602/gnosis-fw-whitepaper2pdf?e=2147483647&v=beta&t=ZEayWFNovzEFkCxnUSqJ6XZrVQoS-Bxud_hwVKnyWNY"
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "How to prep for Scope 3 now",
+   "head": "Ready for Scope 3?",
+   "score": 5,
+   "verdict": "Scope 3 compliance is adjacent to core ICP pain, not the primary demurrage or tracking trigger.",
+   "tags": [
+    "Adjacent Pain",
+    "Webinar Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": ""
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "What former C-Suite leaders advise now",
+   "head": "Watch Full Webinar Now",
+   "score": 6,
+   "verdict": "High-credibility speakers from Walmart and Hapag-Lloyd but the freight-rate angle dilutes core demurrage ICP fit.",
+   "tags": [
+    "Strong Proof",
+    "Off-Core Pain",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -126,6 +155,6 @@
   "e6c2f697",
   "f9983d89"
  ],
- "sig": "cd31683f35a62b96",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "1ded0da18e1ef969",
+ "gen": "2026-12-19T09:26:16Z"
 }

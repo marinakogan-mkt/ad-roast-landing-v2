@@ -36,20 +36,6 @@
    "img": "https://media.licdn.com/dms/image/v2/D4E22AQHulAY1r5IapA/feedshare-shrink_1280/B4EaAzt1IVJcAM-/0/1787574047494?e=2147483647&v=beta&t=Y8MSrNB_N1vs6H2UbWRWu0z3mcz7_tPWZMsOhJlbnj8"
   },
   {
-   "plat": "LinkedIn",
-   "title": "Boost Sales By 20%",
-   "head": "Maximize Your eCommerce Sales!",
-   "score": 6,
-   "verdict": "Strong number on creative but 'Free Download' CTA signals lead magnet, not a demo.",
-   "tags": [
-    "Mixed Signal CTA",
-    "Sharp Number",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGBkGV_5V759A/image-shrink_1280/image-shrink_1280/0/1686223032404/Boost20-191png?e=2147483647&v=beta&t=L-kWkGTlGvt7tDDGJVEYVh7vz59wHLhPQLOpzuOWw_M"
-  },
-  {
    "plat": "Google",
    "title": "AI for Your E-Commerce Search",
    "head": "AI for Your E-Commerce Search",
@@ -106,7 +92,12 @@
    "img": "https://scontent-msp1-1.xx.fbcdn.net/v/t39.35426-6/914355266_1127115723265655_4945545640484877184_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=O2WB5njDz4UQ7kNvwEuJ1L4&_nc_oc=AdoCqDwVFODseCljMpi7uEBHaTTDAm8JXhJ0lMU9QCeg4V2fqES5vvCWHeoRxQrDzw0&_nc_zt=14&_nc_ht=scontent-msp1-1.xx&_nc_gid=i3PgIeAloHmfIpWCG_QFrQ&_nc_ss=70389&oh=00_AQXrH17GASyw6JmFt4VVhAlTI-pO6LOJqQ2ekpD-U4cmXg&oe=6B28404B"
   }
  ],
- "hidden": [],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -153,7 +144,7 @@
    "n": 1
   }
  ],
- "board_created": "2026-12-17T16:31:14",
+ "board_created": "2026-12-18T15:01:00",
  "known": [
   "0ff4e84c",
   "3389d925",
@@ -176,6 +167,6 @@
   "cfed4f42",
   "ff233d23"
  ],
- "sig": "3131060714c79e2d",
- "gen": "2026-12-18T00:30:21Z"
+ "sig": "60ed481c56debfc9",
+ "gen": "2026-12-19T09:26:16Z"
 }

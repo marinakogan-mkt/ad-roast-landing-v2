@@ -48,21 +48,51 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/3368727542523519060"
+  },
+  {
+   "plat": "Google",
+   "title": "Dynamics 365 CPQ Microsoft Integration",
+   "head": "Dynamics 365 CPQ Software - Microsoft Dynamics CPQ",
+   "score": 5,
+   "verdict": "Integration angle is on-query but body copy is the same recycled 'scale without constraints' line, adding no outcome.",
+   "tags": [
+    "Vague Value",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8281599659560951332"
+  },
+  {
+   "plat": "Google",
+   "title": "CPQ for Managed Services Global Pricing",
+   "head": "CPQ for Managed Services - Automate Global Pricing",
+   "score": 6,
+   "verdict": "Automate Global Pricing headline is relevant but body repeats generic capability claims without a concrete outcome or CTA.",
+   "tags": [
+    "Relevant Vertical",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14448485903230641392"
+  },
+  {
+   "plat": "Google",
+   "title": "CPQ Managed Services Guided Selling",
+   "head": "CPQ for Managed Services - Guided Selling Software",
+   "score": 6,
+   "verdict": "MRR and tax-jurisdiction specifics are credible but the body mixes two generic boilerplate lines that dilute the message.",
+   "tags": [
+    "Segment Fit",
+    "Mixed Messages",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18411645780050822269"
   }
  ],
  "hidden": [
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  },
   {
    "plat": "Google",
    "score": 6
@@ -143,6 +173,6 @@
   "f5afda09",
   "f6b1a79a"
  ],
- "sig": "ce67b1a56ace86e4",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "7acce2017246fc21",
+ "gen": "2026-12-19T09:26:16Z"
 }

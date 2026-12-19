@@ -37,20 +37,6 @@
    "blk": true
   },
   {
-   "plat": "LinkedIn",
-   "title": "Focus Is the New KPI",
-   "head": "Time Tracking Software For Employees",
-   "score": 6,
-   "verdict": "Punchy POV line lands well for ops leaders, but 'webinar recap' framing and vague 'Get takeaways' CTA reduce urgency.",
-   "tags": [
-    "Sharp Hook",
-    "Weak CTA",
-    "Light Bridge"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D5610AQFbZZDEEtsuUw/image-shrink_1280/B56aGfGzNQHQAc-/0/1793670722614/Hubstaff_focus-new-kpi_1080x1080jpg?e=2147483647&v=beta&t=XIA7ymknQn2Cc5GeAi6wMkA5F54g59TWx9PQ6m8-XGw"
-  },
-  {
    "plat": "Google",
    "title": "Spend Less Time Tracking",
    "head": "Spend Less Time Tracking",
@@ -79,20 +65,6 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/15577916876339565060"
   },
   {
-   "plat": "Google",
-   "title": "Start Your Free Trial Today",
-   "head": "Start Your Free Trial Today",
-   "score": 6,
-   "verdict": "Free trial CTA is clear but value claim is generic and no specific outcome or proof is shown.",
-   "tags": [
-    "Clear CTA",
-    "Vague Value",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/1126267984987491635"
-  },
-  {
    "plat": "Meta",
    "title": "Visibility. Flow. Momentum.",
    "head": "Time Tracking Software For Employees",
@@ -115,20 +87,6 @@
    ],
    "fix": "",
    "img": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.35426-6/710756125_27392576903713022_8451606430673044192_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=t4F63itrk1EQ7kNvwGxYFQq&_nc_oc=AdpYB7WMKfZb2tHyOA59YLPSwOfE1ykk4iloqB4mbIvsiYC7AD5l6PnHim5Y0fcy8XRIOMLVUGzSypYxW43zhxY9&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=jNB9CtwoQ3XtPs2pBa-9xw&_nc_ss=70389&oh=00_AQWKTZnp74lhY9KrgCnDp-7vTkIvzeDo00qkTj3Oyy_8Cg&oe=6B1E446E"
-  },
-  {
-   "plat": "Meta",
-   "title": "Scale AI Ops With Visibility",
-   "head": "Sign Up For A Free 14 Day Trial: No CC Required",
-   "score": 5,
-   "verdict": "Report hook is specific but headline pushes free trial, creating a split job that dilutes both.",
-   "tags": [
-    "Split Promise",
-    "Niche Segment",
-    "No Preview"
-   ],
-   "fix": "",
-   "img": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.35426-6/652684562_1413937873391612_3359441513276785371_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=nrN56ythrVYQ7kNvwGHre30&_nc_oc=AdoOlFg386h3ps2KvevcQFMu2iJbLxLaz4K1nIm3TTc8EOv839H2pHE2kTwvdHVWCmnIDjzTDfFN3c4A9U7dYRdg&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=jNB9CtwoQ3XtPs2pBa-9xw&_nc_ss=70389&oh=00_AQWPbP8diNZefgxK66orsEq3OW-r1fLh2h1rWo_sZq2e0Q&oe=6B1E2257"
   }
  ],
  "hidden": [
@@ -137,7 +95,31 @@
    "score": 5
   },
   {
+   "plat": "Meta",
+   "score": 5
+  },
+  {
+   "plat": "Meta",
+   "score": 5
+  },
+  {
    "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
    "score": 6
   }
  ],
@@ -218,6 +200,6 @@
   "e8c71505",
   "ef998197"
  ],
- "sig": "fd83d8bf916f6b61",
- "gen": "2026-12-12T04:44:52Z"
+ "sig": "487b871ca3865f70",
+ "gen": "2026-12-19T09:26:16Z"
 }

@@ -19,8 +19,7 @@
     "Weak Hook"
    ],
    "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHso1E73zfNIw/image-shrink_1280/B4EaJXD4yWJ8Ak-/0/1796756966825/CopyofV1-G2-Custom-AI-Marketing_1200x1200png?e=2147483647&v=beta&t=JMonr_NrLP3LhCXWkRffE4k3FDJyHORU4P3A7cmbVLw",
-   "fresh": true
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHso1E73zfNIw/image-shrink_1280/B4EaJXD4yWJ8Ak-/0/1796756966825/CopyofV1-G2-Custom-AI-Marketing_1200x1200png?e=2147483647&v=beta&t=JMonr_NrLP3LhCXWkRffE4k3FDJyHORU4P3A7cmbVLw"
   },
   {
    "plat": "Google",
@@ -34,8 +33,7 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/13584067806937735297",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13584067806937735297"
   },
   {
    "plat": "Google",
@@ -50,21 +48,6 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/953874773373318515"
-  },
-  {
-   "plat": "Google",
-   "title": "2023 C-Suite GTM Benchmark Study",
-   "head": "Go-To-Market Strategy for B2B - Download: B2B Benchmark Study",
-   "score": 6,
-   "verdict": "C-suite benchmark angle has value but no teaser finding to earn the click.",
-   "tags": [
-    "No Preview",
-    "Relevant Asset",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/17750331547289959130",
-   "fresh": true
   },
   {
    "plat": "Meta",
@@ -95,19 +78,18 @@
    "img": "https://scontent.fyyz1-1.fna.fbcdn.net/v/t39.35426-6/834130994_2222181304995158_6017899404344313403_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=aOd-D8MjCb0Q7kNvwGGT3xM&_nc_oc=AdqJVkJPZqX075HFc1MYY81wlFdgUi-rnRMvZ8w7nj4rhYhPz-H51tcntalnKp9rCpn4R6gE9RP9KhlQUNy2iWwg&_nc_zt=14&_nc_ht=scontent.fyyz1-1.fna&_nc_gid=0gVZCXPNw-vjvu0Xu_BT8w&_nc_ss=70389&oh=00_AQVemYuwUJTuHRSkJA3FsguvP-nj1aZKUuxz1aUkV-Vxdw&oe=6B2828EC"
   },
   {
-   "plat": "Meta",
-   "title": "Turn Insights Into Action",
-   "head": "Demandbase AI: Turn Insights Into Action",
+   "plat": "Google",
+   "title": "2023 C-Suite GTM Benchmark Study",
+   "head": "Go-To-Market Strategy for B2B - Download: B2B Benchmark Study",
    "score": 6,
-   "verdict": "Pain framing nails the ICP but no proof or CTA closes the loop.",
+   "verdict": "C-suite benchmark angle has value but no teaser finding to earn the click.",
    "tags": [
-    "Sharp Hook",
-    "No Proof",
+    "No Preview",
+    "Relevant Asset",
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://scontent.fykz1-2.fna.fbcdn.net/v/t39.35426-6/938393923_1865773624856481_1569859491912486870_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=0_eudecFop4Q7kNvwFciFuf&_nc_oc=Ado_nSELFInvSgZP9PSGdYSW8bNKU7b2LXfwCrzZ925Gkwla3-4SLlJ1MIyMdZgI6Frk9zEKLNPtiG1AmvKE_Ege&_nc_zt=14&_nc_ht=scontent.fykz1-2.fna&_nc_gid=0gVZCXPNw-vjvu0Xu_BT8w&_nc_ss=70389&oh=00_AQXWDtkTaR9givjtEw4L8PIN0gYbFE2Kyh0FLsSk708VPA&oe=6B2820BB",
-   "fresh": true
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17750331547289959130"
   }
  ],
  "hidden": [
@@ -117,6 +99,10 @@
   },
   {
    "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
    "score": 6
   }
  ],
@@ -166,7 +152,7 @@
    "n": 2
   }
  ],
- "board_created": "2026-12-17T01:33:07",
+ "board_created": "2026-12-18T15:00:47",
  "known": [
   "1eac34cc",
   "24c1c3ef",
@@ -190,6 +176,6 @@
   "f5f6cb02",
   "f84ca4d0"
  ],
- "sig": "72c115317b939237",
- "gen": "2026-12-17T00:30:17Z"
+ "sig": "b8c7827711c3858d",
+ "gen": "2026-12-19T09:26:16Z"
 }

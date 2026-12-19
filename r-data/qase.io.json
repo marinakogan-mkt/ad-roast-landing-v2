@@ -62,14 +62,23 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/5671300055143733180"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "Google",
-   "score": 6
+   "title": "Qase Plans and Pricing",
+   "head": "Qase Plans & Pricing",
+   "score": 6,
+   "verdict": "Pricing-intent query match is smart but the body repeats generic positioning rather than anchoring on value or cost clarity.",
+   "tags": [
+    "Query Fit",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5152603551681210711"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -133,6 +142,6 @@
   "d287d7aa",
   "d4f1a62b"
  ],
- "sig": "0e6a4f19f6241ad1",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "a9c5acc28f77b5b4",
+ "gen": "2026-12-19T09:26:16Z"
 }

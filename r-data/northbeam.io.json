@@ -40,22 +40,51 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D5612AQGjTU90QJQX0Q/article-cover_image-shrink_720_1280/B56aEcmT_YHQAQ-/0/1791481170696?e=2147483647&v=beta&t=l6Ckmmb384iKlINv060WwfIZWXIleCMX0cs_e8oUp7o"
-  }
- ],
- "hidden": [
-  {
-   "plat": "LinkedIn",
-   "score": 6
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Gruns Performance Marketing Playbook",
+   "head": "The Grüns performance marketing playbook",
+   "score": 6,
+   "verdict": "DTC case study with a compelling acquisition number but no measurement or attribution angle surfaced.",
+   "tags": [
+    "Named Customer",
+    "Missing Pain Hook",
+    "Weak ICP Signal"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5612AQHxJpsvC3-3EQ/article-cover_image-shrink_720_1280/B56aD5V60KKQAQ-/0/1790889670283?e=2147483647&v=beta&t=gc62pAzPwAV8q4l-BnoR2VXNF20DHaU3eGqX80ydwZM"
   },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "No Absolute Truth in Measurement",
+   "head": "There is no absolute truth in marketing measurement. This might sound ironic, co",
+   "score": 6,
+   "verdict": "Thought-leadership hook is on-topic but too philosophical to drive urgency or a clear next step.",
+   "tags": [
+    "ICP Adjacent",
+    "No POV Payoff",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQEkT_djfnASBQ/videocover-high/B56aDzYiskKIBU-/0/1790789696796?e=2147483647&v=beta&t=DUewX6hotWtF9NyKUL2V6WMwbMYhmpx4KsQr7E5LqEo"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Marketers MUST Use Multiple Accounting Modes",
+   "head": "Marketers MUST use multiple accounting modes. Roman Raisuddin Khan understands t",
+   "score": 6,
+   "verdict": "Practitioner insight hook is credible but named guest is unknown to most buyers, diluting pull.",
+   "tags": [
+    "POV Hook",
+    "Weak Proof",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5605AQH6sMpL3oHKoQ/videocover-high/B56aDzbNG0HIBM-/0/1790790392095?e=2147483647&v=beta&t=fCIWelznDrAe9VAJJwnl1mF-4PGpLxKwJ-c2eCnhuZc"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -123,6 +152,6 @@
   "d9d30af5",
   "ec5f5839"
  ],
- "sig": "7f2eb9fc0658acee",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "2e699a3dd3095be7",
+ "gen": "2026-12-19T09:26:16Z"
 }

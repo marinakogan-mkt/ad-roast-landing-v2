@@ -48,6 +48,20 @@
    ],
    "fix": "",
    "img": ""
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Plan your 2027 AI budget",
+   "head": "AI Training for Executives",
+   "score": 6,
+   "verdict": "Founder credibility and budget-planning angle are relevant but too generic to earn a VP CVM click over a platform demo.",
+   "tags": [
+    "Relevant Angle",
+    "Founder Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": ""
   }
  ],
  "hidden": [],
@@ -109,6 +123,6 @@
   "cf71e657",
   "d8f6bb82"
  ],
- "sig": "d8b5a9ee0528306c",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "03e6499028868a8d",
+ "gen": "2026-12-19T09:26:16Z"
 }

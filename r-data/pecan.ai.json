@@ -47,14 +47,23 @@
    ],
    "fix": "",
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQHXsOToPj4Y8A/image-shrink_1280/B4DaDnPUHbJEAc-/0/1790585946983/rmkt-2png?e=2147483647&v=beta&t=erVQ24mSVdhjkweibxJ2lgJ7YwJ9_muUapENg8TFH0I"
-  }
- ],
- "hidden": [
+  },
   {
    "plat": "LinkedIn",
-   "score": 6
+   "title": "Better Stock. Better Margins.",
+   "head": "Better Stock. Better Margins.",
+   "score": 6,
+   "verdict": "Outcome trio lands but no proof or differentiator separates it from any forecasting vendor.",
+   "tags": [
+    "Clear Outcomes",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHgRgzbRwtACA/image-shrink_1280/B4DaDjIwEWJAAc-/0/1790517117563/DFLinkedInbanner2png?e=2147483647&v=beta&t=qoHEbIN4utQGJeTb5ZG3PpcX3AOgSSAby_NKg0hoxwM"
   }
  ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
@@ -122,6 +131,6 @@
   "d7dbe64a",
   "eeb5d373"
  ],
- "sig": "4d5102b025f22da2",
- "gen": "2026-12-09T07:48:59Z"
+ "sig": "1ee2efb857e5ec16",
+ "gen": "2026-12-19T09:26:16Z"
 }
