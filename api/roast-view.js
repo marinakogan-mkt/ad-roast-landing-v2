@@ -13,6 +13,7 @@ import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
+import { owesCreativeHeadlines, generateCreativeHeadlines } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
@@ -588,6 +589,42 @@ export default async function handler(req, res) {
           }
         }
       } catch (e) { /* lazy repair is best-effort; never block serving the stored report */ }
+
+      /* CREATIVE HEADLINE OPTIONS ON OPEN (Marina, voice 20 Dec 2026 ~14:20 Saigon, yes to the spend):
+         a saved roast with no creative_headlines gets 3 options generated ONCE, from its own findings,
+         and saved on the record. Paid product API, one small call; own daily cap
+         FIXKIT_CREATIVE_CAP (default 150); same FIXKIT_LAZY=1 switch; bots never trigger it. */
+      try {
+        if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY
+          && rec.creative_lazy !== 1 && owesCreativeHeadlines(rec) && !isBotUA(req.headers['user-agent'])) {
+          const dayKey = 'usage:creativelazy:' + new Date().toISOString().slice(0, 10);
+          const cap = parseInt(process.env.FIXKIT_CREATIVE_CAP || '150', 10) || 150;
+          let used = 0;
+          try { used = parseInt((await redis.get(dayKey)) || '0', 10) || 0; } catch (e) {}
+          if (used < cap) {
+            const lockKey = 'roast:creativelazy:' + id;
+            let gotLock = false;
+            try { gotLock = (await redis.set(lockKey, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
+            if (gotLock) {
+              try {
+                const out = await generateCreativeHeadlines(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+                try { await redis.incr(dayKey); await redis.expire(dayKey, 60 * 60 * 48); } catch (e) {}
+                if (out.ok) {
+                  const fk = rec.result.fix_kit;
+                  fk.creative_headlines = out.creative_headlines;
+                  if (!fk.creative_fix || typeof fk.creative_fix !== 'object') fk.creative_fix = { headline_before: '', overlay_after: '', why: out.why };
+                  fk.creative_headlines_generated = true;
+                  rec.creative_lazy = 1;
+                  rec.creative_lazy_ts = new Date().toISOString();
+                  try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+                }
+                console.log(`[AdRoast] creative-lazy id=${id} ok=${out.ok} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
+              } catch (e) { console.error('[AdRoast] creative-lazy error', e && e.message); }
+              finally { try { await redis.del(lockKey); } catch (e) {} }
+            }
+          }
+        }
+      } catch (e) { /* best-effort; serve the stored report */ }
 
       /* FIX CASE AT VIEW TIME (Marina, 20 dic 2026): roasts saved before the landing rule have no
          fix_case. Compute it here from the stored scores (pure code, no model call, no API cost,
