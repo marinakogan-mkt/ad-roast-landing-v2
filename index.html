@@ -4073,6 +4073,7 @@
       const [openOffers, setOpenOffers] = useState([]);
       const [openDeliv, setOpenDeliv] = useState([]);
       const [openSprint, setOpenSprint] = useState(null);
+      const [wwuTab, setWwuTab] = useState(() => { try { const h = (window.location.hash || '').replace('#', ''); return ['offer', 'examples', 'how', 'faq'].includes(h) ? h : 'offer'; } catch (e) { return 'offer'; } });
       const [tier, setTier] = useState('roadmap');
       /* Quick "roast another ad" popup shown from the results header. */
       const [showReroast, setShowReroast] = useState(false);
@@ -5747,6 +5748,37 @@
         );
       };
 
+      const ServiceOffer = () => (
+            <div className="mt-2">
+              <p className="text-center text-sm font-semibold text-gray-500 mb-3">Pick how we work together</p>
+              <div className="flex justify-center mb-5">
+                <span className="inline-flex rounded-full p-1" style={{ background: '#f1f5f9' }}>
+                  {[['roadmap', 'Conversion Roadmap'], ['dfy', 'Done-For-You Rebuild']].map(([k, l]) => (
+                    <button key={k} onClick={() => setTier(k)} className="text-[13.5px] sm:text-[14px] font-semibold rounded-full px-4 sm:px-5 py-2 border-none cursor-pointer" style={{ background: tier === k ? '#0a66c2' : 'transparent', color: tier === k ? '#fff' : '#475569', transition: 'all .25s' }}>{l}</button>
+                  ))}
+                </span>
+              </div>
+              {(() => {
+                const T = tier === 'roadmap'
+                  ? { tag: 'Audit + plan', sub: 'One time \u00b7 10 days', who: 'Your team implements it', cta: 'Book a call', items: ['Where demos leak', 'One message for the right buyer', '3-5 angles, ranked by upside', 'Ad and landing-page messaging, ready to ship', 'A fix list ranked by revenue impact'] }
+                  : { tag: 'End-to-end', sub: '3-month sprint', who: 'We implement it', cta: 'Talk to us', items: ['Everything in the Conversion Roadmap', 'New ad creatives built and shipped', 'Landing page rebuilt to match the ad', 'Campaign launch and ad management', 'Weekly optimization and testing'] };
+                return (
+                  <div key={tier} className="step-in max-w-2xl mx-auto rounded-2xl border-2 bg-white p-6 sm:p-7" style={{ borderColor: '#0a66c2' }}>
+                    <div className="flex flex-wrap items-center gap-2 mb-4">
+                      <span className="text-[11px] font-bold uppercase tracking-wider rounded-full px-2.5 py-1" style={{ background: '#eaf1fb', color: '#0a66c2' }}>{T.tag}</span>
+                      <span className="text-[13px] font-medium text-gray-500">{T.sub}</span>
+                      <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide rounded-full px-2.5 py-1" style={{ background: '#eff5fc', color: '#0a66c2' }}><Icon name="arrowRight" className="w-3.5 h-3.5" />{T.who}</span>
+                    </div>
+                    <ul className="list-none p-0 m-0 mb-5" style={{ display: 'grid', gap: 10 }}>
+                      {T.items.map((t) => <li key={t} className="flex items-start gap-2.5 text-gray-800" style={{ fontSize: 15.5, lineHeight: 1.4 }}><span className="flex-shrink-0 inline-flex items-center justify-center rounded-full text-white font-bold" style={{ width: 20, height: 20, fontSize: 12, background: '#0a66c2', marginTop: 1 }}>{'\u2713'}</span>{t}</li>)}
+                    </ul>
+                    <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-block px-6 py-2.5 rounded-full font-semibold text-sm no-underline" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>{T.cta} &rarr;</a>
+                  </div>
+                );
+              })()}
+            </div>
+      );
+
       const ServiceSprint = () => {
         const steps = [
           { icon: 'alertCircle', day: 'Days 1-2', label: 'Diagnose', sub: 'where demos leak', more: 'I pull apart your live ads, landing pages, and demo flow and pinpoint exactly where the wrong buyers opt in and the right ones drop off.' },
@@ -5782,34 +5814,6 @@
                   <p className="text-sm text-gray-600" style={{ lineHeight: 1.65 }}>{steps[openSprint].more}</p>
                 </div>
               )}
-            </div>
-            <div className="mt-12">
-              <p className="text-center text-sm font-semibold text-gray-500 mb-3">Two ways to work together</p>
-              <div className="flex justify-center mb-5">
-                <span className="inline-flex rounded-full p-1" style={{ background: '#f1f5f9' }}>
-                  {[['roadmap', 'Conversion Roadmap'], ['dfy', 'Done-For-You Rebuild']].map(([k, l]) => (
-                    <button key={k} onClick={() => setTier(k)} className="text-[13.5px] sm:text-[14px] font-semibold rounded-full px-4 sm:px-5 py-2 border-none cursor-pointer" style={{ background: tier === k ? '#0a66c2' : 'transparent', color: tier === k ? '#fff' : '#475569', transition: 'all .25s' }}>{l}</button>
-                  ))}
-                </span>
-              </div>
-              {(() => {
-                const T = tier === 'roadmap'
-                  ? { tag: 'Audit + plan', sub: 'One time \u00b7 10 days', who: 'Your team implements it', cta: 'Book a call', items: ['Where demos leak', 'One message for the right buyer', '3-5 angles, ranked by upside', 'Ad and landing-page messaging, ready to ship', 'A fix list ranked by revenue impact'] }
-                  : { tag: 'End-to-end', sub: '3-month sprint', who: 'We implement it', cta: 'Talk to us', items: ['Everything in the Conversion Roadmap', 'New ad creatives built and shipped', 'Landing page rebuilt to match the ad', 'Campaign launch and ad management', 'Weekly optimization and testing'] };
-                return (
-                  <div key={tier} className="step-in max-w-2xl mx-auto rounded-2xl border-2 bg-white p-6 sm:p-7" style={{ borderColor: '#0a66c2' }}>
-                    <div className="flex flex-wrap items-center gap-2 mb-4">
-                      <span className="text-[11px] font-bold uppercase tracking-wider rounded-full px-2.5 py-1" style={{ background: '#eaf1fb', color: '#0a66c2' }}>{T.tag}</span>
-                      <span className="text-[13px] font-medium text-gray-500">{T.sub}</span>
-                      <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide rounded-full px-2.5 py-1" style={{ background: '#eff5fc', color: '#0a66c2' }}><Icon name="arrowRight" className="w-3.5 h-3.5" />{T.who}</span>
-                    </div>
-                    <ul className="list-none p-0 m-0 mb-5" style={{ display: 'grid', gap: 10 }}>
-                      {T.items.map((t) => <li key={t} className="flex items-start gap-2.5 text-gray-800" style={{ fontSize: 15.5, lineHeight: 1.4 }}><span className="flex-shrink-0 inline-flex items-center justify-center rounded-full text-white font-bold" style={{ width: 20, height: 20, fontSize: 12, background: '#0a66c2', marginTop: 1 }}>{'\u2713'}</span>{t}</li>)}
-                    </ul>
-                    <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-block px-6 py-2.5 rounded-full font-semibold text-sm no-underline" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>{T.cta} &rarr;</a>
-                  </div>
-                );
-              })()}
             </div>
           </section>
         );
@@ -6312,7 +6316,18 @@
 
           </section>
 
+          {/* TABS: one screen at a time, like the entry page */}
+          <section id="wwu-tabs" className="max-w-5xl mx-auto px-4 pb-8 w-full scroll-mt-20">
+            <div className="flex flex-nowrap justify-between sm:justify-start gap-0 sm:gap-2 border-b border-gray-200 overflow-x-auto" role="tablist">
+              {[['offer', 'What we offer'], ['examples', 'Examples'], ['how', 'How it works'], ['faq', 'FAQs']].map(([k, l]) => (
+                <button key={k} role="tab" aria-selected={wwuTab === k} data-wwu-tab={k} onClick={() => { setWwuTab(k); try { history.replaceState(null, '', '#' + k); } catch (e) {} }}
+                  className="bg-transparent border-none cursor-pointer font-semibold px-1.5 sm:px-5 py-3 whitespace-nowrap" style={{ fontSize: "clamp(12.5px, 3.5vw, 15.5px)", color: wwuTab === k ? '#0a66c2' : '#64748b', borderBottom: wwuTab === k ? '3px solid #0a66c2' : '3px solid transparent', marginBottom: -1 }}>{l}</button>
+              ))}
+            </div>
+          </section>
+
           {/* THE PROBLEM: Message Drift, shown as a real ad next to its landing page */}
+          {wwuTab === 'examples' && (
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-12 items-center">
               <div>
@@ -6324,8 +6339,10 @@
               <AgFunnel caption="The same gap shows up in real ads. See the examples below." />
             </div>
           </section>
+          )}
 
           {/* POSITIONING-PROBLEM CHECKLIST (one column, condensed from the old services page) */}
+          {wwuTab === 'faq' && (
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>In their own words</div>
             <h2 className="text-gray-900 mb-1" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Sound familiar?</h2>
@@ -6369,14 +6386,26 @@
                   );
                 })()}
           </section>
+          )}
 
           {/* More about the service on the main page (deliverables + sprint) */}
-          <section className="max-w-5xl mx-auto px-4 pb-6 w-full">
-            {ServiceDeliverables()}
+          {wwuTab === 'offer' && (
+          <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
+            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 40px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Two ways to work together.</h2>
+            <p className="text-gray-400 mb-6 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>Same positioning first. You choose who ships it.</p>
+            {ServiceOffer()}
+            <div className="mt-14">{ServiceDeliverables()}</div>
+          </section>
+          )}
+          {wwuTab === 'how' && (
+          <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
             {ServiceSprint()}
           </section>
+          )}
 
           {/* TEARDOWNS - one section: 4 cards with logo; hover reveals BUYER FIT + score (same hover as the old logo wall); each opens its teardown */}
+          {wwuTab === 'examples' && (
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
             <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Their ads look great. Their buyers still leave.</h2>
@@ -6410,8 +6439,10 @@
               <a href="/teardowns" className="inline-flex items-center gap-1.5 font-semibold no-underline" style={{ color: '#0a66c2', fontSize: 14 }}>See all teardowns <span>&rarr;</span></a>
             </div>
           </section>
+          )}
 
           {/* TESTIMONIALS */}
+          {wwuTab === 'examples' && (
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What Founders Say</div>
             <h2 className="text-gray-900 mb-8" style={{ fontSize: 'clamp(36px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Words from clients.</h2>
@@ -6424,8 +6455,10 @@
               ))}
             </div>
           </section>
+          )}
 
           {/* FAQ (Q&A, condensed from the old services page) */}
+          {wwuTab === 'faq' && (
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>FAQs</div>
             <h2 className="text-gray-900 mb-6" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Questions, answered.</h2>
@@ -6450,7 +6483,19 @@
               })}
             </div>
           </section>
+          )}
 
+          {/* NEXT: blue line to the next screen */}
+          <section className="max-w-5xl mx-auto px-4 pb-16 w-full">
+            {(() => {
+              const order = ['offer', 'examples', 'how', 'faq']; const names = { offer: 'What we offer', examples: 'Examples', how: 'How it works', faq: 'FAQs' };
+              const i = order.indexOf(wwuTab); const nx = order[i + 1];
+              const go = (k) => { setWwuTab(k); try { history.replaceState(null, '', '#' + k); const el = document.getElementById('wwu-tabs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} };
+              return nx
+                ? <button data-wwu-next onClick={() => go(nx)} className="inline-flex items-center gap-2 bg-transparent border-none cursor-pointer font-semibold" style={{ color: '#0a66c2', fontSize: 17, borderBottom: '2px solid #0a66c2', paddingBottom: 4 }}>Next: {names[nx]} <span>&rarr;</span></button>
+                : <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-block px-7 py-3 rounded-full font-semibold text-base no-underline" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>Book a call</a>;
+            })()}
+          </section>
           </>)}
           {/* Bridge CTA shown on the SOFTWARE page: points to the services page */}
           {!isServicesPage() && (<>
