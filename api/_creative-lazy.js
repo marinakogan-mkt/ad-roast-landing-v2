@@ -39,7 +39,7 @@ export async function generateCreativeHeadlines(rec, { apiKey, model } = {}) {
     const resp = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: 350, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }),
+      body: JSON.stringify({ model, max_tokens: 350, thinking: { type: 'between_tools' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }),
       signal: ctrl.signal,
     });
     const data = await resp.json();
