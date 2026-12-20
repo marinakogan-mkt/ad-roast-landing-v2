@@ -661,7 +661,7 @@ export default async function handler(req, res) {
                 try {
                   const loc = await locateTitle(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime, model: (_pv && /^claude-[a-z0-9-]+$/.test(String(req.query.rectmodel || ''))) ? String(req.query.rectmodel) : undefined });
                   fk.creative_fix.title_rects = loc.ok ? loc.rects : [];
-                  _cp.rects = loc.ok ? loc.rects.length : ('err:' + loc.err);
+                  _cp.rects = loc.ok ? loc.rects.length : ('err:' + loc.err); _cp.rect_usage = loc.usage; _cp.rect_model = loc.model || null;
                 } catch (e) { fk.creative_fix.title_rects = []; }
                 if (!_pv) { try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
               }
