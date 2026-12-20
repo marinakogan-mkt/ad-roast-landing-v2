@@ -8252,23 +8252,35 @@
                     {(fixCaseUi(result) || {}).keepLanding ? (
                       <div>
                         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="globe" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your landing page: keep it, tighten it</h3>
-                        <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600" style={{ lineHeight: 1.55 }}>
-                          <p>{typeof (result.landing_page_roast || {}).overall_score === 'number' && <b>Landing {(result.landing_page_roast || {}).overall_score}/10. </b>}This page already does its job, so it is not rewritten: its headline stays as it runs today. What to tighten, from the roast:</p>
-                          {(() => {
-                            const lpr = result.landing_page_roast || {};
-                            const wins = Array.isArray(lpr.quick_wins) ? lpr.quick_wins.filter(Boolean).slice(0, 4) : [];
-                            const issues = Array.isArray(lpr.top_issues) ? lpr.top_issues.filter(Boolean).slice(0, 3) : [];
-                            const list = wins.length ? wins : issues;
-                            return list.length ? (
-                              <ul className="mt-2 list-disc pl-5">{list.map((t, i) => <li key={i}>{t}</li>)}</ul>
-                            ) : null;
-                          })()}
-                          {(() => {
-                            const lpr = result.landing_page_roast || {};
-                            const c = [['CTA', lpr.cta_score, lpr.cta_feedback], ['Trust', lpr.trust_score, lpr.trust_feedback]].filter(x => typeof x[1] === 'number' && x[1] <= 6 && x[2]).sort((a, b) => a[1] - b[1])[0];
-                            return c ? <p className="mt-2"><b>{c[0]} {c[1]}/10.</b> {String(c[2])}</p> : null;
-                          })()}
-                        </div>
+                        {(() => {
+                          const lpr = result.landing_page_roast || {};
+                          const sc = typeof lpr.overall_score === 'number' ? lpr.overall_score : null;
+                          const col = (n) => n >= 7 ? { c: '#15803d', b: '#dcfce7' } : n >= 5 ? { c: '#b45309', b: '#fef3c7' } : { c: '#b91c1c', b: '#fee2e2' };
+                          const wins = Array.isArray(lpr.quick_wins) ? lpr.quick_wins.filter(Boolean).slice(0, 3) : [];
+                          const issues = Array.isArray(lpr.top_issues) ? lpr.top_issues.filter(Boolean).slice(0, 3) : [];
+                          const list = wins.length ? wins : issues;
+                          const sub = [['CTA', lpr.cta_score, lpr.cta_feedback], ['Trust', lpr.trust_score, lpr.trust_feedback]].filter(x => typeof x[1] === 'number' && x[1] <= 6 && x[2]).sort((a, b) => a[1] - b[1])[0];
+                          return (
+                            <div className="space-y-2">
+                              <div className="rounded-lg border border-gray-200 bg-gray-50 p-2.5 flex items-center gap-3">
+                                {sc !== null && <span className="flex-shrink-0 rounded-lg px-2.5 py-1 text-sm font-extrabold" style={{ color: col(sc).c, background: col(sc).b }}>{sc}/10</span>}
+                                <span className="text-sm text-gray-700" style={{ lineHeight: 1.4 }}>Already does its job: the headline stays as it runs today. Tighten these:</span>
+                              </div>
+                              {list.map((t, i) => (
+                                <div key={i} className="rounded-lg border border-gray-200 bg-gray-50 p-2.5 flex items-start gap-2.5">
+                                  <span className="flex-shrink-0 w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center" style={{ color: '#0a66c2', background: '#eff6ff' }}>{i + 1}</span>
+                                  <span className="text-sm text-gray-800" style={{ lineHeight: 1.4 }}>{t}</span>
+                                </div>
+                              ))}
+                              {sub && (
+                                <div className="rounded-lg border border-gray-200 bg-gray-50 p-2.5 flex items-start gap-2.5">
+                                  <span className="flex-shrink-0 rounded px-1.5 py-0.5 text-[11px] font-extrabold" style={{ color: col(sub[1]).c, background: col(sub[1]).b }}>{sub[0]} {sub[1]}/10</span>
+                                  <span className="text-xs text-gray-600" style={{ lineHeight: 1.45 }}>{String(sub[2])}</span>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })()}
                       </div>
                     ) : result.fix_kit.landing_page_headline && (
                       <div>
@@ -8315,28 +8327,27 @@
                     if (!fam.creative.length && !cf.overlay_after) return null;
                     return (
                       <div className="mt-5 rounded-xl border border-gray-200 p-4">
-                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">On the image {showFull && <span className="font-normal text-gray-400 normal-case">· headline inside the creative</span>}</h3>
-                        <div className={cf.headline_before ? 'grid sm:grid-cols-2 gap-3' : 'grid gap-3'}>
-                          {cf.headline_before && <div>
-                            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1">Today</div>
-                            <p className="text-sm text-gray-500" style={{ lineHeight: 1.5 }}>{cf.headline_before}</p>
-                          </div>}
-                          <div className="space-y-2">
-                            <div className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: '#0a66c2' }}>Options</div>
-                            {fam.creative.map((h, i) => (
-                              <div key={i}>
-                                <AngleTag angle={h.angle} />
-                                <CopyLine text={h.text} />
-                                {h.score ? <p className="text-xs text-gray-500 mt-0.5" style={{ lineHeight: 1.45 }}><b>{h.score}/10.</b> {h.why}</p> : null}
-                              </div>
-                            ))}
-                            {cf.overlay_after && (
-                              <div>
-                                <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400 mb-1">Supporting line</div>
-                                <CopyLine text={cf.overlay_after} muted />
-                              </div>
-                            )}
-                          </div>
+                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">On the image {showFull && <span className="font-normal text-gray-400 normal-case">· headline inside the creative · tap to copy</span>}</h3>
+                        <div className="space-y-2">
+                          {cf.headline_before && (
+                            <div className="rounded-lg border border-gray-200 bg-white p-2.5 flex items-start gap-2.5">
+                              <span className="flex-shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-gray-500 bg-gray-100">Today</span>
+                              <span className="text-sm text-gray-500" style={{ lineHeight: 1.4 }}>{cf.headline_before}</span>
+                            </div>
+                          )}
+                          {fam.creative.map((h, i) => (
+                            <div key={i}>
+                              <AngleTag angle={h.angle} />
+                              <CopyLine text={h.text} />
+                              {h.score ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}><b style={{ color: h.score >= 7 ? '#15803d' : h.score >= 5 ? '#b45309' : '#b91c1c' }}>{h.score}/10</b> · {h.why}</p> : null}
+                            </div>
+                          ))}
+                          {cf.overlay_after && (
+                            <div>
+                              <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400 mb-1">Supporting line</div>
+                              <CopyLine text={cf.overlay_after} muted />
+                            </div>
+                          )}
                         </div>
                         {cf.why && <p className="mt-2 text-xs text-gray-500" style={{ lineHeight: 1.5 }}>{cf.why}</p>}
                       </div>
