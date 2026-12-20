@@ -83,7 +83,7 @@ export function deterministicShorten(text, max, key) {
 
 /* Last resort: drop whole trailing words until it fits the platform metric, never mid-word; a
    single over-long word is hard-cut by characters. Never invents copy. */
-const DANGLERS = new Set('a an the and or but nor of to in for with on at by from as all into than that this these those your our their its my his her is are was were be been will can could should would not no so if then also more most very just only each every any some one two three how what why when where who which about over under between across per via vs'.split(' '));
+const DANGLERS = new Set('a an the and or but nor of to for with at by from as all into than your our their its my his her is are was were be been will can could should would if then also very'.split(' '));
 /* A trimmed headline must never end mid-phrase ("Comment, approve, hire: all", "Collaborate on candidate").
    Marina, 20 Dec 2026: a saved title must never be a cut phrase. */
 export function isDangling(text) {

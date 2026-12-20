@@ -60,3 +60,61 @@ export async function generateCreativeHeadlines(rec, { apiKey, model } = {}) {
     return { ok: false, usage: { in: 0, out: 0 }, err: 'exc:' + String(e && e.message).slice(0, 60) };
   } finally { clearTimeout(tm); }
 }
+
+/* ---- Titles an older version saved CUT mid-phrase ("Comment, approve, hire: all") are repaired once, when the roast
+   is opened (Marina 20 Dec 2026 via Admin): first from fixkit_lazy_backup (the original text, cut only at a clause
+   boundary), else ONE small model call that rewrites just those fields within the platform limit. Saved, never
+   repeated; same daily cap as the creative options. ---- */
+const FAM = ['bar_headlines', 'headlines', 'creative_headlines'];
+const txt = (x) => (x && typeof x === 'object') ? String(x.text || '') : String(x || '');
+
+export function danglingFields(rec) {
+  const fk = rec && rec.result && rec.result.fix_kit;
+  if (!fk || typeof fk !== 'object') return [];
+  const out = [];
+  for (const f of FAM) {
+    if (!Array.isArray(fk[f])) continue;
+    fk[f].forEach((x, i) => {
+      const t = txt(x).trim();
+      const b = (Array.isArray(rec.fixkit_lazy_backup) ? rec.fixkit_lazy_backup : []).find((y) => y.field === f && y.index === i && y.text);
+      const cutOfOriginal = !!(b && b.text !== t && String(b.text).startsWith(t) && t.length < String(b.text).length);
+      if (t && (isDangling(t) || cutOfOriginal)) out.push({ field: f, index: i, text: t });
+    });
+  }
+  return out;
+}
+
+export async function repairDangling(rec, { apiKey, model } = {}) {
+  const fk = rec.result.fix_kit;
+  const platform = rec.platform || rec.result.platform || 'meta';
+  const l = fixKitLimits(platform, rec.adFormat || '');
+  const items = danglingFields(rec);
+  const usage = { in: 0, out: 0 };
+  let fixed = 0;
+  const setT = (f, i, t) => { if (fk[f][i] && typeof fk[f][i] === 'object') fk[f][i].text = t; else fk[f][i] = t; fixed++; };
+  const backup = Array.isArray(rec.fixkit_lazy_backup) ? rec.fixkit_lazy_backup : [];
+  const rest = [];
+  for (const it of items) {
+    const max = it.field === 'creative_headlines' ? l.creative_headline : l.headline;
+    const b = backup.find((x) => x.field === it.field && x.index === it.index && x.text);
+    const cand = b ? (adLen(b.text, l.key) <= max ? b.text : wordTrimTo(b.text, max, l.key)) : null;
+    if (cand && !isDangling(cand)) setT(it.field, it.index, cand); else rest.push({ ...it, max });
+  }
+  if (rest.length && apiKey) {
+    model = model || process.env.FIXKIT_CREATIVE_MODEL || CREATIVE_MODEL_DEFAULT;
+    const sys = 'You rewrite ad headlines that were cut off mid-phrase. Return ONLY JSON mapping each id to a complete headline within its max characters, same meaning, same language, sentence case, no emoji, no invented facts or names.';
+    const user = `Advertiser: ${rec.company || 'unknown'} on ${platform}. Ad text: ${String(rec.adCopy || '').slice(0, 300)}\nRewrite each (id, max, cut text):\n` + rest.map((r, k) => `- r${k} (max ${r.max}): ${JSON.stringify(r.text)}`).join('\n');
+    const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({ model, max_tokens: 300, thinking: { type: 'between_tools' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }), signal: ctrl.signal });
+      const data = await resp.json();
+      if (data && data.usage) { usage.in = data.usage.input_tokens || 0; usage.out = data.usage.output_tokens || 0; }
+      const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
+      const m = t && t.match(/\{[\s\S]*\}/);
+      const obj = m ? JSON.parse(m[0]) : {};
+      rest.forEach((r, k) => { const nt = String(obj['r' + k] || '').replace(/\s+/g, ' ').trim(); if (nt && adLen(nt, l.key) <= r.max && !isDangling(nt)) setT(r.field, r.index, nt); });
+    } catch (e) { /* keep as is */ } finally { clearTimeout(tm); }
+  }
+  return { fixed, total: items.length, usage, calls: rest.length && apiKey ? 1 : 0 };
+}

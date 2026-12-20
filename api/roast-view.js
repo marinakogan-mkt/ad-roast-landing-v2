@@ -13,7 +13,7 @@ import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
-import { owesCreativeHeadlines, generateCreativeHeadlines } from './_creative-lazy.js';
+import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
@@ -628,6 +628,31 @@ export default async function handler(req, res) {
           }
         }
       } catch (e) { /* best-effort; serve the stored report */ }
+
+      /* CUT TITLES ON OPEN (Admin via Receptor, 20 Dec 2026): titles an older version saved cut mid-phrase are
+         repaired once, from fixkit_lazy_backup when it has the original, else one small model call. Same switch,
+         same daily cap (FIXKIT_CREATIVE_CAP), bots never trigger it, saved so it never repeats. */
+      try {
+        if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && rec.dangling_lazy !== 1
+          && !isBotUA(req.headers['user-agent']) && rec.result && danglingFields(rec).length) {
+          const dayKey2 = 'usage:creativelazy:' + new Date().toISOString().slice(0, 10);
+          const cap2 = parseInt(process.env.FIXKIT_CREATIVE_CAP || '150', 10) || 150;
+          let used2 = 0; try { used2 = parseInt((await redis.get(dayKey2)) || '0', 10) || 0; } catch (e) {}
+          const lock2 = 'roast:danglazy:' + id; let got2 = false;
+          try { got2 = (await redis.set(lock2, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
+          if (got2) {
+            try {
+              const out = await repairDangling(rec, { apiKey: used2 < cap2 ? process.env.ANTHROPIC_API_KEY : '' });
+              if (out.calls) { try { await redis.incr(dayKey2); await redis.expire(dayKey2, 60 * 60 * 48); } catch (e) {} }
+              rec.dangling_lazy = 1;
+              if (out.fixed) { rec.dangling_lazy_ts = new Date().toISOString(); }
+              try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+              console.log(`[AdRoast] dangling-lazy id=${id} fixed=${out.fixed}/${out.total} calls=${out.calls} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
+            } catch (e) { console.error('[AdRoast] dangling-lazy error', e && e.message); }
+            finally { try { await redis.del(lock2); } catch (e) {} }
+          }
+        }
+      } catch (e) { /* best-effort */ }
 
       /* FIX CASE AT VIEW TIME (Marina, 20 dic 2026): roasts saved before the landing rule have no
          fix_case. Compute it here from the stored scores (pure code, no model call, no API cost,
