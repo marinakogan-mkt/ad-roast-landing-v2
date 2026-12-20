@@ -1161,10 +1161,15 @@
        shown as written, without hiding anything. */
     const fixCaseUi = (result) => {
       const fc = result && result.fix_case;
-      if (!fc || !fc.case || fc.case === 'none') return null;
+      /* Marina, 20 dic: same as the creative, the landing page only gets a new version when it needs
+         one. A landing scoring 6 or more (cut 6, api/_fix-case.js) is KEPT: the page shows the roast's
+         critique (tighten it) instead of a replacement hero. Works with or without a saved fix_case. */
+      const lpScore = result && result.landing_page_roast && result.landing_page_roast.overall_score;
+      const keepLanding = typeof lpScore === 'number' && lpScore >= 6;
+      if ((!fc || !fc.case) && !keepLanding) return null;
       /* Marina, 11 dic: a SUGGESTION only. The fix kit is generated exactly as before (all ad and
-         landing options are shown); nothing is hidden or replaced. */
-      return { fc, keepAd: false, keepLanding: false, recAd: false, recLp: false, adTitle: null, lpTitle: null };
+         landing options are shown); only a strong landing (6+) is not replaced. */
+      return { fc: fc && fc.case ? fc : { case: 'none', note: '' }, keepAd: false, keepLanding, recAd: false, recLp: false, adTitle: null, lpTitle: null };
     };
     /* Same cuts as api/_fix-case.js classifyFixCase, for lists that only carry the three scores. */
     const fixCaseOf = (ad, lp, mm) => {
@@ -8009,7 +8014,7 @@
                   {/* FIX CASE: which piece stays as it runs today and which one is written for it */}
                   {(() => {
                     const ui = fixCaseUi(result);
-                    if (!ui) return null;
+                    if (!ui || ui.fc.case === 'none') return null;
                     return (
                       <div className="mb-5 rounded-xl border p-4" style={{ background: '#eff6ff', borderColor: '#bfdbfe' }}>
                         <div className="text-[11px] font-bold uppercase tracking-wide mb-1" style={{ color: '#0a66c2' }}>{ui.fc.case === 'd' ? 'Both pieces are weak' : 'Before you redo everything'}</div>
@@ -8040,8 +8045,19 @@
                     </div>
                     {(fixCaseUi(result) || {}).keepLanding ? (
                       <div>
-                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="globe" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your landing page: keep it as it is</h3>
-                        <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600" style={{ lineHeight: 1.55 }}>No change to the landing page. It already does its job, so the new ad is written to promise what the page delivers, in its words.</div>
+                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="globe" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your landing page: keep it, tighten it</h3>
+                        <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600" style={{ lineHeight: 1.55 }}>
+                          <p>This page already does its job, so it is not rewritten: its headline stays as it runs today. What to tighten, from the roast:</p>
+                          {(() => {
+                            const lpr = result.landing_page_roast || {};
+                            const wins = Array.isArray(lpr.quick_wins) ? lpr.quick_wins.filter(Boolean).slice(0, 4) : [];
+                            const issues = Array.isArray(lpr.top_issues) ? lpr.top_issues.filter(Boolean).slice(0, 3) : [];
+                            const list = wins.length ? wins : issues;
+                            return list.length ? (
+                              <ul className="mt-2 list-disc pl-5">{list.map((t, i) => <li key={i}>{t}</li>)}</ul>
+                            ) : null;
+                          })()}
+                        </div>
                       </div>
                     ) : result.fix_kit.landing_page_headline && (
                       <div>

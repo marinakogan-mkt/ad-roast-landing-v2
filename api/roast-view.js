@@ -13,6 +13,7 @@ import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
+import { fixCaseFrom } from './_fix-case.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
 
@@ -588,8 +589,19 @@ export default async function handler(req, res) {
         }
       } catch (e) { /* lazy repair is best-effort; never block serving the stored report */ }
 
+      /* FIX CASE AT VIEW TIME (Marina, 20 dic 2026): roasts saved before the landing rule have no
+         fix_case. Compute it here from the stored scores (pure code, no model call, no API cost,
+         nothing written back) so an old roast opens with the same suggestion a new one has. */
+      let viewResult = rec.result;
+      try {
+        if (viewResult && typeof viewResult === 'object' && !viewResult.fix_case) {
+          const fc = fixCaseFrom(viewResult);
+          if (fc && fc.case) viewResult = { ...viewResult, fix_case: { ...fc, view_attached: true } };
+        }
+      } catch (e) { viewResult = rec.result; }
+
       return res.status(200).json({
-        result: rec.result,
+        result: viewResult,
         icp: rec.icp || '',
         platform: rec.platform || 'meta',
         company: rec.company || '',
