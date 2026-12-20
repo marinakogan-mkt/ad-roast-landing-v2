@@ -7898,7 +7898,7 @@
               {mismatch.disconnects && mismatch.disconnects.length > 0 && (
                 <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
                   <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-                    <h2 className="font-bold text-gray-900 flex items-center gap-2"><Icon name="linkBreak" className="w-5 h-5 text-amber-500" /> Ad ↔ landing page mismatch</h2>
+                    <h2 className="font-bold text-gray-900 flex items-center gap-2"><Icon name="linkBreak" className="w-5 h-5 text-amber-500" /> Ad ↔ landing page match{mismatch.alignment_score > 0 ? <span className="ml-2 text-sm font-bold" style={{ color: hexForScore(mismatch.alignment_score) }}>{mismatch.alignment_score}/10 match</span> : null}</h2>
                     {!showFull && <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-bold rounded">PREMIUM</span>}
                   </div>
                   <div className="p-4 sm:p-5">
@@ -8086,12 +8086,12 @@
                         ))}
                         {heads.length ? (
                           <div className="mt-1">
-                            <div className="text-[11px] font-bold uppercase tracking-wide text-gray-400 mb-1">Headline on the image{cf.headline_before ? ' (today: ' + cf.headline_before + ')' : ''}</div>
+                            <div className="text-[11px] font-bold uppercase tracking-wide text-gray-400 mb-1">Creative headline (the text on the image){cf.headline_before ? ' · today: ' + cf.headline_before : ''}</div>
                             <ul className="list-disc pl-5 text-sm text-gray-800">{heads.map((t, i) => <li key={i}>{t}</li>)}</ul>
                             {cf.why && <p className="text-sm text-gray-600 mt-1" style={{ lineHeight: 1.5 }}>{cf.why}</p>}
                           </div>
                         ) : (
-                          <p className="text-sm text-gray-600" style={{ lineHeight: 1.55 }}>Headline on the image: keep it as it runs today. The roast found nothing in the creative to change, so it gives no replacement.</p>
+                          <p className="text-sm text-gray-600" style={{ lineHeight: 1.55 }}>Creative headline (the text on the image): keep it as it runs today. The roast found nothing in the creative to change, so it gives no replacement options for this one.</p>
                         )}
                       </div>
                     );
@@ -8160,7 +8160,7 @@
                       {(() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         return (<>
-                          <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">{fam.google ? 'Headline options' : 'Headline under the image'} {showFull && <span className="font-normal text-gray-400 normal-case">· tap to copy</span>}</h3>
+                          <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">{fam.google ? 'Headline options' : 'Title'} {showFull && <span className="font-normal text-gray-400 normal-case">· tap to copy</span>}</h3>
                           <div className="space-y-2">
                             {fam.text.map((h, i) => (
                               <div key={i}>
