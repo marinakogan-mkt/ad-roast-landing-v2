@@ -292,6 +292,23 @@ export default async function handler(req, res) {
     } catch (e) { return res.status(200).json({ ok: true }); }
   }
 
+  /* Team review on the roast report ("Want the team to weigh in?"): LinkedIn + email. A signed-in visitor already
+     verified the email at sign-in, so the session email is used and nothing is asked; a visitor on a direct link types
+     one, which gets the same real-email check as every other form (format, temp domains, placeholders, MX). */
+  if (action === 'team-review') {
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    const li = cleanLinkedIn(req.body && req.body.linkedin);
+    if (!li) return res.status(400).json({ ok: false, field: 'linkedin', message: 'That LinkedIn link does not look right. Paste your profile URL.' });
+    let em = await sessionEmail(req); const verified = !!em;
+    if (!em) {
+      em = String((req.body && req.body.email) || '').trim().toLowerCase();
+      const chk = await checkRealEmail(em);
+      if (!chk.ok) return res.status(400).json({ ok: false, field: 'email', message: chk.error });
+    }
+    try { if (redis) await redis.set('team:review:' + em, { email: em, linkedin: li, verified, ts: Date.now() }, { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+    return res.status(200).json({ ok: true, email: em, verified });
+  }
+
   if (action === 'book-intent' || action === 'book-mark') {
     if (!redis) return res.status(200).json({ ok: true, stored: false });
     // Leads are keyed by email (the auto-nudge channel); LinkedIn is stored alongside.
