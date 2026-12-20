@@ -8273,31 +8273,6 @@
                     )}
                   </div>
 
-                  {/* YOUR CREATIVE (Marina, 20 dic): the headline on the image and what the roast says about the creative itself.
-                      Shown for every roast: when the roast gave no new image headline, it says so instead of leaving a blank. */}
-                  {(() => {
-                    const fk = result.fix_kit || {};
-                    const cf = fk.creative_fix || {};
-                    const fam = fixKitFamilies(fk, platform);
-                    const heads = (fam.creative || []).map(c => c.text).filter(Boolean);
-                    const crit = (Array.isArray(result.issues) ? result.issues : []).filter(it => it && /visual|creative|image/i.test(String(it.title || '')));
-                    if (!heads.length && !cf.headline_before && !crit.length) return null;
-                    return (
-                      <div className="mt-5 rounded-xl border border-gray-200 bg-white p-4">
-                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="sparkles" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your creative</h3>
-                        {heads.length ? (
-                          <div className="mt-1">
-                            <div className="text-[11px] font-bold uppercase tracking-wide text-gray-400 mb-1">Creative headline (the text on the image){cf.headline_before ? ' · today: ' + cf.headline_before : ''}</div>
-                            <ul className="list-disc pl-5 text-sm text-gray-800">{heads.map((t, i) => <li key={i}>{t}</li>)}</ul>{fk.creative_headlines_generated && <p className="text-xs text-gray-400 mt-1">Written from this roast's own findings when the report was opened.</p>}
-                            {cf.why && <p className="text-sm text-gray-600 mt-1" style={{ lineHeight: 1.5 }}>{cf.why}</p>}
-                          </div>
-                        ) : (
-                          <p className="text-sm text-gray-600" style={{ lineHeight: 1.55 }}>Creative headline (the text on the image): keep it as it runs today. The roast found nothing in the creative to change, so it gives no replacement options for this one.</p>
-                        )}
-                      </div>
-                    );
-                  })()}
-
                   {/* Pre-set CTA button recommendation */}
                   {result.fix_kit.button_cta && !(fixCaseUi(result) || {}).keepAd && (
                     <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
