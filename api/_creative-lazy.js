@@ -118,3 +118,88 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
   }
   return { fixed, total: items.length, usage, calls: rest.length && apiKey ? 1 : 0 };
 }
+
+
+/* ---- CREATIVE PASS (Marina 20 Dec 2026 ~20:07 to ~20:18, via Receptor): one vision call that (a) READS the text that is
+   printed on the ad image (so "Today" is real), and (b) writes the 3 on-image headline options with the same bar as the
+   Title: 3 different named angles, within the platform limit, facts only from the ad, different from today's image
+   headline, from the Title options and from each other, each scored 1-10 with one line of why (5-criteria rubric).
+   Opened once per roast, saved, same cap as the other lazy steps. ---- */
+export const CREATIVE_PASS_VERSION = 2;
+const ANGLES = ['Pain', 'Outcome', 'Proof', 'Offer', 'Objection', 'Curiosity'];
+const STOP = new Set('a an the and or but of to for with at by from as in on is are was be your you our we it its this that these those not no do does into than then how what why who when where which more most can will'.split(' '));
+const words = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+export function similar(a, b) {
+  const A = new Set(words(a)); const B = new Set(words(b));
+  if (!A.size || !B.size) return false;
+  let i = 0; A.forEach((w) => { if (B.has(w)) i++; });
+  return i / Math.min(A.size, B.size) >= 0.6;
+}
+
+export function owesCreativePass(rec) {
+  const r = rec && rec.result; const fk = r && r.fix_kit;
+  if (!fk || typeof fk !== 'object' || rec.creative_pass === CREATIVE_PASS_VERSION) return false;
+  const platform = rec.platform || r.platform || 'meta';
+  const l = fixKitLimits(platform, rec.adFormat || '');
+  if (!l.creative || !l.creative_headline || rec.isVideo) return false;
+  return !!(rec.adScreenshot || rec.adCreativeKey);
+}
+
+export async function creativePass(rec, { apiKey, model, b64, mime } = {}) {
+  model = model || process.env.FIXKIT_CREATIVE_MODEL || CREATIVE_MODEL_DEFAULT;
+  const r = rec.result || {}; const fk = r.fix_kit || {};
+  const platform = rec.platform || r.platform || 'meta';
+  const l = fixKitLimits(platform, rec.adFormat || '');
+  const max = l.creative_headline;
+  const budget = Math.max(12, Math.floor(max * 0.85));
+  const img = String(b64 || rec.adScreenshot || '').replace(/^data:[^,]+,/, '');
+  if (!img) return { ok: false, err: 'noimage', usage: { in: 0, out: 0 } };
+  const titles = (Array.isArray(fk.bar_headlines) ? fk.bar_headlines : []).map((x) => txt(x)).filter(Boolean);
+  const issues = (Array.isArray(r.issues) ? r.issues : []).filter((i) => i && /visual|headline|creative|image/i.test(String(i.title || '')))
+    .map((i) => `- ${i.title} (${i.score}/10): ${String(i.explanation || '').slice(0, 240)}`).join('\n');
+  const sys = `You read an ad image and write replacement text for the headline printed ON the image. Return ONLY JSON: {"headline_before":"the main headline text printed on the image, verbatim, or empty string only if the image really has no headline text","options":[{"angle":"one of ${ANGLES.join('|')}","text":"...","score":1-10,"why":"<=14 words"},{...},{...}]}.
+Rules for the 3 options: (1) three DIFFERENT angles from the list, never repeated; (2) each must say something different from the current image headline, from the post text, from the Title lines and from each other: if you could swap it for the current headline without the reader noticing, rewrite it; (3) at most ${budget} characters (spaces included), count them; one idea, readable at thumbnail size, a complete phrase, sentence case, no emoji; (4) facts only from the image, the ad text and the roast findings: no invented numbers, customers or other companies; (5) score each option 1-10 with a 5-criteria rubric, 2 points each: new versus today's headline and the others; one idea readable at thumbnail size; concrete and specific to this product and buyer; supported by the ad facts; within the length and form. Be honest: a weak option gets a low score. "why" says which criteria it meets or misses.`;
+  const user = `Advertiser: ${rec.company || ''} on ${platform}.\nPost text: ${String(rec.adCopy || '').slice(0, 600)}\nTitle lines (under the image, do not repeat them): ${titles.join(' | ') || '(none)'}\nButton: ${fk.button_cta || rec.adCta || ''}\nRoast findings on the creative:\n${issues || '(none)'}`;
+  const call = async (extra) => {
+    const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 25000);
+    try {
+      const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({ model, max_tokens: 700, thinking: { type: 'between_tools' }, system: [{ type: 'text', text: sys }],
+          messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: mime || rec.adScreenshotType || 'image/jpeg', data: img } }, { type: 'text', text: user + (extra || '') }] }] }), signal: ctrl.signal });
+      const data = await resp.json();
+      const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
+      const m = t && t.match(/\{[\s\S]*\}/);
+      return { data, obj: m ? JSON.parse(m[0]) : null };
+    } catch (e) { return { err: 'exc:' + String(e && e.message).slice(0, 60) }; } finally { clearTimeout(tm); }
+  };
+  const usage = { in: 0, out: 0 }; let calls = 0;
+  const clean = (obj) => {
+    const before = String((obj && obj.headline_before) || '').replace(/\s+/g, ' ').trim();
+    const seen = [];
+    const opts = [];
+    for (const x of (Array.isArray(obj && obj.options) ? obj.options : [])) {
+      let text = String((x && x.text) || '').replace(/\s+/g, ' ').trim();
+      if (!text) continue;
+      if (adLen(text, l.key) > max) text = wordTrimTo(text, max, l.key) || '';
+      if (!text || isDangling(text)) continue;
+      const angle = ANGLES.find((a) => a.toLowerCase() === String(x.angle || '').toLowerCase()) || '';
+      if (!angle || opts.some((o) => o.angle === angle)) continue;
+      if ((before && similar(text, before)) || titles.some((t) => similar(text, t)) || opts.some((o) => similar(text, o.text))) continue;
+      const score = Math.max(1, Math.min(10, Math.round(Number(x.score) || 0)));
+      if (!Number(x.score)) continue;
+      opts.push({ angle, text, score, why: String(x.why || '').replace(/\s+/g, ' ').trim().slice(0, 110) });
+    }
+    return { before, opts };
+  };
+  let res = await call(''); calls++;
+  if (res.data && res.data.usage) { usage.in += res.data.usage.input_tokens || 0; usage.out += res.data.usage.output_tokens || 0; }
+  if (!res.obj) return { ok: false, err: res.err || (res.data && res.data.error && res.data.error.message) || 'nojson', usage, calls };
+  let c = clean(res.obj);
+  if (c.opts.length < 3) {
+    const retry = await call(`\nYour first answer had only ${c.opts.length} valid options. Some were too close to today's image headline ("${c.before}"), the Title lines or each other, or too long. Return all 3 again, each clearly different.`); calls++;
+    if (retry.data && retry.data.usage) { usage.in += retry.data.usage.input_tokens || 0; usage.out += retry.data.usage.output_tokens || 0; }
+    if (retry.obj) { const c2 = clean(retry.obj); if (c2.opts.length >= c.opts.length) c = { before: c2.before || c.before, opts: c2.opts }; }
+  }
+  if (c.opts.length < 2) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
+  return { ok: true, headline_before: c.before, options: c.opts, usage, calls };
+}

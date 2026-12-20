@@ -1314,7 +1314,7 @@
        one bar_headline, creative_fix.headline_after). text = the ad's text headline (LinkedIn/Meta:
        the bar under the image, next to the button); creative = the words ON the image. */
     const fixKitFamilies = (fk, platform) => {
-      const items = (v) => (Array.isArray(v) ? v : []).map(x => typeof x === 'string' ? { angle: '', text: x } : (x && typeof x === 'object' ? { angle: String(x.angle || ''), text: String(x.text || '') } : null)).filter(x => x && x.text.trim());
+      const items = (v) => (Array.isArray(v) ? v : []).map(x => typeof x === 'string' ? { angle: '', text: x } : (x && typeof x === 'object' ? { angle: String(x.angle || ''), text: String(x.text || ''), score: (typeof x.score === 'number' ? x.score : null), why: String(x.why || '') } : null)).filter(x => x && x.text.trim());
       const google = /google/i.test(platform || '');
       let text = google
         ? items((fk && fk.headlines) || []).map((h, i) => ({ ...h, angle: h.angle || ((fk.headline_angles || [])[i] || '') }))
@@ -8327,6 +8327,7 @@
                               <div key={i}>
                                 <AngleTag angle={h.angle} />
                                 <CopyLine text={h.text} />
+                                {h.score ? <p className="text-xs text-gray-500 mt-0.5" style={{ lineHeight: 1.45 }}><b>{h.score}/10.</b> {h.why}</p> : null}
                               </div>
                             ))}
                             {cf.overlay_after && (

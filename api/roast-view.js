@@ -13,7 +13,7 @@ import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
-import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling } from './_creative-lazy.js';
+import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
@@ -598,7 +598,7 @@ export default async function handler(req, res) {
       try { _cdbg.owes = owesCreativeHeadlines(rec); } catch (e) { _cdbg.owes = 'err:' + (e && e.message); }
       try {
         if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY
-          && rec.creative_lazy !== 1 && owesCreativeHeadlines(rec) && !isBotUA(req.headers['user-agent'])) {
+          && rec.creative_lazy !== 1 && owesCreativeHeadlines(rec) && !owesCreativePass(rec) && !isBotUA(req.headers['user-agent'])) {
           const dayKey = 'usage:creativelazy:' + new Date().toISOString().slice(0, 10);
           const cap = parseInt(process.env.FIXKIT_CREATIVE_CAP || '150', 10) || 150;
           let used = 0;
@@ -628,6 +628,43 @@ export default async function handler(req, res) {
           }
         }
       } catch (e) { /* best-effort; serve the stored report */ }
+
+      /* CREATIVE PASS ON OPEN (Marina 20 Dec 2026 ~20:07 to ~20:18): reads the text printed on the creative image and writes
+         the 3 on-image headline options with the Title's bar (angles, limits, facts only, scored). One vision call, saved,
+         same switch and daily cap as the other lazy steps; bots never trigger it. */
+      let _cp = { ran: false, ok: null, err: null };
+      try {
+        if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])
+          && rec.result && owesCreativePass(rec)) {
+          const dk = 'usage:creativelazy:' + new Date().toISOString().slice(0, 10);
+          const cp = parseInt(process.env.FIXKIT_CREATIVE_CAP || '150', 10) || 150;
+          let u = 0; try { u = parseInt((await redis.get(dk)) || '0', 10) || 0; } catch (e) {}
+          const lk = 'roast:creativepass:' + id; let got = false;
+          try { got = (await redis.set(lk, '1', { nx: true, ex: 90 })) === 'OK'; } catch (e) {}
+          if (got && u < cp) {
+            try {
+              let b64 = rec.adScreenshot || ''; let mime = rec.adScreenshotType || '';
+              if (!b64 && rec.adCreativeKey) {
+                try { const craw = await redis.get(`roast:creative:${id}`); const cc = craw ? (typeof craw === 'string' ? JSON.parse(craw) : craw) : null; if (cc && cc.b64) { b64 = cc.b64; mime = cc.type || mime; } } catch (e) {}
+              }
+              const out = await creativePass(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
+              _cp = { ran: true, ok: out.ok, err: out.err || null };
+              try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {}
+              if (out.ok) {
+                const fk = rec.result.fix_kit;
+                fk.creative_headlines = out.options;
+                if (!fk.creative_fix || typeof fk.creative_fix !== 'object') fk.creative_fix = { headline_before: '', overlay_after: '', why: '' };
+                fk.creative_fix.headline_before = out.headline_before || '';
+                fk.creative_headlines_generated = true;
+                rec.creative_pass = 2; rec.creative_pass_ts = new Date().toISOString();
+                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+              }
+              console.log(`[AdRoast] creative-pass id=${id} ok=${out.ok} err=${out.err || ''} calls=${out.calls} tok_in=${out.usage && out.usage.in} tok_out=${out.usage && out.usage.out}`);
+            } catch (e) { console.error('[AdRoast] creative-pass error', e && e.message); }
+            finally { try { await redis.del(lk); } catch (e) {} }
+          }
+        }
+      } catch (e) { /* best-effort */ }
 
       /* CUT TITLES ON OPEN (Admin via Receptor, 20 Dec 2026): titles an older version saved cut mid-phrase are
          repaired once, from fixkit_lazy_backup when it has the original, else one small model call. Same switch,
@@ -668,6 +705,7 @@ export default async function handler(req, res) {
       return res.status(200).json({
         result: viewResult,
         creative_lazy_dbg: _cdbg,
+        creative_pass_dbg: _cp,
         icp: rec.icp || '',
         platform: rec.platform || 'meta',
         company: rec.company || '',
