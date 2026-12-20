@@ -4661,6 +4661,9 @@
           // hijack that jump and cover the section.
           if (window.location.pathname !== '/' || (window.location.search || '') || (window.location.hash || '')) return;
         } catch (e) { return; }
+        // Marina (20 Dec): the home must always show the home (demo included), even for a signed-in account.
+        // The board stays one click away in the account menu; /b/<domain> deep links are unaffected.
+        return;
         if (viewRef.current && viewRef.current !== 'landing') return;
         autoDashRef.current = true;
         /* A returning account that has roasted lands on the BOARD of its most recent company
