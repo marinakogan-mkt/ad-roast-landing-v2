@@ -6318,7 +6318,7 @@
 
           {/* TABS: one screen at a time, like the entry page */}
           <section id="wwu-tabs" className="max-w-5xl mx-auto px-4 pb-8 w-full scroll-mt-20">
-            <div className="flex flex-nowrap justify-between sm:justify-start gap-0 sm:gap-2 border-b border-gray-200 overflow-x-auto" role="tablist">
+            <div className="flex flex-nowrap justify-between sm:justify-start gap-0 sm:gap-2 border-b border-gray-200" role="tablist">
               {[['offer', 'What we offer'], ['examples', 'Examples'], ['how', 'How it works'], ['faq', 'FAQs']].map(([k, l]) => (
                 <button key={k} role="tab" aria-selected={wwuTab === k} data-wwu-tab={k} onClick={() => { setWwuTab(k); try { history.replaceState(null, '', '#' + k); } catch (e) {} }}
                   className="bg-transparent border-none cursor-pointer font-semibold px-1.5 sm:px-5 py-3 whitespace-nowrap" style={{ fontSize: "clamp(12.5px, 3.5vw, 15.5px)", color: wwuTab === k ? '#0a66c2' : '#64748b', borderBottom: wwuTab === k ? '3px solid #0a66c2' : '3px solid transparent', marginBottom: -1 }}>{l}</button>
