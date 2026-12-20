@@ -6399,58 +6399,17 @@
           </div>
           <div key="faq" data-wwu-panel="faq" aria-hidden={wwuTab !== 'faq'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'faq' ? 1 : 0, visibility: wwuTab === 'faq' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'faq' ? 'auto' : 'none' }}>
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>In their own words</div>
-            <h2 className="text-gray-900 mb-1" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Sound familiar?</h2>
-            <p className="text-gray-400 text-sm mb-6">The lines we hear most from B2B teams. Tap the ones that fit.</p>
-            <div className="grid grid-cols-1 gap-3 max-w-2xl">
-              {[
-                "Good CTR, people even sign up, and still nothing converts.",
-                "They get what you do, but not why you over the alternative.",
-                "The ad promises one thing, the landing page says another.",
-                "585 form opens, 0 submissions. Or demos that book, then go quiet."
-              ].map((t, i) => {
-                const on = svcChecked.includes(i);
-                return (
-                  <button key={i} onClick={() => setSvcChecked(prev => on ? prev.filter(x => x !== i) : [...prev, i])}
-                    className="text-left flex items-start gap-3 p-4 rounded-xl border-2 transition-all cursor-pointer card-lift"
-                    style={on ? { borderColor: '#0a66c2', background: '#eff5fc' } : { borderColor: '#e8e8f0', background: '#fff' }}>
-                    <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors" style={on ? { borderColor: '#0a66c2', background: '#0a66c2' } : { borderColor: '#cbd5e1' }}>
-                      {on && <Icon name="check" className="w-3.5 h-3.5 text-white" />}
-                    </span>
-                    <span className="text-sm" style={{ lineHeight: 1.5, color: on ? '#0a2540' : '#475569' }}>{t}</span>
-                  </button>
-                );
-              })}
-            </div>
-            {/* Selecting problems must pay off with a named diagnosis + a contextual CTA into the
-                sprint - otherwise the checklist reads as decorative. */}
-            {svcChecked.length === 0
-              ? <p className="mt-6 text-sm font-medium text-gray-500">Tap the ones that hit.</p>
-              : (() => {
-                  const has = (i) => svcChecked.includes(i);
-                  const dx = has(2) ? { name: 'Message Drift', line: 'your ad, landing page, and demo are telling three different stories, so the click never compounds into a booked demo.' }
-                    : has(1) ? { name: 'Weak Differentiation', line: 'buyers get what you do, but not why to pick you over the alternative, so they stall.' }
-                    : has(0) ? { name: 'an Unclear Promise', line: 'the click lands, but what you actually do never clicks, so the visit bounces.' }
-                    : { name: 'Wrong-Fit Demos', line: 'the pipeline fills, then the right buyers go quiet, because the ad is pulling the wrong people in.' };
-                  return (
-                    <div className="mt-6 max-w-2xl rounded-2xl p-5 sm:p-6" style={{ background: '#f0f6fd', border: '1px solid #cfe0f5' }}>
-                      <div className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: '#0a66c2', letterSpacing: '0.08em' }}>Your diagnosis</div>
-                      <p className="font-semibold text-gray-900" style={{ fontSize: 'clamp(17px, 3vw, 20px)', lineHeight: 1.4 }}>Your answers point to <span style={{ color: '#0a66c2' }}>{dx.name}</span> across the campaign: {dx.line}</p>
-                      <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-flex items-center gap-1.5 mt-4 px-5 py-2.5 rounded-full font-semibold text-sm no-underline step-in" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>Book a 30-min call <Icon name="arrowRight" className="w-4 h-4" /></a>
-                    </div>
-                  );
-                })()}
-          </section>
-          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>FAQs</div>
-            <h2 className="text-gray-900 mb-6" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Questions, answered.</h2>
+            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Sound familiar?</h2>
+            <p className="text-gray-400 mb-6" style={{ fontSize: 16 }}>The lines we hear most from B2B teams. Tap one to see the answer.</p>
             <div className="max-w-3xl border-t border-gray-200">
               {[
-                ["How much time should I budget?", "About 3 hours total, a working session and a review call. I do the heavy lifting."],
-                ["What if I only want the roadmap, not the build?", "That's the Campaign Repositioning Sprint. Ship it yourself, or upgrade to Done-For-You later."],
-                ["Do you interview my customers?", "Optional. I can mine your call recordings, reviews, and won/lost notes instead."],
-                ["Who is this for?", "B2B teams spending $20K+/mo on ads whose demos aren't converting."],
-                ["How do we start?", "Book a 30-minute call. I'll tell you straight if it's a fit."]
+                ["Good CTR, people even sign up, and still nothing converts.", "That is usually Message Drift: the click is earned, then the page does not repeat the promise. I find where the message breaks and fix it."],
+                ["They get what you do, but not why you over the alternative.", "That is a positioning gap. We settle who you win with and why first, then carry it through your ads and pages."],
+                ["The ad promises one thing, the landing page says another.", "I read the ad and the page as one journey and align them. The biggest fix ships first."],
+                ["Demos that book, then go quiet.", "Often the wrong buyer is clicking. We reposition so the right buyer recognizes themselves before they book."],
+                ["I only want the plan, not the build.", "That is the Conversion Roadmap. Ship it yourself, or move to Done-For-You later. Your time: about 3 hours."],
+                ["I am not sure it is a fit.", "Book a 30-minute call. I will tell you straight if it is."]
               ].map(([q, a], i) => {
                 const open = faqOpen === i;
                 return (
