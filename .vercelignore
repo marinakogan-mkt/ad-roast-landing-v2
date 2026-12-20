@@ -1,1 +1,8 @@
 test
+# Videos servidos desde Cloudflare R2 (20 dic 2026): sin esto cada deploy guardaba 64 MB de mp4
+# y llenaba el Deployment Storage de Vercel. Las rutas viejas redirigen a R2 (vercel.json redirects).
+/adroast-demo.mp4
+/adroast-demo-4x5.mp4
+/adroast-case-webflow.mp4
+/adroast-case-webflow-4x5.mp4
+/guides/webflow-ads-teardown/webflow-roast.mp4

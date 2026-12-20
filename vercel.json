@@ -21,6 +21,13 @@
     { "source": "/r-teardowns.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }] },
     { "source": "/(favicon.png|favicon.ico|apple-touch-icon.png|og-card.png|og-hero.png|og-image.png)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, s-maxage=2592000" }] }
   ],
+  "redirects": [
+    { "source": "/adroast-demo.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-demo.mp4", "permanent": false },
+    { "source": "/adroast-demo-4x5.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-demo-4x5.mp4", "permanent": false },
+    { "source": "/adroast-case-webflow.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-case-webflow.mp4", "permanent": false },
+    { "source": "/adroast-case-webflow-4x5.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-case-webflow-4x5.mp4", "permanent": false },
+    { "source": "/guides/webflow-ads-teardown/webflow-roast.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-case-webflow.mp4", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/r/(.*)", "destination": "/r.html" },
     { "source": "/sitemap-boards.xml", "destination": "/api/icp?sitemap=boards" },
