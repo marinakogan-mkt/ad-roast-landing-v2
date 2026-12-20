@@ -8033,7 +8033,7 @@
                         : <a href={rec.href} target="_blank" rel="noopener noreferrer" style={{ backgroundColor: rec.color, color: 'white' }} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity no-underline">{rec.cta} <Icon name="chevronRight" className="w-4 h-4" /></a>}
                     </div>
                     <p className="text-center text-xs text-gray-400 uppercase tracking-wide font-medium mt-5 mb-2.5">Or take it another way</p>
-                    <div className="grid sm:grid-cols-3 gap-2.5">
+                    <div className="grid gap-2.5">
                       {others.map((o, i) => (
                         o.kind === 'linkedin'
                           ? <button key={i} onClick={() => setRecReviewOpen(v => !v)} className="text-left rounded-xl border border-gray-200 bg-white p-3.5 card-lift cursor-pointer">
