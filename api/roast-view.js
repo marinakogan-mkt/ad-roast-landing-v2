@@ -634,14 +634,15 @@ export default async function handler(req, res) {
          same switch and daily cap as the other lazy steps; bots never trigger it. */
       let _cp = { ran: false, ok: null, err: null };
       try {
-        if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])
+        const _pv = process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.creativepass) === '1';
+        if ((process.env.FIXKIT_LAZY === '1' || _pv) && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])
           && rec.result && owesCreativePass(rec)) {
           const dk = 'usage:creativelazy:' + new Date().toISOString().slice(0, 10);
           const cp = parseInt(process.env.FIXKIT_CREATIVE_CAP || '150', 10) || 150;
           let u = 0; try { u = parseInt((await redis.get(dk)) || '0', 10) || 0; } catch (e) {}
           const lk = 'roast:creativepass:' + id; let got = false;
           try { got = (await redis.set(lk, '1', { nx: true, ex: 90 })) === 'OK'; } catch (e) {}
-          if (got && u < cp) {
+          if ((got || _pv) && u < cp) {
             try {
               let b64 = rec.adScreenshot || ''; let mime = rec.adScreenshotType || '';
               if (!b64 && rec.adCreativeKey) {
@@ -649,7 +650,7 @@ export default async function handler(req, res) {
               }
               const out = await creativePass(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
               _cp = { ran: true, ok: out.ok, err: out.err || null };
-              try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {}
+              if (!_pv) { try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {} }
               if (out.ok) {
                 const fk = rec.result.fix_kit;
                 fk.creative_headlines = out.options;
@@ -657,7 +658,7 @@ export default async function handler(req, res) {
                 fk.creative_fix.headline_before = out.headline_before || '';
                 fk.creative_headlines_generated = true;
                 rec.creative_pass = 2; rec.creative_pass_ts = new Date().toISOString();
-                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+                if (!_pv) { try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
               }
               console.log(`[AdRoast] creative-pass id=${id} ok=${out.ok} err=${out.err || ''} calls=${out.calls} tok_in=${out.usage && out.usage.in} tok_out=${out.usage && out.usage.out}`);
             } catch (e) { console.error('[AdRoast] creative-pass error', e && e.message); }
