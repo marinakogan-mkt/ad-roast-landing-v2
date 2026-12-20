@@ -46,9 +46,10 @@ def img_datauri(url, max_w=1000, quality=82, min_bytes=1500):
     if im.width > max_w:
         im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, format="JPEG", quality=quality, optimize=True)
+    # webp (20 dic 2026, recorte de Deployment Storage de Vercel): ~45% menos que JPEG con la misma calidad
+    im.save(buf, format="WEBP", quality=quality, method=6)
     b = buf.getvalue()
-    return "data:image/jpeg;base64,%s" % base64.b64encode(b).decode(), len(b)
+    return "data:image/webp;base64,%s" % base64.b64encode(b).decode(), len(b)
 
 def esc(t):
     return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
