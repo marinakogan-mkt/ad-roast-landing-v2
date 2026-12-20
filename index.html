@@ -8259,17 +8259,25 @@
                           const wins = Array.isArray(lpr.quick_wins) ? lpr.quick_wins.filter(Boolean).slice(0, 3) : [];
                           const issues = Array.isArray(lpr.top_issues) ? lpr.top_issues.filter(Boolean).slice(0, 3) : [];
                           const list = wins.length ? wins : issues;
-                          const sub = [['CTA', lpr.cta_score, lpr.cta_feedback], ['Trust', lpr.trust_score, lpr.trust_feedback]].filter(x => typeof x[1] === 'number' && x[1] <= 6 && x[2]).sort((a, b) => a[1] - b[1])[0];
+                          // One topic = one row = one score: a tweak that is about the CTA (or trust) carries that sub-score; no second CTA row.
+                          const subs = [['CTA', lpr.cta_score, lpr.cta_feedback, /\bcta\b|call to action|call-to-action|button|next step|talk to us|demo/i], ['Trust', lpr.trust_score, lpr.trust_feedback, /trust|logo|proof|testimonial|customer|review|stat|social/i]].filter(x => typeof x[1] === 'number' && x[1] <= 6 && x[2]);
+                          const used = new Set();
+                          const rows = list.map((t) => { const m = subs.find(x => !used.has(x[0]) && x[3].test(String(t))); if (m) used.add(m[0]); return { t, m }; });
+                          const sub = subs.sort((a, b) => a[1] - b[1]).find(x => !used.has(x[0]));
                           return (
                             <div className="space-y-2">
                               <div className="rounded-lg border border-gray-200 bg-gray-50 p-2.5 flex items-center gap-3">
                                 {sc !== null && <span className="flex-shrink-0 rounded-lg px-2.5 py-1 text-sm font-extrabold" style={{ color: col(sc).c, background: col(sc).b }}>{sc}/10</span>}
                                 <span className="text-sm text-gray-700" style={{ lineHeight: 1.4 }}>Already does its job: the headline stays as it runs today. Tighten these:</span>
                               </div>
-                              {list.map((t, i) => (
+                              {rows.map(({ t, m }, i) => (
                                 <div key={i} className="rounded-lg border border-gray-200 bg-gray-50 p-2.5 flex items-start gap-2.5">
                                   <span className="flex-shrink-0 w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center" style={{ color: '#0a66c2', background: '#eff6ff' }}>{i + 1}</span>
-                                  <span className="text-sm text-gray-800" style={{ lineHeight: 1.4 }}>{t}</span>
+                                  <span className="flex-1 min-w-0">
+                                    <span className="text-sm text-gray-800 block" style={{ lineHeight: 1.4 }}>{t}</span>
+                                    {m && <span className="text-xs text-gray-500 block mt-1" style={{ lineHeight: 1.4 }}>{String(m[2])}</span>}
+                                  </span>
+                                  {m && <span className="flex-shrink-0 rounded px-1.5 py-0.5 text-[11px] font-extrabold" style={{ color: col(m[1]).c, background: col(m[1]).b }}>{m[0]} {m[1]}/10</span>}
                                 </div>
                               ))}
                               {sub && (
