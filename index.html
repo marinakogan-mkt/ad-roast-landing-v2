@@ -201,6 +201,8 @@
 </head>
 <body>
   <div id="root"></div>
+  <div id="oath-badge" style="text-align:center;padding:8px 16px 32px"><a href="https://www.openaitoolshub.org/directory" target="_blank"><img src="https://www.openaitoolshub.org/badges/oath-badge.svg" alt="Listed on OpenAIToolsHub" width="180" height="48"></a></div>
+  <script>try{var _p=location.pathname.replace(/\/+$/,'');if(_p!==''&&_p!=='/agencies'){document.getElementById('oath-badge').style.display='none';}}catch(e){}</script>
   <script type="text/babel">
     /* One session check per page load (Marina, 2 dic 2026, adroast-1202-vercel2 opcion 4): the page used to
        ask /api/auth?action=me up to 5 times as it loaded, one per component. Calls within 5 s share the
@@ -526,7 +528,6 @@
             </div>
           </AgIn>
         </section>
-        <div className="text-center pb-10 px-4"><a href="https://www.openaitoolshub.org/directory" target="_blank" rel="noopener"><img src="https://www.openaitoolshub.org/badges/oath-badge.svg" alt="Listed on OpenAIToolsHub" width="180" height="48" loading="lazy" style={{ display: 'inline-block' }} /></a></div>
       </>);
     };
     const isServicesPage = () => SERVICES_PAGE;
