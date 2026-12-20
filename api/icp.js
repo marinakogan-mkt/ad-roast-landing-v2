@@ -148,9 +148,36 @@ async function finishIcp(text, { brand, domain, url, metaPage, refresh, icpCache
   const icpUnknown = icpIsUnknown(icp.icp_text);
   if (icpUnknown) { icp.icp_text = ''; icp.company = ''; icp.icp_unknown = true; }
 
+  /* ONE ICP PER COMPANY (Marina, costos-1206-r4, 20 Dec 2026: "Of course", and "if nothing changed it stays the
+     same, if something changed re-roast only that"). The same company opened with a second link (its LinkedIn
+     ad-library link and its Google one) used to build a second ICP text, and because scores are keyed by a hash of
+     the ICP text, every ad was scored and paid again. Now, when this company already has a stored ICP (geo:icp:<its
+     own site>), the new link reuses that text. The ads are the change check: an ad already scored under that text
+     hits the score cache (no cost), a new or edited ad has no cached score and is scored alone. A manual Re-detect
+     (refresh) still rebuilds it. */
+  let icpReused = false;
+  try {
+    if (redis && !refresh && !poisoned && !icpUnknown && icp.company) {
+      let host = '';
+      try { host = new URL(/^https?:\/\//i.test(icp.website || '') ? icp.website : 'https://' + (icp.website || '')).hostname.replace(/^www\./, ''); } catch (e) {}
+      const gk2 = String(host || '').toLowerCase().replace(/[^a-z0-9.]/g, '');
+      if (gk2 && gk2.includes('.')) {
+        const raw = await redis.get('geo:icp:' + gk2);
+        const prev = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : null;
+        if (prev && typeof prev.icp_text === 'string' && prev.icp_text.trim() && !icpIsUnknown(prev.icp_text)) {
+          if (prev.icp_text !== icp.icp_text) icpReused = true;
+          icp.icp_text = prev.icp_text;
+          if (prev.summary) icp.summary = prev.summary;
+          if (Array.isArray(prev.tags) && prev.tags.length) icp.tags = prev.tags;
+          if (prev.company) icp.company = prev.company;
+        }
+      }
+    }
+  } catch (e) { /* best-effort: keep the fresh inference */ }
+
   // The Facebook page read off their own site, so the board can tell "running Meta ads", "not
   // currently running" and "no Meta presence on their site" apart, and pull by that page on demand.
-  const result = { brand, domain, url, ...icp, metaPage: metaPage || null };
+  const result = { brand, domain, url, ...icp, metaPage: metaPage || null, ...(icpReused ? { icp_reused: true } : {}) };
 
   /* Cache a confident, clean inference. Also cache on an explicit refresh so the
      "Re-detect" button OVERWRITES a previously poisoned entry (e.g. the cached
@@ -171,6 +198,13 @@ async function finishIcp(text, { brand, domain, url, metaPage, refresh, icpCache
         // pre-filter on a server render (crawler, og-image) that has no client to send metaPage.
         await redis.set('geo:icp:' + gk, JSON.stringify({ company: icp.company, website: icp.website || url, icp_text: icp.icp_text || '', summary: icp.summary || '', tags: Array.isArray(icp.tags) ? icp.tags.slice(0, 8) : [], metaPage: metaPage || null }), { ex: ICP_CACHE_TTL });
         if ((await redis.sadd('geo:companies', gk)) === 1) await pingNewBoard(redis, gk);
+      }
+      /* Also keep the first ICP under the company's OWN site host (the input may be an ad-library link, whose host is
+         not the company), so a second link to the same company finds it and reuses it. Never overwrites. */
+      let wh = '';
+      try { wh = new URL(/^https?:\/\//i.test(icp.website || '') ? icp.website : 'https://' + (icp.website || '')).hostname.replace(/^www\./, '').toLowerCase().replace(/[^a-z0-9.]/g, ''); } catch (e) {}
+      if (wh && wh.includes('.') && wh !== gk) {
+        await redis.set('geo:icp:' + wh, JSON.stringify({ company: icp.company, website: icp.website || url, icp_text: icp.icp_text || '', summary: icp.summary || '', tags: Array.isArray(icp.tags) ? icp.tags.slice(0, 8) : [], metaPage: metaPage || null }), { nx: true, ex: ICP_CACHE_TTL });
       }
     } catch (e) {}
   }
