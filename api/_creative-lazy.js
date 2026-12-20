@@ -125,7 +125,7 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
    Title: 3 different named angles, within the platform limit, facts only from the ad, different from today's image
    headline, from the Title options and from each other, each scored 1-10 with one line of why (5-criteria rubric).
    Opened once per roast, saved, same cap as the other lazy steps. ---- */
-export const CREATIVE_PASS_VERSION = 4;
+export const CREATIVE_PASS_VERSION = 5;
 const ANGLES = ['Pain', 'Outcome', 'Proof', 'Offer', 'Objection', 'Urgency'];
 const STOP = new Set('a an the and or but of to for with at by from as in on is are was be your you our we it its this that these those not no do does into than then how what why who when where which more most can will'.split(' '));
 const words = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
@@ -157,18 +157,29 @@ export async function creativePass(rec, { apiKey, model, b64, mime } = {}) {
     .map((i) => `- ${i.title} (${i.score}/10): ${String(i.explanation || '').slice(0, 240)}`).join('\n');
   // SAME BRAIN as the roast: same model, same angle list and the same copy rules, copied from the roast's
   // own system prompt (HEADLINE FAMILIES / BAR HEADLINE CRITERIA / CASE / NO CLICHE COPY), adapted to words on the image.
-  const sys = `You are the AdRoast fix-kit copywriter. You read an ad image and write replacement text for the CREATIVE headline: the words ON the image, which stop the scroll (a hook, the benefit, or the proof) and are readable at thumbnail size. Return ONLY JSON: {"headline_before":"the main headline text printed on the image, verbatim, or empty string only if the image really has no headline text","options":[{"angle":"one of ${ANGLES.join('|')}","text":"...","score":1-10,"why":"<=14 words"},{...},{...}]}.
+  const am = r.ad_landing_mismatch || {}; const lpr = r.landing_page_roast || {};
+  const analysis = [
+    r.icp_mismatch ? `ICP fit: ${String(r.icp_mismatch).slice(0, 260)}` : '',
+    am.verdict ? `Ad vs landing: ${String(am.verdict).slice(0, 260)}` : '',
+    (Array.isArray(am.disconnects) ? am.disconnects : []).slice(0, 3).map((d) => `Disconnect: ${String((d && (d.problem || d.fix)) || d).slice(0, 160)}`).join('\n'),
+    am.message_match_issues ? `Message match: ${String(am.message_match_issues).slice(0, 220)}` : '',
+    lpr.headline_feedback ? `Landing headline (${lpr.headline_score}/10): ${String(lpr.headline_feedback).slice(0, 200)}` : '',
+    lpr.value_prop_feedback ? `Landing value prop (${lpr.value_prop_score}/10): ${String(lpr.value_prop_feedback).slice(0, 200)}` : '',
+    fk.landing_page_headline ? `Landing headline the roast proposes: ${String(fk.landing_page_headline).slice(0, 160)}` : '',
+    r.fix_case && r.fix_case.case ? `Fix case: ${String(r.fix_case.case).slice(0, 8)}` : '',
+  ].filter(Boolean).join('\n');
+  const sys = `You are the AdRoast fix-kit copywriter. You read an ad image and write replacement text for the CREATIVE headline: the words ON the image, which stop the scroll (a hook, the benefit, or the proof) and are readable at thumbnail size. Return ONLY JSON: {"headline_before":"the main headline text printed on the image, verbatim, or empty string only if the image really has no headline text","options":[{"angle":"one of ${ANGLES.join('|')}","text":"...","basis":"the analysis finding it starts from","score":1-10,"why":"<=18 words that cite that finding"}]}. Return 1 to 3 options: only options you would score 7 or more; one strong option beats filling the list.
 ANGLES: the 3 options carry 3 DIFFERENT angles from the list and must read as 3 different ads, not the same promise reworded. No option may repeat or nearly repeat (same key words) today's image headline, the post text, the Title lines under the image or each other: the image and the Title are seen together, so they must add to each other, never say the same thing twice.
 CREATIVE HEADLINE CRITERIA (judge today's image headline against these, then write the fixes): (1) it adds something the post and the Title do not say, such as the buyer's pain from the ICP, a concrete outcome or number, or the named mechanism; (2) it is concrete and specific to this product: if it would fit a competitor, it is weak; (3) it states a claim or names a pain, never only a rhetorical question or a teaser that withholds the point; (4) it promises no more than the landing page and the ad facts support; (5) facts only from the image, the ad text and the roast findings: never invent numbers, customers or claims, never name another company; use the Proof angle ONLY when the image or the post text itself prints a real number or named result, and then copy that number exactly and attach it only to the claim it belongs to (never turn a total into a per-item or per-lever result, and never carry a number over from another claim).
 FORM: the words on the image are creative design, NOT a platform field: no character cap applies (the 27/40/70 limits belong to the Title and post text). The only rule is legibility: 2 or 3 lines at phone-thumbnail size, aim for 4 to 9 words, never more than 12; one idea, a complete phrase (guidance: LinkedIn publishes no rule for on-image text; Meta-side guides recommend short bold copy, about 6 to 8 words). Sentence case, never Title Case; no em dashes or en dashes; no emoji.
-NO CLICHE COPY: do NOT use "from X to Y" alliterations, the "stop X, start Y" template, or the words playbook, unlock, supercharge, seamless, game-changer, revolutionize, "next level", "the secret to", and "turn X into Y" openers. Lead with the buyer's specific pain, a concrete outcome or number, or the named mechanism. If a line could belong to any vendor in the category, rewrite it sharper.
-SCORING: score each option 1-10 with a 5-criteria rubric, 2 points each: new versus today's headline and the others; one idea readable at thumbnail size; concrete and specific to this product and buyer; supported by the ad facts; states a claim or pain and respects the form. Be honest: a weak option gets a low score, and never output an option you would score 5 or less: rewrite it until it is 6 or more. "why" says which criteria it meets or misses.`;
-  const user = `Buyer (ICP): ${String(rec.icp || '').slice(0, 300)}\nWhy the roast's fix works: ${String(fk.rationale || '').slice(0, 300)}\nAdvertiser: ${rec.company || ''} on ${platform}.\nPost text: ${String(rec.adCopy || '').slice(0, 600)}\nTitle lines (under the image, do not repeat them): ${titles.join(' | ') || '(none)'}\nButton: ${fk.button_cta || rec.adCta || ''}\nRoast findings on the creative:\n${issues || '(none)'}`;
+POSITIONING FIRST: before writing, read the ROAST ANALYSIS in the user message (who the buyer is, what hurts them, what the ad promises versus what the landing delivers, the objections). Every option must start from one finding of that analysis, not from a format rule: it either names the buyer's pain, closes a gap between ad and landing, or answers an objection. Put the finding in the field \"basis\" (quote or paraphrase it in <=14 words). An option with no real basis in the analysis is not allowed.\nOFFER ANGLE: use the Offer angle ONLY when the ad, the button or the post text names a concrete offer (a price, a trial, a named free asset). Never write generic offer lines such as \"get the playbook\", \"straight from the source\", \"get the full guide\", \"everything you need\", \"learn how\", \"discover\", \"the ultimate\", \"see how\". \nNO CLICHE COPY: do NOT use "from X to Y" alliterations, the "stop X, start Y" template, or the words playbook, unlock, supercharge, seamless, game-changer, revolutionize, "next level", "the secret to", and "turn X into Y" openers. Lead with the buyer's specific pain, a concrete outcome or number, or the named mechanism. If a line could belong to any vendor in the category, rewrite it sharper.
+SCORING (same rubric as the Title): 5 criteria, 2 points each: (1) new versus today's headline, the post and the others; (2) one idea readable at thumbnail size; (3) concrete and specific to this product and buyer, so it could not fit a competitor; (4) rooted in the roast analysis (the buyer's pain, the ad-versus-landing gap or an objection) and supported by the ad facts; (5) states a claim or pain, no cliche, respects the form. Be strict: a generic line, a cliche or a line that only reworded the post gets 4 or less, a 7 needs at least four criteria fully met, a 9 or 10 is rare. "why" must say which criteria it meets or misses and cite the analysis finding.`;
+  const user = `ROAST ANALYSIS:\n${analysis || '(none)'}\n\nBuyer (ICP): ${String(rec.icp || '').slice(0, 300)}\nWhy the roast's fix works: ${String(fk.rationale || '').slice(0, 300)}\nAdvertiser: ${rec.company || ''} on ${platform}.\nPost text: ${String(rec.adCopy || '').slice(0, 600)}\nTitle lines (under the image, do not repeat them): ${titles.join(' | ') || '(none)'}\nButton: ${fk.button_cta || rec.adCta || ''}\nRoast findings on the creative:\n${issues || '(none)'}`;
   const call = async (extra) => {
     const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 25000);
     try {
       const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-        body: JSON.stringify({ model, max_tokens: 700, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }],
+        body: JSON.stringify({ model, max_tokens: 900, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }],
           messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: mime || rec.adScreenshotType || 'image/jpeg', data: img } }, { type: 'text', text: user + (extra || '') }] }] }), signal: ctrl.signal });
       const data = await resp.json();
       const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
@@ -195,7 +206,8 @@ SCORING: score each option 1-10 with a 5-criteria rubric, 2 points each: new ver
       if (!angle || opts.some((o) => o.angle === angle)) continue;
       if ((before && similar(text, before)) || titles.some((t) => similar(text, t)) || opts.some((o) => similar(text, o.text))) continue;
       const score = Math.max(1, Math.min(10, Math.round(Number(x.score) || 0)));
-      if (!Number(x.score) || score <= 4) continue;
+      if (!Number(x.score) || score <= 5) continue;
+      if (String(x.basis || '').trim().length < 6) continue;
       opts.push({ angle, text, score, why: String(x.why || '').replace(/\s+/g, ' ').trim().slice(0, 110) });
     }
     return { before, opts };
@@ -204,17 +216,17 @@ SCORING: score each option 1-10 with a 5-criteria rubric, 2 points each: new ver
   if (res.data && res.data.usage) { usage.in += res.data.usage.input_tokens || 0; usage.out += res.data.usage.output_tokens || 0; }
   if (!res.obj) return { ok: false, err: res.err || (res.data && res.data.error && res.data.error.message) || 'nojson', usage, calls };
   let c = clean(res.obj);
-  if (c.opts.length < 3) {
+  if (c.opts.length < 1) {
     const retry = await call(`\nYour first answer had only ${c.opts.length} valid options. Some were too close to today's image headline ("${c.before}"), the Title lines or each other, or too long (more than 12 words). Return all 3 again, each clearly different.`); calls++;
     if (retry.data && retry.data.usage) { usage.in += retry.data.usage.input_tokens || 0; usage.out += retry.data.usage.output_tokens || 0; }
     if (retry.obj) { const c2 = clean(retry.obj); if (c2.opts.length >= c.opts.length) c = { before: c2.before || c.before, opts: c2.opts }; }
   }
-  if (c.opts.length < 3) {
+  if (c.opts.length < 1) {
     const retry2 = await call(`\nStill only ${c.opts.length} valid options. Give 3 options with 3 different angles from ${ANGLES.join(', ')}, each different from "${c.before}" and from each other, each scored 6 or more, 4 to 9 words (12 at most).`); calls++;
     if (retry2.data && retry2.data.usage) { usage.in += retry2.data.usage.input_tokens || 0; usage.out += retry2.data.usage.output_tokens || 0; }
     if (retry2.obj) { const c3 = clean(retry2.obj); if (c3.opts.length >= c.opts.length) c = { before: c3.before || c.before, opts: c3.opts }; }
   }
-  if (c.opts.length < 2) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
+  if (c.opts.length < 1) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
   if (false) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
   return { ok: true, headline_before: c.before, options: c.opts, usage, calls };
 }

@@ -8278,6 +8278,8 @@
                           const wins = Array.isArray(lpr.quick_wins) ? lpr.quick_wins.filter(Boolean).slice(0, 3) : [];
                           const issues = Array.isArray(lpr.top_issues) ? lpr.top_issues.filter(Boolean).slice(0, 3) : [];
                           const list = wins.length ? wins : issues;
+                          const parts = [['Headline', lpr.headline_score], ['Value', lpr.value_prop_score], ['CTA', lpr.cta_score], ['Proof', lpr.trust_score]].filter(x => typeof x[1] === 'number' && x[1] > 0);
+                          const weakest = parts.slice().sort((a, b) => a[1] - b[1])[0];
                           // One topic = one row = one score: a tweak that is about the CTA (or trust) carries that sub-score; no second CTA row.
                           const subs = [['CTA', lpr.cta_score, lpr.cta_feedback, /\bcta\b|call to action|call-to-action|button|next step|talk to us|demo/i], ['Trust', lpr.trust_score, lpr.trust_feedback, /trust|logo|proof|testimonial|customer|review|stat|social/i]].filter(x => typeof x[1] === 'number' && x[1] <= 6 && x[2]);
                           const used = new Set();
@@ -8289,6 +8291,16 @@
                                 {sc !== null && <span className="flex-shrink-0 rounded-lg px-2.5 py-1 text-sm font-extrabold" style={{ color: col(sc).c, background: col(sc).b }}>{sc}/10</span>}
                                 <span className="text-sm text-gray-700" style={{ lineHeight: 1.4 }}>Already does its job: the headline stays as it runs today. Tighten these:</span>
                               </div>
+                              {parts.length > 0 && (
+                                <div className="rounded-lg border border-gray-200 bg-white p-2.5">
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    {parts.map((x) => (
+                                      <span key={x[0]} className="rounded px-1.5 py-0.5 text-[11px] font-bold" style={{ color: col(x[1]).c, background: col(x[1]).b, outline: x === weakest ? '2px solid ' + col(x[1]).c : 'none' }}>{x[0]} {x[1]}</span>
+                                    ))}
+                                  </div>
+                                  <p className="text-xs text-gray-500 mt-1.5" style={{ lineHeight: 1.45 }}>{sc}/10 is the overall read of the page, not an average: the parts above are scored separately{weakest && weakest[1] < sc ? `. ${weakest[0]} (${weakest[1]}) is the weakest part and the first fix below, but the rest of the page carries the score.` : '.'}</p>
+                                </div>
+                              )}
                               {rows.map(({ t, m }, i) => (
                                 <div key={i} className="rounded-lg border border-gray-200 bg-gray-50 p-2.5 flex items-start gap-2.5">
                                   <span className="flex-shrink-0 w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center" style={{ color: '#0a66c2', background: '#eff6ff' }}>{i + 1}</span>
