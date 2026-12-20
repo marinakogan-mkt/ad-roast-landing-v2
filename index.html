@@ -7988,72 +7988,37 @@
                 if (mismatch.alignment_score > 0) areas.push({ k: 'ad-to-page match', s: mismatch.alignment_score });
                 const weakest = areas.slice().sort((a, b) => a.s - b.s)[0];
                 const OPTIONS = {
-                  review:     { tag: 'Team review', color: '#0a66c2', title: 'Get the team on your roast',   q: 'Want the team to weigh in?',  kind: 'linkedin' },
                   book:       { tag: 'Book a call', color: '#0a66c2', title: 'Talk it through with Marina', q: 'Want it fixed with you or off your plate?', cta: 'Book a call', href: 'https://calendly.com/marina-kogan-adroast/30min?utm_source=roast&utm_medium=report&utm_campaign=next-steps', meta: '30 min' },
                 };
                 let key, reason;
                 if (sev <= 3) { key = 'book'; reason = `At ${sev}/10 this isn't a copy tweak. Your weakest link is your ${weakest.k} (${weakest.s}/10), and the ad and page pull in different directions. The honest, fastest path is a call to scope a rebuild.`; }
                 else if (sev <= 6) { key = 'book'; reason = `You scored ${sev}/10. The raw material is there, but your ${weakest.k} (${weakest.s}/10) is missing your ICP. A call is the quickest way to scope a guided fix without you starting over.`; }
                 else if (sev <= 8) { key = 'book'; reason = `A ${sev}/10 is close. The fixes above are enough to get you there. Ship them, and if you want a second pair of eyes first, book 30 minutes.`; }
-                else { key = 'review'; reason = `A ${sev}/10 is strong. No rebuild needed, just a second set of eyes. Drop your LinkedIn and the team will review it personally.`; }
+                else { key = 'book'; reason = `A ${sev}/10 is strong. No rebuild needed, just a second set of eyes: book 30 minutes.`; }
                 const rec = OPTIONS[key];
                 const others = Object.keys(OPTIONS).filter(k => k !== key).map(k => OPTIONS[k]);
                 const liValid = validateLinkedIn(linkedin);
                 const formOk = liValid.valid && (!!sessionMail || /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(reviewEmail.trim()));
                 const _recStep = 5;
-                const linkedInForm = (
-                  <div>
-                    <div className="flex flex-col sm:flex-row gap-2">
-                      <input type="url" inputMode="url" autoComplete="url" placeholder="https://linkedin.com/in/yourprofile" value={linkedin} onChange={(e) => { setLinkedin(e.target.value); setLinkedinErr(null); }} className={`flex-1 px-3 py-2.5 bg-white border-2 rounded-lg text-sm focus:outline-none text-gray-900 ${linkedinErr ? 'border-red-400' : (linkedin && liValid.valid) ? 'border-green-400' : 'border-gray-200 focus:border-blue-500'}`} />
-                      <button onClick={() => submitLinkedIn(true)} disabled={!formOk || sending} style={formOk && !sending ? { backgroundColor: '#0a66c2', color: 'white' } : {}} className={`px-5 py-2.5 rounded-lg font-semibold text-sm whitespace-nowrap transition-all ${formOk && !sending ? 'hover:opacity-90' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}>{sending ? 'Sending…' : 'Send it over'}</button>
-                    </div>
-                    {!sessionMail && (
-                      <input type="email" inputMode="email" autoComplete="email" placeholder="you@company.com (work email)" value={reviewEmail} onChange={(e) => { setReviewEmail(e.target.value); setLinkedinErr(null); }} className="w-full mt-2 px-3 py-2.5 bg-white border-2 border-gray-200 focus:border-blue-500 rounded-lg text-sm focus:outline-none text-gray-900" />
-                    )}
-                    {linkedinErr
-                      ? <p className="text-red-500 text-xs mt-2 flex items-center gap-1"><Icon name="alertCircle" className="w-3 h-3" />{linkedinErr}</p>
-                      : (linkedin && liValid.valid)
-                        ? <p className="text-green-600 text-xs mt-2 flex items-center gap-1"><Icon name="check" className="w-3 h-3" />Looks like a real LinkedIn profile</p>
-                        : linkedin
-                          ? <p className="text-gray-400 text-xs mt-2">Paste your full profile URL: linkedin.com/in/yourname</p>
-                          : null}
-                  </div>
-                );
+                const rid = (result && result._reportId) || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '';
+                const notifyBook = () => {
+                  try {
+                    const body = JSON.stringify({ action: 'book-click', reportId: rid, platform: platform || '', company: (companyName || (result && result.company) || ''), adScore: result.overall_score, lpScore: lp.overall_score || 0 });
+                    if (navigator.sendBeacon) navigator.sendBeacon('/api/lead', new Blob([body], { type: 'application/json' }));
+                    else fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true, credentials: 'same-origin' }).catch(() => {});
+                  } catch (e) {}
+                };
                 return (
                   <div style={revStyle(_recStep)}>
-                    <div className="rounded-2xl border-2 p-5 sm:p-6" style={{ borderColor: rec.color, background: rec.color + '0d' }}>
-                      <div className="flex items-center gap-2 mb-2 flex-wrap">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full" style={{ background: rec.color + '22', color: rec.color }}><Icon name="sparkles" className="w-3.5 h-3.5" /> Recommended for you</span>
-                        <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">{rec.tag}{rec.meta ? ` · ${rec.meta}` : ''}</span>
+                    <div className="rounded-xl border border-gray-200 bg-white p-3.5 sm:p-4 flex items-center gap-3.5 flex-wrap sm:flex-nowrap">
+                      <span className="flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center" style={{ background: '#eff6ff' }}><Icon name="sparkles" className="w-5 h-5" style={{ color: '#0a66c2' }} /></span>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[10px] font-bold uppercase tracking-wide" style={{ color: '#0a66c2' }}>30-minute call</div>
+                        <div className="text-sm font-bold text-gray-900" style={{ lineHeight: 1.3 }}>{rec.title}</div>
+                        <div className="text-xs text-gray-500 mt-0.5" style={{ lineHeight: 1.4 }}>{reason}</div>
                       </div>
-                      <h3 className="text-gray-900 font-bold mb-1.5" style={{ fontSize: 20 }}>{rec.title}</h3>
-                      <p className="text-gray-600 mb-4" style={{ fontSize: 14, lineHeight: 1.6 }}>{reason}</p>
-                      {rec.kind === 'linkedin'
-                        ? linkedInForm
-                        : <a href={rec.href} target="_blank" rel="noopener noreferrer" style={{ backgroundColor: rec.color, color: 'white' }} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity no-underline">{rec.cta} <Icon name="chevronRight" className="w-4 h-4" /></a>}
+                      <a href={rec.href} target="_blank" rel="noopener noreferrer" onClick={notifyBook} style={{ backgroundColor: '#0a66c2', color: 'white' }} className="flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity no-underline">{rec.cta} <Icon name="chevronRight" className="w-4 h-4" /></a>
                     </div>
-                    <p className="text-center text-xs text-gray-400 uppercase tracking-wide font-medium mt-5 mb-2.5">Or take it another way</p>
-                    <div className="grid gap-2.5">
-                      {others.map((o, i) => (
-                        o.kind === 'linkedin'
-                          ? <button key={i} onClick={() => setRecReviewOpen(v => !v)} className="text-left rounded-xl border border-gray-200 bg-white p-3.5 card-lift cursor-pointer">
-                              <div className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: o.color }}>{o.tag}</div>
-                              <div className="text-sm font-semibold text-gray-800 leading-tight">{o.q}</div>
-                              <div className="text-xs font-semibold mt-1.5 inline-flex items-center gap-1" style={{ color: '#0a66c2' }}>Add your LinkedIn {recReviewOpen ? '↓' : '→'}</div>
-                            </button>
-                          : <a key={i} href={o.href} target="_blank" rel="noopener noreferrer" className="block text-left rounded-xl border border-gray-200 bg-white p-3.5 card-lift cursor-pointer no-underline">
-                              <div className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: o.color }}>{o.tag}</div>
-                              <div className="text-sm font-semibold text-gray-800 leading-tight">{o.q}</div>
-                              <div className="text-xs font-semibold mt-1.5 inline-flex items-center gap-1" style={{ color: '#0a66c2' }}>{o.cta} →</div>
-                            </a>
-                      ))}
-                    </div>
-                    {recReviewOpen && key !== 'review' && (
-                      <div className="mt-2.5 rounded-xl border border-gray-200 bg-white p-3.5 step-in">
-                        <p className="text-xs text-gray-500 mb-2">Drop your LinkedIn and the team will review your roast personally. We read every one. No spam.</p>
-                        {linkedInForm}
-                      </div>
-                    )}
                   </div>
                 );
               })()}
