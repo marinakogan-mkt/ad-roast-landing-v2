@@ -659,7 +659,7 @@ export default async function handler(req, res) {
                 fk.creative_headlines_generated = true;
                 rec.creative_pass = CREATIVE_PASS_VERSION; rec.creative_pass_ts = new Date().toISOString();
                 try {
-                  const loc = await locateTitle(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
+                  const loc = await locateTitle(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime, model: (_pv && /^claude-[a-z0-9-]+$/.test(String(req.query.rectmodel || ''))) ? String(req.query.rectmodel) : undefined });
                   fk.creative_fix.title_rects = loc.ok ? loc.rects : [];
                   _cp.rects = loc.ok ? loc.rects.length : ('err:' + loc.err);
                 } catch (e) { fk.creative_fix.title_rects = []; }
