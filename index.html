@@ -385,7 +385,7 @@
     };
     const AgIn = ({ children, delay = 0, className = '', style }) => { const [ref, on] = useAgReveal(); return <div ref={ref} className={'ag-in ' + (on ? 'on ' : '') + className} style={{ transitionDelay: delay + 'ms', ...style }}>{children}</div>; };
     /* Hero visual: the same ad promise, before and after the positioning work. Auto-toggles Before / After. */
-    const AgFunnel = () => {
+    const AgFunnel = ({ caption = 'Closing this gap is the work I do for your clients.' }) => {
       const [after, setAfter] = React.useState(false);
       React.useEffect(() => {
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setAfter(true); return; }
@@ -443,7 +443,7 @@
             </div>
             <div key={'o' + ok} className="ag-pop flex items-center justify-center gap-2 py-2.5 font-bold" style={{ fontSize: 13.5, background: ok ? '#ecfdf5' : '#fef2f2', color: ok ? '#047857' : '#b91c1c' }}>{ok ? 'The buyer books a demo' : 'The buyer leaves. No demo.'}</div>
           </div>
-          <div className="mt-3 text-[12px] text-gray-400 text-center">Closing this gap is the work I do for your clients.</div>
+          <div className="mt-3 text-[12px] text-gray-400 text-center">{caption}</div>
         </div>
       );
     };
@@ -4072,6 +4072,7 @@
       const [openOffers, setOpenOffers] = useState([]);
       const [openDeliv, setOpenDeliv] = useState([]);
       const [openSprint, setOpenSprint] = useState(null);
+      const [tier, setTier] = useState('roadmap');
       /* Quick "roast another ad" popup shown from the results header. */
       const [showReroast, setShowReroast] = useState(false);
       const [reroastLink, setReroastLink] = useState('');
@@ -5720,8 +5721,8 @@
           <section id="deliverables" className="mb-16 scroll-mt-20">
             <div className="mb-6">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What you get</div>
-              <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 36px)', fontWeight: 300, letterSpacing: '-0.3px' }}>Your whole campaign, repositioned.</h2>
-              <p className="text-gray-400 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.7 }}><strong className="font-semibold text-gray-600">The whole funnel repositioned, not just reworded, delivered in 10 days.</strong> Tap any piece to see what's inside.</p>
+              <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 36px)', fontWeight: 300, letterSpacing: '-0.3px' }}>Five things you get on day 10.</h2>
+              <p className="text-gray-400 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>The deliverables of the project. Tap any one to open what's inside.</p>
             </div>
             <div className="space-y-3">
               {items.map((it, i) => {
@@ -5757,9 +5758,8 @@
         return (
           <section className="mb-16">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>The sprint</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 36px)', fontWeight: 300, letterSpacing: '-0.3px' }}>One project to reposition your campaign.</h2>
-            <p className="text-gray-400 mb-3 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.7 }}>I find where your ads and landing page lose the right buyer, decide who you win with and why, and hand you the ad and landing-page messaging built on it, plus a ranked plan of what to fix first.</p>
-            <p className="text-gray-400 mb-8 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.7 }}><strong className="font-semibold text-gray-600">Ten business days, start to shipped.</strong> Your time: about 3 hours total, a working session and a review call. I handle the rest. Tap any day to see what happens.</p>
+            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 36px)', fontWeight: 300, letterSpacing: '-0.3px' }}>Ten days to one clear message.</h2>
+            <p className="text-gray-400 mb-8 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>Start to shipped in ten business days. Your time: about 3 hours. Tap any day to open it.</p>
             <div className="relative">
               <div className="hidden md:block absolute left-[8%] right-[8%] top-6 h-0.5" style={{ background: '#dbeafe' }} />
               <div className="grid grid-cols-3 md:grid-cols-6 gap-y-6 gap-x-2 reveal">
@@ -5782,7 +5782,34 @@
                 </div>
               )}
             </div>
-            <p className="text-sm text-gray-500 mt-8 text-center">Prefer it built for you? <strong className="text-gray-900">Done-For-You</strong> runs weeks 3-12: build, launch, optimize.</p>
+            <div className="mt-12">
+              <p className="text-center text-sm font-semibold text-gray-500 mb-3">Two ways to work together</p>
+              <div className="flex justify-center mb-5">
+                <span className="inline-flex rounded-full p-1" style={{ background: '#f1f5f9' }}>
+                  {[['roadmap', 'Conversion Roadmap'], ['dfy', 'Done-For-You Rebuild']].map(([k, l]) => (
+                    <button key={k} onClick={() => setTier(k)} className="text-[13.5px] sm:text-[14px] font-semibold rounded-full px-4 sm:px-5 py-2 border-none cursor-pointer" style={{ background: tier === k ? '#0a66c2' : 'transparent', color: tier === k ? '#fff' : '#475569', transition: 'all .25s' }}>{l}</button>
+                  ))}
+                </span>
+              </div>
+              {(() => {
+                const T = tier === 'roadmap'
+                  ? { tag: 'Audit + plan', sub: 'One time \u00b7 10 days', who: 'Your team implements it', cta: 'Book a call', items: ['Where demos leak', 'One message for the right buyer', '3-5 angles, ranked by upside', 'Ad and landing-page messaging, ready to ship', 'A fix list ranked by revenue impact'] }
+                  : { tag: 'End-to-end', sub: '3-month sprint', who: 'We implement it', cta: 'Talk to us', items: ['Everything in the Conversion Roadmap', 'New ad creatives built and shipped', 'Landing page rebuilt to match the ad', 'Campaign launch and ad management', 'Weekly optimization and testing'] };
+                return (
+                  <div key={tier} className="step-in max-w-2xl mx-auto rounded-2xl border-2 bg-white p-6 sm:p-7" style={{ borderColor: '#0a66c2' }}>
+                    <div className="flex flex-wrap items-center gap-2 mb-4">
+                      <span className="text-[11px] font-bold uppercase tracking-wider rounded-full px-2.5 py-1" style={{ background: '#eaf1fb', color: '#0a66c2' }}>{T.tag}</span>
+                      <span className="text-[13px] font-medium text-gray-500">{T.sub}</span>
+                      <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide rounded-full px-2.5 py-1" style={{ background: '#eff5fc', color: '#0a66c2' }}><Icon name="arrowRight" className="w-3.5 h-3.5" />{T.who}</span>
+                    </div>
+                    <ul className="list-none p-0 m-0 mb-5" style={{ display: 'grid', gap: 10 }}>
+                      {T.items.map((t) => <li key={t} className="flex items-start gap-2.5 text-gray-800" style={{ fontSize: 15.5, lineHeight: 1.4 }}><span className="flex-shrink-0 inline-flex items-center justify-center rounded-full text-white font-bold" style={{ width: 20, height: 20, fontSize: 12, background: '#0a66c2', marginTop: 1 }}>{'\u2713'}</span>{t}</li>)}
+                    </ul>
+                    <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-block px-6 py-2.5 rounded-full font-semibold text-sm no-underline" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>{T.cta} &rarr;</a>
+                  </div>
+                );
+              })()}
+            </div>
           </section>
         );
       };
@@ -6284,67 +6311,17 @@
 
           </section>
 
-          {/* THE PROBLEM: Message Drift in 3 steps */}
+          {/* THE PROBLEM: Message Drift, shown as a real ad next to its landing page */}
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>The problem</div>
-            <h2 className="text-gray-900 mb-4 sm:whitespace-nowrap" style={{ fontSize: 'clamp(26px, 2.55vw, 25.5px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>We find where your campaign loses the buyer, then reposition it around them.</h2>
-            <div className="mb-6 sm:mb-8 max-w-2xl rounded-lg p-4" style={{ background: '#f7f9fc', borderLeft: '3px solid #0a66c2', color: '#1f2937', fontSize: 16, lineHeight: 1.6 }}><strong className="font-semibold">Message Drift</strong> is when your ad promises one thing and your landing page says another, so the buyer who clicked doesn't find what they came for.</div>
-            <div className="grid md:grid-cols-3 gap-4">
-              {[
-                { n: "1 \u00b7 The ad", t: "Makes a promise", d: "It speaks to one buyer about one outcome, like \u201ccut your cloud bill this quarter.\u201d The right person clicks.", bad: false },
-                { n: "2 \u00b7 The landing page", t: "Changes the subject", d: "It opens with a platform overview, a feature list or a different buyer. The promise from the ad isn't there.", bad: false },
-                { n: "3 \u00b7 The buyer", t: "Leaves", d: "They don't see themselves or the promise, so they don't book. You paid for the click and got no demo.", bad: true }
-              ].map((c, i) => (
-                <div key={i} className="p-5 sm:p-6 border rounded-lg hover:shadow-md transition-all card-lift" style={c.bad ? { borderColor: '#fecaca', background: '#fef2f2' } : { borderColor: '#e5e7eb' }}>
-                  <div className="text-xs font-bold uppercase tracking-wide mb-2" style={{ color: c.bad ? '#b91c1c' : '#0a66c2' }}>{c.n}</div>
-                  <h3 className="mb-1.5" style={{ fontSize: 20, fontWeight: 500, color: c.bad ? '#b91c1c' : '#111827' }}>{c.t}</h3>
-                  <p className="text-gray-500" style={{ fontSize: 14.5, lineHeight: 1.6 }}>{c.d}</p>
-                </div>
-              ))}
+            <div className="grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-12 items-center">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>The problem</div>
+                <h2 className="text-gray-900 mb-4" style={{ fontSize: 'clamp(30px, 5vw, 44px)', fontWeight: 300, letterSpacing: '-0.4px', lineHeight: 1.1, textWrap: 'balance' }}>The ad gets the click. <span style={{ color: '#0a66c2' }}>Message Drift loses the buyer.</span></h2>
+                <div className="max-w-md rounded-lg p-4" style={{ background: '#f7f9fc', borderLeft: '3px solid #0a66c2', color: '#1f2937', fontSize: 16, lineHeight: 1.55 }}><strong className="font-semibold">Message Drift:</strong> the ad promises one thing, the landing page says another.</div>
+                <p className="text-gray-500 mt-4" style={{ fontSize: 16, lineHeight: 1.6 }}>A positioning problem, not a copy problem.</p>
+              </div>
+              <AgFunnel caption="The same gap shows up in real ads. See the examples below." />
             </div>
-            <div className="mt-6 max-w-2xl"><p className="text-gray-500" style={{ fontSize: 16, lineHeight: 1.7 }}>It is a positioning problem, not a copy problem. Most teams fix the ad or the page. I fix the positioning both have to carry: who it’s for, what you promise, why you. The buyer who clicked sees themselves and the promise, so they book. The same gap shows up in real ads from brands you know. See the examples below.</p></div>
-          </section>
-
-          {/* TEARDOWNS - one section: 4 cards with logo; hover reveals BUYER FIT + score (same hover as the old logo wall); each opens its teardown */}
-          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Their ads look great. Their buyers still leave.</h2>
-            <p className="text-gray-400 mb-7" style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 600 }}>Big budgets, great designers, and the same leak you have: the ad promises one thing, the page sells another. Hover a teardown to see its buyer fit.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                { slug: 'monday', name: 'monday.com', domain: 'monday.com', color: '#ff3d57', initial: 'm', fit: 6.2, hook: 'The ad promised a demo. The page opened a signup.' },
-                { slug: 'klaviyo', name: 'Klaviyo', domain: 'klaviyo.com', color: '#1a1a1a', initial: 'K', fit: null, hook: 'The pun landed. The reason to switch did not.' },
-                { slug: 'webflow', name: 'Webflow', domain: 'webflow.com', color: '#146ef5', initial: 'W', fit: 5.9, hook: 'A sharp ad, then a vague "Learn more."' },
-                { slug: 'clickup', name: 'ClickUp', domain: 'clickup.com', color: '#7b68ee', initial: 'C', fit: 6.3, hook: 'The headline named the pain. The creative changed the subject.' },
-              ].map((t) => {
-                const fc = t.fit == null ? '#94a3b8' : t.fit <= 3 ? '#dc2626' : t.fit <= 6 ? '#d97706' : '#0a66c2';
-                return (
-                  <a key={t.slug} href={"/teardowns/" + t.slug} className="group relative block rounded-2xl border bg-white no-underline p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg" style={{ borderColor: '#e8ecf3' }}>
-                    <div className="flex items-center gap-3 mb-3">
-                      <BrandLogo domain={t.domain} name={t.name} initial={t.initial} color={t.color} size={36} radius={9} />
-                      <span className="font-bold text-gray-900 flex-1" style={{ fontSize: 15 }}>{t.name}</span>
-                    </div>
-                    <p className="text-gray-700 mb-4" style={{ fontSize: 16, lineHeight: 1.45, fontWeight: 500 }}>{t.hook}</p>
-                    <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: '#0a66c2', fontSize: 13.5 }}>Read the teardown <span className="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span></span>
-                    {t.fit != null && (
-                      <span className="absolute inline-flex items-center gap-1 rounded-full bg-white transition-all duration-200 opacity-0 -translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0" style={{ top: -10, right: -8, padding: '3px 5px 3px 8px', border: '1px solid ' + fc + '55', boxShadow: '0 5px 14px -4px rgba(11,15,26,.3)', pointerEvents: 'none' }}>
-                        <span style={{ fontSize: 8, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: fc }}>Buyer fit</span>
-                        <span className="grid place-items-center text-white" style={{ minWidth: 26, height: 16, borderRadius: 5, background: fc, fontSize: 10.5, fontWeight: 800, padding: '0 5px' }}>{t.fit}</span>
-                      </span>
-                    )}
-                  </a>
-                );
-              })}
-            </div>
-            <div className="mt-6">
-              <a href="/teardowns" className="inline-flex items-center gap-1.5 font-semibold no-underline" style={{ color: '#0a66c2', fontSize: 14 }}>See all teardowns <span>&rarr;</span></a>
-            </div>
-          </section>
-
-          {/* More about the service on the main page (deliverables + sprint) */}
-          <section className="max-w-5xl mx-auto px-4 pb-6 w-full">
-            {ServiceDeliverables()}
-            {ServiceSprint()}
           </section>
 
           {/* POSITIONING-PROBLEM CHECKLIST (one column, condensed from the old services page) */}
@@ -6390,6 +6367,47 @@
                     </div>
                   );
                 })()}
+          </section>
+
+          {/* More about the service on the main page (deliverables + sprint) */}
+          <section className="max-w-5xl mx-auto px-4 pb-6 w-full">
+            {ServiceDeliverables()}
+            {ServiceSprint()}
+          </section>
+
+          {/* TEARDOWNS - one section: 4 cards with logo; hover reveals BUYER FIT + score (same hover as the old logo wall); each opens its teardown */}
+          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
+            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Their ads look great. Their buyers still leave.</h2>
+            <div className="mb-7" />
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+              {[
+                { slug: 'monday', name: 'monday.com', domain: 'monday.com', color: '#ff3d57', initial: 'm', fit: 6.2, hook: 'The ad promised a demo. The page opened a signup.' },
+                { slug: 'klaviyo', name: 'Klaviyo', domain: 'klaviyo.com', color: '#1a1a1a', initial: 'K', fit: null, hook: 'The pun landed. The reason to switch did not.' },
+                { slug: 'webflow', name: 'Webflow', domain: 'webflow.com', color: '#146ef5', initial: 'W', fit: 5.9, hook: 'A sharp ad, then a vague "Learn more."' },
+                { slug: 'clickup', name: 'ClickUp', domain: 'clickup.com', color: '#7b68ee', initial: 'C', fit: 6.3, hook: 'The headline named the pain. The creative changed the subject.' },
+              ].map((t) => {
+                const fc = t.fit == null ? '#94a3b8' : t.fit <= 3 ? '#dc2626' : t.fit <= 6 ? '#d97706' : '#0a66c2';
+                return (
+                  <a key={t.slug} href={"/teardowns/" + t.slug} className="group relative block rounded-2xl border bg-white no-underline p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg" style={{ borderColor: '#e8ecf3' }}>
+                    <div className="flex flex-col items-center text-center gap-2.5 py-1">
+                      <BrandLogo domain={t.domain} name={t.name} initial={t.initial} color={t.color} size={48} radius={12} />
+                      <span className="font-bold text-gray-900" style={{ fontSize: 16 }}>{t.name}</span>
+                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: '#0a66c2', fontSize: 13 }}>Read it <span className="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span></span>
+                    </div>
+                    {t.fit != null && (
+                      <span className="absolute inline-flex items-center gap-1 rounded-full bg-white transition-all duration-200 opacity-0 -translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0" style={{ top: -10, right: -8, padding: '3px 5px 3px 8px', border: '1px solid ' + fc + '55', boxShadow: '0 5px 14px -4px rgba(11,15,26,.3)', pointerEvents: 'none' }}>
+                        <span style={{ fontSize: 8, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: fc }}>Buyer fit</span>
+                        <span className="grid place-items-center text-white" style={{ minWidth: 26, height: 16, borderRadius: 5, background: fc, fontSize: 10.5, fontWeight: 800, padding: '0 5px' }}>{t.fit}</span>
+                      </span>
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+            <div className="mt-6">
+              <a href="/teardowns" className="inline-flex items-center gap-1.5 font-semibold no-underline" style={{ color: '#0a66c2', fontSize: 14 }}>See all teardowns <span>&rarr;</span></a>
+            </div>
           </section>
 
           {/* TESTIMONIALS */}
