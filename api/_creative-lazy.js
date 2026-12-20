@@ -246,7 +246,7 @@ export async function locateTitle(rec, { apiKey, model, b64, mime } = {}) {
   const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 20000);
   try {
     const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: 400, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }],
+      body: JSON.stringify({ model, max_tokens: 400, thinking: { type: /sonnet|opus/.test(model) ? 'between_tools' : 'disabled' }, system: [{ type: 'text', text: sys }],
         messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: mime || rec.adScreenshotType || 'image/jpeg', data: img } }, { type: 'text', text: 'Locate the main headline rectangles.' }] }] }), signal: ctrl.signal });
     const data = await resp.json();
     const usage = { in: (data.usage && data.usage.input_tokens) || 0, out: (data.usage && data.usage.output_tokens) || 0 };
