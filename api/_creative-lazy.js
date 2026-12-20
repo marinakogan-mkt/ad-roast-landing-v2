@@ -158,7 +158,7 @@ export async function creativePass(rec, { apiKey, model, b64, mime } = {}) {
   const issues = (Array.isArray(r.issues) ? r.issues : []).filter((i) => i && /visual|headline|creative|image/i.test(String(i.title || '')))
     .map((i) => `- ${i.title} (${i.score}/10): ${String(i.explanation || '').slice(0, 240)}`).join('\n');
   const sys = `You read an ad image and write replacement text for the headline printed ON the image. Return ONLY JSON: {"headline_before":"the main headline text printed on the image, verbatim, or empty string only if the image really has no headline text","options":[{"angle":"one of ${ANGLES.join('|')}","text":"...","score":1-10,"why":"<=14 words"},{...},{...}]}.
-Rules for the 3 options: (1) three DIFFERENT angles from the list, never repeated; (2) each must say something different from the current image headline, from the post text, from the Title lines and from each other: if you could swap it for the current headline without the reader noticing, rewrite it; (3) at most ${budget} characters (spaces included), count them; one idea, readable at thumbnail size, a complete phrase, sentence case, no emoji; (4) facts only from the image, the ad text and the roast findings: no invented numbers, customers or other companies; (5) score each option 1-10 with a 5-criteria rubric, 2 points each: new versus today's headline and the others; one idea readable at thumbnail size; concrete and specific to this product and buyer; supported by the ad facts; within the length and form. Be honest: a weak option gets a low score. "why" says which criteria it meets or misses.`;
+Rules for the 3 options: (1) three DIFFERENT angles from the list, never repeated; (2) each must say something different from the current image headline, from the post text, from the Title lines and from each other: if you could swap it for the current headline without the reader noticing, rewrite it; (3) at most ${budget} characters (spaces included), count them; one idea, readable at thumbnail size, a complete phrase, sentence case, no emoji; (4) facts only from the image, the ad text and the roast findings: no invented numbers, customers or other companies, and use the Proof angle ONLY when the image or ad has a real number or named result, otherwise pick Offer, Curiosity or Objection instead; never output an option you would score 5 or less, rewrite it until it is a 6 or more; (5) score each option 1-10 with a 5-criteria rubric, 2 points each: new versus today's headline and the others; one idea readable at thumbnail size; concrete and specific to this product and buyer; supported by the ad facts; within the length and form. Be honest: a weak option gets a low score. "why" says which criteria it meets or misses.`;
   const user = `Advertiser: ${rec.company || ''} on ${platform}.\nPost text: ${String(rec.adCopy || '').slice(0, 600)}\nTitle lines (under the image, do not repeat them): ${titles.join(' | ') || '(none)'}\nButton: ${fk.button_cta || rec.adCta || ''}\nRoast findings on the creative:\n${issues || '(none)'}`;
   const call = async (extra) => {
     const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 25000);
@@ -186,7 +186,7 @@ Rules for the 3 options: (1) three DIFFERENT angles from the list, never repeate
       if (!angle || opts.some((o) => o.angle === angle)) continue;
       if ((before && similar(text, before)) || titles.some((t) => similar(text, t)) || opts.some((o) => similar(text, o.text))) continue;
       const score = Math.max(1, Math.min(10, Math.round(Number(x.score) || 0)));
-      if (!Number(x.score)) continue;
+      if (!Number(x.score) || score <= 4) continue;
       opts.push({ angle, text, score, why: String(x.why || '').replace(/\s+/g, ' ').trim().slice(0, 110) });
     }
     return { before, opts };
@@ -200,6 +200,12 @@ Rules for the 3 options: (1) three DIFFERENT angles from the list, never repeate
     if (retry.data && retry.data.usage) { usage.in += retry.data.usage.input_tokens || 0; usage.out += retry.data.usage.output_tokens || 0; }
     if (retry.obj) { const c2 = clean(retry.obj); if (c2.opts.length >= c.opts.length) c = { before: c2.before || c.before, opts: c2.opts }; }
   }
-  if (c.opts.length < 2) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
+  if (c.opts.length < 3) {
+    const retry2 = await call(`\nStill only ${c.opts.length} valid options. Give 3 options with 3 different angles from ${ANGLES.join(', ')}, each different from "${c.before}" and from each other, each scored 6 or more, max ${budget} characters.`); calls++;
+    if (retry2.data && retry2.data.usage) { usage.in += retry2.data.usage.input_tokens || 0; usage.out += retry2.data.usage.output_tokens || 0; }
+    if (retry2.obj) { const c3 = clean(retry2.obj); if (c3.opts.length >= c.opts.length) c = { before: c3.before || c.before, opts: c3.opts }; }
+  }
+  if (c.opts.length < 3) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
+  if (false) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
   return { ok: true, headline_before: c.before, options: c.opts, usage, calls };
 }
