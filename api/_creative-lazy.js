@@ -65,7 +65,7 @@ export async function generateCreativeHeadlines(rec, { apiKey, model } = {}) {
    is opened (Marina 20 Dec 2026 via Admin): first from fixkit_lazy_backup (the original text, cut only at a clause
    boundary), else ONE small model call that rewrites just those fields within the platform limit. Saved, never
    repeated; same daily cap as the creative options. ---- */
-const FAM = ['bar_headlines', 'headlines', 'creative_headlines'];
+const FAM = ['bar_headlines', 'headlines'];
 const txt = (x) => (x && typeof x === 'object') ? String(x.text || '') : String(x || '');
 
 export function danglingFields(rec) {
@@ -125,7 +125,7 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
    Title: 3 different named angles, within the platform limit, facts only from the ad, different from today's image
    headline, from the Title options and from each other, each scored 1-10 with one line of why (5-criteria rubric).
    Opened once per roast, saved, same cap as the other lazy steps. ---- */
-export const CREATIVE_PASS_VERSION = 2;
+export const CREATIVE_PASS_VERSION = 3;
 const ANGLES = ['Pain', 'Outcome', 'Proof', 'Offer', 'Objection', 'Curiosity'];
 const STOP = new Set('a an the and or but of to for with at by from as in on is are was be your you our we it its this that these those not no do does into than then how what why who when where which more most can will'.split(' '));
 const words = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
@@ -150,16 +150,14 @@ export async function creativePass(rec, { apiKey, model, b64, mime } = {}) {
   const r = rec.result || {}; const fk = r.fix_kit || {};
   const platform = rec.platform || r.platform || 'meta';
   const l = fixKitLimits(platform, rec.adFormat || '');
-  const max = l.creative_headline;
-  const budget = Math.max(12, Math.floor(max * 0.85));
   const img = String(b64 || rec.adScreenshot || '').replace(/^data:[^,]+,/, '');
   if (!img) return { ok: false, err: 'noimage', usage: { in: 0, out: 0 } };
   const titles = (Array.isArray(fk.bar_headlines) ? fk.bar_headlines : []).map((x) => txt(x)).filter(Boolean);
   const issues = (Array.isArray(r.issues) ? r.issues : []).filter((i) => i && /visual|headline|creative|image/i.test(String(i.title || '')))
     .map((i) => `- ${i.title} (${i.score}/10): ${String(i.explanation || '').slice(0, 240)}`).join('\n');
   const sys = `You read an ad image and write replacement text for the headline printed ON the image. Return ONLY JSON: {"headline_before":"the main headline text printed on the image, verbatim, or empty string only if the image really has no headline text","options":[{"angle":"one of ${ANGLES.join('|')}","text":"...","score":1-10,"why":"<=14 words"},{...},{...}]}.
-Rules for the 3 options: (1) three DIFFERENT angles from the list, never repeated; (2) each must say something different from the current image headline, from the post text, from the Title lines and from each other: if you could swap it for the current headline without the reader noticing, rewrite it; (3) at most ${budget} characters (spaces included), count them; one idea, readable at thumbnail size, a complete phrase, sentence case, no emoji; (4) facts only from the image, the ad text and the roast findings: no invented numbers, customers or other companies, and use the Proof angle ONLY when the image or ad has a real number or named result, otherwise pick Offer, Curiosity or Objection instead; never output an option you would score 5 or less, rewrite it until it is a 6 or more; (5) score each option 1-10 with a 5-criteria rubric, 2 points each: new versus today's headline and the others; one idea readable at thumbnail size; concrete and specific to this product and buyer; supported by the ad facts; within the length and form. Be honest: a weak option gets a low score. "why" says which criteria it meets or misses.`;
-  const user = `Advertiser: ${rec.company || ''} on ${platform}.\nPost text: ${String(rec.adCopy || '').slice(0, 600)}\nTitle lines (under the image, do not repeat them): ${titles.join(' | ') || '(none)'}\nButton: ${fk.button_cta || rec.adCta || ''}\nRoast findings on the creative:\n${issues || '(none)'}`;
+Rules for the 3 options: (1) three DIFFERENT angles from the list, never repeated; (2) each must say something different from the current image headline, from the post text, from the Title lines and from each other: if you could swap it for the current headline without the reader noticing, rewrite it; (3) the words printed ON the image are creative design, NOT a platform field: no character cap applies (the 27/40/70 limits belong to the Title and post text, not to the picture). The only rule is legibility: it must fit the picture in 2 or 3 lines at phone-thumbnail size, so aim for 4 to 9 words and never more than 12; one idea, a complete phrase, sentence case, no emoji (guidance: LinkedIn publishes no rule for on-image text; Meta-side guides recommend short bold copy, about 6 to 8 words, readable at about an inch wide); (4) facts only from the image, the ad text and the roast findings: no invented numbers, customers or other companies, and use the Proof angle ONLY when the image or ad has a real number or named result, otherwise pick Offer, Curiosity or Objection instead; never output an option you would score 5 or less, rewrite it until it is a 6 or more; (5) score each option 1-10 with a 5-criteria rubric, 2 points each: new versus today's headline and the others; one idea readable at thumbnail size; concrete and specific to this product and buyer; supported by the ad facts; within the legibility range and form. Be honest: a weak option gets a low score. "why" says which criteria it meets or misses.`;
+  const user = `Buyer (ICP): ${String(rec.icp || '').slice(0, 300)}\nWhy the roast's fix works: ${String(fk.rationale || '').slice(0, 300)}\nAdvertiser: ${rec.company || ''} on ${platform}.\nPost text: ${String(rec.adCopy || '').slice(0, 600)}\nTitle lines (under the image, do not repeat them): ${titles.join(' | ') || '(none)'}\nButton: ${fk.button_cta || rec.adCta || ''}\nRoast findings on the creative:\n${issues || '(none)'}`;
   const call = async (extra) => {
     const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 25000);
     try {
@@ -180,7 +178,7 @@ Rules for the 3 options: (1) three DIFFERENT angles from the list, never repeate
     for (const x of (Array.isArray(obj && obj.options) ? obj.options : [])) {
       let text = String((x && x.text) || '').replace(/\s+/g, ' ').trim();
       if (!text) continue;
-      if (adLen(text, l.key) > max) text = wordTrimTo(text, max, l.key) || '';
+      if (text.split(/\s+/).length > 12) continue;
       if (!text || isDangling(text)) continue;
       const angle = ANGLES.find((a) => a.toLowerCase() === String(x.angle || '').toLowerCase()) || '';
       if (!angle || opts.some((o) => o.angle === angle)) continue;
@@ -196,12 +194,12 @@ Rules for the 3 options: (1) three DIFFERENT angles from the list, never repeate
   if (!res.obj) return { ok: false, err: res.err || (res.data && res.data.error && res.data.error.message) || 'nojson', usage, calls };
   let c = clean(res.obj);
   if (c.opts.length < 3) {
-    const retry = await call(`\nYour first answer had only ${c.opts.length} valid options. Some were too close to today's image headline ("${c.before}"), the Title lines or each other, or too long. Return all 3 again, each clearly different.`); calls++;
+    const retry = await call(`\nYour first answer had only ${c.opts.length} valid options. Some were too close to today's image headline ("${c.before}"), the Title lines or each other, or too long (more than 12 words). Return all 3 again, each clearly different.`); calls++;
     if (retry.data && retry.data.usage) { usage.in += retry.data.usage.input_tokens || 0; usage.out += retry.data.usage.output_tokens || 0; }
     if (retry.obj) { const c2 = clean(retry.obj); if (c2.opts.length >= c.opts.length) c = { before: c2.before || c.before, opts: c2.opts }; }
   }
   if (c.opts.length < 3) {
-    const retry2 = await call(`\nStill only ${c.opts.length} valid options. Give 3 options with 3 different angles from ${ANGLES.join(', ')}, each different from "${c.before}" and from each other, each scored 6 or more, max ${budget} characters.`); calls++;
+    const retry2 = await call(`\nStill only ${c.opts.length} valid options. Give 3 options with 3 different angles from ${ANGLES.join(', ')}, each different from "${c.before}" and from each other, each scored 6 or more, 4 to 9 words (12 at most).`); calls++;
     if (retry2.data && retry2.data.usage) { usage.in += retry2.data.usage.input_tokens || 0; usage.out += retry2.data.usage.output_tokens || 0; }
     if (retry2.obj) { const c3 = clean(retry2.obj); if (c3.opts.length >= c.opts.length) c = { before: c3.before || c.before, opts: c3.opts }; }
   }
