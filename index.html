@@ -117,6 +117,7 @@
     details > summary::-webkit-details-marker { display:none; }
 
     /* ─── Motion layer ─── */
+    @keyframes wwuslide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
     @keyframes revealUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     .reveal > * { opacity: 0; animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .reveal > *:nth-child(1) { animation-delay: 0.05s; }
@@ -670,8 +671,9 @@
     /* Interactive feature showcase (addiehq-style): the explanation on the left, an AdRoast screen that
        AUTO-CYCLES on the right (pauses on hover, click a row to pin it). Reuses the "Four answers" copy.
        AdRoast branding (blue + the severity palette). Replaces the old flat accordion. */
-      const RealCaseView = () => {
+      const RealCaseView = ({ compact }) => {
         const [after, setAfter] = useState(false);
+        const adW = compact ? 250 : 330;
         return (
           <div className="w-full" data-real-case>
             <div className="mb-3">
@@ -689,7 +691,7 @@
               <div className="step-in">
                 <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
                   <div className="px-3 pt-2.5 pb-2 text-[11px] text-gray-500 flex justify-between"><span><b className="text-gray-800">Webflow</b> · Promoted on LinkedIn</span><span>AD</span></div>
-                  <img src="/wwu-case-ad.jpg" alt="Webflow live LinkedIn ad: An audit is a one-time invoice. A loop is a retainer. Learn more" width="640" height="640" style={{ width: '100%', maxWidth: 330, margin: '0 auto', display: 'block' }} />
+                  <img src="/wwu-case-ad.jpg" alt="Webflow live LinkedIn ad: An audit is a one-time invoice. A loop is a retainer. Learn more" width="640" height="640" style={{ width: '100%', maxWidth: adW, margin: '0 auto', display: 'block' }} />
                 </div>
                 <div className="flex items-center justify-center gap-2 py-2.5 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;Learn more&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#fef2f2', color: '#b91c1c' }}>Different promise</span></div>
                 <div className="rounded-xl overflow-hidden bg-white" style={{ border: '2px solid #fecaca' }}>
@@ -701,7 +703,7 @@
               <div className="step-in">
                 <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
                   <div className="px-3 pt-2.5 pb-2 text-[11px] text-gray-500 flex justify-between"><span><b className="text-gray-800">Webflow</b> · Promoted on LinkedIn</span><span>AD</span></div>
-                  <img src="/wwu-case-ad-fix.jpg" alt="Suggested fix, illustrative: Turn one-time audits into agency retainers. See agency workflow" width="640" height="640" style={{ width: '100%', maxWidth: 330, margin: '0 auto', display: 'block' }} />
+                  <img src="/wwu-case-ad-fix.jpg" alt="Suggested fix, illustrative: Turn one-time audits into agency retainers. See agency workflow" width="640" height="640" style={{ width: '100%', maxWidth: adW, margin: '0 auto', display: 'block' }} />
                 </div>
                 <div className="flex items-center justify-center gap-2 py-2.5 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;See agency workflow&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#ecfdf5', color: '#047857' }}>&#10003; Same promise</span></div>
                 <div className="rounded-xl overflow-hidden bg-white" style={{ border: '2px solid #a7f3d0' }}>
@@ -888,16 +890,10 @@
       const RoastEmbed = () => {
         const wrapRef = React.useRef(null);
         const frameRef = React.useRef(null);
-        const [load, setLoad] = useState(false);
+        const [load, setLoad] = useState(true); // loads with the page: the roast is already rendered when the visitor arrives
+        const [ready, setReady] = useState(false);
         const [active, setActive] = useState(-1); // -1 = embed opens at the top (the ad + landing-page showcase), no question pre-selected
         const [swapping, setSwapping] = useState(false);
-        useEffect(() => {
-          const el = wrapRef.current;
-          if (!el || typeof IntersectionObserver === 'undefined') { setLoad(true); return; }
-          const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { setLoad(true); io.disconnect(); } }), { rootMargin: '600px' });
-          io.observe(el);
-          return () => io.disconnect();
-        }, []);
         const pick = (n) => {
           if (n === active) return;
           setActive(n);
@@ -912,14 +908,14 @@
               {STEPS.map((s, n) => {
                 const on = active === n;
                 return (
-                  <button key={n} onClick={() => pick(n)} className="text-left rounded-xl border bg-white p-4 cursor-pointer transition-all flex flex-col" style={{ borderColor: on ? s.color : '#eceef2', boxShadow: on ? '0 12px 28px -14px ' + s.color + '99' : '0 1px 2px rgba(16,24,40,.04)', transform: on ? 'translateY(-2px)' : 'none' }}>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] font-extrabold tracking-wide" style={{ color: s.color }}>{'Q' + (n + 1)}</span>
-                      <span className="inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full" style={{ background: s.color + '14', color: s.color }}>{s.chip}</span>
+                  <button key={n} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(n)} aria-pressed={on} className="text-left rounded-2xl p-4 cursor-pointer transition-all flex flex-col" style={{ border: '2px solid ' + (on ? s.color : '#e8ecf3'), background: on ? s.color : '#fff', boxShadow: on ? '0 14px 30px -14px ' + s.color + 'aa' : '0 1px 2px rgba(15,23,42,.05)', transform: on ? 'translateY(-2px)' : 'none' }}>
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="inline-flex items-center justify-center rounded-full font-extrabold" style={{ width: 28, height: 28, fontSize: 12, background: on ? 'rgba(255,255,255,.22)' : s.color + '14', color: on ? '#fff' : s.color }}>{'Q' + (n + 1)}</span>
+                      <span className="inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full" style={{ background: on ? 'rgba(255,255,255,.22)' : s.color + '14', color: on ? '#fff' : s.color }}>{s.chip}</span>
                     </div>
-                    <div className="text-gray-900 font-semibold leading-snug" style={{ fontSize: 14 }}>{s.t}</div>
-                    <div className="mt-1.5 text-gray-500 flex-1" style={{ fontSize: 11.5, lineHeight: 1.45 }}>{s.detail}</div>
-                    <div className="mt-2.5 text-[11px] font-bold inline-flex items-center gap-1" style={{ color: on ? s.color : '#94a3b8' }}>{on ? 'Showing in the roast ↓' : 'See the answer →'}</div>
+                    <div className="font-semibold leading-snug" style={{ fontSize: 15, color: on ? '#fff' : '#0f172a' }}>{s.t}</div>
+                    <div className="mt-1.5 flex-1" style={{ fontSize: 11.5, lineHeight: 1.45, color: on ? 'rgba(255,255,255,.9)' : '#64748b' }}>{s.detail}</div>
+                    <div className="mt-2.5 text-[11px] font-bold inline-flex items-center gap-1" style={{ color: on ? '#fff' : s.color }}>{on ? 'Showing in the roast \u2193' : 'See the answer \u2192'}</div>
                   </button>
                 );
               })}
@@ -930,10 +926,8 @@
                 <span className="ml-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider rounded-full px-2 py-0.5 flex-none" style={{ background: '#dcfce7', color: '#15803d' }}>Live demo</span><span className="ml-3 text-[11px] text-gray-400 truncate">adroast.in/report &middot; Webflow {active >= 0 ? <React.Fragment>&middot; <span style={{ color: STEPS[active].color, fontWeight: 700 }}>{STEPS[active].chip}</span></React.Fragment> : <React.Fragment>&middot; the ad &amp; landing page</React.Fragment>}</span>
               </div>
               <div className="relative" style={{ height: 'min(66vh, 560px)' }}>
-                {load
-                  ? <iframe ref={frameRef} src={'https://www.adroast.in/report/c90f1f39'} title="A real AdRoast roast of Webflow" loading="lazy" onLoad={() => setSwapping(false)} style={{ width: '100%', height: '100%', border: 0, display: 'block' }} />
-                  : <div className="w-full h-full grid place-items-center text-gray-300 text-sm">Loading a real roast&hellip;</div>}
-                {swapping && <div className="absolute inset-0 grid place-items-center text-gray-400 text-sm" style={{ background: 'rgba(255,255,255,.72)' }}>Loading that answer&hellip;</div>}
+                <iframe ref={frameRef} src={'https://www.adroast.in/report/c90f1f39'} title="A real AdRoast roast of Webflow" onLoad={() => { setSwapping(false); setReady(true); }} style={{ width: '100%', height: '100%', border: 0, display: 'block', opacity: ready ? 1 : 0, transition: 'opacity .25s' }} />
+                {(!ready || swapping) && <div className="absolute left-0 right-0 top-0 overflow-hidden" style={{ height: 3, background: '#e2e8f0' }}><div style={{ width: '40%', height: '100%', background: '#0a66c2', animation: 'wwuslide 1s ease-in-out infinite' }} /></div>}
               </div>
             </div>
             <p className="text-center text-xs text-gray-400 mt-3">A real roast of Webflow&rsquo;s ad. Click a question above, scroll inside to explore, or <a href="/report/c90f1f39" target="_blank" rel="noopener" className="font-semibold no-underline" style={{ color: '#0a66c2' }}>open it full-size &rarr;</a></p>
@@ -4140,7 +4134,7 @@
         let stopped = false, n = 0;
         const stop = () => { stopped = true; };
         ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, stop, { passive: true }));
-        const go = () => { if (stopped) return; setActiveTab(s); const el = document.getElementById(anchor); if (el) el.scrollIntoView({ block: 'start' }); if (n++ < 50) setTimeout(go, 160); };
+        const go = () => { if (stopped) return; setActiveTab(s); const el = document.getElementById(anchor); if (el) { if (window.self !== window.top) { window.scrollTo(0, el.getBoundingClientRect().top + (window.pageYOffset || 0)); } else { el.scrollIntoView({ block: 'start' }); } } if (n++ < 50) setTimeout(go, 160); };
         setTimeout(go, 200);
         return () => { stopped = true; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, stop)); };
       }, []);
@@ -5780,26 +5774,26 @@
           { icon: 'check', title: 'A ranked action plan', line: 'Every fix ordered by revenue impact, so the biggest win ships first.', more: 'A prioritized rollout: what to change, in what order, and the expected impact of each move, so your team knows exactly what to ship first and what can wait.' }
         ];
         return (
-          <section id="deliverables" className="mb-16 scroll-mt-20">
-            <div className="mb-6">
+          <section id="deliverables" className="mb-0 scroll-mt-20">
+            <div className="mb-4">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What you get</div>
-              <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 36px)', fontWeight: 300, letterSpacing: '-0.3px' }}>Five things you get on day 10.</h2>
+              <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(28px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px' }}>Five things you get on day 10.</h2>
               <p className="text-gray-400 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>The deliverables of the project. Tap any one to open what's inside.</p>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-2">
               {items.map((it, i) => {
                 const open = openDeliv.includes(i);
                 return (
                   <div key={i} className="rounded-2xl border border-gray-200 bg-white hover:border-blue-200 transition-colors reveal">
-                    <button onClick={() => toggle(i)} className="w-full flex items-center gap-4 p-5 text-left bg-transparent border-none cursor-pointer">
-                      <div className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: '#eff5fc' }}><Icon name={it.icon} className="w-5 h-5" style={{ color: '#0a66c2' }} /></div>
+                    <button onClick={() => toggle(i)} className="w-full flex items-center gap-3.5 p-3.5 text-left bg-transparent border-none cursor-pointer">
+                      <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: '#eff5fc' }}><Icon name={it.icon} className="w-5 h-5" style={{ color: '#0a66c2' }} /></div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="text-gray-900 font-semibold" style={{ fontSize: 'clamp(20px, 5.5vw, 21px)', letterSpacing: '-0.2px' }}>{it.title}</h3>
-                        <p className="text-sm text-gray-500 mt-0.5" style={{ lineHeight: 1.5 }}>{it.line}</p>
+                        <h3 className="text-gray-900 font-semibold" style={{ fontSize: 'clamp(17px, 4.6vw, 18px)', letterSpacing: '-0.2px' }}>{it.title}</h3>
+                        <p className="text-[13px] text-gray-500 mt-0.5" style={{ lineHeight: 1.5 }}>{it.line}</p>
                       </div>
                       <Icon name="chevronRight" className="w-4 h-4 flex-shrink-0 transition-transform" style={{ color: '#0a66c2', transform: open ? 'rotate(270deg)' : 'rotate(90deg)' }} />
                     </button>
-                    {open && <div className="px-5 pb-5 md:pl-20 step-in"><p className="text-sm text-gray-600" style={{ lineHeight: 1.65 }}>{it.more}</p></div>}
+                    {open && <div className="px-4 pb-4 md:pl-16 step-in"><p className="text-sm text-gray-600" style={{ lineHeight: 1.65 }}>{it.more}</p></div>}
                   </div>
                 );
               })}
@@ -6391,11 +6385,12 @@
           <div style={{ display: 'grid' }}>
           <div key="offer" data-wwu-panel="offer" aria-hidden={wwuTab !== 'offer'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'offer' ? 1 : 0, visibility: wwuTab === 'offer' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'offer' ? 'auto' : 'none' }}>
           <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 40px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Two ways to work together.</h2>
-            <p className="text-gray-400 mb-6 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>Same positioning first. You choose who ships it.</p>
-            {ServiceOffer()}
-            <div className="mt-14">{ServiceDeliverables()}</div>
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+              <div><div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
+            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(28px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Two ways to work together.</h2>
+            <p className="text-gray-400 mb-6 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>Same positioning first. You choose who ships it.</p>{ServiceOffer()}</div>
+              <div>{ServiceDeliverables()}</div>
+            </div>
           </section>
           </div>
           <div key="examples" data-wwu-panel="examples" aria-hidden={wwuTab !== 'examples'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'examples' ? 1 : 0, visibility: wwuTab === 'examples' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'examples' ? 'auto' : 'none' }}>
@@ -6444,17 +6439,16 @@
             </div>
           </section>          </div>
           <div key="how" data-wwu-panel="how" aria-hidden={wwuTab !== 'how'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'how' ? 1 : 0, visibility: wwuTab === 'how' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'how' ? 'auto' : 'none' }}>
-          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
-            <div className="grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-12 items-center">
+          <section className="max-w-5xl mx-auto px-4 pb-6 w-full">
+            <div className="grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-12 items-start">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Message Drift</div>
                 <h2 className="text-gray-900 mb-4" style={{ fontSize: 'clamp(30px, 5vw, 44px)', fontWeight: 300, letterSpacing: '-0.4px', lineHeight: 1.1, textWrap: 'balance' }}>Your ad says one thing. <span style={{ color: '#0a66c2' }}>Your page says another.</span></h2>
                 <p className="text-gray-500" style={{ fontSize: 18, lineHeight: 1.55, maxWidth: 420 }}>The buyer clicks, doesn&rsquo;t find what the ad promised, and leaves. That gap is Message Drift.</p>
+                <div className="mt-6">{ServiceSprint()}</div>
               </div>
-              <RealCaseView />
+              <RealCaseView compact />
             </div>
-          </section>          <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
-            {ServiceSprint()}
           </section>
           </div>
           <div key="faq" data-wwu-panel="faq" aria-hidden={wwuTab !== 'faq'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'faq' ? 1 : 0, visibility: wwuTab === 'faq' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'faq' ? 'auto' : 'none' }}>
@@ -7626,6 +7620,7 @@
       );
 
       /* ─── PROCESSING ─── */
+      if (view === 'loading-report' && window.self !== window.top) return <div className="min-h-screen bg-white" />; // embedded on the home: no loading screen
       if (view === 'loading-report') return (
         <div className="min-h-screen bg-gray-100 flex items-center justify-center">
           <div className="text-center">
