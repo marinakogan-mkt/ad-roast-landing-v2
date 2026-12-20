@@ -15,6 +15,7 @@
     }
   },
   "headers": [
+    { "source": "/agencies", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/r/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }] },
     { "source": "/r-data/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }] },
     { "source": "/r-teardowns.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }] },
@@ -24,6 +25,7 @@
     { "source": "/r/(.*)", "destination": "/r.html" },
     { "source": "/sitemap-boards.xml", "destination": "/api/icp?sitemap=boards" },
     { "source": "/boards", "destination": "/api/icp?hub=boards" },
+    { "source": "/agencies", "destination": "/index.html" },
     { "source": "/services", "destination": "/api/icp?services=1" },
     { "source": "/work-with-us", "destination": "/api/icp?services=1" },
     { "source": "/dashboard", "destination": "/index.html" },

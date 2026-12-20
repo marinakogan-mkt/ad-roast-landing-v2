@@ -131,6 +131,21 @@
     /* Board spectrum: each dot pops into place (echoes the live-roast demo). Staggered inline per dot. */
     @keyframes dotIn { from { opacity: 0; transform: translate(-50%,-50%) scale(.2); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
 
+
+    /* /agencies: home visual language (wash, reveal on scroll, hover lift, glow CTA) */
+    .ag-in { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+    .ag-in.on { opacity: 1; transform: none; }
+    .ag-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .ag-card:hover { transform: translateY(-4px); border-color: #0a66c2 !important; box-shadow: 0 14px 34px rgba(10,102,194,0.16); }
+    .ag-row { transition: background .45s ease, border-color .45s ease, transform .45s ease, box-shadow .45s ease; }
+    .ag-row.lit { transform: translateX(4px); box-shadow: 0 8px 22px rgba(10,102,194,0.14); border-color: #0a66c2 !important; }
+    .ag-row.bad { background: #fef2f2 !important; border-color: #fecaca !important; transform: translateX(4px); }
+    .ag-row.good { background: #ecfdf5 !important; border-color: #99f6e4 !important; transform: translateX(4px); }
+    .ag-line { position: absolute; left: 22px; top: 40px; bottom: 40px; width: 2px; background: #e5e7eb; }
+    .ag-line i { position: absolute; left: 0; top: 0; width: 2px; background: #0a66c2; transition: height .9s cubic-bezier(.22,1,.36,1); }
+    .ag-pop { animation: popReveal .5s ease both; }
+    @media (prefers-reduced-motion: reduce) { .ag-in { opacity: 1; transform: none; transition: none; } .ag-card:hover { transform: none; } }
+
     /* Primary CTA: subtle breathing glow + press feedback */
     @keyframes ctaGlow { 0%,100% { box-shadow: 0 2px 10px rgba(10,102,194,0.28); } 50% { box-shadow: 0 4px 22px rgba(10,102,194,0.48); } }
     .cta-glow { animation: ctaGlow 3.2s ease-in-out infinite; transition: transform 0.15s ease; }
@@ -353,7 +368,167 @@
     // (/services, /work-with-us). Computed ONCE at module load (before the ?home=1 boot effect
     // rewrites the URL and would drop the query), so each render shows only its own sections.
     // Local preview also accepts ?view=services.
-    const SERVICES_PAGE = (() => { try { const p = window.location.pathname; return p === '/services' || p === '/work-with-us' || new URLSearchParams(window.location.search).get('view') === 'services'; } catch (e) { return false; } })();
+    const AGENCIES_PAGE = (() => { try { return /^\/agencies\/?$/.test(window.location.pathname); } catch (e) { return false; } })();
+    const SERVICES_PAGE = (() => { try { const p = window.location.pathname; return AGENCIES_PAGE || p === '/services' || p === '/work-with-us' || new URLSearchParams(window.location.search).get('view') === 'services'; } catch (e) { return false; } })();
+
+    const AGENCY_CAL = 'https://calendly.com/marina-kogan-adroast/30min?utm_source=agencias&utm_campaign=pagina';
+    const useAgReveal = () => {
+      const ref = React.useRef(null);
+      const [on, setOn] = React.useState(false);
+      React.useEffect(() => {
+        const el = ref.current; if (!el) return;
+        if (typeof IntersectionObserver === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { setOn(true); return; }
+        const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }); }, { threshold: 0.15 });
+        io.observe(el); return () => io.disconnect();
+      }, []);
+      return [ref, on];
+    };
+    const AgIn = ({ children, delay = 0, className = '', style }) => { const [ref, on] = useAgReveal(); return <div ref={ref} className={'ag-in ' + (on ? 'on ' : '') + className} style={{ transitionDelay: delay + 'ms', ...style }}>{children}</div>; };
+    /* Hero visual: the same ad promise, before and after the positioning work. Auto-toggles Before / After. */
+    const AgFunnel = () => {
+      const [after, setAfter] = React.useState(false);
+      React.useEffect(() => {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setAfter(true); return; }
+        const t = setInterval(() => setAfter((a) => !a), 3800);
+        return () => clearInterval(t);
+      }, []);
+      const ok = after;
+      const hlAd = { background: '#fde68a', borderRadius: 4, padding: '0 4px' };
+      const hlOk = { background: '#fde68a', borderRadius: 4, padding: '0 4px' };
+      return (
+        <div className="relative" style={{ maxWidth: 560, marginLeft: 'auto', marginRight: 'auto', width: '100%' }}>
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-[12px] font-semibold text-gray-500">Example: one buyer, one click</span>
+            <span className="inline-flex rounded-full p-0.5" style={{ background: '#f1f5f9' }}>
+              <button onClick={() => setAfter(false)} className="text-[12px] font-semibold rounded-full px-3 py-1 border-none cursor-pointer" style={{ background: !ok ? '#fff' : 'transparent', color: !ok ? '#b91c1c' : '#64748b', boxShadow: !ok ? '0 1px 3px rgba(0,0,0,.12)' : 'none', transition: 'all .3s' }}>Before</button>
+              <button onClick={() => setAfter(true)} className="text-[12px] font-semibold rounded-full px-3 py-1 border-none cursor-pointer" style={{ background: ok ? '#fff' : 'transparent', color: ok ? '#047857' : '#64748b', boxShadow: ok ? '0 1px 3px rgba(0,0,0,.12)' : 'none', transition: 'all .3s' }}>After</button>
+            </span>
+          </div>
+          {/* 1. The LinkedIn ad */}
+          <div className="rounded-xl bg-white border border-gray-200 overflow-hidden" style={{ boxShadow: '0 18px 44px -26px rgba(11,15,26,0.3)' }}>
+            <div className="flex items-center gap-2.5 px-3.5 pt-3">
+              <span className="inline-flex items-center justify-center rounded-md text-white font-bold" style={{ width: 36, height: 36, background: '#0f766e', fontSize: 15 }}>C</span>
+              <div style={{ lineHeight: 1.2 }}><div className="text-[13px] font-semibold text-gray-900">Cloudly</div><div className="text-[11px] text-gray-400">Promoted &middot; 12,480 followers</div></div>
+              <span className="ml-auto text-[11px] font-bold tracking-wider text-gray-400">AD</span>
+            </div>
+            <p className="px-3.5 pt-2 pb-2.5 text-[13px] text-gray-600" style={{ lineHeight: 1.45 }}>Your cloud bill is the one line item nobody can explain. We fix that.</p>
+            <div className="px-5 py-6 text-white" style={{ background: 'linear-gradient(135deg,#0f766e,#115e59)' }}>
+              <div className="text-[11px] font-bold tracking-widest opacity-70 mb-1.5">CLOUDLY</div>
+              <div style={{ fontSize: 24, fontWeight: 700, lineHeight: 1.12, letterSpacing: '-0.3px' }}>Cut your cloud bill by <span style={{ background: '#fde68a', color: '#111827', borderRadius: 4, padding: '0 5px' }}>40%</span> this quarter.</div>
+            </div>
+            <div className="flex items-center justify-between px-3.5 py-2.5" style={{ background: '#f8fafc' }}>
+              <span className="text-[12px] text-gray-500">cloudly.com</span>
+              <span className="text-[12px] font-semibold rounded-full px-3 py-1 border" style={{ color: '#0a66c2', borderColor: '#0a66c2', background: '#fff' }}>Book a demo</span>
+            </div>
+          </div>
+          {/* 2. The click, and the verdict */}
+          <div className="flex items-center justify-center gap-2.5 py-2.5" style={{ minHeight: 48 }}>
+            <svg width="16" height="26" viewBox="0 0 16 26" fill="none" stroke={ok ? '#059669' : '#dc2626'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transition: 'stroke .4s' }}><path d="M8 2v20M2 16l6 6 6-6" /></svg>
+            <span className="text-[12px] font-bold uppercase tracking-wider text-gray-400">The buyer clicks</span>
+            <span key={'v' + ok} className="ag-pop inline-flex items-center gap-1.5 rounded-full font-bold" style={{ fontSize: 12.5, padding: '4px 11px', background: ok ? '#ecfdf5' : '#fef2f2', color: ok ? '#047857' : '#b91c1c' }}>{ok ? '\u2713 Same promise' : '\u2715 Different promise'}</span>
+          </div>
+          {/* 3. The landing page */}
+          <div className="rounded-xl bg-white overflow-hidden" style={{ border: '2px solid ' + (ok ? '#10b981' : '#f87171'), transition: 'border-color .45s', boxShadow: '0 18px 44px -26px rgba(11,15,26,0.3)' }}>
+            <div className="flex items-center gap-2 px-3 py-2" style={{ background: '#f1f5f9' }}>
+              <span className="flex gap-1"><i style={{ width: 8, height: 8, borderRadius: 8, background: '#fca5a5' }} /><i style={{ width: 8, height: 8, borderRadius: 8, background: '#fcd34d' }} /><i style={{ width: 8, height: 8, borderRadius: 8, background: '#86efac' }} /></span>
+              <span className="flex-1 text-[11px] text-gray-500 rounded-md px-2.5 py-1 bg-white truncate">cloudly.com</span>
+            </div>
+            <div className="px-5 pt-5 pb-4">
+              <div className="flex items-center justify-between mb-4"><span className="text-[12px] font-bold text-gray-800">Cloudly</span><span className="text-[11px] text-gray-400">Product &nbsp; Pricing &nbsp; Login</span></div>
+              <div key={'h' + ok} className="ag-pop text-gray-900" style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.3px' }}>
+                {ok ? <>Cut your cloud bill by <span style={hlOk}>40%</span> this quarter.</> : <>The all-in-one platform for modern teams.</>}
+              </div>
+              <p className="text-[12.5px] text-gray-500 mt-1.5 mb-3" style={{ lineHeight: 1.45 }}>{ok ? 'See where the spend goes and cut it, in one dashboard.' : 'Workflows, insights and integrations in one place.'}</p>
+              <span className="inline-block text-[12px] font-bold text-white rounded-md px-3.5 py-2" style={{ background: '#0f766e' }}>Book a demo</span>
+            </div>
+            <div key={'o' + ok} className="ag-pop flex items-center justify-center gap-2 py-2.5 font-bold" style={{ fontSize: 13.5, background: ok ? '#ecfdf5' : '#fef2f2', color: ok ? '#047857' : '#b91c1c' }}>{ok ? 'The buyer books a demo' : 'The buyer leaves. No demo.'}</div>
+          </div>
+          <div className="mt-3 text-[12px] text-gray-400 text-center">Closing this gap is the work I do for your clients.</div>
+        </div>
+      );
+    };
+    const AgCount = ({ to = 20 }) => {
+      const [ref, on] = useAgReveal();
+      const [n, setN] = React.useState(0);
+      React.useEffect(() => {
+        if (!on) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setN(to); return; }
+        let f = 0; const t = setInterval(() => { f++; setN(Math.min(to, Math.round(to * (1 - Math.pow(1 - f / 24, 3))))); if (f >= 24) clearInterval(t); }, 40);
+        return () => clearInterval(t);
+      }, [on]);
+      return <span ref={ref}>{n}%</span>;
+    };
+    const AgenciesView = () => {
+      React.useEffect(() => {
+        document.title = 'Working with agencies | AdRoast';
+        let m = document.querySelector('meta[name="robots"]'); if (!m) { m = document.createElement('meta'); m.name = 'robots'; document.head.appendChild(m); } m.content = 'noindex, nofollow';
+      }, []);
+      const ways = [
+        { n: '1', h: 'Joint project for a shared client', p: ['You keep the ads and the client relationship. I do the positioning, then put it live on the client\u2019s existing ads and landing pages. I tell your team exactly what changes in each.'], inc: 'positioning, ad messaging, landing page messaging.', exc: 'running the campaigns, new design work, new campaigns.', foot: 'Scoped per client, billed to the client separately from your retainer.' },
+        { n: '2', h: 'White label', p: ['I do the positioning work under your brand, for your clients.', 'The Campaign Repositioning Sprint (10 business days, one time) or ongoing positioning support.'], foot: 'Your agency keeps a share of every project. We agree the details on a call.' },
+      ];
+      return (<>
+        <section className="flex-shrink-0 px-4 sm:px-8 lg:px-10 pt-6 sm:pt-12 pb-10 sm:pb-16" style={{ position: 'relative', overflow: 'hidden' }}>
+          <div className="hero-wash" />
+          <div className="max-w-[1200px] w-full mx-auto reveal" style={{ position: 'relative', zIndex: 1 }}>
+            <div className="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center">
+              <div className="text-center lg:text-left">
+                <p className="mb-4"><span className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-gray-200 rounded-full" style={{ background: '#fff', color: '#0a66c2', fontSize: 13, fontWeight: 500 }}><span className="w-2 h-2 rounded-full bg-red-500 animate-pulse flex-shrink-0"></span>For agencies running ads for B2B software clients</span></p>
+                <h1 className="text-gray-900 mb-5" style={{ fontWeight: 300, letterSpacing: '-0.5px', fontSize: 'clamp(36px, 5.2vw, 64px)', lineHeight: 1.02, textWrap: 'balance' }}>The ad gets the click. <span style={{ color: '#0a66c2' }}>The page loses the buyer.</span></h1>
+                <p className="text-gray-500 mb-6 mx-auto lg:mx-0 max-w-xl" style={{ fontSize: 18, lineHeight: 1.6 }}>I fix the positioning under the ads you run for B2B software clients, so the page keeps the promise the ad made. You keep the campaigns and the client.</p>
+                <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-7">
+                  {['Joint project', 'White label', 'Referrals'].map((t) => (<span key={t} className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-gray-200 rounded-full text-gray-600" style={{ background: '#fff', fontSize: 13 }}><span className="w-1.5 h-1.5 rounded-full" style={{ background: '#0a66c2' }} />{t}</span>))}
+                </div>
+                <a href={AGENCY_CAL} target="_blank" rel="noopener" className="cta-glow inline-block font-bold text-white rounded-full" style={{ background: '#0a66c2', fontSize: 16, padding: '14px 28px' }}>Book a call &rarr;</a>
+              </div>
+              <AgFunnel />
+            </div>
+          </div>
+        </section>
+        <section id="ways" className="max-w-5xl mx-auto px-4 pb-10 sm:pb-14 w-full scroll-mt-20">
+          <AgIn><p className="text-center mb-3"><span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style={{ background: '#eaf1fb', color: '#0a66c2' }}>Three ways to work together</span></p>
+          <h2 className="text-gray-900 text-center mb-3" style={{ fontSize: 'clamp(30px, 4.6vw, 46px)', fontWeight: 300, letterSpacing: '-0.4px', lineHeight: 1.1, textWrap: 'balance' }}>Pick the one that fits <span style={{ color: '#0a66c2' }}>your agency.</span></h2>
+          </AgIn><div className="mb-7 sm:mb-9" />
+          <div className="grid md:grid-cols-3 gap-4 items-stretch">
+            {[
+              { n: 1, hl: true, tag: 'Best place to start', h: 'Joint project', line: 'You keep the ads and the client. I fix the message on their ads and pages.',
+                icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0a66c2" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5M14.5 14.3c2.5-.5 5 .8 5.6 4.2"/></svg> },
+              { n: 2, tag: 'Under your brand', h: 'White label', line: 'I do the work under your brand. Your agency keeps a share.',
+                icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0a66c2" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12h7M12 8.5v7"/></svg> },
+              { n: 3, tag: 'You send, you earn', h: 'Referrals', line: 'of the first project your client pays for. Paid after they pay, never upfront.', ref: true,
+                icon: <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0a66c2" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h13M13 6l6 6-6 6"/></svg> },
+            ].map((w, i) => (
+              <AgIn key={w.n} delay={i * 120} className="flex"><div className="ag-card relative flex flex-col items-center text-center w-full rounded-2xl bg-white px-5 py-6" style={{ border: w.hl ? '2px solid #0a66c2' : '1px solid #e5e7eb', background: w.hl ? '#f1f7ff' : '#fff', boxShadow: w.hl ? '0 18px 44px -26px rgba(10,102,194,0.55)' : '0 8px 24px -20px rgba(11,15,26,0.3)' }}>
+                <span className="text-[10.5px] font-bold uppercase tracking-wider rounded-full px-2.5 py-1 mb-4" style={{ background: w.hl ? '#0a66c2' : '#e8eef6', color: w.hl ? '#fff' : '#475569' }}>{w.tag}</span>
+                {w.ref
+                  ? <div className="font-light" style={{ fontSize: 76, lineHeight: 1, color: '#0a66c2', letterSpacing: '-2px', height: 84, display: 'flex', alignItems: 'center' }}><AgCount to={20} /></div>
+                  : <span className="inline-flex items-center justify-center rounded-full" style={{ width: 84, height: 84, background: w.hl ? '#fff' : '#eaf1fb' }}>{w.icon}</span>}
+                <h3 className="text-gray-900 mt-4 mb-1.5" style={{ fontSize: 22, fontWeight: 600, lineHeight: 1.2 }}>{w.h}</h3>
+                <p className="text-gray-600 m-0" style={{ fontSize: 15, lineHeight: 1.45, maxWidth: 250 }}>{w.line}</p>
+              </div></AgIn>
+            ))}
+          </div>
+        </section>
+        <section className="text-center px-4 pb-10 sm:pb-20 max-w-5xl mx-auto w-full">
+          <AgIn>
+            <h2 className="text-gray-900 mb-8" style={{ fontSize: 'clamp(34px, 8vw, 46px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.1, textWrap: 'balance' }}>Got a client whose ads get clicks but no demos?</h2>
+            <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto text-left">
+              <div className="rounded-2xl border border-gray-200 bg-white p-6 flex flex-col">
+                <h3 className="font-semibold text-gray-900 mb-2" style={{ fontSize: 18 }}>Want to see how I read an ad?</h3>
+                <p className="text-gray-500 mb-5 flex-1" style={{ fontSize: 14.5, lineHeight: 1.6 }}>Score any company's ads free with AdRoast and get a diagnosis in two minutes.</p>
+                <a href="/?utm_source=agencias&utm_campaign=pagina" className="px-6 py-2.5 border rounded-full font-semibold text-sm no-underline self-start hover:opacity-90 transition-opacity" style={{ backgroundColor: '#0a66c2', color: '#fff', borderColor: '#0a66c2' }}>Roast an ad free &rarr;</a>
+              </div>
+              <div className="rounded-2xl border-2 p-6 flex flex-col" style={{ borderColor: '#0a66c2', background: '#f7f9fc' }}>
+                <h3 className="font-semibold text-gray-900 mb-2" style={{ fontSize: 18 }}>Bring one live account.</h3>
+                <p className="text-gray-500 mb-5 flex-1" style={{ fontSize: 14.5, lineHeight: 1.6 }}>We'll look at the ad and the page together and see which of the three ways fits.</p>
+                <a href={AGENCY_CAL} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full font-semibold text-sm no-underline self-start border-2 bg-white transition-colors hover:bg-blue-50" style={{ borderColor: '#0a66c2', color: '#0a66c2' }}>Book a call &rarr;</a>
+              </div>
+            </div>
+          </AgIn>
+        </section>
+        <div className="text-center pb-10 px-4"><a href="https://www.openaitoolshub.org/directory" target="_blank" rel="noopener"><img src="https://www.openaitoolshub.org/badges/oath-badge.svg" alt="Listed on OpenAIToolsHub" width="180" height="48" loading="lazy" style={{ display: 'inline-block' }} /></a></div>
+      </>);
+    };
     const isServicesPage = () => SERVICES_PAGE;
 
     const DemoVideo = () => {
@@ -706,7 +881,7 @@
             <div className="rounded-2xl overflow-hidden border border-gray-200 bg-white" style={{ boxShadow: '0 28px 70px -28px rgba(11,15,26,.36)' }}>
               <div className="flex items-center gap-1.5 px-3.5 flex-none border-b border-gray-100 bg-gray-50" style={{ height: 36 }}>
                 <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#f87171' }} /><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#fbbf24' }} /><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#34d399' }} />
-                <span className="ml-3 text-[11px] text-gray-400 truncate">adroast.in/report &middot; Webflow {active >= 0 ? <React.Fragment>&middot; <span style={{ color: STEPS[active].color, fontWeight: 700 }}>{STEPS[active].chip}</span></React.Fragment> : <React.Fragment>&middot; the ad &amp; landing page</React.Fragment>}</span>
+                <span className="ml-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider rounded-full px-2 py-0.5 flex-none" style={{ background: '#dcfce7', color: '#15803d' }}>Live demo</span><span className="ml-3 text-[11px] text-gray-400 truncate">adroast.in/report &middot; Webflow {active >= 0 ? <React.Fragment>&middot; <span style={{ color: STEPS[active].color, fontWeight: 700 }}>{STEPS[active].chip}</span></React.Fragment> : <React.Fragment>&middot; the ad &amp; landing page</React.Fragment>}</span>
               </div>
               <div className="relative" style={{ height: 'min(66vh, 560px)' }}>
                 {load
@@ -722,9 +897,9 @@
       return (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16 w-full">
           <div className="text-center mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What your free roast tells you</div>
-            <h2 className="mt-4 text-gray-900" style={{ fontSize: 'clamp(28px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.4px' }}>Four questions, answered on a real ad.</h2>
-            <p className="mt-3 text-gray-500 max-w-xl mx-auto" style={{ fontSize: 15, lineHeight: 1.55 }}>Every roast scores your ad against your real buyer, from the hook to the landing page. Here&rsquo;s a live one of Webflow: click a question to jump to its answer.</p>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}><span className="w-1.5 h-1.5 rounded-full mr-1.5" style={{ background: '#16a34a' }} />Interactive demo</div>
+            <h2 className="mt-4 text-gray-900" style={{ fontSize: 'clamp(28px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.4px' }}>Try a real roast, right here.</h2>
+            <p className="mt-3 text-gray-500 max-w-xl mx-auto" style={{ fontSize: 15, lineHeight: 1.55 }}>This is a live demo, not a video: a real roast of Webflow&rsquo;s ad. Click one of the four questions below, then scroll and click inside the report just like you would in the product.</p>
           </div>
           <RoastEmbed />
         </section>
@@ -6087,7 +6262,8 @@
 
           </>)}
           {/* ==== SERVICES PAGE ( /services ): work with us, pricing, results, testimonials, FAQ ==== */}
-          {isServicesPage() && (<>
+          {AGENCIES_PAGE && <AgenciesView />}
+          {isServicesPage() && !AGENCIES_PAGE && (<>
           {/* SERVICE PRICING - the paid offers live on the main page; the roast-token
               upgrade ($24 / $482) only appears after a roast, in the unlock modal. */}
           <section id="work-with-us" className="max-w-5xl mx-auto px-4 pt-10 sm:pt-16 pb-10 sm:pb-20 w-full scroll-mt-20">
