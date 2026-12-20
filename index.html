@@ -670,6 +670,51 @@
     /* Interactive feature showcase (addiehq-style): the explanation on the left, an AdRoast screen that
        AUTO-CYCLES on the right (pauses on hover, click a row to pin it). Reuses the "Four answers" copy.
        AdRoast branding (blue + the severity palette). Replaces the old flat accordion. */
+      const RealCaseView = () => {
+        const [after, setAfter] = useState(false);
+        return (
+          <div className="w-full" data-real-case>
+            <div className="mb-3">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-wide rounded-full px-2.5 py-1 mb-2" style={{ background: '#eef2ff', color: '#0a66c2' }}>A real example of Message Drift</span>
+              <p className="font-semibold text-gray-900" style={{ fontSize: 17, lineHeight: 1.3 }}>Webflow&rsquo;s live LinkedIn ad promises one thing. The page it leads to says another.</p>
+            </div>
+            <div className="flex justify-end mb-3">
+              <span className="inline-flex rounded-full p-0.5" style={{ background: '#f1f5f9' }}>
+                {[[false, 'Before'], [true, 'After']].map(([v, l]) => (
+                  <button key={l} onClick={() => setAfter(v)} className="text-xs font-semibold rounded-full px-3 py-1 border-none cursor-pointer" style={{ background: after === v ? '#fff' : 'transparent', color: after === v ? (v ? '#047857' : '#b91c1c') : '#64748b', boxShadow: after === v ? '0 1px 2px rgba(0,0,0,.12)' : 'none' }}>{l}</button>
+                ))}
+              </span>
+            </div>
+            {!after ? (
+              <div className="step-in">
+                <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+                  <div className="px-3 pt-2.5 pb-2 text-[11px] text-gray-500 flex justify-between"><span><b className="text-gray-800">Webflow</b> · Promoted on LinkedIn</span><span>AD</span></div>
+                  <img src="/wwu-case-ad.jpg" alt="Webflow live LinkedIn ad: An audit is a one-time invoice. A loop is a retainer. Learn more" width="640" height="640" style={{ width: '100%', maxWidth: 330, margin: '0 auto', display: 'block' }} />
+                </div>
+                <div className="flex items-center justify-center gap-2 py-2.5 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;Learn more&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#fef2f2', color: '#b91c1c' }}>Different promise</span></div>
+                <div className="rounded-xl overflow-hidden bg-white" style={{ border: '2px solid #fecaca' }}>
+                  <img src="/wwu-case-page.jpg" alt="webflow.com home page today: Build for what's next" width="960" height="439" style={{ width: '100%', display: 'block' }} />
+                  <div className="px-3 py-2 text-[12px] font-semibold text-center" style={{ background: '#fef2f2', color: '#b91c1c' }}>An agency buyer lands on a page about in-house marketing teams.</div>
+                </div>
+              </div>
+            ) : (
+              <div className="step-in">
+                <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+                  <div className="px-3 pt-2.5 pb-2 text-[11px] text-gray-500 flex justify-between"><span><b className="text-gray-800">Webflow</b> · Promoted on LinkedIn</span><span>AD</span></div>
+                  <img src="/wwu-case-ad-fix.jpg" alt="Suggested fix, illustrative: Turn one-time audits into agency retainers. See agency workflow" width="640" height="640" style={{ width: '100%', maxWidth: 330, margin: '0 auto', display: 'block' }} />
+                </div>
+                <div className="flex items-center justify-center gap-2 py-2.5 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;See agency workflow&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#ecfdf5', color: '#047857' }}>&#10003; Same promise</span></div>
+                <div className="rounded-xl overflow-hidden bg-white" style={{ border: '2px solid #a7f3d0' }}>
+                  <img src="/wwu-case-page-fix.jpg" alt="webflow.com with the fix applied, illustrative: Turn one-off audits into retainers your agency keeps" width="960" height="439" style={{ width: '100%', display: 'block' }} />
+                  <div className="px-3 py-2 text-[12px] font-semibold text-center" style={{ background: '#ecfdf5', color: '#047857' }}>The agency buyer sees their own promise on the page.</div>
+                </div>
+              </div>
+            )}
+            <p className="text-[11px] text-gray-400 mt-3" style={{ lineHeight: 1.5 }}>{after ? 'After: the roast\u2019s fix, illustrative. A mockup made by AdRoast from the analysis. Not a real Webflow ad or page, and Webflow did not make or approve it.' : 'Before: Webflow\u2019s live LinkedIn ad and webflow.com as seen on 20 Dec 2026. Their work, not ours. Ad-to-page score 4/10, landing 2/10.'}</p>
+          </div>
+        );
+      };
+
     const RoastShowcase = () => {
       // Faithful recreation of the real AdRoast roast report (Webflow), interactive. Severity badges and
       // colors match the product: SOLID (blue) / NEEDS WORK (amber) / CRITICAL (red).
@@ -902,6 +947,8 @@
             <h2 className="mt-4 text-gray-900" style={{ fontSize: 'clamp(28px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.4px' }}>Try a real roast, right here.</h2>
             <p className="mt-3 text-gray-500 max-w-xl mx-auto" style={{ fontSize: 15, lineHeight: 1.55 }}>This is a live demo, not a video: a real roast of Webflow&rsquo;s ad. Click one of the four questions below, then scroll and click inside the report just like you would in the product.</p>
           </div>
+          <div className="max-w-xl mx-auto mb-10"><RealCaseView /></div>
+          <div className="text-center mb-5"><p className="font-semibold text-gray-900" style={{ fontSize: 17 }}>Now open the full roast of Webflow&rsquo;s ad.</p></div>
           <RoastEmbed />
         </section>
       );
@@ -5761,51 +5808,6 @@
         );
       };
 
-      const RealCase = () => {
-        const [after, setAfter] = useState(false);
-        return (
-          <div className="w-full" data-real-case>
-            <div className="mb-3">
-              <span className="inline-block text-[11px] font-bold uppercase tracking-wide rounded-full px-2.5 py-1 mb-2" style={{ background: '#eef2ff', color: '#0a66c2' }}>A real example of Message Drift</span>
-              <p className="font-semibold text-gray-900" style={{ fontSize: 17, lineHeight: 1.3 }}>Webflow&rsquo;s live LinkedIn ad promises one thing. The page it leads to says another.</p>
-            </div>
-            <div className="flex justify-end mb-3">
-              <span className="inline-flex rounded-full p-0.5" style={{ background: '#f1f5f9' }}>
-                {[[false, 'Before'], [true, 'After']].map(([v, l]) => (
-                  <button key={l} onClick={() => setAfter(v)} className="text-xs font-semibold rounded-full px-3 py-1 border-none cursor-pointer" style={{ background: after === v ? '#fff' : 'transparent', color: after === v ? (v ? '#047857' : '#b91c1c') : '#64748b', boxShadow: after === v ? '0 1px 2px rgba(0,0,0,.12)' : 'none' }}>{l}</button>
-                ))}
-              </span>
-            </div>
-            {!after ? (
-              <div className="step-in">
-                <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-                  <div className="px-3 pt-2.5 pb-2 text-[11px] text-gray-500 flex justify-between"><span><b className="text-gray-800">Webflow</b> · Promoted on LinkedIn</span><span>AD</span></div>
-                  <img src="/wwu-case-ad.jpg" alt="Webflow live LinkedIn ad: An audit is a one-time invoice. A loop is a retainer. Learn more" width="640" height="640" style={{ width: '100%', maxWidth: 330, margin: '0 auto', display: 'block' }} />
-                </div>
-                <div className="flex items-center justify-center gap-2 py-2.5 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;Learn more&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#fef2f2', color: '#b91c1c' }}>Different promise</span></div>
-                <div className="rounded-xl overflow-hidden bg-white" style={{ border: '2px solid #fecaca' }}>
-                  <img src="/wwu-case-page.jpg" alt="webflow.com home page today: Build for what's next" width="960" height="439" style={{ width: '100%', display: 'block' }} />
-                  <div className="px-3 py-2 text-[12px] font-semibold text-center" style={{ background: '#fef2f2', color: '#b91c1c' }}>An agency buyer lands on a page about in-house marketing teams.</div>
-                </div>
-              </div>
-            ) : (
-              <div className="step-in">
-                <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-                  <div className="px-3 pt-2.5 pb-2 text-[11px] text-gray-500 flex justify-between"><span><b className="text-gray-800">Webflow</b> · Promoted on LinkedIn</span><span>AD</span></div>
-                  <img src="/wwu-case-ad-fix.jpg" alt="Suggested fix, illustrative: Turn one-time audits into agency retainers. See agency workflow" width="640" height="640" style={{ width: '100%', maxWidth: 330, margin: '0 auto', display: 'block' }} />
-                </div>
-                <div className="flex items-center justify-center gap-2 py-2.5 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;See agency workflow&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#ecfdf5', color: '#047857' }}>&#10003; Same promise</span></div>
-                <div className="rounded-xl overflow-hidden bg-white" style={{ border: '2px solid #a7f3d0' }}>
-                  <img src="/wwu-case-page-fix.jpg" alt="webflow.com with the fix applied, illustrative: Turn one-off audits into retainers your agency keeps" width="960" height="439" style={{ width: '100%', display: 'block' }} />
-                  <div className="px-3 py-2 text-[12px] font-semibold text-center" style={{ background: '#ecfdf5', color: '#047857' }}>The agency buyer sees their own promise on the page.</div>
-                </div>
-              </div>
-            )}
-            <p className="text-[11px] text-gray-400 mt-3" style={{ lineHeight: 1.5 }}>{after ? 'After: the roast\u2019s fix, illustrative. A mockup made by AdRoast from the analysis. Not a real Webflow ad or page, and Webflow did not make or approve it.' : 'Before: Webflow\u2019s live LinkedIn ad and webflow.com as seen on 20 Dec 2026. Their work, not ours. Ad-to-page score 4/10, landing 2/10.'}</p>
-          </div>
-        );
-      };
-
       const ServiceOffer = () => (
             <div className="mt-2">
               <p className="text-center text-sm font-semibold text-gray-500 mb-3">Pick how we work together</p>
@@ -6449,7 +6451,7 @@
                 <h2 className="text-gray-900 mb-4" style={{ fontSize: 'clamp(30px, 5vw, 44px)', fontWeight: 300, letterSpacing: '-0.4px', lineHeight: 1.1, textWrap: 'balance' }}>Your ad says one thing. <span style={{ color: '#0a66c2' }}>Your page says another.</span></h2>
                 <p className="text-gray-500" style={{ fontSize: 18, lineHeight: 1.55, maxWidth: 420 }}>The buyer clicks, doesn&rsquo;t find what the ad promised, and leaves. That gap is Message Drift.</p>
               </div>
-              {RealCase()}
+              <RealCaseView />
             </div>
           </section>          <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
             {ServiceSprint()}
