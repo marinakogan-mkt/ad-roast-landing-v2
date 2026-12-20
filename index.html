@@ -4442,7 +4442,7 @@
             .then(d => { if (d && d.session && d.session.mode !== 'roast') setIsPortalView(true); })
             .catch(() => { /* not signed in - keep public flow */ });
 
-          fetch(`/api/roast-view?id=${reportId}`, { credentials: 'same-origin' })
+          fetch(`/api/roast-view?id=${reportId}${/[?&]bartitle=1/.test(location.search) ? '&bartitle=1' : ''}`, { credentials: 'same-origin' })
             .then(async res => {
               const data = await res.json().catch(() => ({}));
               return { ok: res.ok, status: res.status, data };
@@ -10633,7 +10633,7 @@
             useEffect(() => {
                 if (!reportId) return;
                 let cancelled = false;
-                fetch(`/api/roast-view?id=${encodeURIComponent(reportId)}`)
+                fetch(`/api/roast-view?id=${encodeURIComponent(reportId)}${/[?&]bartitle=1/.test(location.search) ? '&bartitle=1' : ''}`)
                     .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
                     .then(d => { if (!cancelled) setLiveRoast(d); })
                     .catch(() => { if (!cancelled) setLiveRoastError(true); });
