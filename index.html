@@ -1192,10 +1192,12 @@
     /* Mock sponsored-ad card that renders the rewritten ad the way it would
        actually appear in-feed: intro text, the creative with ITS headline (imageText, plus an
        optional imageSub line), then the bar under it with the text headline + CTA. */
-    const AdMockup = ({ headline, imageText, imageSub, body, cta, brand = 'Your brand', noImage = false }) => (
+    const AdMockup = ({ headline, imageText, imageSub, body, cta, brand = 'Your brand', logoDomain = '', noImage = false }) => (
       <div className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm select-none" style={{ cursor: 'default' }}>
         <div className="p-3 flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style={{ background: 'linear-gradient(135deg,#0a66c2,#3b82f6)' }}>{(brand || 'Y').charAt(0)}</div>
+          {logoDomain
+            ? <BrandLogo domain={logoDomain} name={brand} size={36} radius={18} />
+            : <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style={{ background: 'linear-gradient(135deg,#0a66c2,#3b82f6)' }}>{(brand || 'Y').charAt(0)}</div>}
           <div className="leading-tight min-w-0">
             <div className="text-sm font-semibold text-gray-900 truncate">{brand}</div>
             <div className="text-[11px] text-gray-400">Sponsored</div>
@@ -1214,7 +1216,7 @@
         <div className="p-3 flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50">
           <div className="min-w-0">
             {headline && <div className="text-sm font-semibold text-gray-900" style={{ lineHeight: 1.3 }}>{headline}</div>}
-            <div className="text-xs text-gray-400 truncate">yourcompany.com</div>
+            <div className="text-xs text-gray-400 truncate">{logoDomain || 'yourcompany.com'}</div>
           </div>
           {cta && <span className="flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold text-gray-500 border border-dashed border-gray-300 bg-white" style={{ cursor: 'default' }}>{cta}</span>}
         </div>
@@ -7471,7 +7473,7 @@
         const overviewCards = [
           { id: 'scores', group: 'diagnose', label: 'Ad score', value: result.overall_score, suffix: '/10', desc: 'overall ad score', valueColor: hexForScore(result.overall_score), barPct: (result.overall_score || 0) * 10, barColor: hexForScore(result.overall_score), grav: SEV(result.overall_score || 0) },
           { id: 'issues', group: 'diagnose', label: 'Ad issues', value: analyzedIssues.length, suffix: '', desc: analyzedIssues.length === 1 ? 'issue to fix' : 'issues to fix', valueColor: hexForScore(avgIssue), barPct: avgIssue * 10, barColor: hexForScore(avgIssue), grav: SEV(avgIssue) },
-          ...((lp.overall_score != null || (mismatch.disconnects && mismatch.disconnects.length > 0)) ? [{ id: 'landing', group: 'diagnose', label: 'Landing page', value: lp.overall_score > 0 ? lp.overall_score : '-', suffix: lp.overall_score > 0 ? '/10' : '', desc: 'page & ad match', valueColor: hexForScore(lp.overall_score), barPct: (lp.overall_score || 0) * 10, barColor: hexForScore(lp.overall_score), grav: lp.overall_score > 0 ? SEV(lp.overall_score) : null }] : []),
+          ...((lp.overall_score != null || (mismatch.disconnects && mismatch.disconnects.length > 0)) ? [{ id: 'landing', group: 'diagnose', label: 'Landing page', value: lp.overall_score > 0 ? lp.overall_score : '-', suffix: lp.overall_score > 0 ? '/10' : '', desc: 'landing page score', valueColor: hexForScore(lp.overall_score), barPct: (lp.overall_score || 0) * 10, barColor: hexForScore(lp.overall_score), grav: lp.overall_score > 0 ? SEV(lp.overall_score) : null }] : []),
           { id: 'fixes', group: 'act', label: 'Fixes', value: (result.fix_kit && result.fix_kit.headlines ? result.fix_kit.headlines.length : 0), suffix: '', desc: 'ready-to-ship rewrites', valueColor: '#0a66c2', barPct: 100, barColor: '#0a66c2' },
           { id: 'plan', group: 'act', label: 'Action plan', value: (result.next_steps ? result.next_steps.length : 0), suffix: '', desc: 'steps to ship', valueColor: '#0a66c2', barPct: 100, barColor: '#0a66c2' },
         ];
@@ -7954,7 +7956,7 @@
               {lp.overall_score != null && (
                 <div id="sec-landing" className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden scroll-mt-20">
                   <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-                    <h2 className="font-semibold text-gray-900">Landing Page Analysis</h2>
+                    <h2 className="font-semibold text-gray-900">Landing Page Analysis{lp.overall_score > 0 ? <span className="ml-2 text-sm font-bold" style={{ color: hexForScore(lp.overall_score) }}>{lp.overall_score}/10 overall</span> : null}</h2>
                     {!showFull && <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-bold rounded">PREMIUM</span>}
                   </div>
                   <div className="p-4 sm:p-5">
@@ -8040,7 +8042,7 @@
                       ) : (() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         const cf = result.fix_kit.creative_fix || {};
-                        return <AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]} />;
+                        return <AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} />;
                       })()}
                     </div>
                     {(fixCaseUi(result) || {}).keepLanding ? (
@@ -8066,6 +8068,34 @@
                       </div>
                     )}
                   </div>
+
+                  {/* YOUR CREATIVE (Marina, 20 dic): the headline on the image and what the roast says about the creative itself.
+                      Shown for every roast: when the roast gave no new image headline, it says so instead of leaving a blank. */}
+                  {(() => {
+                    const fk = result.fix_kit || {};
+                    const cf = fk.creative_fix || {};
+                    const fam = fixKitFamilies(fk, platform);
+                    const heads = (fam.creative || []).map(c => c.text).filter(Boolean);
+                    const crit = (Array.isArray(result.issues) ? result.issues : []).filter(it => it && /visual|creative|image/i.test(String(it.title || '')));
+                    if (!heads.length && !cf.headline_before && !crit.length) return null;
+                    return (
+                      <div className="mt-5 rounded-xl border border-gray-200 bg-white p-4">
+                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="sparkles" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> Your creative</h3>
+                        {crit.map((it, i) => (
+                          <p key={i} className="text-sm text-gray-700 mb-2" style={{ lineHeight: 1.55 }}><b>{it.title}{typeof it.score === 'number' ? ' · ' + it.score + '/10' : ''}.</b> {it.explanation}</p>
+                        ))}
+                        {heads.length ? (
+                          <div className="mt-1">
+                            <div className="text-[11px] font-bold uppercase tracking-wide text-gray-400 mb-1">Headline on the image{cf.headline_before ? ' (today: ' + cf.headline_before + ')' : ''}</div>
+                            <ul className="list-disc pl-5 text-sm text-gray-800">{heads.map((t, i) => <li key={i}>{t}</li>)}</ul>
+                            {cf.why && <p className="text-sm text-gray-600 mt-1" style={{ lineHeight: 1.5 }}>{cf.why}</p>}
+                          </div>
+                        ) : (
+                          <p className="text-sm text-gray-600" style={{ lineHeight: 1.55 }}>Headline on the image: keep it as it runs today. The roast found nothing in the creative to change, so it gives no replacement.</p>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {/* Pre-set CTA button recommendation */}
                   {result.fix_kit.button_cta && !(fixCaseUi(result) || {}).keepAd && (
