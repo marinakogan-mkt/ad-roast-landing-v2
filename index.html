@@ -6327,22 +6327,77 @@
           </section>
 
           {/* THE PROBLEM: Message Drift, shown as a real ad next to its landing page */}
-          {wwuTab === 'examples' && (
+          {/* PANELS: all four share one grid cell, so every tab has the same height and the page never jumps */}
+          <div style={{ display: 'grid' }}>
+          <div key="offer" data-wwu-panel="offer" aria-hidden={wwuTab !== 'offer'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'offer' ? 1 : 0, visibility: wwuTab === 'offer' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'offer' ? 'auto' : 'none' }}>
+          <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
+            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 40px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Two ways to work together.</h2>
+            <p className="text-gray-400 mb-6 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>Same positioning first. You choose who ships it.</p>
+            {ServiceOffer()}
+            <div className="mt-14">{ServiceDeliverables()}</div>
+          </section>
+          </div>
+          <div key="examples" data-wwu-panel="examples" aria-hidden={wwuTab !== 'examples'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'examples' ? 1 : 0, visibility: wwuTab === 'examples' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'examples' ? 'auto' : 'none' }}>
+          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
+            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Their ads look great. Their buyers still leave.</h2>
+            <div className="mb-7" />
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+              {[
+                { slug: 'monday', name: 'monday.com', domain: 'monday.com', color: '#ff3d57', initial: 'm', fit: 6.2, hook: 'The ad promised a demo. The page opened a signup.' },
+                { slug: 'klaviyo', name: 'Klaviyo', domain: 'klaviyo.com', color: '#1a1a1a', initial: 'K', fit: null, hook: 'The pun landed. The reason to switch did not.' },
+                { slug: 'webflow', name: 'Webflow', domain: 'webflow.com', color: '#146ef5', initial: 'W', fit: 5.9, hook: 'A sharp ad, then a vague "Learn more."' },
+                { slug: 'clickup', name: 'ClickUp', domain: 'clickup.com', color: '#7b68ee', initial: 'C', fit: 6.3, hook: 'The headline named the pain. The creative changed the subject.' },
+              ].map((t) => {
+                const fc = t.fit == null ? '#94a3b8' : t.fit <= 3 ? '#dc2626' : t.fit <= 6 ? '#d97706' : '#0a66c2';
+                return (
+                  <a key={t.slug} href={"/teardowns/" + t.slug} className="group relative block rounded-2xl border bg-white no-underline p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg" style={{ borderColor: '#e8ecf3' }}>
+                    <div className="flex flex-col items-center text-center gap-2.5 py-1">
+                      <BrandLogo domain={t.domain} name={t.name} initial={t.initial} color={t.color} size={48} radius={12} />
+                      <span className="font-bold text-gray-900" style={{ fontSize: 16 }}>{t.name}</span>
+                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: '#0a66c2', fontSize: 13 }}>Read it <span className="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span></span>
+                    </div>
+                    {t.fit != null && (
+                      <span className="absolute inline-flex items-center gap-1 rounded-full bg-white transition-all duration-200 opacity-0 -translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0" style={{ top: -10, right: -8, padding: '3px 5px 3px 8px', border: '1px solid ' + fc + '55', boxShadow: '0 5px 14px -4px rgba(11,15,26,.3)', pointerEvents: 'none' }}>
+                        <span style={{ fontSize: 8, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: fc }}>Buyer fit</span>
+                        <span className="grid place-items-center text-white" style={{ minWidth: 26, height: 16, borderRadius: 5, background: fc, fontSize: 10.5, fontWeight: 800, padding: '0 5px' }}>{t.fit}</span>
+                      </span>
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+            <div className="mt-6">
+              <a href="/teardowns" className="inline-flex items-center gap-1.5 font-semibold no-underline" style={{ color: '#0a66c2', fontSize: 14 }}>See all teardowns <span>&rarr;</span></a>
+            </div>
+          </section>          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What Founders Say</div>
+            <h2 className="text-gray-900 mb-8" style={{ fontSize: 'clamp(36px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Words from clients.</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {CLIENT_QUOTES.map((t, i) => (
+                <div key={i} className="rounded-xl border border-gray-200 bg-white p-4 flex flex-col justify-between">
+                  <p className="text-gray-700 text-xs italic mb-3" style={{ lineHeight: 1.6 }}>{`\u201c${t.quote}\u201d`}</p>
+                  <div><p className="text-xs font-semibold text-gray-900">{t.name}</p><p className="text-[11px] text-gray-400">{t.role}</p></div>
+                </div>
+              ))}
+            </div>
+          </section>          </div>
+          <div key="how" data-wwu-panel="how" aria-hidden={wwuTab !== 'how'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'how' ? 1 : 0, visibility: wwuTab === 'how' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'how' ? 'auto' : 'none' }}>
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-12 items-center">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>The problem</div>
-                <h2 className="text-gray-900 mb-4" style={{ fontSize: 'clamp(30px, 5vw, 44px)', fontWeight: 300, letterSpacing: '-0.4px', lineHeight: 1.1, textWrap: 'balance' }}>The ad gets the click. <span style={{ color: '#0a66c2' }}>Message Drift loses the buyer.</span></h2>
-                <div className="max-w-md rounded-lg p-4" style={{ background: '#f7f9fc', borderLeft: '3px solid #0a66c2', color: '#1f2937', fontSize: 16, lineHeight: 1.55 }}><strong className="font-semibold">Message Drift:</strong> the ad promises one thing, the landing page says another.</div>
-                <p className="text-gray-500 mt-4" style={{ fontSize: 16, lineHeight: 1.6 }}>A positioning problem, not a copy problem.</p>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Message Drift</div>
+                <h2 className="text-gray-900 mb-4" style={{ fontSize: 'clamp(30px, 5vw, 44px)', fontWeight: 300, letterSpacing: '-0.4px', lineHeight: 1.1, textWrap: 'balance' }}>Your ad says one thing. <span style={{ color: '#0a66c2' }}>Your page says another.</span></h2>
+                <p className="text-gray-500" style={{ fontSize: 18, lineHeight: 1.55, maxWidth: 420 }}>The buyer clicks, doesn&rsquo;t find what the ad promised, and leaves. That gap is Message Drift.</p>
               </div>
-              <AgFunnel caption="The same gap shows up in real ads. See the examples below." />
+              <AgFunnel caption="An example of the gap. Tap Before and After." />
             </div>
+          </section>          <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
+            {ServiceSprint()}
           </section>
-          )}
-
-          {/* POSITIONING-PROBLEM CHECKLIST (one column, condensed from the old services page) */}
-          {wwuTab === 'faq' && (
+          </div>
+          <div key="faq" data-wwu-panel="faq" aria-hidden={wwuTab !== 'faq'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'faq' ? 1 : 0, visibility: wwuTab === 'faq' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'faq' ? 'auto' : 'none' }}>
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>In their own words</div>
             <h2 className="text-gray-900 mb-1" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Sound familiar?</h2>
@@ -6386,79 +6441,6 @@
                   );
                 })()}
           </section>
-          )}
-
-          {/* More about the service on the main page (deliverables + sprint) */}
-          {wwuTab === 'offer' && (
-          <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 40px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Two ways to work together.</h2>
-            <p className="text-gray-400 mb-6 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>Same positioning first. You choose who ships it.</p>
-            {ServiceOffer()}
-            <div className="mt-14">{ServiceDeliverables()}</div>
-          </section>
-          )}
-          {wwuTab === 'how' && (
-          <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
-            {ServiceSprint()}
-          </section>
-          )}
-
-          {/* TEARDOWNS - one section: 4 cards with logo; hover reveals BUYER FIT + score (same hover as the old logo wall); each opens its teardown */}
-          {wwuTab === 'examples' && (
-          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Their ads look great. Their buyers still leave.</h2>
-            <div className="mb-7" />
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-              {[
-                { slug: 'monday', name: 'monday.com', domain: 'monday.com', color: '#ff3d57', initial: 'm', fit: 6.2, hook: 'The ad promised a demo. The page opened a signup.' },
-                { slug: 'klaviyo', name: 'Klaviyo', domain: 'klaviyo.com', color: '#1a1a1a', initial: 'K', fit: null, hook: 'The pun landed. The reason to switch did not.' },
-                { slug: 'webflow', name: 'Webflow', domain: 'webflow.com', color: '#146ef5', initial: 'W', fit: 5.9, hook: 'A sharp ad, then a vague "Learn more."' },
-                { slug: 'clickup', name: 'ClickUp', domain: 'clickup.com', color: '#7b68ee', initial: 'C', fit: 6.3, hook: 'The headline named the pain. The creative changed the subject.' },
-              ].map((t) => {
-                const fc = t.fit == null ? '#94a3b8' : t.fit <= 3 ? '#dc2626' : t.fit <= 6 ? '#d97706' : '#0a66c2';
-                return (
-                  <a key={t.slug} href={"/teardowns/" + t.slug} className="group relative block rounded-2xl border bg-white no-underline p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg" style={{ borderColor: '#e8ecf3' }}>
-                    <div className="flex flex-col items-center text-center gap-2.5 py-1">
-                      <BrandLogo domain={t.domain} name={t.name} initial={t.initial} color={t.color} size={48} radius={12} />
-                      <span className="font-bold text-gray-900" style={{ fontSize: 16 }}>{t.name}</span>
-                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: '#0a66c2', fontSize: 13 }}>Read it <span className="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span></span>
-                    </div>
-                    {t.fit != null && (
-                      <span className="absolute inline-flex items-center gap-1 rounded-full bg-white transition-all duration-200 opacity-0 -translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0" style={{ top: -10, right: -8, padding: '3px 5px 3px 8px', border: '1px solid ' + fc + '55', boxShadow: '0 5px 14px -4px rgba(11,15,26,.3)', pointerEvents: 'none' }}>
-                        <span style={{ fontSize: 8, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', color: fc }}>Buyer fit</span>
-                        <span className="grid place-items-center text-white" style={{ minWidth: 26, height: 16, borderRadius: 5, background: fc, fontSize: 10.5, fontWeight: 800, padding: '0 5px' }}>{t.fit}</span>
-                      </span>
-                    )}
-                  </a>
-                );
-              })}
-            </div>
-            <div className="mt-6">
-              <a href="/teardowns" className="inline-flex items-center gap-1.5 font-semibold no-underline" style={{ color: '#0a66c2', fontSize: 14 }}>See all teardowns <span>&rarr;</span></a>
-            </div>
-          </section>
-          )}
-
-          {/* TESTIMONIALS */}
-          {wwuTab === 'examples' && (
-          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What Founders Say</div>
-            <h2 className="text-gray-900 mb-8" style={{ fontSize: 'clamp(36px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Words from clients.</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {CLIENT_QUOTES.map((t, i) => (
-                <div key={i} className="rounded-xl border border-gray-200 bg-white p-4 flex flex-col justify-between">
-                  <p className="text-gray-700 text-xs italic mb-3" style={{ lineHeight: 1.6 }}>{`\u201c${t.quote}\u201d`}</p>
-                  <div><p className="text-xs font-semibold text-gray-900">{t.name}</p><p className="text-[11px] text-gray-400">{t.role}</p></div>
-                </div>
-              ))}
-            </div>
-          </section>
-          )}
-
-          {/* FAQ (Q&A, condensed from the old services page) */}
-          {wwuTab === 'faq' && (
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>FAQs</div>
             <h2 className="text-gray-900 mb-6" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Questions, answered.</h2>
@@ -6483,10 +6465,28 @@
               })}
             </div>
           </section>
-          )}
+          </div>
+          </div>
+
+
+          {/* POSITIONING-PROBLEM CHECKLIST (one column, condensed from the old services page) */}
+
+
+          {/* More about the service on the main page (deliverables + sprint) */}
+
+
+
+          {/* TEARDOWNS - one section: 4 cards with logo; hover reveals BUYER FIT + score (same hover as the old logo wall); each opens its teardown */}
+
+
+          {/* TESTIMONIALS */}
+
+
+          {/* FAQ (Q&A, condensed from the old services page) */}
+
 
           {/* NEXT: blue line to the next screen */}
-          <section className="max-w-5xl mx-auto px-4 pb-16 w-full">
+          <section className="max-w-5xl mx-auto px-4 pb-16 w-full" style={{ minHeight: 100 }}>
             {(() => {
               const order = ['offer', 'examples', 'how', 'faq']; const names = { offer: 'What we offer', examples: 'Examples', how: 'How it works', faq: 'FAQs' };
               const i = order.indexOf(wwuTab); const nx = order[i + 1];
