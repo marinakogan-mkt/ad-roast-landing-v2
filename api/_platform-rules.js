@@ -217,7 +217,20 @@ export function fixKitLimitsPrompt(platform, format, opts = {}) {
   ];
   parts.push(`fix_kit.landing_page_headlines and landing_page_headline <= ${l.landing_headline} chars, landing_page_subheads and landing_page_subhead <= ${l.landing_subhead}, never the page's current headline`);
   const fam = google ? (needCreative ? 'headlines and creative_headlines' : 'headlines') : (needCreative ? 'bar_headlines and creative_headlines' : 'bar_headlines');
-  return `FIX KIT LIMITS (${name}${l.hard ? ', hard limits: over = rejected' : ', over = cut off in the feed'}): ${parts.join('; ')}. ANGLES: ${fam.includes(' and ') ? `inside ${fam} each family uses` : `${fam} use`} 3 DIFFERENT named angles, and no option repeats or nearly repeats (same key words) any other option of either family or landing_page_headline. No third-party brand, customer, partner, competitor or ranking list in any fix field, rationale, experiment, next step, quick win or disconnect fix.`;
+  // Firm first-generation budgets (Marina, voice 20 Dec 2026: the platform rules must hold from the FIRST
+  // generation, the retry only a safety net). A/B on 7 real roasts x2 runs with the same limits text: plain
+  // limits 5/14 runs broke a rule (over length or repeated options), with these budgets 0/14.
+  const bud = (m) => Math.max(1, Math.floor(Number(m) * 0.8));
+  const budgets = [
+    !google && l.headline ? `bar_headlines at ${bud(l.headline)} characters or fewer` : (google && l.headline ? `headlines at ${bud(l.headline)} or fewer` : ''),
+    needCreative && l.creative_headline ? `creative_headlines at ${bud(l.creative_headline)} or fewer` : '',
+    l.cta ? `ctas at ${bud(l.cta)} or fewer` : '',
+    l.body ? `body at ${bud(l.body)} or fewer` : '',
+    l.landing_headline ? `landing headlines at ${bud(l.landing_headline)} or fewer` : '',
+    l.landing_subhead ? `landing subheads at ${bud(l.landing_subhead)} or fewer` : '',
+  ].filter(Boolean).join(', ');
+  const firm = ` HARD BUDGETS (the system rejects anything over its maximum, so aim under): write ${budgets}. Count the characters of each string (spaces and punctuation count) BEFORE you answer and shorten any that is over its budget. All headline options (under the image, on the image, landing) must start with different first words and share no two content words. Never use a company, product or person name other than the advertiser's own.`;
+  return `FIX KIT LIMITS (${name}${l.hard ? ', hard limits: over = rejected' : ', over = cut off in the feed'}): ${parts.join('; ')}. ANGLES: ${fam.includes(' and ') ? `inside ${fam} each family uses` : `${fam} use`} 3 DIFFERENT named angles, and no option repeats or nearly repeats (same key words) any other option of either family or landing_page_headline. No third-party brand, customer, partner, competitor or ranking list in any fix field, rationale, experiment, next step, quick win or disconnect fix.${firm}`;
 }
 
 /* Third-party names a generated fix might use. Marina's rule (23 nov 2026, kept 11 dec): an

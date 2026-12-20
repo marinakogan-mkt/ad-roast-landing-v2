@@ -27,7 +27,7 @@
 
 import { validateFixKit, fixKitLimits, adLen } from './_platform-rules.js';
 
-export const LAZY_MODEL_DEFAULT = 'claude-haiku-5-5';
+export const LAZY_MODEL_DEFAULT = 'claude-sonnet-5-5'; // no Haiku (Marina 20 Dec 2026, card adroast-1211-costo-arreglo)
 
 /* ---- read/write a fix_kit value by (field, index), for the length-checked fields only ---- */
 const FAMILIES = new Set(['bar_headlines', 'headlines', 'creative_headlines']);
@@ -110,7 +110,7 @@ async function callModel(items, { platform, company, apiKey, model }) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: 300, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }),
+      body: JSON.stringify({ model, max_tokens: 300, thinking: { type: 'between_tools' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }),
       signal: ctrl.signal
     });
     const data = await r.json();
