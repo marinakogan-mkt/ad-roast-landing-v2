@@ -3906,6 +3906,9 @@
       const [linkedin, setLinkedin] = useState('');
       const [linkedinErr, setLinkedinErr] = useState(null);
       const [sending, setSending] = useState(false);
+      const [reviewEmail, setReviewEmail] = useState('');
+      const [sessionMail, setSessionMail] = useState('');
+      useEffect(() => { authMe().then(r => r.ok ? r.json() : null).then(d => { if (d && d.session && d.session.email) setSessionMail(String(d.session.email)); }).catch(() => {}); }, []);
       const [recReviewOpen, setRecReviewOpen] = useState(false); // results: expand LinkedIn form when "personal review" is a secondary option
       const [cameFromResults, setCameFromResults] = useState(false); // true after leaving the roast for the roadmap/service sections, so we can navigate back to it
       const [inputs, setInputs] = useState({ url: '', copy: '', visual: '', adScreenshot: null, adScreenshotPreview: null });
@@ -4811,11 +4814,21 @@
         setPdfStatus('sent');
       };
 
-      const submitLinkedIn = async () => {
+      const submitLinkedIn = async (teamReview) => {
         const v = validateLinkedIn(linkedin);
         if (!v.valid) { setLinkedinErr(v.error); return; }
         setLinkedinErr(null); setSending(true);
-        
+        // Team review: the email comes from the verified sign-in session; only a visitor who opened a direct link is asked for one.
+        let leadEmail = sessionMail, emailNote = sessionMail ? '(verified, signed in)' : '';
+        if (teamReview === true) {
+          try {
+            const tr = await fetch('/api/lead?action=team-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ action: 'team-review', linkedin, email: sessionMail ? '' : reviewEmail }) });
+            const tj = await tr.json().catch(() => ({}));
+            if (!tr.ok) { setLinkedinErr(tj.message || 'Please use a real work email.'); setSending(false); return; }
+            leadEmail = tj.email || sessionMail || reviewEmail; emailNote = tj.verified ? '(verified, signed in)' : '(typed on the form, domain checked, not confirmed)';
+          } catch (e) { setLinkedinErr('Could not send. Try again.'); setSending(false); return; }
+        }
+
         const adScore = result.overall_score;
         const lpScore = result.landing_page_roast?.overall_score || 'N/A';
         const matchScore = result.ad_landing_mismatch?.alignment_score || 'N/A';
@@ -4847,7 +4860,7 @@
               template_params: {
                 to_email: EMAIL_CONFIG.notify_email,
                 subject: `🔗 AdRoast: ${handle} wants a team review | Ad:${adScore}/10 | LP:${lpScore}/10`,
-                message: `${handle} asked for a team review on the roast you already received.\n\n🔗 LINKEDIN: ${linkedin}\n📱 PLATFORM: ${platform}\n🌐 LANDING URL: ${(inputs && inputs.url) || '-'}\n\n📊 Ad:${adScore}/10 · LP:${lpScore}/10 · Match:${matchScore}/10\n\n🔗 FULL REPORT\n${shareLink}`
+                message: `${handle} asked for a team review on the roast you already received.\n\n🔗 LINKEDIN: ${linkedin}\n✉️ EMAIL: ${leadEmail || '-'} ${emailNote}\n📱 PLATFORM: ${platform}\n🌐 LANDING URL: ${(inputs && inputs.url) || '-'}\n\n📊 Ad:${adScore}/10 · LP:${lpScore}/10 · Match:${matchScore}/10\n\n🔗 FULL REPORT\n${shareLink}`
               }
             })
           });
@@ -7972,25 +7985,27 @@
                 const weakest = areas.slice().sort((a, b) => a.s - b.s)[0];
                 const OPTIONS = {
                   review:     { tag: 'Team review', color: '#0a66c2', title: 'Get the team on your roast',   q: 'Want the team to weigh in?',  kind: 'linkedin' },
-                  diy:        { tag: 'Do it yourself',  color: '#0a66c2', title: 'Fix it yourself',      q: 'Rather run with it solo?', cta: 'Roast my ad free', href: '/?home=1' },
-                  withyou:    { tag: 'Do it with you',  color: '#0a66c2', title: 'Campaign Repositioning Sprint',    q: 'Want it fixed with you?',  cta: 'See the roadmap', href: '/services#deliverables', meta: '10 days' },
-                  doneforyou: { tag: 'Done for you',    color: '#0a66c2', title: 'Full Rebuild',          q: 'Want it off your plate?',  cta: 'See the service', href: '/services#work-with-us', meta: 'Managed' },
+                  book:       { tag: 'Book a call', color: '#0a66c2', title: 'Talk it through with Marina', q: 'Want it fixed with you or off your plate?', cta: 'Book a call', href: 'https://calendly.com/marina-kogan-adroast/30min?utm_source=roast&utm_medium=report&utm_campaign=next-steps', meta: '30 min' },
                 };
                 let key, reason;
-                if (sev <= 3) { key = 'doneforyou'; reason = `At ${sev}/10 this isn't a copy tweak. Your weakest link is your ${weakest.k} (${weakest.s}/10), and the ad and page pull in different directions. The honest, fastest path is having it rebuilt for you.`; }
-                else if (sev <= 6) { key = 'withyou'; reason = `You scored ${sev}/10. The raw material is there, but your ${weakest.k} (${weakest.s}/10) is missing your ICP. A guided teardown fixes the message in days without you starting over.`; }
-                else if (sev <= 8) { key = 'diy'; reason = `A ${sev}/10 is close. The fixes above are enough to get you there. Ship them, then run your next ad through the roaster to check.`; }
+                if (sev <= 3) { key = 'book'; reason = `At ${sev}/10 this isn't a copy tweak. Your weakest link is your ${weakest.k} (${weakest.s}/10), and the ad and page pull in different directions. The honest, fastest path is a call to scope a rebuild.`; }
+                else if (sev <= 6) { key = 'book'; reason = `You scored ${sev}/10. The raw material is there, but your ${weakest.k} (${weakest.s}/10) is missing your ICP. A call is the quickest way to scope a guided fix without you starting over.`; }
+                else if (sev <= 8) { key = 'book'; reason = `A ${sev}/10 is close. The fixes above are enough to get you there. Ship them, and if you want a second pair of eyes first, book 30 minutes.`; }
                 else { key = 'review'; reason = `A ${sev}/10 is strong. No rebuild needed, just a second set of eyes. Drop your LinkedIn and the team will review it personally.`; }
                 const rec = OPTIONS[key];
                 const others = Object.keys(OPTIONS).filter(k => k !== key).map(k => OPTIONS[k]);
                 const liValid = validateLinkedIn(linkedin);
+                const formOk = liValid.valid && (!!sessionMail || /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(reviewEmail.trim()));
                 const _recStep = 5;
                 const linkedInForm = (
                   <div>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <input type="url" inputMode="url" autoComplete="url" placeholder="https://linkedin.com/in/yourprofile" value={linkedin} onChange={(e) => { setLinkedin(e.target.value); setLinkedinErr(null); }} className={`flex-1 px-3 py-2.5 bg-white border-2 rounded-lg text-sm focus:outline-none text-gray-900 ${linkedinErr ? 'border-red-400' : (linkedin && liValid.valid) ? 'border-green-400' : 'border-gray-200 focus:border-blue-500'}`} />
-                      <button onClick={submitLinkedIn} disabled={!liValid.valid || sending} style={liValid.valid && !sending ? { backgroundColor: '#0a66c2', color: 'white' } : {}} className={`px-5 py-2.5 rounded-lg font-semibold text-sm whitespace-nowrap transition-all ${liValid.valid && !sending ? 'hover:opacity-90' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}>{sending ? 'Sending…' : 'Send it over'}</button>
+                      <button onClick={() => submitLinkedIn(true)} disabled={!formOk || sending} style={formOk && !sending ? { backgroundColor: '#0a66c2', color: 'white' } : {}} className={`px-5 py-2.5 rounded-lg font-semibold text-sm whitespace-nowrap transition-all ${formOk && !sending ? 'hover:opacity-90' : 'bg-gray-200 text-gray-400 cursor-not-allowed'}`}>{sending ? 'Sending…' : 'Send it over'}</button>
                     </div>
+                    {!sessionMail && (
+                      <input type="email" inputMode="email" autoComplete="email" placeholder="you@company.com (work email)" value={reviewEmail} onChange={(e) => { setReviewEmail(e.target.value); setLinkedinErr(null); }} className="w-full mt-2 px-3 py-2.5 bg-white border-2 border-gray-200 focus:border-blue-500 rounded-lg text-sm focus:outline-none text-gray-900" />
+                    )}
                     {linkedinErr
                       ? <p className="text-red-500 text-xs mt-2 flex items-center gap-1"><Icon name="alertCircle" className="w-3 h-3" />{linkedinErr}</p>
                       : (linkedin && liValid.valid)
@@ -8020,7 +8035,7 @@
                           ? <button key={i} onClick={() => setRecReviewOpen(v => !v)} className="text-left rounded-xl border border-gray-200 bg-white p-3.5 card-lift cursor-pointer">
                               <div className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: o.color }}>{o.tag}</div>
                               <div className="text-sm font-semibold text-gray-800 leading-tight">{o.q}</div>
-                              <div className="text-xs font-semibold mt-1.5 inline-flex items-center gap-1" style={{ color: '#0a66c2' }}>{recReviewOpen ? 'Close' : 'Add your LinkedIn'} →</div>
+                              <div className="text-xs font-semibold mt-1.5 inline-flex items-center gap-1" style={{ color: '#0a66c2' }}>Add your LinkedIn {recReviewOpen ? '↓' : '→'}</div>
                             </button>
                           : <a key={i} href={o.href} target="_blank" rel="noopener noreferrer" className="block text-left rounded-xl border border-gray-200 bg-white p-3.5 card-lift cursor-pointer no-underline">
                               <div className="text-[10px] font-bold uppercase tracking-wide mb-0.5" style={{ color: o.color }}>{o.tag}</div>
