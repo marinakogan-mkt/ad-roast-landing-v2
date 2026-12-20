@@ -118,3 +118,31 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
   }
   return { fixed, total: items.length, usage, calls: rest.length && apiKey ? 1 : 0 };
 }
+
+
+/* ---- Bar title (the headline UNDER the image) scored on its own + 3 new options, for a SAVED roast, one small
+   call and nothing else (Marina 20 Dec 2026: "you don't need to run the whole roast"). Used only on the preview
+   (?bartitle=1 on a non-production deploy), result returned in the response and NOT saved. ---- */
+export async function barTitleReview(rec, { apiKey, model } = {}) {
+  const r = rec.result || {};
+  const platform = rec.platform || r.platform || 'meta';
+  const l = fixKitLimits(platform, rec.adFormat || '');
+  const max = l.headline;
+  const fk = r.fix_kit || {};
+  const cur = String(rec.adHeadline || '').trim() || (String(rec.adCopy || '').match(/Headline:\s*(.+)/i) || [])[1] || '';
+  const lp = r.landing_page_roast || {};
+  const sys = 'You judge and rewrite ONE element of an ad: the headline UNDER the image, next to the button. Return ONLY JSON: {"current":"verbatim current headline or empty","score":1-10 (0 if none),"why":"<=25 words","options":[{"angle":"1-3 words","text":"..."} x3]}. Criteria: (1) it finishes the creative sentence so the button is the obvious next step; (2) it adds something the creative does not say and never rewords the creative, post or landing H1; (3) concrete and specific to this product, if it fits a competitor it is weak; (4) matches the offer stage, promises no more than the landing; (5) facts only from the input; (6) 3 options = 3 different angles (pain, what the buyer gets, proof only if the landing has proof). Scale: 9-10 ready, 6-8 adjustable, 5 or less rewrite, 3 or less when it repeats the creative or the post. Every option MUST be a complete phrase of at most ' + max + ' characters (spaces included), sentence case, no emoji, no other company names.';
+  const user = `Advertiser: ${rec.company || ''} on ${platform}.\nPost text and ad copy: ${String(rec.adCopy || '').slice(0, 700)}\nCurrent headline under the image: ${cur || '(unreadable)'}\nButton: ${fk.button_cta || rec.adCta || ''}\nCreative description: ${String(rec.visualDescription || '').slice(0, 400)}\nLanding headline and summary: ${String(lp.headline || lp.h1 || '').slice(0, 200)} ${String(lp.summary || lp.verdict || '').slice(0, 300)}\nRoast critique of the creative: ${JSON.stringify((r.issues || []).filter((x) => /visual|headline|cta/i.test(x.title || '')).map((x) => x.explanation)).slice(0, 600)}`;
+  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: model || CREATIVE_MODEL_DEFAULT, max_tokens: 500, thinking: { type: 'between_tools' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }), signal: ctrl.signal });
+    const data = await resp.json();
+    const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
+    const m = t && t.match(/\{[\s\S]*\}/);
+    if (!m) return { err: 'nojson', status: resp.status, usage: data && data.usage };
+    const o = JSON.parse(m[0]);
+    const opts = (Array.isArray(o.options) ? o.options : []).map((x) => ({ angle: String(x.angle || ''), text: String(x.text || '').replace(/\s+/g, ' ').trim() })).filter((x) => x.text && adLen(x.text, l.key) <= max && !isDangling(x.text)).slice(0, 3);
+    return { review: { current: String(o.current || cur || ''), score: Number(o.score) || 0, why: String(o.why || '') }, options: opts, usage: data.usage };
+  } catch (e) { return { err: 'exc:' + (e && e.message) }; } finally { clearTimeout(tm); }
+}

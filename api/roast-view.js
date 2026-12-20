@@ -13,7 +13,7 @@ import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
-import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling } from './_creative-lazy.js';
+import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, barTitleReview } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
@@ -629,6 +629,15 @@ export default async function handler(req, res) {
         }
       } catch (e) { /* best-effort; serve the stored report */ }
 
+      /* BAR TITLE PREVIEW DEMO (Marina 20 Dec 2026): only on a non-production deploy with ?bartitle=1, scores the title
+         under the image and writes 3 options in ONE small call; shown in the response, never saved. */
+      let _bt = null;
+      try {
+        if (process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.bartitle) === '1' && process.env.ANTHROPIC_API_KEY && rec.result && rec.result.fix_kit) {
+          _bt = await barTitleReview(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+        }
+      } catch (e) { _bt = { err: 'exc' }; }
+
       /* CUT TITLES ON OPEN (Admin via Receptor, 20 Dec 2026): titles an older version saved cut mid-phrase are
          repaired once, from fixkit_lazy_backup when it has the original, else one small model call. Same switch,
          same daily cap (FIXKIT_CREATIVE_CAP), bots never trigger it, saved so it never repeats. */
@@ -658,6 +667,11 @@ export default async function handler(req, res) {
          fix_case. Compute it here from the stored scores (pure code, no model call, no API cost,
          nothing written back) so an old roast opens with the same suggestion a new one has. */
       let viewResult = rec.result;
+      if (_bt && _bt.review && viewResult && viewResult.fix_kit) {
+        const fk2 = { ...viewResult.fix_kit, bar_title_review: _bt.review };
+        if (_bt.options && _bt.options.length === 3) fk2.bar_headlines = _bt.options;
+        viewResult = { ...viewResult, fix_kit: fk2 };
+      }
       try {
         if (viewResult && typeof viewResult === 'object' && !viewResult.fix_case) {
           const fc = fixCaseFrom(viewResult);
@@ -667,6 +681,7 @@ export default async function handler(req, res) {
 
       return res.status(200).json({
         result: viewResult,
+        bar_title_dbg: _bt ? { err: _bt.err || null, usage: _bt.usage || null, n: (_bt.options || []).length } : undefined,
         creative_lazy_dbg: _cdbg,
         icp: rec.icp || '',
         platform: rec.platform || 'meta',

@@ -8385,6 +8385,18 @@
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         return (<>
                           <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">{fam.google ? 'Headline options' : 'Title'} {showFull && <span className="font-normal text-gray-400 normal-case">· tap to copy</span>}</h3>
+                          {/* Bar title as its own item (Marina, 11 dic 2026, card pedido-1211-titulo-de-abajo): today's line under the image, scored apart from the creative headline. */}
+                          {(() => {
+                            const br = !fam.google && result.fix_kit.bar_title_review;
+                            if (!br || typeof br !== 'object' || !(Number(br.score) > 0)) return null;
+                            return (
+                              <div className="mb-3 rounded-lg bg-gray-50 p-2">
+                                <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1">Today · {Number(br.score)}/10</div>
+                                {br.current ? <p className="text-sm text-gray-500" style={{ lineHeight: 1.5 }}>{String(br.current)}</p> : null}
+                                {br.why ? <p className="mt-1 text-xs text-gray-500" style={{ lineHeight: 1.5 }}>{String(br.why)}</p> : null}
+                              </div>
+                            );
+                          })()}
                           <div className="space-y-2">
                             {fam.text.map((h, i) => (
                               <div key={i}>
