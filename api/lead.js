@@ -292,6 +292,28 @@ export default async function handler(req, res) {
     } catch (e) { return res.status(200).json({ ok: true }); }
   }
 
+  /* "Book a call" tapped at the end of a roast report: one short notice to Marina with the roast it came from (the same
+     EmailJS notice template the other lead alerts use). A signed-in visitor is named by the session email; anonymous
+     visitors are just counted by the roast. One notice per visitor and roast per day (no spam on repeat taps). */
+  if (action === 'book-click') {
+    const rid = String((req.body && req.body.reportId) || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    const em = await sessionEmail(req);
+    const who = em || 'an anonymous visitor';
+    try {
+      const day = new Date().toISOString().slice(0, 10);
+      const k = 'bookclick:' + day + ':' + rid + ':' + (em || req.headers['x-forwarded-for'] || 'anon');
+      if (redis) { const first = await redis.set(k, 1, { nx: true, ex: 60 * 60 * 36 }); if (!first) return res.status(200).json({ ok: true, dup: true }); }
+    } catch (e) {}
+    const link = rid ? 'https://www.adroast.in/report/' + rid : '-';
+    const co = String((req.body && req.body.company) || '').slice(0, 80);
+    await sendEmailJS(EMAILJS.notify_template, {
+      to_email: EMAILJS.notify_email,
+      subject: '📞 AdRoast: ' + who + ' tapped Book a call' + (co ? ' (' + co + ')' : ''),
+      message: who + ' tapped "Book a call" at the end of a roast.\n\n🏢 Company: ' + (co || '-') + '\n📱 Platform: ' + String((req.body && req.body.platform) || '-').slice(0, 20) + '\n📊 Ad ' + (req.body && req.body.adScore) + '/10 · LP ' + (req.body && req.body.lpScore) + '/10\n\n🔗 Roast they came from\n' + link
+    });
+    return res.status(200).json({ ok: true });
+  }
+
   /* Team review on the roast report ("Want the team to weigh in?"): LinkedIn + email. A signed-in visitor already
      verified the email at sign-in, so the session email is used and nothing is asked; a visitor on a direct link types
      one, which gets the same real-email check as every other form (format, temp domains, placeholders, MX). */
