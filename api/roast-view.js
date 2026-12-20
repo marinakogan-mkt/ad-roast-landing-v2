@@ -13,7 +13,7 @@ import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
-import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
+import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
@@ -657,12 +657,7 @@ export default async function handler(req, res) {
                 if (!fk.creative_fix || typeof fk.creative_fix !== 'object') fk.creative_fix = { headline_before: '', overlay_after: '', why: '' };
                 fk.creative_fix.headline_before = out.headline_before || '';
                 fk.creative_headlines_generated = true;
-                rec.creative_pass = CREATIVE_PASS_VERSION; rec.creative_pass_ts = new Date().toISOString();
-                try {
-                  const loc = await locateTitle(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
-                  fk.creative_fix.title_rects = loc.ok ? loc.rects : [];
-                  _cp.rects = loc.ok ? loc.rects.length : ('err:' + loc.err);
-                } catch (e) { fk.creative_fix.title_rects = []; }
+                rec.creative_pass = 2; rec.creative_pass_ts = new Date().toISOString();
                 if (!_pv) { try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
               }
               console.log(`[AdRoast] creative-pass id=${id} ok=${out.ok} err=${out.err || ''} calls=${out.calls} tok_in=${out.usage && out.usage.in} tok_out=${out.usage && out.usage.out}`);
