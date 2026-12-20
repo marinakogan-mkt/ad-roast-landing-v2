@@ -594,6 +594,8 @@ export default async function handler(req, res) {
          a saved roast with no creative_headlines gets 3 options generated ONCE, from its own findings,
          and saved on the record. Paid product API, one small call; own daily cap
          FIXKIT_CREATIVE_CAP (default 150); same FIXKIT_LAZY=1 switch; bots never trigger it. */
+      let _cdbg = { flag: process.env.FIXKIT_LAZY === '1', key: !!process.env.ANTHROPIC_API_KEY, done: rec.creative_lazy === 1, owes: null, bot: isBotUA(req.headers['user-agent']), ran: false, ok: null, status: null };
+      try { _cdbg.owes = owesCreativeHeadlines(rec); } catch (e) { _cdbg.owes = 'err:' + (e && e.message); }
       try {
         if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY
           && rec.creative_lazy !== 1 && owesCreativeHeadlines(rec) && !isBotUA(req.headers['user-agent'])) {
@@ -608,6 +610,7 @@ export default async function handler(req, res) {
             if (gotLock) {
               try {
                 const out = await generateCreativeHeadlines(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+                _cdbg.ran = true; _cdbg.ok = out.ok; _cdbg.status = out.err || null;
                 try { await redis.incr(dayKey); await redis.expire(dayKey, 60 * 60 * 48); } catch (e) {}
                 if (out.ok) {
                   const fk = rec.result.fix_kit;
@@ -639,6 +642,7 @@ export default async function handler(req, res) {
 
       return res.status(200).json({
         result: viewResult,
+        creative_lazy_dbg: _cdbg,
         icp: rec.icp || '',
         platform: rec.platform || 'meta',
         company: rec.company || '',

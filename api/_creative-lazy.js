@@ -44,19 +44,19 @@ export async function generateCreativeHeadlines(rec, { apiKey, model } = {}) {
     });
     const data = await resp.json();
     const usage = data && data.usage ? { in: data.usage.input_tokens || 0, out: data.usage.output_tokens || 0 } : { in: 0, out: 0 };
-    if (!data || data.error) return { ok: false, usage };
+    if (!data || data.error) return { ok: false, usage, err: (data && data.error && (data.error.type + ':' + String(data.error.message).slice(0, 80))) || 'nodata' };
     const t = Array.isArray(data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
     const m = t && t.match(/\{[\s\S]*\}/);
-    if (!m) return { ok: false, usage };
+    if (!m) return { ok: false, usage, err: 'nojson' };
     let obj; try { obj = JSON.parse(m[0]); } catch (e) { return { ok: false, usage }; }
     const arr = (Array.isArray(obj.creative_headlines) ? obj.creative_headlines : [])
       .map((x) => ({ angle: String((x && x.angle) || '').slice(0, 30), text: String((x && x.text) || '').replace(/\s+/g, ' ').trim() }))
       .filter((x) => x.text)
       .map((x) => ({ ...x, text: adLen(x.text, l.key) > max ? wordTrimTo(x.text, max, l.key) : x.text }))
       .filter((x) => x.text).slice(0, 3);
-    if (!arr.length) return { ok: false, usage };
+    if (!arr.length) return { ok: false, usage, err: 'empty' };
     return { ok: true, usage, creative_headlines: arr, why: String(obj.why || '').slice(0, 160) };
   } catch (e) {
-    return { ok: false, usage: { in: 0, out: 0 } };
+    return { ok: false, usage: { in: 0, out: 0 }, err: 'exc:' + String(e && e.message).slice(0, 60) };
   } finally { clearTimeout(tm); }
 }
