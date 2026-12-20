@@ -125,7 +125,7 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
    Title: 3 different named angles, within the platform limit, facts only from the ad, different from today's image
    headline, from the Title options and from each other, each scored 1-10 with one line of why (5-criteria rubric).
    Opened once per roast, saved, same cap as the other lazy steps. ---- */
-export const CREATIVE_PASS_VERSION = 5;
+export const CREATIVE_PASS_VERSION = 6;
 const ANGLES = ['Pain', 'Outcome', 'Proof', 'Offer', 'Objection', 'Urgency'];
 const STOP = new Set('a an the and or but of to for with at by from as in on is are was be your you our we it its this that these those not no do does into than then how what why who when where which more most can will'.split(' '));
 const words = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
@@ -199,6 +199,7 @@ SCORING (same rubric as the Title): 5 criteria, 2 points each: (1) new versus to
       if (!text) continue;
       text = text.charAt(0).toUpperCase() + text.slice(1);
       if (text.split(/\s+/).length > 12) continue;
+      if (/playbook|straight from the source|the ultimate|everything you need|unlock|supercharge|seamless|game.?changer|revolutioni[sz]e|next level|secret to|learn how|discover how|get the (full |free )?(guide|report|ebook)|here'?s (how|the|what)/i.test(text)) continue;
       const nums = (text.match(/\d[\d.,]*%?/g) || []).filter((n) => n.length > 1);
       if (nums.some((n) => !ctx.includes(n.replace(/[.,]$/, '')))) continue;
       if (!text || isDangling(text)) continue;
