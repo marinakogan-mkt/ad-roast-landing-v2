@@ -188,7 +188,7 @@ SCORING: score each option 1-10 with a 5-criteria rubric, 2 points each: new ver
       if (!text) continue;
       text = text.charAt(0).toUpperCase() + text.slice(1);
       if (text.split(/\s+/).length > 12) continue;
-      const nums = text.match(/\d[\d.,]*/g) || [];
+      const nums = (text.match(/\d[\d.,]*%?/g) || []).filter((n) => n.length > 1);
       if (nums.some((n) => !ctx.includes(n.replace(/[.,]$/, '')))) continue;
       if (!text || isDangling(text)) continue;
       const angle = ANGLES.find((a) => a.toLowerCase() === String(x.angle || '').toLowerCase()) || '';
@@ -214,7 +214,7 @@ SCORING: score each option 1-10 with a 5-criteria rubric, 2 points each: new ver
     if (retry2.data && retry2.data.usage) { usage.in += retry2.data.usage.input_tokens || 0; usage.out += retry2.data.usage.output_tokens || 0; }
     if (retry2.obj) { const c3 = clean(retry2.obj); if (c3.opts.length >= c.opts.length) c = { before: c3.before || c.before, opts: c3.opts }; }
   }
-  if (c.opts.length < 3) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
+  if (c.opts.length < 2) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
   if (false) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
   return { ok: true, headline_before: c.before, options: c.opts, usage, calls };
 }
