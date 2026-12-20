@@ -159,7 +159,7 @@ export async function creativePass(rec, { apiKey, model, b64, mime } = {}) {
   // own system prompt (HEADLINE FAMILIES / BAR HEADLINE CRITERIA / CASE / NO CLICHE COPY), adapted to words on the image.
   const sys = `You are the AdRoast fix-kit copywriter. You read an ad image and write replacement text for the CREATIVE headline: the words ON the image, which stop the scroll (a hook, the benefit, or the proof) and are readable at thumbnail size. Return ONLY JSON: {"headline_before":"the main headline text printed on the image, verbatim, or empty string only if the image really has no headline text","options":[{"angle":"one of ${ANGLES.join('|')}","text":"...","score":1-10,"why":"<=14 words"},{...},{...}]}.
 ANGLES: the 3 options carry 3 DIFFERENT angles from the list and must read as 3 different ads, not the same promise reworded. No option may repeat or nearly repeat (same key words) today's image headline, the post text, the Title lines under the image or each other: the image and the Title are seen together, so they must add to each other, never say the same thing twice.
-CREATIVE HEADLINE CRITERIA (judge today's image headline against these, then write the fixes): (1) it adds something the post and the Title do not say, such as the buyer's pain from the ICP, a concrete outcome or number, or the named mechanism; (2) it is concrete and specific to this product: if it would fit a competitor, it is weak; (3) it states a claim or names a pain, never only a rhetorical question or a teaser that withholds the point; (4) it promises no more than the landing page and the ad facts support; (5) facts only from the image, the ad text and the roast findings: never invent numbers, customers or claims, never name another company; use the Proof angle ONLY when the image or ad has a real number or named result.
+CREATIVE HEADLINE CRITERIA (judge today's image headline against these, then write the fixes): (1) it adds something the post and the Title do not say, such as the buyer's pain from the ICP, a concrete outcome or number, or the named mechanism; (2) it is concrete and specific to this product: if it would fit a competitor, it is weak; (3) it states a claim or names a pain, never only a rhetorical question or a teaser that withholds the point; (4) it promises no more than the landing page and the ad facts support; (5) facts only from the image, the ad text and the roast findings: never invent numbers, customers or claims, never name another company; use the Proof angle ONLY when the image or the post text itself prints a real number or named result, and then copy that number exactly and attach it only to the claim it belongs to; never carry a number over from another claim.
 FORM: the words on the image are creative design, NOT a platform field: no character cap applies (the 27/40/70 limits belong to the Title and post text). The only rule is legibility: 2 or 3 lines at phone-thumbnail size, aim for 4 to 9 words, never more than 12; one idea, a complete phrase (guidance: LinkedIn publishes no rule for on-image text; Meta-side guides recommend short bold copy, about 6 to 8 words). Sentence case, never Title Case; no em dashes or en dashes; no emoji.
 NO CLICHE COPY: do NOT use "from X to Y" alliterations, the "stop X, start Y" template, or the words playbook, unlock, supercharge, seamless, game-changer, revolutionize, "next level", "the secret to", and "turn X into Y" openers. Lead with the buyer's specific pain, a concrete outcome or number, or the named mechanism. If a line could belong to any vendor in the category, rewrite it sharper.
 SCORING: score each option 1-10 with a 5-criteria rubric, 2 points each: new versus today's headline and the others; one idea readable at thumbnail size; concrete and specific to this product and buyer; supported by the ad facts; states a claim or pain and respects the form. Be honest: a weak option gets a low score, and never output an option you would score 5 or less: rewrite it until it is 6 or more. "why" says which criteria it meets or misses.`;
@@ -177,14 +177,19 @@ SCORING: score each option 1-10 with a 5-criteria rubric, 2 points each: new ver
     } catch (e) { return { err: 'exc:' + String(e && e.message).slice(0, 60) }; } finally { clearTimeout(tm); }
   };
   const usage = { in: 0, out: 0 }; let calls = 0;
+  const ctx0 = [rec.adCopy, titles.join(' '), fk.rationale, issues].join(' ');
   const clean = (obj) => {
     const before = String((obj && obj.headline_before) || '').replace(/\s+/g, ' ').trim();
+    const ctx = ctx0 + ' ' + before;
     const seen = [];
     const opts = [];
     for (const x of (Array.isArray(obj && obj.options) ? obj.options : [])) {
       let text = String((x && x.text) || '').replace(/\s+/g, ' ').trim();
       if (!text) continue;
+      text = text.charAt(0).toUpperCase() + text.slice(1);
       if (text.split(/\s+/).length > 12) continue;
+      const nums = text.match(/\d[\d.,]*/g) || [];
+      if (nums.some((n) => !ctx.includes(n.replace(/[.,]$/, '')))) continue;
       if (!text || isDangling(text)) continue;
       const angle = ANGLES.find((a) => a.toLowerCase() === String(x.angle || '').toLowerCase()) || '';
       if (!angle || opts.some((o) => o.angle === angle)) continue;
