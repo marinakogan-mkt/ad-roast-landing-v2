@@ -83,16 +83,33 @@ export function deterministicShorten(text, max, key) {
 
 /* Last resort: drop whole trailing words until it fits the platform metric, never mid-word; a
    single over-long word is hard-cut by characters. Never invents copy. */
+const DANGLERS = new Set('a an the and or but nor of to in for with on at by from as all into than that this these those your our their its my his her is are was were be been will can could should would not no so if then also more most very just only each every any some one two three how what why when where who which about over under between across per via vs'.split(' '));
+/* A trimmed headline must never end mid-phrase ("Comment, approve, hire: all", "Collaborate on candidate").
+   Marina, 20 Dec 2026: a saved title must never be a cut phrase. */
+export function isDangling(text) {
+  const t = String(text || '').trim();
+  if (!t) return true;
+  if (/[,:;\-\u2013\u2014(\/&+]$/.test(t)) return true;
+  const last = (t.replace(/[.!?'")\]]+$/, '').split(/\s+/).pop() || '').toLowerCase().replace(/[^a-z0-9'&]/g, '');
+  return DANGLERS.has(last);
+}
+
+/* Last resort: cut ONLY at a clause or sentence boundary of the original (before a comma, colon, semicolon,
+   dash or full stop), never between ordinary words, because a cut between words reads as a hanging phrase
+   ("Collaborate on candidate"). Returns null when no boundary cut fits: the caller then keeps the original
+   value (or drops the option) instead of saving a cut phrase. */
 export function wordTrimTo(text, max, key) {
   text = String(text || '').trim();
   if (!max) return text;
-  let guard = 0;
-  while (adLen(text, key) > max && guard++ < 200) {
-    const shorter = text.replace(/\s+\S+$/, '').trim();
-    if (!shorter || shorter === text) { text = [...text].slice(0, Math.max(0, max)).join('').trim(); break; }
-    text = shorter;
+  if (adLen(text, key) <= max) return text;
+  let best = null;
+  const re = /[,:;.!?\u2013\u2014]|\s-\s/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const cand = text.slice(0, m.index).replace(/[\s,;:\-\u2013\u2014]+$/, '').trim();
+    if (cand && adLen(cand, key) <= max && !isDangling(cand) && cand.split(/\s+/).length >= 2 && cand.length >= 12) best = cand;
   }
-  return text.replace(/[\s,;:.\-_]+$/, '').trim();
+  return best;
 }
 
 const refOf = (x) => x.field + (x.index != null ? '.' + x.index : '');

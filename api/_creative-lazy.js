@@ -7,7 +7,7 @@
 // field stay untouched. Options come from the roast's own findings (ad copy, headline, CTA, the visual
 // description and the roast's visual/headline critique), never from outside facts.
 import { fixKitLimits, adLen } from './_platform-rules.js';
-import { wordTrimTo } from './_fixkit-lazy.js';
+import { wordTrimTo, isDangling } from './_fixkit-lazy.js';
 
 export const CREATIVE_MODEL_DEFAULT = 'claude-sonnet-5-5';
 
@@ -53,7 +53,7 @@ export async function generateCreativeHeadlines(rec, { apiKey, model } = {}) {
       .map((x) => ({ angle: String((x && x.angle) || '').slice(0, 30), text: String((x && x.text) || '').replace(/\s+/g, ' ').trim() }))
       .filter((x) => x.text)
       .map((x) => ({ ...x, text: adLen(x.text, l.key) > max ? wordTrimTo(x.text, max, l.key) : x.text }))
-      .filter((x) => x.text).slice(0, 3);
+      .filter((x) => x.text && !isDangling(x.text)).slice(0, 3);
     if (!arr.length) return { ok: false, usage, err: 'empty' };
     return { ok: true, usage, creative_headlines: arr, why: String(obj.why || '').slice(0, 160) };
   } catch (e) {
