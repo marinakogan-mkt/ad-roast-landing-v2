@@ -90,6 +90,8 @@ export function isDangling(text) {
   const t = String(text || '').trim();
   if (!t) return true;
   if (/[,:;\-\u2013\u2014(\/&+]$/.test(t)) return true;
+  /* A title that ends with a full stop, ! or ? is a finished sentence ('Ours can.', 'Fix that.'): not cut. */
+  if (/[.!?]['")\]]*$/.test(t) && t.split(/\s+/).length >= 3) return false;
   const last = (t.replace(/[.!?'")\]]+$/, '').split(/\s+/).pop() || '').toLowerCase().replace(/[^a-z0-9'&]/g, '');
   return DANGLERS.has(last);
 }
