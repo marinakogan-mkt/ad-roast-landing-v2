@@ -16,6 +16,8 @@ import { copyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION } from './_copy
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
 import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
+import { metaImgKey, shrinkImg, storeImgObject, imgStoreReady } from './_adlibrary.js';
+import crypto from 'crypto';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
 
@@ -192,6 +194,35 @@ async function fetchNotionRoastSummaries(maxPages = 3) {
 }
 
 const NOT_HUMAN_UA = /bot|crawl|spider|slurp|headless|Claude\/|Electron\/|python|curl|wget|lighthouse|facebookexternalhit|embedly|preview/i;
+
+/* My roasted ads creatives (Marina, 21 dic 2026, ped-1221-roasted-ads-sin-imagen-sin-ads-buscador). */
+// A board-proxy copy of a creative link, if one was kept: { url } (image store) or { media_type, data }.
+async function storedProxyCopy(link) {
+  const parse = (v) => { try { return v == null ? null : (typeof v === 'string' ? JSON.parse(v) : v); } catch (e) { return null; } };
+  const okUrl = (u) => typeof u === 'string' && /^https:\/\//i.test(u);
+  const fb = metaImgKey(link);
+  if (fb) {
+    const o = parse(await redis.get(fb));
+    if (o && okUrl(o.blob)) return { url: o.blob };
+    if (o && o.data) return { media_type: o.ct || 'image/jpeg', data: o.data };
+    return null;
+  }
+  let u; try { u = new URL(link).toString(); } catch (e) { return null; }
+  const ptr = await redis.get('img:' + crypto.createHash('sha256').update(u).digest('hex').slice(0, 32));
+  return okUrl(ptr) ? { url: ptr } : null;
+}
+// Saves a roast's creative for good: a small copy (640px WebP) in the image store under roast-img/ (which the
+// R2 brake keeps like report screenshots), and its address in the report as adCreativeUrl.
+async function keepRoastCreative(id, rec, st) {
+  if (!rec || rec.adCreativeUrl || !st || !st.data || !imgStoreReady()) return;
+  const small = await shrinkImg(st);
+  const ext = small.media_type === 'image/webp' ? 'webp' : small.media_type === 'image/png' ? 'png' : 'jpg';
+  const url = await storeImgObject('roast-img/' + String(id).replace(/[^A-Za-z0-9_-]/g, '') + '.' + ext, small, redis);
+  if (!url) return;
+  rec.adCreativeUrl = url;
+  await redis.set(`roast:report:${id}`, JSON.stringify(rec), { keepTtl: true });
+  if (rec.email) { try { await redis.hdel(`roast:meta:v1:${String(rec.email).toLowerCase()}`, id); } catch (e) {} }
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -430,7 +461,7 @@ export default async function handler(req, res) {
         const b64 = String(rec.adScreenshot).replace(/^data:[^,]+,/, '');
         const buf = Buffer.from(b64, 'base64');
         res.setHeader('Content-Type', rec.adScreenshotType || 'image/jpeg');
-        res.setHeader('Cache-Control', 'public, max-age=86400');
+        res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
         return res.status(200).send(buf);
       }
       // Larger creatives are stored in their own key (permanent, never expires like a hotlink).
@@ -440,9 +471,14 @@ export default async function handler(req, res) {
         if (c && c.b64) {
           const buf = Buffer.from(String(c.b64).replace(/^data:[^,]+,/, ''), 'base64');
           res.setHeader('Content-Type', c.type || 'image/jpeg');
-          res.setHeader('Cache-Control', 'public, max-age=86400');
+          res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
           return res.status(200).send(buf);
         }
+      }
+      // A creative recovered earlier (below) lives in the image store for good: hand it out by redirect.
+      if (rec && rec.adCreativeUrl && /^https:\/\//i.test(rec.adCreativeUrl)) {
+        res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
+        return res.redirect(302, rec.adCreativeUrl);
       }
       if (rec && rec.adImageUrl && /^https?:\/\//i.test(rec.adImageUrl)) {
         // Proxy the hotlink server-side (licdn/googlesyndication block cross-site hotlinking, so a
@@ -459,13 +495,36 @@ export default async function handler(req, res) {
               const ct = (r.headers.get('content-type') || 'image/jpeg').split(';')[0];
               const buf = Buffer.from(await r.arrayBuffer());
               if (buf.length > 0) {
+                // Keep it for good while the link still works (Meta links expire within days, which is
+                // how cards in My roasted ads went blank): one small copy in the image store, pointer in
+                // the report. Best effort; serving never waits on a failed store.
+                try { await keepRoastCreative(id, rec, { media_type: ct.startsWith('image/') ? ct : 'image/jpeg', data: buf.toString('base64') }); } catch (e) {}
                 res.setHeader('Content-Type', ct.startsWith('image/') ? ct : 'image/jpeg');
-                res.setHeader('Cache-Control', 'public, max-age=86400');
+                res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
                 return res.status(200).send(buf);
               }
             }
-          } catch (e) { /* try next / fall through to 404 */ }
+          } catch (e) { /* try next / fall through to the stored copies */ }
         }
+        // The link is dead (expired): recover the copy the board's image proxy kept when the same
+        // creative was shown there (Google/LinkedIn: img:<sha256(url)>; Meta: meta:img:<sha1(path)>).
+        try {
+          const st = await storedProxyCopy(rec.adImageUrl);
+          if (st) {
+            if (st.url) {
+              // That copy only lives 30 days: copy its bytes under roast-img/ so the report keeps it for good.
+              try { const rr = await fetch(st.url); if (rr.ok) { const b = Buffer.from(await rr.arrayBuffer()); if (b.length) await keepRoastCreative(id, rec, { media_type: (rr.headers.get('content-type') || 'image/webp').split(';')[0], data: b.toString('base64') }); } } catch (e) {}
+              res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
+              return res.redirect(302, rec.adCreativeUrl || st.url);
+            }
+            if (st.data) {
+              try { await keepRoastCreative(id, rec, st); } catch (e) {}
+              res.setHeader('Content-Type', st.media_type || 'image/jpeg');
+              res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
+              return res.status(200).send(Buffer.from(st.data, 'base64'));
+            }
+          }
+        } catch (e) {}
       }
       return res.status(404).end();
     } catch (e) { return res.status(404).end(); }
