@@ -185,6 +185,9 @@ async function callTool(name, args, key, asHdr) {
                website: d.website || args.website || '',
                message: "The buyer could not be detected from the site, so the ad has nothing to be scored against. Ask the user who this sells to and pass it as icp. Do NOT guess." };
     }
+    if (d && d.needsAd) {
+      return { needs_input: 'ad', message: "No ad copy, creative or ad link reached the roaster, so there is no ad to score. Ask the user for the ad (its copy, a screenshot or its Ad Library link). Do NOT roast the landing page as if it were the ad." };
+    }
     const ent = d._entitlement || {};
     if (ent.full === false) return { locked: true, message: "This roast is gated because the account is out of free roasts. Top up at adroast.in or roast the account's worst ad free from the board.", overall_score: d.overall_score ?? null };
     return {

@@ -60,9 +60,9 @@ function boardStats(ads) {
   const scored = (ads || []).filter(a => typeof a.score === 'number');
   if (!scored.length) return null;
   const avg = scored.reduce((s, a) => s + a.score, 0) / scored.length;
-  // Same cut as the board overview card ("ads to fix" = score 5 or less since 9 dec 2026), so the
+  // Same cut as the board overview card ("ads to fix" = below 7, Critical + Needs work, 23 dec 2026), so the
   // search snippet never says a different number than the board.
-  const toFix = scored.filter(a => a.score <= 5).length;
+  const toFix = scored.filter(a => a.score < 7).length;
   return { count: scored.length, avg: Math.round(avg * 10) / 10, toFix };
 }
 

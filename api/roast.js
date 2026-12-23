@@ -605,6 +605,17 @@ async function handler(req, res) {
      matching how the rest of this handler treats an unknown plan. */
   const _plan = (acctBal && acctBal.plan) || 'free';
   const videoAllowed = _plan === 'free' || _plan === 'pro' || _plan === 'unlimited';
+  // Ad gate (exactitud 23 dic 2026, same rule as the landing and ICP gates): with no ad at all (no copy,
+  // no headline, no creative, no ad URL we could read) there is nothing to score as "the ad". Two saved
+  // Salesloft roasts (2845526a, c5d12a8b) went through this way and printed an ad score of 7/10 and
+  // 6/10 built from the landing page alone, next to five issues that each said "no ad was provided".
+  // Stop before the token gate and the model call and ask for the ad instead (raw inputs only: an
+  // ad URL counts as an ad, its scraped text is read later).
+  const _hasAnyAd = !!(String(adCopy || '').trim() || String(_adHeadlineIn || '').trim()
+    || adScreenshot || adImageUrl || String(visualDescription || '').trim() || (Array.isArray(variants) && variants.length) || (adUrl && String(adUrl).trim()));
+  if (!_hasAnyAd && !body.allowNoAd) {
+    return res.status(200).json({ needsAd: true, landingUrl: (landingUrl || '').trim() });
+  }
   if (!entitled) {
     let cached = null;
     if (acctEmail) {
@@ -918,6 +929,7 @@ async function handler(req, res) {
   if (_icpWeak && !body.allowWeakIcp) {
     return res.status(200).json({ needsIcp: true, icpReason: _icp ? 'weak' : 'missing', website: website || '', icpDescription: _icp });
   }
+
 
   const systemPrompt = `You are AdRoast, a brutally honest ad and landing-page analyst for SaaS founders.
 
