@@ -243,17 +243,23 @@ SCORING (same rubric as the Title): 5 criteria, 2 points each: (1) new versus to
 /* WHERE the headline sits on the image (Marina 20 dic ~22:40: the "after" must be the SAME creative, identical, only the
    headline replaced). The model returns a LIST of rectangles (fractions of the image), one per separate text block,
    and the browser covers them and writes the new headline: no image is generated, so the API cost is one small call.
-   Cheapest model that locates them: claude-haiku-5-5 (override FIXKIT_RECT_MODEL). */
-export const RECT_MODEL_DEFAULT = 'claude-haiku-5-5';
-export async function locateTitle(rec, { apiKey, model, b64, mime } = {}) {
-  model = model || process.env.FIXKIT_RECT_MODEL || RECT_MODEL_DEFAULT;
+   Sonnet 5.6 by default since 23 Dec 2026 (Marina: the Haiku After looked bad; $2/$10 per MTok, about $0.004 per roast), with Haiku 5.5 as the fallback if the call fails (override FIXKIT_RECT_MODEL). */
+export const RECT_MODEL_DEFAULT = 'claude-sonnet-5-6';
+export const RECT_MODEL_FALLBACK = 'claude-haiku-5-5';
+export async function locateTitle(rec, opts = {}) {
+  const first = opts.model || process.env.FIXKIT_RECT_MODEL || RECT_MODEL_DEFAULT;
+  let r = await locateTitleWith(rec, { ...opts, model: first });
+  if (!r.ok && r.err !== 'noimage' && first !== RECT_MODEL_FALLBACK) { const r2 = await locateTitleWith(rec, { ...opts, model: RECT_MODEL_FALLBACK }); r2.usage = { in: ((r.usage && r.usage.in) || 0) + ((r2.usage && r2.usage.in) || 0), out: ((r.usage && r.usage.out) || 0) + ((r2.usage && r2.usage.out) || 0) }; r2.fellback = first + ':' + r.err; return r2; }
+  return r;
+}
+async function locateTitleWith(rec, { apiKey, model, b64, mime } = {}) {
   const img = String(b64 || rec.adScreenshot || '').replace(/^data:[^,]+,/, '');
   if (!img || !apiKey) return { ok: false, err: 'noimage', usage: { in: 0, out: 0 } };
   const sys = 'You locate text on an ad image. Return ONLY JSON: {"rects":[{"x":0-1,"y":0-1,"w":0-1,"h":0-1,"text":"verbatim text in this rectangle"}]}. List EVERY rectangle that tightly covers one separate block of the MAIN HEADLINE printed on the image (if the headline is split in several lines or blocks, one rectangle per block, covering all of its lines). x,y,w,h are fractions of the image width and height, x,y the top-left corner. Do NOT include logos, small print, product screenshots, buttons or CTA text, only the big headline. If the image has no headline text, return {"rects":[]}.';
   const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 20000);
   try {
     const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: 400, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }],
+      body: JSON.stringify({ model, max_tokens: /haiku/.test(String(model)) ? 400 : 1600, ...(/haiku/.test(String(model)) ? { thinking: { type: 'disabled' } } : { output_config: { effort: 'low' } }), system: [{ type: 'text', text: sys }],
         messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: mime || rec.adScreenshotType || 'image/jpeg', data: img } }, { type: 'text', text: 'Locate the main headline rectangles.' }] }] }), signal: ctrl.signal });
     const data = await resp.json();
     const usage = { in: (data.usage && data.usage.input_tokens) || 0, out: (data.usage && data.usage.output_tokens) || 0 };

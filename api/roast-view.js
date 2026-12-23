@@ -763,7 +763,7 @@ export default async function handler(req, res) {
                 try {
                   const loc = await locateTitle(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
                   fk.creative_fix.title_rects = loc.ok ? loc.rects : [];
-                  fk.creative_fix.title_rects_usage = { in: (loc.usage && loc.usage.in) || 0, out: (loc.usage && loc.usage.out) || 0, model: loc.model || '' };
+                  fk.creative_fix.title_rects_usage = { in: (loc.usage && loc.usage.in) || 0, out: (loc.usage && loc.usage.out) || 0, model: loc.model || '', ...(loc.fellback ? { fellback: String(loc.fellback).slice(0, 80) } : {}) };
                   _cp.rects = loc.ok ? loc.rects.length : ('err:' + loc.err);
                 } catch (e) { fk.creative_fix.title_rects = []; }
                 if (!_pv) { try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
