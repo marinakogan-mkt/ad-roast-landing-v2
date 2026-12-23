@@ -9,7 +9,8 @@
     "api/lead.js": { "excludeFiles": "{node_modules/sharp/**,node_modules/@img/**,node_modules/ffmpeg-static/**}" },
     "api/icp.js": {
       "maxDuration": 60,
-      "includeFiles": "api/_assets/**"
+      "includeFiles": "api/_assets/**",
+      "excludeFiles": "node_modules/ffmpeg-static/**"
     },
     "api/roast.js": {
       "maxDuration": 60,
