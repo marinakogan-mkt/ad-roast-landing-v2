@@ -13,7 +13,7 @@ const RULES = /*RULES-JSON-START*/{
   "last_checked": "2026-10-31",
   "visible_before_see_more": {
     "why": "fix_kit.body is written to show COMPLETE before the feed's see-more cut (Marina, voice 21 Dec 2026), not to the platform maximum.",
-    "linkedin": "125. Measured 23 Dec 2026 on LinkedIn's own feed component (Ad Library ad detail, 14px, 3 lines, '...see more' over the end of line 3): ~205 chars visible in a desktop column (485-520px), 124-131 in a phone column (343px). LinkedIn Help a426534: use up to 150 characters to avoid truncation. The phone is the binding case.",
+    "linkedin": "150 characters show before 'see more' (LinkedIn official, linkedin.com/help/lms/answer/a426534); max 3000. Measured 23 Dec 2026 on 71 real LinkedIn ads: body 75 to 2870 chars, median 243, 87% longer than 125. So fix_kit.body targets 150 to 300 complete sentences with the message inside the first 150 (hook), never cut; hard cap 3000. (Replaces the 125 phone-column rule of 23 Dec.)",
     "meta": "125. Meta's widely cited primary-text length before the feed cut (Meta ads guide recommends 50-150; no official cut figure found).",
     "google": "90. One RSA description, hard limit, no see-more."
   },
@@ -37,7 +37,9 @@ const RULES = /*RULES-JSON-START*/{
       "headline_max": 200,
       "description_max": 300,
       "intro_truncate": 150,
-      "intro_visible": 125,
+      "intro_visible": 150,
+      "intro_target_min": 150,
+      "intro_target_max": 300,
       "headline_truncate": 70,
       "description_truncate": 100,
       "emoji_max": 10
@@ -78,7 +80,9 @@ const RULES = /*RULES-JSON-START*/{
       },
       "linkedin": {
         "headline": "linkedin.headline_truncate",
-        "body": "linkedin.intro_visible",
+        "body": "linkedin.intro_target_max",
+        "body_min": "linkedin.intro_target_min",
+        "body_hook": "linkedin.intro_truncate",
         "cta": "linkedin.headline_truncate",
         "button": true,
         "bar": true,
@@ -212,7 +216,9 @@ export function fixKitLimitsPrompt(platform, format, opts = {}) {
       : `fix_kit.bar_headlines = 3 {angle, text}, text <= ${l.headline} chars (the headline under the image, next to the button); omit fix_kit.headlines`,
     l.key === 'google_search'
       ? `fix_kit.body <= ${l.body} (it is ONE Google description, one sentence), fix_kit.descriptions = 2 more descriptions <= ${l.description} each`
-      : `fix_kit.body <= ${l.body}`,
+      : l.body_min
+        ? `fix_kit.body ${l.body_min} to ${l.body} characters, complete sentences, never cut mid-word; the message must already be in the first ${l.body_hook || 150} characters (the feed cuts there with "see more")`
+        : `fix_kit.body <= ${l.body}`,
     `fix_kit.ctas <= ${l.cta} each`,
     l.button ? 'fix_kit.button_cta from this platform\'s pre-set list' : 'fix_kit.button_cta and button_cta_reason = null (this ad type has NO button)',
     needCreative
@@ -233,7 +239,7 @@ export function fixKitLimitsPrompt(platform, format, opts = {}) {
     !google && l.headline ? `bar_headlines at ${bud(l.headline)} characters or fewer` : (google && l.headline ? `headlines at ${bud(l.headline)} or fewer` : ''),
     needCreative && l.creative_headline ? `creative_headlines at ${bud(l.creative_headline)} or fewer` : '',
     l.cta ? `ctas at ${bud(l.cta)} or fewer` : '',
-    l.body ? `body at ${bud(l.body)} or fewer` : '',
+    l.body ? (l.body_min ? `body ${l.body_min} to ${l.body} characters` : `body at ${bud(l.body)} or fewer`) : '',
     l.landing_headline ? `landing headlines at ${bud(l.landing_headline)} or fewer` : '',
     l.landing_subhead ? `landing subheads at ${bud(l.landing_subhead)} or fewer` : '',
   ].filter(Boolean).join(', ');

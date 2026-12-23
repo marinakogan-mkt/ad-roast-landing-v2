@@ -4,8 +4,8 @@
      - titles: the line under the image next to the button (LinkedIn, Meta) or the text headlines (Google);
      - creative_headlines: the words ON the image (only when the ad has an image to rewrite);
      - body: the ad's paragraph, written COMPLETE inside the part the buyer sees BEFORE "see more"
-       (fixKitLimits(...).body: LinkedIn 125 = what a phone shows in 3 lines, measured 23 Dec 2026 on the
-       LinkedIn Ad Library feed component; Meta 125; Google 90 hard). Never cut: a body that does not fit is
+       (fixKitLimits(...).body: LinkedIn 150 to 300 target with the hook in the first 150, hard cap 3000, measured
+       23 Dec 2026 on 71 real ads, median 243; Meta 125; Google 90 hard). Never cut: a body that does not fit is
        rewritten, and if the rewrite still fails only whole sentences are kept.
    Each option carries one line ("improves") naming the roast dimension it fixes.
    One call, no image, no thinking, short output. It only replaces those fields: scores, issues, landing
@@ -111,7 +111,9 @@ function limitsLine(l, withCreative) {
   return [
     `titles: max ${l.headline} characters each (aim for ${Math.floor(l.headline * 0.9)} or fewer)${google ? ' (Google headline)' : ' (the line under the image)'}`,
     withCreative ? `creative_headlines: max ${l.creative_headline} characters each` : 'creative_headlines: null (no image to rewrite)',
-    `body: max ${l.body} characters INCLUDING spaces (aim for ${Math.floor(l.body * 0.85)} to ${l.body - 5}); ${l.key === 'linkedin' ? 'LinkedIn shows about this much on a phone before "see more"' : l.key === 'meta' ? 'Meta shows about this much in the feed before "see more"' : 'one Google description, no "see more"'}`,
+    l.body_min
+      ? `body: ${l.body_min} to ${l.body} characters INCLUDING spaces, complete sentences, never cut; the message is already inside the first ${l.body_hook || 150} characters (${l.key === 'linkedin' ? 'LinkedIn cuts there with "see more"' : 'the feed cuts there'}); not shorter than the ad it replaces unless that one rambles`
+      : `body: max ${l.body} characters INCLUDING spaces (aim for ${Math.floor(l.body * 0.85)} to ${l.body - 5}); ${l.key === 'meta' ? 'Meta shows about this much in the feed before "see more"' : 'one Google description, no "see more"'}`,
   ].join('\n');
 }
 
@@ -137,6 +139,7 @@ export function checkCopy(out, { platform, format, company = '', knownBrands = [
   if (!body) bad('body', -1, 'missing');
   else {
     if (adLen(body, l.key) > l.body) bad('body', -1, `${adLen(body, l.key)} chars, max ${l.body}`);
+    if (l.body_min && adLen(body, l.key) < l.body_min) bad('body', -1, `${adLen(body, l.key)} chars, min ${l.body_min} (too short: LinkedIn shows ${l.body_hook || 150} before see more)`);
     if (!bodyComplete(body)) bad('body', -1, 'does not end a complete sentence');
     if (/\n/.test(body) || EMOJI.test(body) || DASH.test(body) || /#\w/.test(body) || /!/.test(body)) bad('body', -1, 'line break, emoji, dash, hashtag or exclamation');
     if (brandsIn(body, { company, knownBrands }).length) bad('body', -1, 'names another company');

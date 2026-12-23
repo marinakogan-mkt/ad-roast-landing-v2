@@ -595,7 +595,7 @@ export default async function handler(req, res) {
 
       /* AD BODY ON OPEN (Marina, voice 21 Dec 2026, ped-1221-fixkit-ad-body-truncado-titulos-modelo): an old roast
          whose fix-kit body was saved CUT ('...every program's health, so'), longer than what shows before "see more"
-         (LinkedIn 125 on a phone), or with line breaks / emoji, gets ONE copy pass (api/_copy-pass.js) and keeps only
+         (LinkedIn: over 300 chars), or with line breaks / emoji, gets ONE copy pass (api/_copy-pass.js) and keeps only
          its new body: written complete within the limit, never cut. Titles and image headlines already shown stay.
          Same switch (FIXKIT_LAZY=1) and daily cap as the other lazy steps, lock, bots never trigger it, saved once.
          PREVIEW ONLY: ?copypass=1 runs the full pass (titles, image headlines and body) in memory and saves nothing,
