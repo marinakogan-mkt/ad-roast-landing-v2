@@ -130,7 +130,7 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
    Title: 3 different named angles, within the platform limit, facts only from the ad, different from today's image
    headline, from the Title options and from each other, each scored 1-10 with one line of why (5-criteria rubric).
    Opened once per roast, saved, same cap as the other lazy steps. ---- */
-export const CREATIVE_PASS_VERSION = 6;
+export const CREATIVE_PASS_VERSION = 7;
 const ANGLES = ['Pain', 'Outcome', 'Proof', 'Offer', 'Objection', 'Urgency'];
 const STOP = new Set('a an the and or but of to for with at by from as in on is are was be your you our we it its this that these those not no do does into than then how what why who when where which more most can will'.split(' '));
 const words = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
@@ -235,4 +235,32 @@ SCORING (same rubric as the Title): 5 criteria, 2 points each: (1) new versus to
   if (c.opts.length < 1) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
   if (false) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
   return { ok: true, headline_before: c.before, options: c.opts, usage, calls };
+}
+
+
+/* WHERE the headline sits on the image (Marina 20 dic ~22:40: the "after" must be the SAME creative, identical, only the
+   headline replaced). The model returns a LIST of rectangles (fractions of the image), one per separate text block,
+   and the browser covers them and writes the new headline: no image is generated, so the API cost is one small call.
+   Cheapest model that locates them: claude-haiku-5-5 (override FIXKIT_RECT_MODEL). */
+export const RECT_MODEL_DEFAULT = 'claude-haiku-5-5';
+export async function locateTitle(rec, { apiKey, model, b64, mime } = {}) {
+  model = model || process.env.FIXKIT_RECT_MODEL || RECT_MODEL_DEFAULT;
+  const img = String(b64 || rec.adScreenshot || '').replace(/^data:[^,]+,/, '');
+  if (!img || !apiKey) return { ok: false, err: 'noimage', usage: { in: 0, out: 0 } };
+  const sys = 'You locate text on an ad image. Return ONLY JSON: {"rects":[{"x":0-1,"y":0-1,"w":0-1,"h":0-1,"text":"verbatim text in this rectangle"}]}. List EVERY rectangle that tightly covers one separate block of the MAIN HEADLINE printed on the image (if the headline is split in several lines or blocks, one rectangle per block, covering all of its lines). x,y,w,h are fractions of the image width and height, x,y the top-left corner. Do NOT include logos, small print, product screenshots, buttons or CTA text, only the big headline. If the image has no headline text, return {"rects":[]}.';
+  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model, max_tokens: 400, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }],
+        messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: mime || rec.adScreenshotType || 'image/jpeg', data: img } }, { type: 'text', text: 'Locate the main headline rectangles.' }] }] }), signal: ctrl.signal });
+    const data = await resp.json();
+    const usage = { in: (data.usage && data.usage.input_tokens) || 0, out: (data.usage && data.usage.output_tokens) || 0 };
+    const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
+    const m = t && t.match(/\{[\s\S]*\}/);
+    if (!m) return { ok: false, err: (data && data.error && data.error.message) || 'nojson', usage };
+    const obj = JSON.parse(m[0]);
+    const rects = (Array.isArray(obj.rects) ? obj.rects : []).map((r) => ({ x: +r.x, y: +r.y, w: +r.w, h: +r.h, text: String(r.text || '').slice(0, 160) }))
+      .filter((r) => [r.x, r.y, r.w, r.h].every((v) => isFinite(v)) && r.w > 0.05 && r.h > 0.015 && r.x >= 0 && r.y >= 0 && r.x + r.w <= 1.02 && r.y + r.h <= 1.02 && r.w * r.h <= 0.6).slice(0, 4);
+    return { ok: true, rects, usage, model };
+  } catch (e) { return { ok: false, err: 'exc:' + String(e && e.message).slice(0, 60), usage: { in: 0, out: 0 } }; } finally { clearTimeout(tm); }
 }

@@ -14,7 +14,7 @@ import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
 import { copyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
-import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass } from './_creative-lazy.js';
+import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 import { metaImgKey, shrinkImg, storeImgObject, imgStoreReady } from './_adlibrary.js';
 import crypto from 'crypto';
@@ -738,8 +738,9 @@ export default async function handler(req, res) {
         const _pv = process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.creativepass) === '1';
         if ((process.env.FIXKIT_LAZY === '1' || _pv) && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])
           && rec.result && owesCreativePass(rec)) {
-          const dk = 'usage:creativelazy:' + new Date().toISOString().slice(0, 10);
-          const cp = parseInt(process.env.FIXKIT_CREATIVE_CAP || '150', 10) || 150;
+          // Own daily counter and cap (the shared lazy counter was exhausted on 23 Dec 2026).
+          const dk = 'usage:creativepass:' + new Date().toISOString().slice(0, 10);
+          const cp = parseInt(process.env.FIXKIT_CPASS_CAP || '60', 10) || 60;
           let u = 0; try { u = parseInt((await redis.get(dk)) || '0', 10) || 0; } catch (e) {}
           const lk = 'roast:creativepass:' + id; let got = false;
           try { got = (await redis.set(lk, '1', { nx: true, ex: 90 })) === 'OK'; } catch (e) {}
@@ -758,7 +759,12 @@ export default async function handler(req, res) {
                 if (!fk.creative_fix || typeof fk.creative_fix !== 'object') fk.creative_fix = { headline_before: '', overlay_after: '', why: '' };
                 fk.creative_fix.headline_before = out.headline_before || '';
                 fk.creative_headlines_generated = true;
-                rec.creative_pass = 2; rec.creative_pass_ts = new Date().toISOString();
+                rec.creative_pass = CREATIVE_PASS_VERSION; rec.creative_pass_ts = new Date().toISOString();
+                try {
+                  const loc = await locateTitle(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
+                  fk.creative_fix.title_rects = loc.ok ? loc.rects : [];
+                  _cp.rects = loc.ok ? loc.rects.length : ('err:' + loc.err);
+                } catch (e) { fk.creative_fix.title_rects = []; }
                 if (!_pv) { try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
               }
               console.log(`[AdRoast] creative-pass id=${id} ok=${out.ok} err=${out.err || ''} calls=${out.calls} tok_in=${out.usage && out.usage.in} tok_out=${out.usage && out.usage.out}`);
