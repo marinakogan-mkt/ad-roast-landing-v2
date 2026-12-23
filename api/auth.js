@@ -155,7 +155,14 @@ async function handleMyRoasts(req, res) {
     const out = [];
     for (const r of roasts) {
       const m = r.ad || fresh[r.reportId] || metaOf(cached[r.reportId]);
-      if (m && m.gone) { out.push(r); continue; } // report expired: keep the row as it was
+      if (m && m.gone) {
+        // The report itself is gone (reports live 90 days in Redis; measured 23 dic: 276 of her rows pointed at
+        // one, and /?id= already answers "Database query failed" for them). With a creative link the row stays
+        // as a roasted ad, marked expired so the card says so instead of opening an error page. With nothing
+        // to show and nothing to open, it leaves the list.
+        if (!r.img) continue;
+        r.expired = true; out.push(r); continue;
+      }
       if (m) {
         if (!m.a) continue; // no ad in this roast: not an ad roast, off the list
         if (!r.img && m.i) r.img = m.i;

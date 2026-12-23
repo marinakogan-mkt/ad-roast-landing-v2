@@ -1974,7 +1974,7 @@
             from the board's stored copy and then keeps it for good; 2) the original link through our proxy.
          When neither loads, a text-only ad is drawn from its own headline and copy (TextAd), never a blank box. */
       const creativeSrcs = (r) => {
-        const a = ['/api/roast-view?action=creative&id=' + encodeURIComponent(r.reportId)];
+        const a = r.expired ? [] : ['/api/roast-view?action=creative&id=' + encodeURIComponent(r.reportId)];
         if (r.img && /^https?:\/\//.test(r.img)) a.push(imgProxy(r.img));
         return a;
       };
@@ -2003,7 +2003,7 @@
         const gv = sc != null ? SEV(sc) : null;
         const plat = platOf(r.platform);
         return (
-          <a href={'/?id=' + encodeURIComponent(r.reportId)} className="block no-underline card-lift bg-white border rounded-2xl overflow-hidden" style={{ borderColor: gv ? gv.bd : '#e8ecf1', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 22px rgba(11,15,26,.05)' }}>
+          <a href={r.expired ? undefined : ('/?id=' + encodeURIComponent(r.reportId))} title={r.expired ? 'The full report expired (reports are kept 90 days). The ad and its score stay here.' : undefined} className={"block no-underline bg-white border rounded-2xl overflow-hidden" + (r.expired ? '' : ' card-lift')} style={{ borderColor: gv ? gv.bd : '#e8ecf1', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 22px rgba(11,15,26,.05)', cursor: r.expired ? 'default' : undefined }}>
             {/* The real ad creative, up top, like the live board (or the text ad when it has no image). */}
             <div className="grid place-items-center" style={{ height: 150, background: '#f8fafc', borderBottom: '1px solid #eef1f5', padding: 12, overflow: 'hidden', position: 'relative' }}>
               {cr.src
@@ -2019,7 +2019,9 @@
               <div className="font-bold text-gray-900 truncate" style={{ fontSize: 14 }}>{r.company || 'Your ad'}</div>
               <div className="flex items-center justify-between mt-2">
                 {sc != null ? <span className="flex items-baseline gap-1.5"><span className="font-extrabold" style={{ fontSize: 20, color: gv.c, lineHeight: 1 }}>{sc}<span className="text-gray-400 font-bold" style={{ fontSize: 11.5 }}>/10</span></span><span className="text-gray-500 font-semibold" style={{ fontSize: 11 }}>ad score</span></span> : <span className="text-gray-400" style={{ fontSize: 12 }}>No score</span>}
-                <span className="font-semibold inline-flex items-center gap-1" style={{ fontSize: 12, color: '#0a66c2' }}>Open <Icon name="arrowRight" className="w-3.5 h-3.5" /></span>
+                {r.expired
+                  ? <span className="font-semibold text-gray-400" style={{ fontSize: 11.5 }}>Report expired</span>
+                  : <span className="font-semibold inline-flex items-center gap-1" style={{ fontSize: 12, color: '#0a66c2' }}>Open <Icon name="arrowRight" className="w-3.5 h-3.5" /></span>}
               </div>
             </div>
           </a>
