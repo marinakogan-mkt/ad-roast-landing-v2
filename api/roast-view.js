@@ -607,8 +607,9 @@ export default async function handler(req, res) {
         const pv = process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.copypass) === '1';
         if (fk0 && typeof fk0 === 'object' && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])) {
           if (!pv && process.env.FIXKIT_LAZY === '1' && rec.body_pass !== COPY_PASS_VERSION && bodyProblem(fk0.body, plat0, rec.adFormat || '')) {
-            const dk = 'usage:creativelazy:' + new Date().toISOString().slice(0, 10);
-            const cap = parseInt(process.env.FIXKIT_CREATIVE_CAP || '150', 10) || 150;
+            // Own daily counter and cap (the shared lazy counter was already at 154/150 on 23 Dec, so the body repair never ran).
+            const dk = 'usage:bodypass:' + new Date().toISOString().slice(0, 10);
+            const cap = parseInt(process.env.FIXKIT_BODY_CAP || '60', 10) || 60;
             let used = 0; try { used = parseInt((await redis.get(dk)) || '0', 10) || 0; } catch (e) {}
             const lk = 'roast:bodypass:' + id; let got = false;
             try { got = (await redis.set(lk, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
