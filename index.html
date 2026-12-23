@@ -2238,7 +2238,7 @@
           <div className="text-left bg-white" style={{ width: '100%', height: '100%', borderRadius: compact ? 0 : 8, border: compact ? 'none' : '1px solid #e8ecf1', padding: compact ? 5 : 10, overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: compact ? 2 : 5 }}>
             {!compact && <div className="flex items-center gap-1.5" style={{ fontSize: 10.5, color: '#6b7280', fontWeight: 600 }}>{plat && <PlatLogo plat={plat} size={11} />}<span className="truncate">{r.company || 'Ad'}</span>{r.video && <span style={{ marginLeft: 'auto', fontSize: 9, fontWeight: 700, color: '#0a66c2', background: '#eef4fb', borderRadius: 99, padding: '1px 6px' }}>VIDEO</span>}</div>}
             {head && <div className="font-bold text-gray-900" style={{ fontSize: compact ? 8 : 12.5, lineHeight: 1.25, display: '-webkit-box', WebkitLineClamp: compact ? 3 : 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{head}</div>}
-            {copy && <div className="text-gray-600" style={{ fontSize: compact ? 7 : 11, lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: compact ? (head ? 2 : 5) : (head ? 3 : 5), WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{copy}</div>}
+            {copy && <div className="text-gray-600" style={{ fontSize: compact ? 7 : 11, lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: compact ? (head ? 2 : 5) : ((window.__seeMore && window.__seeMore.lines) || (head ? 3 : 5)), WebkitBoxOrient: 'vertical', overflow: 'hidden', whiteSpace: 'pre-wrap' }}>{copy}</div>}
             {!compact && r.cta && <span className="self-start font-semibold" style={{ marginTop: 'auto', fontSize: 10, color: '#0a66c2', border: '1px solid #0a66c2', borderRadius: 99, padding: '1px 8px' }}>{r.cta}</span>}
           </div>
         );
@@ -4796,6 +4796,7 @@
             })
             .then(({ ok, status, data }) => {
               if (ok && data.result) {
+                window.__seeMore = data.see_more || null;
                 setResult(data.result);
                 setIcp(data.icp || '');
                 setPlatform(data.platform || 'meta');
@@ -10992,7 +10993,7 @@
                 let cancelled = false;
                 fetch(`/api/roast-view?id=${encodeURIComponent(reportId)}${/[?&]creativepass=1/.test(location.search) ? '&creativepass=1' : ''}${/[?&]copypass=1/.test(location.search) ? '&copypass=1' : ''}`)
                     .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
-                    .then(d => { if (!cancelled) setLiveRoast(d); })
+                    .then(d => { if (d && d.see_more) window.__seeMore = d.see_more; if (!cancelled) setLiveRoast(d); })
                     .catch(() => { if (!cancelled) setLiveRoastError(true); });
                 return () => { cancelled = true; };
             }, [reportId]);

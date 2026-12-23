@@ -37,6 +37,7 @@ const RULES = /*RULES-JSON-START*/{
       "headline_max": 200,
       "description_max": 300,
       "intro_truncate": 150,
+      "see_more_lines": 3,
       "intro_visible": 150,
       "intro_target_min": 130,
       "intro_target_max": 180,
@@ -46,6 +47,7 @@ const RULES = /*RULES-JSON-START*/{
     },
     "meta": {
       "primary_truncate": 125,
+      "see_more_lines": 3,
       "primary_visible": 125,
       "headline_truncate": 40,
       "description_truncate": 30
@@ -173,6 +175,14 @@ export function fixKitKey(platform, format) {
    headline limit of generated copy is limits.fix_kit.meta.headline (27, decided) and nothing else
    (bar_headlines, the headlines mirror and, through "@headline", the written CTAs all read it).
    limits.meta.headline_truncate is the Meta guide number used to SCORE the roasted ad. */
+/* What every renderer needs to show a body the way the platform does (Marina 23 Dec 2026: each platform follows its own guidelines,
+   in the core): lines visible before "see more" (0 = no see more, Google), characters, and pre-wrap so line breaks are shown as written. */
+export function seeMore(platform, format) {
+  const l = fixKitLimits(platform, format);
+  const lim = RULES.limits[l.key.startsWith('google') ? 'google' : l.key] || {};
+  return { platform: l.key, lines: lim.see_more_lines || 0, chars: l.body_hook || l.body || 0, pre_wrap: true };
+}
+
 export function fixKitLimits(platform, format) {
   const key = fixKitKey(platform, format);
   const raw = RULES.limits.fix_kit[key] || RULES.limits.fix_kit.linkedin;

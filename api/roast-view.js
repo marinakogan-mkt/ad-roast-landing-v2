@@ -12,6 +12,7 @@ import { roastVer } from './_roast-version.js';
 import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
+import { seeMore } from './_platform-rules.js';
 import { copyPass, bodyOnlyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage, fixAcronyms } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
 import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
@@ -833,6 +834,7 @@ export default async function handler(req, res) {
       try { if (viewResult && viewResult.fix_kit) { viewResult = { ...viewResult, fix_kit: { ...viewResult.fix_kit } }; { const f = viewResult.fix_kit; const ctx = [f.creative_fix && f.creative_fix.headline_before, f.landing_page_headline, f.landing_page_subhead, f.body, rec.adCopy].join(' '); const fx = (x) => (x && typeof x === 'object') ? { ...x, text: fixAcronyms(x.text, ctx) } : fixAcronyms(x, ctx); for (const k of ['bar_headlines', 'headlines', 'creative_headlines']) if (Array.isArray(f[k])) f[k] = f[k].map(fx); } distinctTitleFromImage(viewResult.fix_kit, rec.company || viewResult.company || ''); } } catch (e) {}
       return res.status(200).json({
         result: viewResult,
+        see_more: (() => { try { return seeMore(rec.platform || (rec.result && rec.result.platform) || 'linkedin', rec.adFormat || ''); } catch (e) { return null; } })(),
         creative_lazy_dbg: _cdbg,
         creative_pass_dbg: _cp,
         body_pass_dbg: _bodyDbg,
