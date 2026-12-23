@@ -1545,11 +1545,14 @@
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (covered[y * W + x]) continue; const i = (y * W + x) * 4; if (out[i] !== d[i] || out[i + 1] !== d[i + 1] || out[i + 2] !== d[i + 2]) return null; }
       return cv;
     };
+    /* second chance: if the guards refuse the main rectangles, try the backup locator's rectangles (title_rects_alt, Haiku) */
+    const withAlt = (cf) => { const r = Array.isArray(cf.title_rects) ? cf.title_rects.slice() : []; if (Array.isArray(cf.title_rects_alt) && cf.title_rects_alt.length) r.alt = cf.title_rects_alt; return r; };
+    const composeAfterAny = (img, rects, text) => { let cv = null; try { cv = composeAfter(img, rects, text); } catch (e) {} if (!cv && rects && rects.alt) { try { cv = composeAfter(img, rects.alt, text); } catch (e) {} } return cv; };
     const CreativeAfter = ({ src, rects, text, fallback }) => {
       const hostRef = React.useRef(null); const [ok, setOk] = useState(null);
       useEffect(() => {
         let dead = false; const im = new Image(); im.crossOrigin = 'anonymous';
-        im.onload = () => { try { const cv = composeAfter(im, rects, text); if (dead) return; if (cv && hostRef.current) { cv.style.width = '100%'; cv.style.height = 'auto'; cv.style.display = 'block'; hostRef.current.innerHTML = ''; hostRef.current.appendChild(cv); setOk(true); } else setOk(false); } catch (e) { if (!dead) setOk(false); } };
+        im.onload = () => { try { const cv = composeAfterAny(im, rects, text); if (dead) return; if (cv && hostRef.current) { cv.style.width = '100%'; cv.style.height = 'auto'; cv.style.display = 'block'; hostRef.current.innerHTML = ''; hostRef.current.appendChild(cv); setOk(true); } else setOk(false); } catch (e) { if (!dead) setOk(false); } };
         im.onerror = () => { if (!dead) setOk(false); };
         im.src = src;
         return () => { dead = true; };
@@ -1576,7 +1579,7 @@
         const mh = raw.match(/\n\s*Headline:\s*(.+)/i), mcta = raw.match(/\n\s*CTA:\s*(.+)/i);
         const orig = (fam.creative.length && id) ? await loadImg('/api/roast-view?action=creative&id=' + encodeURIComponent(id)) : null;
         let afterImg = orig;
-        if (orig && Array.isArray(cf.title_rects) && cf.title_rects.length && fam.creative[0]) { try { const cv = composeAfter(orig, cf.title_rects, fam.creative[0].text); if (cv) afterImg = cv; } catch (e) {} }
+        if (orig && Array.isArray(cf.title_rects) && cf.title_rects.length && fam.creative[0]) { try { const cv = composeAfterAny(orig, withAlt(cf), fam.creative[0].text); if (cv) afterImg = cv; } catch (e) {} }
         const cards = [
           { label: 'BEFORE', color: '#6b7280', body: beforeBody, img: orig, headline: nn(d.adHeadline || (mh ? mh[1] : '')), cta: nn(d.adCta || (mcta ? mcta[1] : '')), caption: '' },
           { label: 'AFTER', color: '#0a66c2', body: fk.body || '', img: afterImg, headline: (fam.text[0] || {}).text || '', cta: fk.button_cta || (fk.ctas || [])[0] || '', caption: (afterImg === orig && fam.creative[0]) ? 'New image headline: ' + fam.creative[0].text : '' }
@@ -8564,7 +8567,7 @@
                       ) : (() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         const cf = result.fix_kit.creative_fix || {};
-                        return <AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} afterImg={(fam.creative.length && Array.isArray(cf.title_rects) && cf.title_rects.length) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''), rects: cf.title_rects } : null} origSrc={(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) : ''} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} />;
+                        return <AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} afterImg={(fam.creative.length && Array.isArray(cf.title_rects) && cf.title_rects.length) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''), rects: withAlt(cf) } : null} origSrc={(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) : ''} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} />;
                       })()}
                     </div>
                     {(fixCaseUi(result) || {}).keepLanding ? (

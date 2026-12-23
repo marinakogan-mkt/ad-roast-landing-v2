@@ -248,8 +248,12 @@ export const RECT_MODEL_DEFAULT = 'claude-sonnet-5-6';
 export const RECT_MODEL_FALLBACK = 'claude-haiku-5-5';
 export async function locateTitle(rec, opts = {}) {
   const first = opts.model || process.env.FIXKIT_RECT_MODEL || RECT_MODEL_DEFAULT;
-  let r = await locateTitleWith(rec, { ...opts, model: first });
-  if (!r.ok && r.err !== 'noimage' && first !== RECT_MODEL_FALLBACK) { const r2 = await locateTitleWith(rec, { ...opts, model: RECT_MODEL_FALLBACK }); r2.usage = { in: ((r.usage && r.usage.in) || 0) + ((r2.usage && r2.usage.in) || 0), out: ((r.usage && r.usage.out) || 0) + ((r2.usage && r2.usage.out) || 0) }; r2.fellback = first + ':' + r.err; return r2; }
+  /* backup rectangles (Haiku, ~$0.0002) in parallel: the browser guards can refuse the main set (23 Dec, e3eda681); it then tries these */
+  const wantAlt = first !== RECT_MODEL_FALLBACK;
+  const [r0, ralt] = await Promise.all([locateTitleWith(rec, { ...opts, model: first }), wantAlt ? locateTitleWith(rec, { ...opts, model: RECT_MODEL_FALLBACK }) : Promise.resolve(null)]);
+  let r = r0;
+  if (ralt) { r.alt = ralt.ok ? ralt.rects : []; r.usage = { in: ((r.usage && r.usage.in) || 0) + ((ralt.usage && ralt.usage.in) || 0), out: ((r.usage && r.usage.out) || 0) + ((ralt.usage && ralt.usage.out) || 0) }; }
+  if (!r.ok && r.err !== 'noimage' && first !== RECT_MODEL_FALLBACK) { const r2 = await locateTitleWith(rec, { ...opts, model: RECT_MODEL_FALLBACK }); r2.usage = { in: ((r.usage && r.usage.in) || 0) + ((r2.usage && r2.usage.in) || 0), out: ((r.usage && r.usage.out) || 0) + ((r2.usage && r2.usage.out) || 0) }; r2.fellback = first + ':' + r.err; r2.alt = []; return r2; }
   return r;
 }
 async function locateTitleWith(rec, { apiKey, model, b64, mime } = {}) {
