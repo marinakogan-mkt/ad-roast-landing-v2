@@ -12,7 +12,7 @@ import { roastVer } from './_roast-version.js';
 import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
-import { copyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage, fixAcronyms } from './_copy-pass.js';
+import { copyPass, bodyOnlyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage, fixAcronyms } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
 import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
@@ -617,7 +617,7 @@ export default async function handler(req, res) {
             if (got && used < cap) {
               try {
                 const why = bodyProblem(fk0.body, plat0, rec.adFormat || '');
-                const out = await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+                const out = pv ? await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY }) : await bodyOnlyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
                 try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {}
                 rec.body_pass = COPY_PASS_VERSION;
                 if (out.ok && out.out.body) {

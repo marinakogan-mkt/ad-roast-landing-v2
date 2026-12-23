@@ -20,7 +20,7 @@ export const COPY_MODEL_DEFAULT = 'claude-opus-5-5';
 export const COPY_MODEL_FALLBACK = 'claude-sonnet-5';
 /* Opus 5.5 rejects thinking:disabled (400): thinking is omitted and effort set low. Sonnet 5 takes disabled. */
 export function modelParams(model) {
-  return /opus-5-5|sonnet-5-5|fable/.test(String(model)) ? { output_config: { effort: 'low' } } : { thinking: { type: 'disabled' } };
+  return /opus-5-[56]|sonnet-5-[56]|fable/.test(String(model)) ? { output_config: { effort: 'low' } } : { thinking: { type: 'disabled' } };
 }
 
 const DASH = /[\u2013\u2014]/;
@@ -179,6 +179,29 @@ async function callModel(system, user, { apiKey, model, maxTokens = 3000, timeou
 /* Full pass: titles + creative headlines (when owed) + body. Returns { ok, out, violations, usage, calls }.
    out is already cleaned: options that still break a rule after the one retry are dropped, and the body is
    either complete and within the budget or '' (the caller then keeps what it had, never a cut text). */
+const BODY_SYSTEM = `You rewrite ONLY the ad body (primary text) of an AdRoast fix kit. ONE paragraph, no line breaks, no blank lines, no list or one-sentence-per-line stacking. A hook first, then one concrete idea per sentence, complete sentences ending with a period, the whole message inside the character budget given (it is what shows before the platform's "see more"). Use only facts from the inputs, never invent numbers, customers or features. No dashes, emoji, hashtags, exclamation marks or other company names. Return ONLY JSON: {"body": {"text": "", "improves": ""}}`;
+
+/* Body only (lazy re-roast of old roasts, Marina 23 Dec 2026): one small call, cheapest model that passes. */
+export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}) {
+  const platform = rec.platform || 'linkedin';
+  const format = rec.adFormat || '';
+  const l = fixKitLimits(platform, format);
+  model = model || (typeof process !== 'undefined' && process.env && process.env.FIXKIT_BODY_MODEL) || 'claude-sonnet-5-6';
+  const knownBrands = Array.isArray(rec.result && rec.result.named_third_parties) ? rec.result.named_third_parties : [];
+  const dims = (Array.isArray(rec.result && rec.result.issues) ? rec.result.issues : []).map((i) => `- ${i.title} ${i.score}/10`).join('\n');
+  const user = `Platform: ${platform}\nBudget: ${l.body_min ? l.body_min + ' to ' : 'max '}${l.body} characters including spaces; the whole message inside the first ${l.body_hook || l.body}.\nAdvertiser: ${rec.company || ''}\nBuyer: ${String(rec.icp || '').slice(0, 300)}\nAd text today: ${String(rec.adCopy || '').slice(0, 600)}\nTitle today: ${rec.adHeadline || ''}\nScores:\n${dims}\nCurrent fix-kit body (too long or badly formatted): ${String((rec.result && rec.result.fix_kit && rec.result.fix_kit.body) || '').slice(0, 600)}`;
+  const usage = { in: 0, out: 0 }; let calls = 0; let body = '';
+  for (let k = 0; k < 2 && !body; k++) {
+    const res = await call(BODY_SYSTEM, k ? user + `\n\nYour last answer broke the budget or format. Write it again, ${l.body_min || 0} to ${l.body} characters, one paragraph.` : user, { apiKey, model, maxTokens: 600 });
+    calls++; usage.in += res.usage.in; usage.out += res.usage.out;
+    const t = String(res.obj && res.obj.body && (res.obj.body.text || res.obj.body) || '').replace(/\s*\n+\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!t) continue;
+    const v = checkCopy({ titles: [], body: t }, { platform, format, company: rec.company, knownBrands }).filter((x) => x.field === 'body');
+    if (!v.length) { body = t; }
+  }
+  return { ok: !!body, out: { body, body_why: '' }, usage, calls, model };
+}
+
 export async function copyPass(rec, { apiKey, model, withCreative = null, call = callModel } = {}) {
   const platform = rec.platform || 'linkedin';
   const format = rec.adFormat || '';
@@ -192,6 +215,7 @@ export async function copyPass(rec, { apiKey, model, withCreative = null, call =
   const usage = { in: 0, out: 0 };
   let calls = 0;
   let res = await call(SYSTEM, user, { apiKey, model });
+  if (res.obj && res.obj.body) { const bt = String(res.obj.body.text || res.obj.body || ''); if (res.obj.body.text !== undefined) res.obj.body.text = bt.replace(/\s*\n+\s*/g, ' '); else res.obj.body = bt.replace(/\s*\n+\s*/g, ' '); }
   calls++; usage.in += res.usage.in; usage.out += res.usage.out;
   if (!res.obj && model !== COPY_MODEL_FALLBACK) { // API error or refusal: one try on the fallback model
     model = COPY_MODEL_FALLBACK;

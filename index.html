@@ -1532,21 +1532,21 @@
       const centered = align === 'center';
       const dens = main.dens || 0; const wgt = dens > 0.3 ? 800 : dens > 0.22 ? 700 : dens > 0.15 ? 600 : 500;
       const alignX = align === 'right' ? bx1 - 2 : align === 'center' ? bx0 + boxW / 2 : bx0 + 2;
-      const fam = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+      const fam = '"Helvetica Neue", Helvetica, Arial, sans-serif'; const famName = 'helvetica'; /* width-based font matching tested 23 Dec: cannot tell serif from sans (Orca picked Georgia, wrong); stays Helvetica */
       const layout = (size) => { cx.font = wgt + ' ' + size + 'px ' + fam; const words = String(text).split(/\s+/); const lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (cx.measureText(t).width <= boxW || !cur) cur = t; else { lines.push(cur); cur = w; } } if (cur) lines.push(cur); return lines; };
       let size = Math.floor(origLine * 0.95), lines = layout(size);
       while (size > 8 && (lines.length * size * 1.12 > boxH || lines.some(l => cx.measureText(l).width > boxW))) { size -= 1; lines = layout(size); }
       if (size < origLine * 0.55) return null; // would not read like the original
       cx.fillStyle = main.color; cx.textBaseline = 'middle'; cx.textAlign = align;
       const totalH = lines.length * size * 1.12; const y0 = by0 + (boxH - totalH) / 2 + size * 0.56;
-      lines.forEach((l, i) => cx.fillText(l, alignX, y0 + i * size * 1.12)); cv._dbg = { align, dens: +dens.toFixed(3), wgt, size, bands: be.length, mask: R.map(r => +r.maskFrac.toFixed(2)), block: [bx0, by0, bx1, by1] };
+      lines.forEach((l, i) => cx.fillText(l, alignX, y0 + i * size * 1.12)); cv._dbg = { align, dens: +dens.toFixed(3), wgt, size, font: famName, bands: be.length, mask: R.map(r => +r.maskFrac.toFixed(2)), block: [bx0, by0, bx1, by1] };
       // exactness guard: every pixel outside the rectangles is byte-identical to the original
       const out = cx.getImageData(0, 0, W, H).data;
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (covered[y * W + x]) continue; const i = (y * W + x) * 4; if (out[i] !== d[i] || out[i + 1] !== d[i + 1] || out[i + 2] !== d[i + 2]) return null; }
       return cv;
     };
     /* second chance: if the guards refuse the main rectangles, try the backup locator's rectangles (title_rects_alt, Haiku) */
-    const withAlt = (cf, result) => { const r = Array.isArray(cf.title_rects) ? cf.title_rects.slice() : []; if (result && imageCriticised(result)) r.plain = true; if (Array.isArray(cf.title_rects_alt) && cf.title_rects_alt.length) r.alt = cf.title_rects_alt; return r; };
+    const withAlt = (cf, result) => { const r = Array.isArray(cf.title_rects) ? cf.title_rects.slice() : []; r.before = cf.headline_before || ''; if (result && imageCriticised(result)) r.plain = true; if (Array.isArray(cf.title_rects_alt) && cf.title_rects_alt.length) r.alt = cf.title_rects_alt; return r; };
     /* PLAIN AFTER (Marina 23 Dec: when the roast criticises the image, the After must NOT reuse it; plain background like the Monday afters).
        Zero API cost: background = colours of the original's own edge (top / bottom), headline in the same text colour, alignment, weight and place as the old one. */
     const imageCriticised = (result) => { try { const r = result || {}; const vc = (r.issues || []).find(i => /visual/i.test(i.title || '')); const cf = (r.fix_kit || {}).creative_fix || {}; return !!((vc && +vc.score <= 3) || /wrong asset|off-brand/i.test(r.icp_mismatch || '') || /\b(image|asset|visual|photo|graphic)\b[^.]{0,50}\b(unrelated|off.?topic|wrong|mismatch|irrelevant|generic|stock|clutter|confus|does ?n.t|not )/i.test(cf.why || '') || /\b(unrelated|off.?topic|wrong|mismatch|irrelevant|generic|stock)\b[^.]{0,50}\b(image|asset|visual|photo|graphic)\b/i.test(cf.why || '')); } catch (e) { return false; } };

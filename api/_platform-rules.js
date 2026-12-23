@@ -13,7 +13,7 @@ const RULES = /*RULES-JSON-START*/{
   "last_checked": "2026-10-31",
   "visible_before_see_more": {
     "why": "fix_kit.body is written to show COMPLETE before the feed's see-more cut (Marina, voice 21 Dec 2026), not to the platform maximum.",
-    "linkedin": "150 characters show before 'see more' (LinkedIn official, linkedin.com/help/lms/answer/a426534); max 3000. Measured 23 Dec 2026 on 71 real LinkedIn ads: body 75 to 2870 chars, median 243, 87% longer than 125. So fix_kit.body targets 150 to 300 complete sentences with the message inside the first 150 (hook), never cut; hard cap 3000. (Replaces the 125 phone-column rule of 23 Dec.)",
+    "linkedin": "150 characters show before 'see more' (LinkedIn official, linkedin.com/help/lms/answer/a426534); max 3000. Measured 23 Dec 2026 on 71 real LinkedIn ads: body 75 to 2870 chars, median 243, 87% longer than 125. Marina 23 Dec: what shows before 'see more' is the size to write everywhere. So fix_kit.body targets 130 to 180 characters as ONE paragraph with no line breaks, complete sentences, message inside the first 150, never cut; hard cap 3000. (Replaces the 125 phone-column rule of 23 Dec.)",
     "meta": "125. Meta's widely cited primary-text length before the feed cut (Meta ads guide recommends 50-150; no official cut figure found).",
     "google": "90. One RSA description, hard limit, no see-more."
   },
@@ -38,8 +38,8 @@ const RULES = /*RULES-JSON-START*/{
       "description_max": 300,
       "intro_truncate": 150,
       "intro_visible": 150,
-      "intro_target_min": 150,
-      "intro_target_max": 300,
+      "intro_target_min": 130,
+      "intro_target_max": 180,
       "headline_truncate": 70,
       "description_truncate": 100,
       "emoji_max": 10
