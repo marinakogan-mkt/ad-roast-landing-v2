@@ -108,15 +108,6 @@
   "ini": "S"
  },
  {
-  "slug": "silverfort",
-  "name": "Silverfort",
-  "score": null,
-  "t": "the right message, in the wrong order",
-  "domain": "silverfort.com",
-  "color": "#0b4aa2",
-  "ini": "S"
- },
- {
   "slug": "snyk",
   "name": "Snyk",
   "score": null,
