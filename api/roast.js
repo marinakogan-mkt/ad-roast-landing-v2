@@ -918,6 +918,17 @@ async function handler(req, res) {
     return res.status(200).json({ needsIcp: true, icpReason: _icp ? 'weak' : 'missing', website: website || '', icpDescription: _icp });
   }
 
+  // Ad gate (exactitud 23 dic 2026, same rule as the landing and ICP gates): with no ad at all (no copy,
+  // no headline, no creative, no ad URL we could read) there is nothing to score as "the ad". Two saved
+  // Salesloft roasts (2845526a, c5d12a8b) went through this way and printed an ad score of 7/10 and
+  // 6/10 built from the landing page alone, next to five issues that each said "no ad was provided".
+  // Stop before the model call and ask for the ad instead.
+  const _hasAnyAd = !!(String(effectiveAdCopy || '').trim() || String(_adHeadlineIn || '').trim() || String(meta.adHeadlineFound || '').trim()
+    || effShot || adImageUrl || String(visualDescription || '').trim() || (Array.isArray(variants) && variants.length) || (adUrl && String(adUrl).trim()));
+  if (!_hasAnyAd && !body.allowNoAd) {
+    return res.status(200).json({ needsAd: true, landingUrl: (landingUrl || '').trim() });
+  }
+
   const systemPrompt = `You are AdRoast, a brutally honest ad and landing-page analyst for SaaS founders.
 
 Job: (1) judge whether the AD speaks to the user's stated ICP; (2) if landing-page content is provided, analyze the LANDING PAGE for conversion issues; (3) if both exist, find the MESSAGING MISMATCH between them.

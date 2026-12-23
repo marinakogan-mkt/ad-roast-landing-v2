@@ -368,7 +368,7 @@
       ]
     };
 
-    const scoreColor = s => s <= 3 ? 'text-red-600 bg-red-50 border-red-200' : s <= 6 ? 'text-amber-600 bg-amber-50 border-amber-200' : 'text-green-600 bg-green-50 border-green-200';
+    const scoreColor = s => s <= 4 ? 'text-red-600 bg-red-50 border-red-200' : s <= 6 ? 'text-amber-600 bg-amber-50 border-amber-200' : 'text-green-600 bg-green-50 border-green-200';
     /* Main product demo video. Serves the 4:5 cut (1080x1350) on phones and the 16:9 cut
        (1920x1080) on wider screens, picking the right file up front (matchMedia in the state
        initializer) so a phone never downloads the desktop cut first. key={src} remounts the
@@ -1015,7 +1015,7 @@
     };
 
     /* ── Results-page visual primitives (used by the roast report) ─────────── */
-    const hexForScore = (s) => (typeof s !== 'number' || s <= 0) ? '#cbd5e1' : s <= 3 ? '#dc2626' : s <= 6 ? '#f59e0b' : '#16a34a';
+    const hexForScore = (s) => (typeof s !== 'number' || s <= 0) ? '#cbd5e1' : s <= 4 ? '#dc2626' : s <= 6 ? '#f59e0b' : '#16a34a';
 
     /* Urgency meter: a single line that animates to how off-target the score is, coloured by
        gravity, with a bold label + a plain-language consequence so the reader feels the stakes.
@@ -1774,7 +1774,7 @@
       }, []);
 
       const fmtDate = (ts) => { if (!ts) return ''; try { return new Date(ts).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
-      const scoreColor = (s) => s == null ? '#94a3b8' : s <= 3 ? '#dc2626' : s <= 6 ? '#d97706' : '#0a66c2';
+      const scoreColor = (s) => s == null ? '#94a3b8' : s <= 4 ? '#dc2626' : s <= 6 ? '#d97706' : '#0a66c2';
       const Pill = ({ v, label }) => (<span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: scoreColor(v) }}>{label} {v == null ? '-' : v}</span>);
 
       return (
@@ -1861,6 +1861,14 @@
     const SOON_SOURCES = ['Meta'];
     /* Severity label from the roast score, so each ad shows a gravity level (not just a
        number): 1-4 critical mismatch, 5-6 needs work, 7-8 solid, 9-10 strong. */
+    /* ONE source, ONE set of bands for every count on the board (pills, platform rows, ad tiles):
+       the ad's own score, the number printed on its tile. 1-4 = wrong buyer (Critical), 5-6 = needs
+       work, 7+ = on target. "Ads to fix" = everything below 7, the same ads whose tile says Critical
+       or Needs work (exactitud 23 dic 2026: blockchain.com said "2 ads to fix" and "7 need work" and
+       "0 reach the wrong buyer" on the same screen because each pill used its own cut). */
+    const FIT_ON = 7, FIT_WRONG = 4;
+    const fitBand = (s) => typeof s !== 'number' ? null : s <= FIT_WRONG ? 'wrong' : s < FIT_ON ? 'needs' : 'on';
+    const fitCounts = (list) => { const o = { n: 0, wrong: 0, needs: 0, on: 0, fix: 0 }; (list || []).forEach(a => { const b = fitBand(a && a.score); if (!b) return; o.n++; o[b]++; }); o.fix = o.wrong + o.needs; return o; };
     const SEV = (s) => s <= 4 ? { label: 'Critical', c: '#dc2626', bg: '#fef2f2', bd: '#fecaca' }
       : s <= 6 ? { label: 'Needs work', c: '#b45309', bg: '#fff8ed', bd: '#fde3bd' }
       : s <= 8 ? { label: 'Solid', c: '#0a66c2', bg: '#eef4fb', bd: '#cfe1f5' }
@@ -2850,8 +2858,8 @@
           .finally(() => { if (!cancelled) setLandingResolving(false); });
         return () => { cancelled = true; };
       }, [sel]);
-      // Ads to fix (score <= 5). Bands since 9 dic 2026 (neg2027-1209-5): 1-4 wrong buyer, 5-6 needs work, 7+ on target.
-      const offTarget = scored.filter(a => a.score <= 5).length;
+      // Ads to fix = below 7 (fitCounts). Bands since 9 dic 2026 (neg2027-1209-5): 1-4 wrong buyer, 5-6 needs work, 7+ on target.
+      const offTarget = fitCounts(scored).fix;
       // AD TAXONOMY (2026-10-29): the "fix first" / free roast is the worst CONVERSION ad (direct
       // conversion, lead magnet, comparison), the ads the Conversion Roadmap fixes. A brand or content
       // ad can score low for its own reasons and is shown with its own label, but never leads the board.
@@ -2904,11 +2912,13 @@
         /* Tres franjas (Marina, 9 dic 2026, neg2027-1209-5): "comprador equivocado" solo con 4 o menos,
            5 y 6 = "necesita trabajo", 7 o mas = bien. Antes todo 6 o menos decia "wrong buyer" y un board
            con promedio 6,2 salia "80% off-target": un CMO no le cree. El numero grande es "ads to fix" (5 o menos). */
-        const onT = sc.filter(a => a.score >= 7).length;
-        const crit = sc.filter(a => a.score <= 4).length;  // reaching the wrong buyer
-        const needs = sc.length - onT - crit;              // 5-6: needs work
-        const off = sc.filter(a => a.score <= 5).length;   // ads to fix
-        const six = sc.filter(a => a.score > 5 && a.score < 7).length;
+        const _fc = fitCounts(sc);
+        const onT = _fc.on;
+        const crit = _fc.wrong;   // reaching the wrong buyer (1-4)
+        const needs = _fc.needs;  // 5-6: needs work
+        const off = _fc.fix;      // ads to fix = every ad below 7 (Critical + Needs work), same as the tiles
+        const six = sc.filter(a => a.score === 6).length;
+        const five = sc.filter(a => a.score === 5).length;
         const critPct = Math.round(crit / sc.length * 100);
         const strong = sc.filter(a => a.score >= 9).length;       // best-in-class (9-10)
         const strengthen = onT - strong;                          // solid (7-8), not best-in-class yet
@@ -2926,9 +2936,7 @@
         // reaching the wrong buyer it pivots to how many are solid-but-not-best-in-class, so there
         // is always an honest next move (Marina: a 7-avg board is NOT "0 to fix").
         const c1 = off > 0
-          ? { num: off, unit: off === 1 ? 'ad to fix' : 'ads to fix', chip: gravAds, cap: [crit > 0 ? crit + ' reaching the wrong buyer' : '', off - crit > 0 ? (off - crit) + ' at 5/10' : ''].filter(Boolean).join(', ') }
-          : six > 0
-            ? { num: six, unit: six === 1 ? 'ad to tighten' : 'ads to tighten', chip: chipOf('Needs work', '#b45309'), cap: 'close to the buyer, not landing yet' }
+          ? { num: off, unit: off === 1 ? 'ad to fix' : 'ads to fix', chip: gravAds, cap: [crit > 0 ? crit + ' reaching the wrong buyer' : '', five > 0 ? five + ' at 5/10' : '', six > 0 ? six + ' at 6/10' : ''].filter(Boolean).join(', ') }
           : strengthen > 0
             ? { num: strengthen, unit: strengthen === 1 ? 'ad to strengthen' : 'ads to strengthen', chip: chipOf('Room to grow', '#0a66c2'), cap: 'solid, but not best-in-class yet' }
             : { num: 0, unit: 'ads to fix', chip: chipOf('Best-in-class', '#15803d'), cap: 'every ad is best-in-class' };
@@ -2976,8 +2984,8 @@
               <div className="card-lift bg-white border rounded-2xl" style={{ borderColor: gravOff.bd, padding: '14px 18px 16px', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 22px rgba(11,15,26,.05)' }}>
                 <div style={{ marginBottom: 9 }}><span className="inline-flex items-center gap-1.5 rounded-full font-bold" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.03em', color: gravOff.c, background: gravOff.bg, border: '1px solid ' + gravOff.bd, padding: '2px 8px' }}><span style={{ width: 5, height: 5, borderRadius: 99, background: gravOff.c, display: 'inline-block' }} />{gravOff.label}</span></div>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="font-extrabold" style={{ fontSize: 'clamp(26px,5vw,34px)', color: gravOff.c, lineHeight: 1, letterSpacing: '-0.02em' }}>{crit}</span>
-                  <span className="font-bold text-gray-900" style={{ fontSize: 13.5 }}>{crit === 1 ? 'ad reaches' : 'ads reach'} the wrong buyer</span>
+                  <span className="font-extrabold" style={{ fontSize: 'clamp(26px,5vw,34px)', color: gravOff.c, lineHeight: 1, letterSpacing: '-0.02em' }}>{crit > 0 || needs === 0 ? crit : needs}</span>
+                  <span className="font-bold text-gray-900" style={{ fontSize: 13.5 }}>{crit > 0 || needs === 0 ? (crit === 1 ? 'ad reaches' : 'ads reach') + ' the wrong buyer' : (needs === 1 ? 'ad is' : 'ads are') + ' close to the buyer, not landing yet'}</span>
                 </div>
                 {/* Stacked bar: wrong buyer (1-4) / needs work (5-6) / on target (7+). Counts, never a % of spend. */}
                 <div className="rounded-full mt-3 flex" style={{ height: 6, background: '#eef1f5', overflow: 'hidden' }}>
@@ -3369,9 +3377,10 @@
                     const rep = sc.length ? sc.reduce((m, a) => a.score < m.score ? a : m, sc[0]) : list[0];
                     const pAvg = sc.length ? (sc.reduce((s, a) => s + a.score, 0) / sc.length).toFixed(1) : null;
                     const repSev = rep && typeof rep.score === 'number' ? SEV(rep.score) : null;
-                    const platOff = sc.filter(a => a.score <= 5).length; // ads to fix (9 dic: 5 o menos)
-                    const platCrit = sc.filter(a => a.score <= 4).length; // reaching the wrong buyer (4 o menos)
-                    const platNeeds = sc.filter(a => a.score > 4 && a.score < 7).length; // 5-6: needs work
+                    const _pfc = fitCounts(sc);
+                    const platOff = _pfc.fix;     // ads to fix: below 7, same bands as the top cards and the tiles
+                    const platCrit = _pfc.wrong;  // reaching the wrong buyer (4 o menos)
+                    const platNeeds = _pfc.needs; // 5-6: needs work
                     const platC = platCrit >= 1 ? '#dc2626' : platNeeds > 0 ? '#b45309' : '#0a66c2';
                     // Count-based verdict so it can't contradict itself and ranks urgency by how many are off.
                     const pv = !sc.length ? null
@@ -3811,9 +3820,9 @@
       { id: 'other', label: 'Other', desc: 'Describe it' }
     ];
 
-    const getScoreColor = (s) => s <= 3 ? 'text-red-600 bg-red-50' : s <= 6 ? 'text-amber-600 bg-amber-50' : 'text-green-600 bg-green-50';
-    const getScoreBorder = (s) => s <= 3 ? 'border-red-200' : s <= 6 ? 'border-amber-200' : 'border-green-200';
-    const getScoreText = (s) => s <= 3 ? 'text-red-600' : s <= 6 ? 'text-amber-600' : 'text-green-600';
+    const getScoreColor = (s) => s <= 4 ? 'text-red-600 bg-red-50' : s <= 6 ? 'text-amber-600 bg-amber-50' : 'text-green-600 bg-green-50';
+    const getScoreBorder = (s) => s <= 4 ? 'border-red-200' : s <= 6 ? 'border-amber-200' : 'border-green-200';
+    const getScoreText = (s) => s <= 4 ? 'text-red-600' : s <= 6 ? 'text-amber-600' : 'text-green-600';
 
 
     function AdRoastApp({ adminMode = false }) {
@@ -5013,6 +5022,12 @@
           setLoading(false);
           return;
         }
+        /* Ad gate (exactitud 23 dic): no ad copy, creative or ad link reached the server, so there is
+           no ad to score. Never show an ad score built from the landing alone; ask for the ad. */
+        if (data && data.needsAd) {
+          setError('We need the ad itself to score it: paste its copy, add a screenshot, or paste its Ad Library link.'); setView('guided'); setLoading(false);
+          return;
+        }
         /* ICP gate: the site couldn't be read well enough to detect the buyer, so we won't score the
            ad against a guess. Ask for the buyer, then roast with it. Only fires on a real gap - an
            accurately detected ICP passes straight through. */
@@ -5176,6 +5191,7 @@
             setIcpGate({ reason: data.icpReason || 'missing', website: data.website || '', icp: data.icpDescription || '' });
             setView('icp-gate'); setLoading(false); return;
           }
+          if (data && data.needsAd) { setError('We need the ad itself to score it: paste its copy, add a screenshot, or paste its Ad Library link.'); setView('admin-builder'); setLoading(false); return; }
           setResult(data); setView('results');
         } catch (err) { setError(err.message); setView('admin-builder'); }
         setLoading(false);
@@ -5528,7 +5544,11 @@
         return false;
       })();
       const visibleIssues = (() => {
-        const issues = result?.issues || [];
+        /* Exactitud 23 dic: an issue the model scored 0-1 only because it had no ad to read ("No ad copy
+           was provided...") is not a 1/10 ad, it is an unread one. Shown as "Not scored", never counted. */
+        const _unread = (i) => i && typeof i.score === 'number' && i.score <= 1
+          && /^\s*no (ad|creative|copy|cta)\b[^.]*\b(provided|given|available|was|exists)/i.test(String(i.explanation || ''));
+        const issues = (result?.issues || []).map(i => _unread(i) ? { ...i, score: null, not_analyzed: true, reason: 'no_ad' } : i);
         if (!platformIsGoogle) return issues;
         return issues.filter(i => {
           if (!i) return false;
@@ -7682,6 +7702,9 @@
         /* "Not analyzed" dimensions (a video creative we can't judge) are shown but never
            counted as issues or averaged into the score, just like a missing landing page. */
         const analyzedIssues = visibleIssues.filter(i => i && !i.not_analyzed && i.score != null);
+        // "Issues to fix" = the analyzed issues below 7/10, the same cut as the board's "ads to fix";
+        // a 7-10 issue is a strength and its own card says so (exactitud 23 dic).
+        const issuesToFix = analyzedIssues.filter(i => i.score < 7);
         const avgIssue = analyzedIssues.length ? Math.round(analyzedIssues.reduce((s, i) => s + (i.score || 5), 0) / analyzedIssues.length) : 5;
         /* Who this roast is for. Prefer the detected company name; fall back to the
            website/landing hostname so the report still reads as theirs. */
@@ -7744,7 +7767,7 @@
         // chip so its score reads as a severity level.
         const overviewCards = [
           { id: 'scores', group: 'diagnose', label: 'Ad score', value: result.overall_score, suffix: '/10', desc: 'overall ad score', valueColor: hexForScore(result.overall_score), barPct: (result.overall_score || 0) * 10, barColor: hexForScore(result.overall_score), grav: SEV(result.overall_score || 0) },
-          { id: 'issues', group: 'diagnose', label: 'Ad issues', value: analyzedIssues.length, suffix: '', desc: analyzedIssues.length === 1 ? 'issue to fix' : 'issues to fix', valueColor: hexForScore(avgIssue), barPct: avgIssue * 10, barColor: hexForScore(avgIssue), grav: SEV(avgIssue) },
+          { id: 'issues', group: 'diagnose', label: 'Ad issues', value: issuesToFix.length, suffix: '', desc: issuesToFix.length === 1 ? 'issue to fix' : issuesToFix.length ? 'issues to fix' : 'issues below 7/10', valueColor: hexForScore(avgIssue), barPct: avgIssue * 10, barColor: hexForScore(avgIssue), grav: SEV(avgIssue) },
           ...((lp.overall_score != null || (mismatch.disconnects && mismatch.disconnects.length > 0)) ? [{ id: 'landing', group: 'diagnose', label: 'Landing page', value: lp.overall_score > 0 ? lp.overall_score : '-', suffix: lp.overall_score > 0 ? '/10' : '', desc: 'landing page score', valueColor: hexForScore(lp.overall_score), barPct: (lp.overall_score || 0) * 10, barColor: hexForScore(lp.overall_score), grav: lp.overall_score > 0 ? SEV(lp.overall_score) : null }] : []),
           { id: 'fixes', group: 'act', label: 'Fixes', value: fixKitCount(result.fix_kit, platform), suffix: '', desc: 'ready-to-ship rewrites', valueColor: '#0a66c2', barPct: 100, barColor: '#0a66c2' },
           { id: 'plan', group: 'act', label: 'Action plan', value: (result.next_steps ? result.next_steps.length : 0), suffix: '', desc: 'steps to ship', valueColor: '#0a66c2', barPct: 100, barColor: '#0a66c2' },
