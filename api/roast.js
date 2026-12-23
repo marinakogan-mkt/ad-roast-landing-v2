@@ -9,7 +9,7 @@ import { videoStoryboard, adIsVideo } from './_vframes.js';
 import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform, logClaudeUsage, shrinkImg } from './_adlibrary.js';
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
 import { attachFixCase } from './_fix-case.js';
-import { copyPass, applyCopyPass, bodyComplete } from './_copy-pass.js';
+import { copyPass, applyCopyPass, bodyComplete, distinctTitleFromImage } from './_copy-pass.js';
 import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom, creativeRequired } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
@@ -1291,6 +1291,7 @@ Return the JSON object defined in the output contract. All fields required.`;
               parsed.fix_kit.body = ''; parsed.fix_kit.needs_rewrite = true;
             }
           } catch (e) { console.error('[AdRoast] fixkit-copy error:', e && e.message); }
+          try { distinctTitleFromImage(parsed.fix_kit, company); } catch (e) {}
         }
 
         console.log('[AdRoast] LP score:', parsed.landing_page_roast.overall_score);

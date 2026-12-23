@@ -219,6 +219,34 @@ export async function copyPass(rec, { apiKey, model, withCreative = null, call =
   };
 }
 
+/* RULE (Marina, 23 Dec 2026): the title under the creative must never be the headline written INSIDE the image
+   (or a near copy of it). Applied with no model call on every fix kit we serve or save: titles that repeat the
+   image's own headline (today's, or any new image headline) are moved behind the ones that do not, so the first
+   title, the one shown under the creative, is always different. If every title repeats it, nothing is changed.
+   Returns true when the order changed. */
+export function distinctTitleFromImage(fk, company = '') {
+  if (!fk || typeof fk !== 'object') return false;
+  const imgLines = [fk.creative_fix && fk.creative_fix.headline_before, fk.creative_fix && fk.creative_fix.headline_after,
+    ...(Array.isArray(fk.creative_headlines) ? fk.creative_headlines.map(txt) : [])].map((x) => String(x || '').trim()).filter(Boolean);
+  if (!imgLines.length) return false;
+  const clash = (t) => imgLines.some((h) => copySimilarity(txt(t), h, company));
+  let changed = false;
+  for (const key of ['bar_headlines', 'headlines']) {
+    const arr = fk[key];
+    if (!Array.isArray(arr) || arr.length < 2 || !clash(arr[0])) continue;
+    const ok = arr.filter((x) => !clash(x)); const bad = arr.filter((x) => clash(x));
+    if (!ok.length) continue;
+    const next = [...ok, ...bad];
+    const idxOf = (x) => arr.indexOf(x);
+    fk[key] = next;
+    for (const side of ['headline_angles', 'headline_whys']) {
+      if (key === 'headlines' && Array.isArray(fk[side]) && fk[side].length === arr.length) fk[side] = next.map((x) => fk[side][idxOf(x)]);
+    }
+    changed = true;
+  }
+  return changed;
+}
+
 /* Puts a copy pass result into the fix kit. Only the copy fields change; a field the pass could not write
    keeps its previous value (unless that value is itself a cut body, which is then emptied rather than
    shown cut). Returns the list of fields replaced. */
@@ -242,6 +270,7 @@ export function applyCopyPass(fk, res, { platform, format } = {}) {
   else if (fk.body && !bodyComplete(fk.body)) { fk.body = ''; fk.needs_rewrite = true; }
   if (o.positioning) fk.positioning = o.positioning;
   fk.copy_pass = COPY_PASS_VERSION;
+  try { distinctTitleFromImage(fk); } catch (e) {}
   try { normalizeFixKitFamilies(fk, { platform, format }); } catch (e) {}
   // normalize keeps {angle,text}; put the per-option line back.
   if (!google && Array.isArray(fk.bar_headlines) && changed.includes('titles')) fk.bar_headlines = fk.bar_headlines.map((x, i) => ({ ...x, why: (o.titles[i] || {}).why || '' }));

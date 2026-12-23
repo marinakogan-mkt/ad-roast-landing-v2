@@ -12,7 +12,7 @@ import { roastVer } from './_roast-version.js';
 import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
-import { copyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION } from './_copy-pass.js';
+import { copyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
 import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
@@ -816,6 +816,8 @@ export default async function handler(req, res) {
         }
       } catch (e) { viewResult = rec.result; }
 
+      // Title under the creative is never the headline inside the image (Marina 23 Dec 2026); in memory, no model, nothing saved.
+      try { if (viewResult && viewResult.fix_kit) { viewResult = { ...viewResult, fix_kit: { ...viewResult.fix_kit } }; distinctTitleFromImage(viewResult.fix_kit, rec.company || viewResult.company || ''); } } catch (e) {}
       return res.status(200).json({
         result: viewResult,
         creative_lazy_dbg: _cdbg,
