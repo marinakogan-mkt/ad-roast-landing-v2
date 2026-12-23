@@ -600,7 +600,7 @@ export default async function handler(req, res) {
          Same switch (FIXKIT_LAZY=1) and daily cap as the other lazy steps, lock, bots never trigger it, saved once.
          PREVIEW ONLY: ?copypass=1 runs the full pass (titles, image headlines and body) in memory and saves nothing,
          to compare before/after on a real roast. */
-      let _copyPv = null;
+      let _copyPv = null; let _bodyDbg = null;
       try {
         const fk0 = rec.result && rec.result.fix_kit;
         const plat0 = rec.platform || (rec.result && rec.result.platform) || 'linkedin';
@@ -612,6 +612,7 @@ export default async function handler(req, res) {
             let used = 0; try { used = parseInt((await redis.get(dk)) || '0', 10) || 0; } catch (e) {}
             const lk = 'roast:bodypass:' + id; let got = false;
             try { got = (await redis.set(lk, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
+            _bodyDbg = { got, used, cap };
             if (got && used < cap) {
               try {
                 const why = bodyProblem(fk0.body, plat0, rec.adFormat || '');
@@ -818,6 +819,7 @@ export default async function handler(req, res) {
         result: viewResult,
         creative_lazy_dbg: _cdbg,
         creative_pass_dbg: _cp,
+        body_pass_dbg: _bodyDbg,
         ...(_copyPv ? { copy_pass_dbg: _copyPv } : {}),
         icp: rec.icp || '',
         platform: rec.platform || 'meta',
