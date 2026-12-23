@@ -1532,7 +1532,7 @@
       return (<React.Fragment><div ref={hostRef} style={{ display: ok ? 'block' : 'none' }} />{ok === true ? null : (ok === false ? fallback : <div className="min-h-[96px]" style={{ background: '#f1f5f9' }} />)}</React.Fragment>);
     };
 
-    const AdMockup = ({ headline, imageText, imageSub, body, cta, brand = 'Your brand', logoDomain = '', noImage = false, afterImg = null }) => (
+    const AdMockup = ({ headline, imageText, imageSub, body, cta, brand = 'Your brand', logoDomain = '', noImage = false, afterImg = null, origSrc = '' }) => (
       <div className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm select-none" style={{ cursor: 'default' }}>
         <div className="p-3 flex items-center gap-2">
           {logoDomain
@@ -1546,14 +1546,19 @@
         </div>
         {body && <div className="px-3 pb-3 text-sm text-gray-700" style={{ lineHeight: 1.5 }}>{body}</div>}
         {!noImage && (() => {
-          const plain = (
-            <div className="min-h-[96px] flex flex-col items-center justify-center gap-1 px-5 py-6 text-center" style={{ background: 'linear-gradient(135deg,#eff6ff,#dbeafe)' }}>
-              {imageText
-                ? <span className="text-base font-bold text-gray-800" style={{ lineHeight: 1.35 }}>{imageText}</span>
-                : <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Your creative</span>}
-              {imageSub && <span className="text-xs text-gray-600" style={{ lineHeight: 1.4 }}>{imageSub}</span>}
-            </div>
-          );
+          /* PLAIN RULE (Marina, voice 23 Dec 2026: "keep it plain ... or just show a piece of the product"): when the After image cannot
+             be rebuilt exactly, never draw a made-up layout (no gradient box, no invented sub line). Show the REAL original creative
+             unchanged with the new image headline as a plain line under it; with no picture at all, a plain neutral box with the text. */
+          const plain = origSrc
+            ? (<div style={{ background: '#fff' }}>
+                <img src={origSrc} alt="" style={{ width: '100%', height: 'auto', display: 'block' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                {imageText && <div className="px-3 py-2 text-[13px] font-semibold text-gray-800 border-t border-gray-100" style={{ lineHeight: 1.35 }}><span className="text-[10px] font-bold uppercase tracking-wide text-gray-400 mr-1.5">New image headline</span>{imageText}</div>}
+              </div>)
+            : (<div className="min-h-[72px] flex items-center justify-center px-5 py-5 text-center" style={{ background: '#f8fafc' }}>
+                {imageText
+                  ? <span className="text-base font-bold text-gray-800" style={{ lineHeight: 1.35 }}>{imageText}</span>
+                  : <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Your creative</span>}
+              </div>);
           return afterImg ? <CreativeAfter src={afterImg.src} rects={afterImg.rects} text={imageText} fallback={plain} /> : plain;
         })()}
         <div className="p-3 flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50">
@@ -8469,7 +8474,7 @@
                       ) : (() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         const cf = result.fix_kit.creative_fix || {};
-                        return <AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} afterImg={(fam.creative.length && Array.isArray(cf.title_rects) && cf.title_rects.length) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''), rects: cf.title_rects } : null} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} />;
+                        return <AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} afterImg={(fam.creative.length && Array.isArray(cf.title_rects) && cf.title_rects.length) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''), rects: cf.title_rects } : null} origSrc={(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) : ''} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} />;
                       })()}
                     </div>
                     {(fixCaseUi(result) || {}).keepLanding ? (
