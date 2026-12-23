@@ -8545,6 +8545,29 @@
                     return c && !(fixCaseUi(result) || {}).keepLanding ? <p className="mt-3 text-xs text-gray-500" style={{ lineHeight: 1.5 }}><b>Landing UX · {c[0]} {c[1]}/10.</b> {String(c[2])}</p> : null;
                   })()}
 
+                  {/* PRODUCT SUGGESTION (Marina, 20 dic): the roast's own critique of the landing page, the landing UX and the
+                      creative, next to the rewrites, for every roast. Same numbers as the landing/issue tabs. */}
+                  {(() => {
+                    const lpr = result.landing_page_roast || {};
+                    const subs = [['Headline', lpr.headline_score, lpr.headline_feedback], ['Value prop', lpr.value_prop_score, lpr.value_prop_feedback], ['CTA', lpr.cta_score, lpr.cta_feedback], ['Trust', lpr.trust_score, lpr.trust_feedback]].filter(x => x[2]);
+                    const ux = subs.filter(x => x[0] === 'CTA' || x[0] === 'Trust');
+                    const copy = subs.filter(x => x[0] === 'Headline' || x[0] === 'Value prop');
+                    const wins = (Array.isArray(lpr.quick_wins) && lpr.quick_wins.length ? lpr.quick_wins : (Array.isArray(lpr.top_issues) ? lpr.top_issues : [])).slice(0, 4);
+                    const crit = (Array.isArray(result.issues) ? result.issues : []).filter(it => it && /visual|creative|image/i.test(String(it.title || '')));
+                    if (!subs.length && !wins.length && !crit.length) return null;
+                    const row = (x, i) => (<li key={i} className="text-sm text-gray-700" style={{ lineHeight: 1.5 }}><b>{x[0]} · {typeof x[1] === 'number' ? x[1] + '/10' : '-'}.</b> {x[2]}</li>);
+                    return (
+                      <div className="mt-5 rounded-xl border p-4" style={{ borderColor: '#cfe0f3', background: '#f7fafe' }}>
+                        <h3 className="text-xs font-bold uppercase tracking-wide mb-3" style={{ color: '#0a66c2' }}>What the roast says to improve (product suggestions)</h3>
+                        <div className="grid sm:grid-cols-3 gap-4">
+                          <div><div className="text-[11px] font-bold uppercase tracking-wide text-gray-500 mb-1">Landing page copy{typeof lpr.overall_score === 'number' && lpr.overall_score > 0 ? ' · ' + lpr.overall_score + '/10 overall' : ''}</div><ul className="space-y-2 list-none pl-0">{copy.map(row)}{wins.length > 0 && <li className="text-sm text-gray-700" style={{ lineHeight: 1.5 }}><b>Quick wins.</b> {wins.join(' · ')}</li>}</ul></div>
+                          <div><div className="text-[11px] font-bold uppercase tracking-wide text-gray-500 mb-1">Landing page UX (next step and trust)</div><ul className="space-y-2 list-none pl-0">{ux.length ? ux.map(row) : <li className="text-sm text-gray-500">The roast found nothing to change here.</li>}</ul></div>
+                          <div><div className="text-[11px] font-bold uppercase tracking-wide text-gray-500 mb-1">Creative</div><ul className="space-y-2 list-none pl-0">{crit.length ? crit.map((it, i) => <li key={i} className="text-sm text-gray-700" style={{ lineHeight: 1.5 }}><b>{it.title} · {typeof it.score === 'number' ? it.score + '/10' : '-'}.</b> {it.explanation}</li>) : <li className="text-sm text-gray-500">The roast found nothing to change here.</li>}</ul></div>
+                        </div>
+                      </div>
+                    );
+                  })()}
+
                   {/* Pre-set CTA button recommendation */}
                   {result.fix_kit.button_cta && !(fixCaseUi(result) || {}).keepAd && (
                     <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
