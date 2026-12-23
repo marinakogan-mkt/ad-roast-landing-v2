@@ -8,6 +8,7 @@
 // description and the roast's visual/headline critique), never from outside facts.
 import { fixKitLimits, adLen } from './_platform-rules.js';
 import { wordTrimTo, isDangling } from './_fixkit-lazy.js';
+import { bodyComplete, fitWholeSentences } from './_copy-pass.js';
 
 export const CREATIVE_MODEL_DEFAULT = 'claude-sonnet-5';
 
@@ -82,7 +83,9 @@ export function danglingFields(rec) {
     });
   }
   // The AD BODY (a plain string) is repaired too (Marina 21 Dec: the body 'One live view of every program health so' was cut).
-  if (typeof fk.body === 'string' && fk.body.trim() && isDangling(fk.body.trim())) out.push({ field: 'body', index: -1, text: fk.body.trim() });
+  // A body that does not end a sentence counts as cut too ("ClickUp's Skills feature"); the copy pass on open
+  // normally fixes it first, this stays as the fallback.
+  if (typeof fk.body === 'string' && fk.body.trim() && (isDangling(fk.body.trim()) || !bodyComplete(fk.body))) out.push({ field: 'body', index: -1, text: fk.body.trim() });
   return out;
 }
 
@@ -99,8 +102,8 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
   for (const it of items) {
     const max = it.field === 'body' ? l.body : (it.field === 'creative_headlines' ? l.creative_headline : l.headline);
     const b = backup.find((x) => x.field === it.field && x.index === it.index && x.text);
-    const cand = b ? (adLen(b.text, l.key) <= max ? b.text : wordTrimTo(b.text, max, l.key)) : null;
-    if (cand && !isDangling(cand)) setT(it.field, it.index, cand); else rest.push({ ...it, max });
+    const cand = b ? (adLen(b.text, l.key) <= max ? b.text : (it.field === 'body' ? fitWholeSentences(b.text, max, l.key) : wordTrimTo(b.text, max, l.key))) : null;
+    if (cand && !isDangling(cand) && (it.field !== 'body' || bodyComplete(cand))) setT(it.field, it.index, cand); else rest.push({ ...it, max });
   }
   if (rest.length && apiKey) {
     model = model || process.env.FIXKIT_CREATIVE_MODEL || CREATIVE_MODEL_DEFAULT;
@@ -115,7 +118,7 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
       const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
       const m = t && t.match(/\{[\s\S]*\}/);
       const obj = m ? JSON.parse(m[0]) : {};
-      rest.forEach((r, k) => { const nt = String(obj['r' + k] || '').replace(/\s+/g, ' ').trim(); if (nt && adLen(nt, l.key) <= r.max && !isDangling(nt)) setT(r.field, r.index, nt); });
+      rest.forEach((r, k) => { const nt = String(obj['r' + k] || '').replace(/\s+/g, ' ').trim(); if (nt && adLen(nt, l.key) <= r.max && !isDangling(nt) && (r.field !== 'body' || bodyComplete(nt))) setT(r.field, r.index, nt); });
     } catch (e) { /* keep as is */ } finally { clearTimeout(tm); }
   }
   return { fixed, total: items.length, usage, calls: rest.length && apiKey ? 1 : 0 };

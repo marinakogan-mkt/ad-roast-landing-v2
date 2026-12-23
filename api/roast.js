@@ -9,7 +9,8 @@ import { videoStoryboard, adIsVideo } from './_vframes.js';
 import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform, logClaudeUsage } from './_adlibrary.js';
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
 import { attachFixCase } from './_fix-case.js';
-import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom } from './_platform-rules.js';
+import { copyPass, applyCopyPass, bodyComplete } from './_copy-pass.js';
+import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom, creativeRequired } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
 import { r2PutShot, r2Ready } from './_r2.js';
@@ -1264,6 +1265,20 @@ Return the JSON object defined in the output contract. All fields required.`;
             const pageHeadline = pageHeadlineFrom({ landingText: landingPageContent || landingCopy || '', headlineFeedback: parsed.landing_page_roast && parsed.landing_page_roast.headline_feedback });
             await enforceFixKit(parsed, { platform, adFormat, company, lim, t0: _t0, ...fixKitImg, pageHeadline });
           } catch (e) { console.error('[AdRoast] fixkit-enforce error:', e && e.message); }
+          /* COPY PASS (Marina, voice 21 Dec 2026): title, image headline and ad body rewritten from the roast's
+             positioning and its lowest dimensions, body complete before "see more" (api/_copy-pass.js). Only those
+             fields change; skipped when the handler is past 30s (60s cap) or FIXKIT_COPY=off. */
+          try {
+            if (String(process.env.FIXKIT_COPY || 'on').toLowerCase() !== 'off' && Date.now() - _t0 < 30000 && process.env.ANTHROPIC_API_KEY) {
+              const rec = { platform, adFormat, company, icp: icpDescription, adCopy, adHeadline: _adHeadlineIn || '', result: parsed };
+              const cp = await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY, withCreative: creativeRequired(lim, fixKitImg) || (Array.isArray(parsed.fix_kit.creative_headlines) && parsed.fix_kit.creative_headlines.length > 0) });
+              try { logClaudeUsage('fixkit-copy', cp.model || 'copy', { usage: { input_tokens: cp.usage.in, output_tokens: cp.usage.out } }, 'img=0'); } catch (e) {}
+              const changed = applyCopyPass(parsed.fix_kit, cp, { platform, format: adFormat });
+              console.log(`[AdRoast] fixkit-copy platform=${lim.key} model=${cp.model} ok=${cp.ok} calls=${cp.calls} changed=${changed.join('|')} left=${(cp.violations || []).length} tok_in=${cp.usage.in} tok_out=${cp.usage.out}`);
+            } else if (parsed.fix_kit && !bodyComplete(parsed.fix_kit.body)) {
+              parsed.fix_kit.body = ''; parsed.fix_kit.needs_rewrite = true;
+            }
+          } catch (e) { console.error('[AdRoast] fixkit-copy error:', e && e.message); }
         }
 
         console.log('[AdRoast] LP score:', parsed.landing_page_roast.overall_score);

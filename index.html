@@ -1356,7 +1356,7 @@
       const items = (v) => (Array.isArray(v) ? v : []).map(x => typeof x === 'string' ? { angle: '', text: x } : (x && typeof x === 'object' ? { angle: String(x.angle || ''), text: String(x.text || ''), score: (typeof x.score === 'number' ? x.score : null), why: String(x.why || '') } : null)).filter(x => x && x.text.trim());
       const google = /google/i.test(platform || '');
       let text = google
-        ? items((fk && fk.headlines) || []).map((h, i) => ({ ...h, angle: h.angle || ((fk.headline_angles || [])[i] || '') }))
+        ? items((fk && fk.headlines) || []).map((h, i) => ({ ...h, angle: h.angle || ((fk.headline_angles || [])[i] || ''), why: h.why || ((fk.headline_whys || [])[i] || '') }))
         : items(fk && fk.bar_headlines);
       if (!text.length && !google && fk) {
         const legacy = [];
@@ -8386,7 +8386,7 @@
                             <div key={i}>
                               <AngleTag angle={h.angle} />
                               <CopyLine text={h.text} />
-                              {h.score ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}><b style={{ color: h.score >= 7 ? '#15803d' : h.score >= 5 ? '#b45309' : '#b91c1c' }}>{h.score}/10</b> · {h.why}</p> : null}
+                              {h.score ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}><b style={{ color: h.score >= 7 ? '#15803d' : h.score >= 5 ? '#b45309' : '#b91c1c' }}>{h.score}/10</b> · {h.why}</p> : h.why ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}>{h.why}</p> : null}
                             </div>
                           ))}
                           {cf.overlay_after && (
@@ -8413,6 +8413,7 @@
                               <div key={i}>
                                 <AngleTag angle={h.angle} />
                                 <CopyLine text={h.text} />
+                                {h.why ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}>{h.why}</p> : null}
                               </div>
                             ))}
                           </div>
@@ -8423,6 +8424,7 @@
                       <div>
                         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Ad body</h3>
                         <CopyLine text={result.fix_kit.body} muted />
+                        {result.fix_kit.body_why ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}>{result.fix_kit.body_why}</p> : null}
                       </div>
                       {Array.isArray(result.fix_kit.descriptions) && result.fix_kit.descriptions.length > 0 && (
                         <div>

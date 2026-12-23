@@ -166,7 +166,9 @@ export async function lazyRepairFixKit(parsed, { platform = 'meta', format = '',
     disconnects: parsed.ad_landing_mismatch && parsed.ad_landing_mismatch.disconnects,
   };
   const check = () => validateFixKit({ platform, format, fixKit: fk, company, knownBrands, experiments: parsed.experiments, hasImage, isVideo, requireAngles: false, pageHeadline: '', ...advice })
-    .filter((x) => x.rule === 'length');
+    // The ad body is never shortened here: a body cut to fit read as a broken sentence ('...health, so', Marina
+    // 21 Dec 2026). The copy pass on open (api/_copy-pass.js, hook in roast-view.js) rewrites it complete instead.
+    .filter((x) => x.rule === 'length' && x.field !== 'body');
 
   let v = check();
   if (!v.length) return { ...empty, reason: 'within-limits' };

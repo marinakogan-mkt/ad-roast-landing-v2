@@ -12,6 +12,7 @@ import { roastVer } from './_roast-version.js';
 import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION } from './_platform-rules.js';
+import { copyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
 import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
@@ -533,6 +534,45 @@ export default async function handler(req, res) {
         }
       } catch (e) { /* migration is best-effort; never block serving the stored report */ }
 
+      /* AD BODY ON OPEN (Marina, voice 21 Dec 2026, ped-1221-fixkit-ad-body-truncado-titulos-modelo): an old roast
+         whose fix-kit body was saved CUT ('...every program's health, so'), longer than what shows before "see more"
+         (LinkedIn 125 on a phone), or with line breaks / emoji, gets ONE copy pass (api/_copy-pass.js) and keeps only
+         its new body: written complete within the limit, never cut. Titles and image headlines already shown stay.
+         Same switch (FIXKIT_LAZY=1) and daily cap as the other lazy steps, lock, bots never trigger it, saved once.
+         PREVIEW ONLY: ?copypass=1 runs the full pass (titles, image headlines and body) in memory and saves nothing,
+         to compare before/after on a real roast. */
+      let _copyPv = null;
+      try {
+        const fk0 = rec.result && rec.result.fix_kit;
+        const plat0 = rec.platform || (rec.result && rec.result.platform) || 'linkedin';
+        const pv = process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.copypass) === '1';
+        if (fk0 && typeof fk0 === 'object' && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])) {
+          if (!pv && process.env.FIXKIT_LAZY === '1' && rec.body_pass !== COPY_PASS_VERSION && bodyProblem(fk0.body, plat0, rec.adFormat || '')) {
+            const dk = 'usage:creativelazy:' + new Date().toISOString().slice(0, 10);
+            const cap = parseInt(process.env.FIXKIT_CREATIVE_CAP || '150', 10) || 150;
+            let used = 0; try { used = parseInt((await redis.get(dk)) || '0', 10) || 0; } catch (e) {}
+            const lk = 'roast:bodypass:' + id; let got = false;
+            try { got = (await redis.set(lk, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
+            if (got && used < cap) {
+              try {
+                const why = bodyProblem(fk0.body, plat0, rec.adFormat || '');
+                const out = await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+                try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {}
+                rec.body_pass = COPY_PASS_VERSION;
+                if (out.ok && out.out.body) {
+                  rec.body_pass_backup = fk0.body;
+                  fk0.body = out.out.body; fk0.body_why = out.out.body_why || '';
+                  rec.body_pass_ts = new Date().toISOString();
+                } else if (why === 'cut') { rec.body_pass_backup = fk0.body; fk0.body = ''; fk0.needs_rewrite = true; }
+                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+                console.log(`[AdRoast] body-pass id=${id} why=${why} ok=${out.ok} model=${out.model} calls=${out.calls} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
+              } catch (e) { console.error('[AdRoast] body-pass error', e && e.message); }
+              finally { try { await redis.del(lk); } catch (e) {} }
+            }
+          }
+        }
+      } catch (e) { /* best-effort; serve the stored report */ }
+
       /* LAZY FIX-KIT REPAIR ON OPEN (Marina, bandeja card adroast-1217-limites-plataforma-fixkit,
          18 Dec 2026). Old roasts saved before the live limits fix can carry a fix_kit field over
          its platform limit. When a human opens such a roast, regenerate ONLY the over-limit field
@@ -692,6 +732,18 @@ export default async function handler(req, res) {
         }
       } catch (e) { /* best-effort */ }
 
+      // PREVIEW ONLY (?copypass=1, never production): the full copy pass in memory, after every lazy step, nothing saved.
+      try {
+        if (process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.copypass) === '1' && process.env.ANTHROPIC_API_KEY && rec.result && rec.result.fix_kit) {
+          const plat1 = rec.platform || rec.result.platform || 'linkedin';
+          rec = JSON.parse(JSON.stringify(rec));
+          const out = await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+          const changed = applyCopyPass(rec.result.fix_kit, out, { platform: plat1, format: rec.adFormat || '' });
+          _copyPv = { ran: true, ok: out.ok, model: out.model, calls: out.calls, changed, left: (out.violations || []).length, err: out.err || null, positioning: out.out && out.out.positioning };
+          console.log(`[AdRoast] copy-pass PREVIEW id=${id} ok=${out.ok} model=${out.model} changed=${changed.join('|')} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
+        }
+      } catch (e) { _copyPv = { ran: true, ok: false, err: String(e && e.message).slice(0, 80) }; }
+
       /* FIX CASE AT VIEW TIME (Marina, 20 dic 2026): roasts saved before the landing rule have no
          fix_case. Compute it here from the stored scores (pure code, no model call, no API cost,
          nothing written back) so an old roast opens with the same suggestion a new one has. */
@@ -707,6 +759,7 @@ export default async function handler(req, res) {
         result: viewResult,
         creative_lazy_dbg: _cdbg,
         creative_pass_dbg: _cp,
+        ...(_copyPv ? { copy_pass_dbg: _copyPv } : {}),
         icp: rec.icp || '',
         platform: rec.platform || 'meta',
         company: rec.company || '',
