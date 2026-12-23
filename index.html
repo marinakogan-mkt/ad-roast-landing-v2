@@ -1613,7 +1613,7 @@
         ];
         const W = 760, PAD = 40, GAP = 40, FONT = '-apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
         const mc = document.createElement('canvas').getContext('2d'); mc.font = '500 22px ' + FONT;
-        const lay = cards.map((c) => { const lines = wrap(mc, c.body, W - 48).slice(0, 7); const ih = c.img ? Math.min(Math.round(W * (c.img.height || c.img.naturalHeight) / (c.img.width || c.img.naturalWidth)), 760) : 0; return { lines, ih }; });
+        const lay = cards.map((c) => { let lines = wrap(mc, c.body, W - 48); const sm = (window.__seeMore && window.__seeMore.lines) || 7; if (lines.length > sm) { lines = lines.slice(0, sm); lines[sm - 1] = String(lines[sm - 1]).replace(/\s+\S*$/, '') + ' ... see more'; } const ih = c.img ? Math.min(Math.round(W * (c.img.height || c.img.naturalHeight) / (c.img.width || c.img.naturalWidth)), 760) : 0; return { lines, ih }; });
         const bodyH = Math.max(...lay.map((l) => l.lines.length)) * 30 + 24, imgH = Math.max(...lay.map((l) => l.ih)), barH = cards.some((c) => c.caption) ? 130 : 96;
         const cardH = 76 + bodyH + imgH + barH, H = PAD + 56 + cardH + PAD + 36;
         const cv = document.createElement('canvas'); cv.width = PAD * 2 + W * 2 + GAP; cv.height = H; const ctx = cv.getContext('2d');
