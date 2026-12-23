@@ -1532,6 +1532,70 @@
       return (<React.Fragment><div ref={hostRef} style={{ display: ok ? 'block' : 'none' }} />{ok === true ? null : (ok === false ? fallback : <div className="min-h-[96px]" style={{ background: '#f1f5f9' }} />)}</React.Fragment>);
     };
 
+
+    /* SHARE BEFORE / AFTER AS ONE IMAGE (Marina, voice 23 Dec 2026: "So we can actually share the before and after. Not only as a copy but also as an image").
+       One plain PNG, Before and After side by side: the real ad as it runs today and the rewritten one (exact creative when the browser
+       canvas can rebuild it, else the original creative unchanged). Desktop: download; phone: the share sheet when the browser can share files. */
+    const ShareBeforeAfter = ({ result, platform }) => {
+      const [busy, setBusy] = useState(false); const [msg, setMsg] = useState('');
+      const wrap = (ctx, text, maxW) => { const words = String(text || '').split(/\s+/).filter(Boolean); const lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; };
+      const loadImg = (src) => new Promise((res) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+      const build = async () => {
+        const id = result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '';
+        const fk = result.fix_kit || {}; const fam = fixKitFamilies(fk, platform); const cf = fk.creative_fix || {};
+        let d = {}; try { d = await (await fetch('/api/roast-view?id=' + encodeURIComponent(id))).json(); } catch (e) {}
+        const raw = String(d.adCopy || ''); const m = raw.match(/Primary text:\s*([\s\S]*?)(?:\n\s*Headline:|\n\s*CTA:|\n\s*Image text:|$)/i);
+        const nn = (t) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return /^\(?none\)?$/i.test(t) ? '' : t; };
+        const beforeBody = nn(m ? m[1] : raw);
+        const brand = d.company || 'Your brand';
+        const mh = raw.match(/\n\s*Headline:\s*(.+)/i), mcta = raw.match(/\n\s*CTA:\s*(.+)/i);
+        const orig = (fam.creative.length && id) ? await loadImg('/api/roast-view?action=creative&id=' + encodeURIComponent(id)) : null;
+        let afterImg = orig;
+        if (orig && Array.isArray(cf.title_rects) && cf.title_rects.length && fam.creative[0]) { try { const cv = composeAfter(orig, cf.title_rects, fam.creative[0].text); if (cv) afterImg = cv; } catch (e) {} }
+        const cards = [
+          { label: 'BEFORE', color: '#6b7280', body: beforeBody, img: orig, headline: nn(d.adHeadline || (mh ? mh[1] : '')), cta: nn(d.adCta || (mcta ? mcta[1] : '')), caption: '' },
+          { label: 'AFTER', color: '#0a66c2', body: fk.body || '', img: afterImg, headline: (fam.text[0] || {}).text || '', cta: fk.button_cta || (fk.ctas || [])[0] || '', caption: (afterImg === orig && fam.creative[0]) ? 'New image headline: ' + fam.creative[0].text : '' }
+        ];
+        const W = 760, PAD = 40, GAP = 40, FONT = '-apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+        const mc = document.createElement('canvas').getContext('2d'); mc.font = '500 22px ' + FONT;
+        const lay = cards.map((c) => { const lines = wrap(mc, c.body, W - 48).slice(0, 7); const ih = c.img ? Math.min(Math.round(W * (c.img.height || c.img.naturalHeight) / (c.img.width || c.img.naturalWidth)), 760) : 0; return { lines, ih }; });
+        const bodyH = Math.max(...lay.map((l) => l.lines.length)) * 30 + 24, imgH = Math.max(...lay.map((l) => l.ih)), barH = cards.some((c) => c.caption) ? 130 : 96;
+        const cardH = 76 + bodyH + imgH + barH, H = PAD + 56 + cardH + PAD + 36;
+        const cv = document.createElement('canvas'); cv.width = PAD * 2 + W * 2 + GAP; cv.height = H; const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, cv.width, cv.height);
+        cards.forEach((c, k) => {
+          const x = PAD + k * (W + GAP), y = PAD + 56;
+          ctx.fillStyle = c.color; ctx.font = '800 26px ' + FONT; ctx.textBaseline = 'alphabetic'; ctx.fillText(c.label, x, PAD + 36);
+          ctx.fillStyle = '#fff'; ctx.fillRect(x, y, W, cardH); ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 2; ctx.strokeRect(x, y, W, cardH);
+          ctx.fillStyle = '#0a66c2'; ctx.beginPath(); ctx.arc(x + 40, y + 38, 20, 0, 7); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '700 22px ' + FONT; ctx.textAlign = 'center'; ctx.fillText(String(brand).charAt(0).toUpperCase(), x + 40, y + 46); ctx.textAlign = 'left';
+          ctx.fillStyle = '#111827'; ctx.font = '700 22px ' + FONT; ctx.fillText(String(brand).slice(0, 34), x + 72, y + 34);
+          ctx.fillStyle = '#9ca3af'; ctx.font = '400 16px ' + FONT; ctx.fillText('Sponsored', x + 72, y + 56);
+          ctx.fillStyle = '#374151'; ctx.font = '500 22px ' + FONT; lay[k].lines.forEach((ln, i) => ctx.fillText(ln, x + 24, y + 76 + 24 + i * 30));
+          const iy = y + 76 + bodyH;
+          if (c.img) { ctx.drawImage(c.img, x, iy, W, lay[k].ih); }
+          const by = iy + imgH; ctx.fillStyle = '#f9fafb'; ctx.fillRect(x, by, W, barH); ctx.fillStyle = '#e5e7eb'; ctx.fillRect(x, by, W, 2);
+          ctx.fillStyle = '#111827'; ctx.font = '700 22px ' + FONT; const co = c.caption ? 26 : 0; if (c.caption) { ctx.fillStyle = '#0a66c2'; ctx.font = '700 18px ' + FONT; ctx.fillText(wrap(ctx, c.caption, W - 48)[0], x + 24, by + 30); ctx.fillStyle = '#111827'; ctx.font = '700 22px ' + FONT; } const hl = wrap(ctx, c.headline, W - 48 - (c.cta ? 190 : 0)).slice(0, 2); hl.forEach((ln, i) => ctx.fillText(ln, x + 24, by + 38 + co + i * 28));
+          if (c.cta) { ctx.font = '600 18px ' + FONT; const tw = Math.min(ctx.measureText(c.cta).width + 36, 170); ctx.strokeStyle = '#d1d5db'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x + W - 24 - tw, by + 30 + co, tw, 38, 19) : ctx.rect(x + W - 24 - tw, by + 30 + co, tw, 38); ctx.stroke(); ctx.fillStyle = '#6b7280'; ctx.textAlign = 'center'; ctx.fillText(String(c.cta).slice(0, 16), x + W - 24 - tw / 2, by + 55 + co); ctx.textAlign = 'left'; }
+        });
+        ctx.fillStyle = '#9ca3af'; ctx.font = '600 18px ' + FONT; ctx.fillText('Roasted by AdRoast  ·  adroast.in', PAD, H - 22);
+        return { cv, brand };
+      };
+      const go = async () => {
+        if (busy) return; setBusy(true); setMsg('');
+        try {
+          const { cv, brand } = await build();
+          const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+          const name = String(brand).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-before-after.png';
+          const file = new File([blob], name, { type: 'image/png' });
+          if (/Android|iPhone|iPad/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Before and after' }); setMsg('Shared'); setBusy(false); return; } catch (e) { if (e && e.name === 'AbortError') { setBusy(false); return; } } }
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); setMsg('Image saved');
+        } catch (e) { setMsg('Could not build the image'); }
+        setBusy(false); setTimeout(() => setMsg(''), 2500);
+      };
+      return (<div className="mb-3 flex items-center gap-2"><button onClick={go} disabled={busy} data-share-ba="1" className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-gray-700 hover:border-blue-300 hover:text-blue-700 transition-colors cursor-pointer"><Icon name="copy" className="w-3.5 h-3.5" /> {busy ? 'Building the image...' : 'Share Before and After as an image'}</button>{msg && <span className="text-xs text-gray-500">{msg}</span>}</div>);
+    };
+
     const AdMockup = ({ headline, imageText, imageSub, body, cta, brand = 'Your brand', logoDomain = '', noImage = false, afterImg = null, origSrc = '' }) => (
       <div className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm select-none" style={{ cursor: 'default' }}>
         <div className="p-3 flex items-center gap-2">
@@ -8466,6 +8530,7 @@
                     );
                   })()}
                   {/* Visual before-vs-after: the rewrite rendered as a real ad + landing hero */}
+                  {!(fixCaseUi(result) || {}).keepAd && <ShareBeforeAfter result={result} platform={platform} />}
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="sparkles" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> {(fixCaseUi(result) || {}).keepAd ? 'Your ad: keep it as it runs today' : ((fixCaseUi(result) || {}).adTitle || 'Your rewritten ad')}{(fixCaseUi(result) || {}).recAd ? ' · recommended' : ''}</h3>
