@@ -11,6 +11,12 @@
 const RULES = /*RULES-JSON-START*/{
   "version": "2026-12-11",
   "last_checked": "2026-10-31",
+  "visible_before_see_more": {
+    "why": "fix_kit.body is written to show COMPLETE before the feed's see-more cut (Marina, voice 21 Dec 2026), not to the platform maximum.",
+    "linkedin": "125. Measured 23 Dec 2026 on LinkedIn's own feed component (Ad Library ad detail, 14px, 3 lines, '...see more' over the end of line 3): ~205 chars visible in a desktop column (485-520px), 124-131 in a phone column (343px). LinkedIn Help a426534: use up to 150 characters to avoid truncation. The phone is the binding case.",
+    "meta": "125. Meta's widely cited primary-text length before the feed cut (Meta ads guide recommends 50-150; no official cut figure found).",
+    "google": "90. One RSA description, hard limit, no see-more."
+  },
   "source_urls": {
     "google-rsa": "https://support.google.com/google-ads/answer/7684791?hl=en",
     "google-editorial": "https://support.google.com/adspolicy/answer/6021546?hl=en",
@@ -31,12 +37,14 @@ const RULES = /*RULES-JSON-START*/{
       "headline_max": 200,
       "description_max": 300,
       "intro_truncate": 150,
+      "intro_visible": 125,
       "headline_truncate": 70,
       "description_truncate": 100,
       "emoji_max": 10
     },
     "meta": {
       "primary_truncate": 125,
+      "primary_visible": 125,
       "headline_truncate": 40,
       "description_truncate": 30
     },
@@ -70,7 +78,7 @@ const RULES = /*RULES-JSON-START*/{
       },
       "linkedin": {
         "headline": "linkedin.headline_truncate",
-        "body": "linkedin.intro_truncate",
+        "body": "linkedin.intro_visible",
         "cta": "linkedin.headline_truncate",
         "button": true,
         "bar": true,
@@ -82,7 +90,7 @@ const RULES = /*RULES-JSON-START*/{
       },
       "meta": {
         "headline": 27,
-        "body": "meta.primary_truncate",
+        "body": "meta.primary_visible",
         "cta": "@headline",
         "button": true,
         "bar": true,

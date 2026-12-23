@@ -1,0 +1,250 @@
+/* COPY PASS (Marina, voice 21 Dec 2026; ped-1221-fixkit-ad-body-truncado-titulos-modelo and
+   ped-1221-ad-body-limite-ver-mas-miercoles). Writes the three pieces of ad copy she found weak, from the
+   POSITIONING the roast already worked out, instead of from the ad's words:
+     - titles: the line under the image next to the button (LinkedIn, Meta) or the text headlines (Google);
+     - creative_headlines: the words ON the image (only when the ad has an image to rewrite);
+     - body: the ad's paragraph, written COMPLETE inside the part the buyer sees BEFORE "see more"
+       (fixKitLimits(...).body: LinkedIn 125 = what a phone shows in 3 lines, measured 23 Dec 2026 on the
+       LinkedIn Ad Library feed component; Meta 125; Google 90 hard). Never cut: a body that does not fit is
+       rewritten, and if the rewrite still fails only whole sentences are kept.
+   Each option carries one line ("improves") naming the roast dimension it fixes.
+   One call, no image, no thinking, short output. It only replaces those fields: scores, issues, landing
+   critique, experiments and next steps are never touched. Pure helpers are exported for the offline test. */
+import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies } from './_platform-rules.js';
+
+export const COPY_PASS_VERSION = 1;
+/* Opus 5.5 by default: on the 5 test roasts (23 Dec, same prompt) it used the real proof in each roast (Mailchimp's
+   27x ROI and 14-day trial, Databricks' named exec) and passed every rule on the first try; Sonnet 5 invented counts
+   ("five tools") and needed a retry on 3 of 5. ~2c per roast at effort low ($4/$20 per MTok). Sonnet 5 is the fallback. */
+export const COPY_MODEL_DEFAULT = 'claude-opus-5-5';
+export const COPY_MODEL_FALLBACK = 'claude-sonnet-5';
+/* Opus 5.5 rejects thinking:disabled (400): thinking is omitted and effort set low. Sonnet 5 takes disabled. */
+export function modelParams(model) {
+  return /opus-5-5|sonnet-5-5|fable/.test(String(model)) ? { output_config: { effort: 'low' } } : { thinking: { type: 'disabled' } };
+}
+
+const DASH = /[\u2013\u2014]/;
+const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;
+const CONNECTOR_END = /\b(a|an|the|and|or|but|of|to|for|with|at|by|from|as|into|than|your|our|their|its|so|that|because|while|which|when|where|who|plus|via|per|yet|is|are|will|can)$/i;
+
+const txt = (x) => (x && typeof x === 'object') ? String(x.text || '') : String(x || '');
+
+/* A body is complete when it ends a sentence (. ! ?, optionally followed by a closing quote or bracket)
+   and its last word is not a connector. Catches every cut seen in saved roasts ('health, so',
+   "Skills feature", 'with triggers', 'so every'). */
+export function bodyComplete(t) {
+  t = String(t || '').trim();
+  if (!t) return false;
+  if (!/[.!?]["'\u201d\u2019)\]]*$/.test(t)) return false;
+  const core = t.replace(/[.!?"'\u201d\u2019)\]]+$/, '').trim();
+  return !CONNECTOR_END.test(core);
+}
+
+/* What a saved body owes: 'cut' (ends mid-sentence), 'over' (longer than what shows before "see more"),
+   'format' (line breaks or emoji eat the visible lines), or '' when it is fine. */
+export function bodyProblem(body, platform, format) {
+  const t = String(body || '').trim();
+  if (!t) return '';
+  const l = fixKitLimits(platform, format);
+  if (!bodyComplete(t)) return 'cut';
+  if (l.body && adLen(t, l.key) > l.body) return 'over';
+  if (/\n/.test(t) || EMOJI.test(t)) return 'format';
+  return '';
+}
+
+/* Keep whole sentences while they fit; '' when not even the first one does. Never cuts inside a sentence. */
+export function fitWholeSentences(t, max, key) {
+  const parts = String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+  let acc = '';
+  for (const s of parts) {
+    const next = acc ? acc + ' ' + s : s;
+    if (adLen(next, key) > max) break;
+    acc = next;
+  }
+  return bodyComplete(acc) ? acc : '';
+}
+
+/* The roast's own findings, compact: what the copy must start from. */
+export function roastBrief(rec) {
+  const r = rec.result || {};
+  const fk = r.fix_kit || {};
+  const lp = r.landing_page_roast || {};
+  const mm = r.ad_landing_mismatch || {};
+  const dims = (Array.isArray(r.issues) ? r.issues : []).map((i) => `- ${i.title || i.category} ${i.score}/10: ${String(i.explanation || '').slice(0, 220)}`).join('\n');
+  const job = r.ad_job && r.ad_job.label ? `${r.ad_job.label}${r.ad_job.dims ? ' (' + Object.entries(r.ad_job.dims).map(([k, v]) => k + ' ' + v).join(', ') + ')' : ''}` : '';
+  const oldTitles = familyItems(/google/i.test(rec.platform || '') ? fk.headlines : (fk.bar_headlines || fk.headlines)).map((x) => x.text);
+  const disc = (Array.isArray(mm.disconnects) ? mm.disconnects : []).map((d) => `- ${d.problem}: ${d.fix}`).join('\n');
+  return [
+    `Advertiser: ${rec.company || 'unknown'}`,
+    `Buyer (ICP): ${String(rec.icp || '').slice(0, 500)}`,
+    r.icp_mismatch ? `Buyer fit read: ${r.icp_mismatch}` : '',
+    job ? `Ad job: ${job}` : '',
+    `Ad text today: ${String(rec.adCopy || '').slice(0, 700)}`,
+    rec.adHeadline ? `Title today (under the image): ${rec.adHeadline}` : '',
+    fk.creative_fix && fk.creative_fix.headline_before ? `Headline on the image today: ${fk.creative_fix.headline_before}` : '',
+    `Overall ad score: ${r.overall_score}/10`,
+    `Dimensions the roast scored:\n${dims}`,
+    `Landing page ${lp.overall_score}/10. Headline: ${String(lp.headline_feedback || '').slice(0, 220)} CTA: ${String(lp.cta_feedback || '').slice(0, 200)} Trust: ${String(lp.trust_feedback || '').slice(0, 200)}`,
+    `Ad to landing match ${mm.alignment_score}/10: ${String(mm.verdict || '').slice(0, 260)}`,
+    disc ? `Disconnects:\n${disc}` : '',
+    oldTitles.length ? `Titles already proposed (do not repeat their key words): ${oldTitles.join(' | ')}` : '',
+    fk.landing_page_headline ? `Landing headline already proposed (do not repeat): ${fk.landing_page_headline}` : '',
+  ].filter(Boolean).join('\n');
+}
+
+const SYSTEM = `You write the ad copy of an AdRoast fix kit: the title, the headline on the image and the ad body. You start from POSITIONING, never from the ad's own words.
+
+STEP 1, POSITIONING (internal, but return it): two lines covering buyer (the role), pain (concrete, in the buyer's words, what goes wrong for them), promise (what the product makes true for them), proof gap (what the ad claims without proof and which real proof the inputs contain, if any) and mismatch (what the landing page does differently from the ad).
+
+STEP 2, COPY that follows from the positioning and fixes the lowest dimensions the roast scored:
+- titles: 3 options. On LinkedIn and Meta this is the line under the image, next to the button: it completes the image's message and pushes the click. On Google it is a text headline. Each option takes a different angle (pain, outcome, proof, objection, offer, urgency). Lead with the buyer's specific pain or a concrete, countable outcome. A title never repeats the headline on the image (today's or the new ones), the titles already proposed or the landing headline: no two shared content words.
+- creative_headlines: 3 options for the words ON the image, readable at thumbnail size: a hook, the benefit or the proof. Different from every title and from today's image headline.
+- body: ONE paragraph that shows COMPLETE before the platform's "see more" cut. The character budget is a hard maximum, spaces and punctuation included. One or two complete sentences that end with a period: the pain, then what the product makes true. No line breaks, no emoji, no hashtags, no exclamation marks, no question that the next line does not answer. A body that would need more room is a body that says less, never a longer one.
+- every option carries "improves": one line (max 14 words) that starts with the name of the dimension it lifts and its score today, e.g. "Benefit specificity 5/10: names the three things the view shows."
+
+RULES: use only facts in the inputs (never invent numbers, counts like "five tools", customers, quotes, awards or features). A "proof" angle needs real proof from the inputs (a number, a named exec, the page's own stat); with none, the product itself is the proof (what the buyer will see in the demo or the view), never "built for X" or "trusted by teams". Every option is specific to THIS buyer and THIS product: a line that would fit another vendor fails. Never name another company, product, customer, partner, competitor, analyst firm or ranking list; the advertiser's own name and products are fine. Write in the ad's language. Sentence case. No em dashes or en dashes. No cliches: unlock, supercharge, seamless, game-changer, revolutionize, next level, playbook, "from X to Y", "stop X, start Y", "turn X into Y". If a line could belong to any vendor in the category, rewrite it sharper. Count the characters of every string before you answer.
+
+Return ONLY JSON: {"positioning": "two lines", "titles": [{"angle": "", "text": "", "improves": ""}, x3], "creative_headlines": [{"angle": "", "text": "", "improves": ""}, x3] or null when told there is no image, "body": {"text": "", "improves": ""}}`;
+
+function limitsLine(l, withCreative) {
+  const google = l.key.startsWith('google');
+  return [
+    `titles: max ${l.headline} characters each (aim for ${Math.floor(l.headline * 0.9)} or fewer)${google ? ' (Google headline)' : ' (the line under the image)'}`,
+    withCreative ? `creative_headlines: max ${l.creative_headline} characters each` : 'creative_headlines: null (no image to rewrite)',
+    `body: max ${l.body} characters INCLUDING spaces (aim for ${Math.floor(l.body * 0.85)} to ${l.body - 5}); ${l.key === 'linkedin' ? 'LinkedIn shows about this much on a phone before "see more"' : l.key === 'meta' ? 'Meta shows about this much in the feed before "see more"' : 'one Google description, no "see more"'}`,
+  ].join('\n');
+}
+
+/* Violations of the copy rules, deterministic. */
+export function checkCopy(out, { platform, format, company = '', knownBrands = [], withCreative = false, avoid = [] } = {}) {
+  const l = fixKitLimits(platform, format);
+  const v = [];
+  const titles = familyItems(out && out.titles);
+  const creative = withCreative ? familyItems(out && out.creative_headlines) : [];
+  const body = String(out && out.body && (out.body.text || out.body) || '').trim();
+  const bad = (field, i, why) => v.push({ field, index: i, why });
+  if (titles.length < 3) bad('titles', -1, `needs 3 options, got ${titles.length}`);
+  if (withCreative && creative.length < 3) bad('creative_headlines', -1, `needs 3 options, got ${creative.length}`);
+  const lineRules = (field, arr, max) => arr.forEach((x, i) => {
+    const t = x.text;
+    if (adLen(t, l.key) > max) bad(field, i, `${adLen(t, l.key)} chars, max ${max}`);
+    if (DASH.test(t) || EMOJI.test(t)) bad(field, i, 'has a dash or emoji');
+    if (brandsIn(t, { company, knownBrands }).length) bad(field, i, 'names another company');
+    if (CONNECTOR_END.test(t.replace(/[.!?]+$/, '').trim())) bad(field, i, 'ends mid-phrase');
+  });
+  lineRules('titles', titles, l.headline);
+  lineRules('creative_headlines', creative, l.creative_headline || 40);
+  if (!body) bad('body', -1, 'missing');
+  else {
+    if (adLen(body, l.key) > l.body) bad('body', -1, `${adLen(body, l.key)} chars, max ${l.body}`);
+    if (!bodyComplete(body)) bad('body', -1, 'does not end a complete sentence');
+    if (/\n/.test(body) || EMOJI.test(body) || DASH.test(body) || /#\w/.test(body) || /!/.test(body)) bad('body', -1, 'line break, emoji, dash, hashtag or exclamation');
+    if (brandsIn(body, { company, knownBrands }).length) bad('body', -1, 'names another company');
+  }
+  // Sameness: titles vs titles, titles vs image headlines (new and today), and vs the lines to avoid.
+  const pool = [...titles.map((x, i) => ({ f: 'titles', i, t: x.text })), ...creative.map((x, i) => ({ f: 'creative_headlines', i, t: x.text }))];
+  for (let a = 0; a < pool.length; a++) {
+    for (let b = a + 1; b < pool.length; b++) {
+      if (copySimilarity(pool[a].t, pool[b].t, company)) { bad(pool[b].f, pool[b].i, `repeats "${pool[a].t}"`); break; }
+    }
+    for (const t of avoid) if (t && copySimilarity(pool[a].t, t, company) === 'same') bad(pool[a].f, pool[a].i, `is the same as an existing line "${t}"`);
+  }
+  return v;
+}
+
+async function callModel(system, user, { apiKey, model, maxTokens = 3000, timeoutMs = 25000 }) {
+  const ctrl = new AbortController();
+  const tm = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model, max_tokens: maxTokens, ...modelParams(model), system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: user }] }),
+      signal: ctrl.signal,
+    });
+    const data = await r.json();
+    const usage = data && data.usage ? { in: data.usage.input_tokens || 0, out: data.usage.output_tokens || 0 } : { in: 0, out: 0 };
+    if (!data || data.error || data.stop_reason === 'refusal') return { obj: null, usage, err: data && data.error ? String(data.error.type || 'error') : (data && data.stop_reason) || 'empty' };
+    const t = Array.isArray(data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
+    const m = t && t.match(/\{[\s\S]*\}/);
+    return { obj: m ? JSON.parse(m[0]) : null, usage, err: m ? '' : 'no-json' };
+  } catch (e) {
+    return { obj: null, usage: { in: 0, out: 0 }, err: 'exc:' + String(e && e.message).slice(0, 60) };
+  } finally { clearTimeout(tm); }
+}
+
+/* Full pass: titles + creative headlines (when owed) + body. Returns { ok, out, violations, usage, calls }.
+   out is already cleaned: options that still break a rule after the one retry are dropped, and the body is
+   either complete and within the budget or '' (the caller then keeps what it had, never a cut text). */
+export async function copyPass(rec, { apiKey, model, withCreative = null, call = callModel } = {}) {
+  const platform = rec.platform || 'linkedin';
+  const format = rec.adFormat || '';
+  const l = fixKitLimits(platform, format);
+  const fk = (rec.result && rec.result.fix_kit) || {};
+  model = model || (typeof process !== 'undefined' && process.env && process.env.FIXKIT_COPY_MODEL) || COPY_MODEL_DEFAULT;
+  if (withCreative == null) withCreative = !!l.creative && (Array.isArray(fk.creative_headlines) && fk.creative_headlines.length > 0 || !!(fk.creative_fix && fk.creative_fix.headline_before));
+  const knownBrands = Array.isArray(rec.result && rec.result.named_third_parties) ? rec.result.named_third_parties : [];
+  const avoid = [fk.creative_fix && fk.creative_fix.headline_before, rec.adHeadline, fk.landing_page_headline].filter(Boolean);
+  const user = `Platform: ${platform}\nLIMITS:\n${limitsLine(l, withCreative)}\n\nROAST:\n${roastBrief(rec)}`;
+  const usage = { in: 0, out: 0 };
+  let calls = 0;
+  let res = await call(SYSTEM, user, { apiKey, model });
+  calls++; usage.in += res.usage.in; usage.out += res.usage.out;
+  if (!res.obj && model !== COPY_MODEL_FALLBACK) { // API error or refusal: one try on the fallback model
+    model = COPY_MODEL_FALLBACK;
+    res = await call(SYSTEM, user, { apiKey, model });
+    calls++; usage.in += res.usage.in; usage.out += res.usage.out;
+  }
+  let out = res.obj;
+  if (!out) return { ok: false, err: res.err, usage, calls };
+  let v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid });
+  if (v.length) {
+    const fixList = v.map((x) => `- ${x.field}${x.index >= 0 ? '[' + x.index + ']' : ''}: ${x.why}`).join('\n');
+    const retry = await call(SYSTEM, `${user}\n\nYOUR LAST ANSWER:\n${JSON.stringify(out)}\n\nIT BREAKS THESE RULES, rewrite only those items and return the whole JSON again:\n${fixList}`, { apiKey, model });
+    calls++; usage.in += retry.usage.in; usage.out += retry.usage.out;
+    if (retry.obj) { out = retry.obj; v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid }); }
+  }
+  // Clean: drop options still broken, body whole-sentences or ''.
+  const badIdx = (f) => new Set(v.filter((x) => x.field === f).map((x) => x.index));
+  const keep = (f, arr) => { const b = badIdx(f); return b.has(-1) && arr.length < 1 ? [] : arr.filter((_, i) => !b.has(i)); };
+  const clean = (arr) => (Array.isArray(arr) ? arr : []).map((x) => ({ angle: String(x && x.angle || '').trim(), text: txt(x).replace(/\s+/g, ' ').trim(), why: String(x && (x.improves || x.why) || '').trim() })).filter((x) => x.text);
+  const titles = keep('titles', clean(out.titles));
+  const creative = withCreative ? keep('creative_headlines', clean(out.creative_headlines)) : [];
+  let body = String(out.body && (out.body.text || out.body) || '').replace(/\s+/g, ' ').trim();
+  if (badIdx('body').size) body = fitWholeSentences(body, l.body, l.key);
+  return {
+    ok: titles.length > 0 || creative.length > 0 || !!body,
+    out: { positioning: String(out.positioning || '').trim(), titles, creative_headlines: creative, body, body_why: body ? String(out.body && out.body.improves || '').trim() : '' },
+    violations: v, usage, calls, model,
+  };
+}
+
+/* Puts a copy pass result into the fix kit. Only the copy fields change; a field the pass could not write
+   keeps its previous value (unless that value is itself a cut body, which is then emptied rather than
+   shown cut). Returns the list of fields replaced. */
+export function applyCopyPass(fk, res, { platform, format } = {}) {
+  const changed = [];
+  if (!fk || !res || !res.ok) return changed;
+  const o = res.out;
+  const google = /google|youtube/i.test(String(platform || ''));
+  if (o.titles.length >= 2) {
+    if (google) { fk.headlines = o.titles.map((x) => x.text); fk.headline_angles = o.titles.map((x) => x.angle); fk.headline_whys = o.titles.map((x) => x.why); }
+    else fk.bar_headlines = o.titles.map((x) => ({ angle: x.angle, text: x.text, why: x.why }));
+    changed.push('titles');
+  }
+  if (o.creative_headlines.length >= 2) {
+    fk.creative_headlines = o.creative_headlines.map((x) => ({ angle: x.angle, text: x.text, why: x.why }));
+    if (!fk.creative_fix || typeof fk.creative_fix !== 'object') fk.creative_fix = { headline_before: '', overlay_after: '', why: '' };
+    fk.creative_fix.headline_after = o.creative_headlines[0].text;
+    changed.push('creative_headlines');
+  }
+  if (o.body) { fk.body = o.body; fk.body_why = o.body_why || ''; changed.push('body'); }
+  else if (fk.body && !bodyComplete(fk.body)) { fk.body = ''; fk.needs_rewrite = true; }
+  if (o.positioning) fk.positioning = o.positioning;
+  fk.copy_pass = COPY_PASS_VERSION;
+  try { normalizeFixKitFamilies(fk, { platform, format }); } catch (e) {}
+  // normalize keeps {angle,text}; put the per-option line back.
+  if (!google && Array.isArray(fk.bar_headlines) && changed.includes('titles')) fk.bar_headlines = fk.bar_headlines.map((x, i) => ({ ...x, why: (o.titles[i] || {}).why || '' }));
+  if (Array.isArray(fk.creative_headlines) && changed.includes('creative_headlines')) fk.creative_headlines = fk.creative_headlines.map((x, i) => ({ ...x, why: (o.creative_headlines[i] || {}).why || '' }));
+  return changed;
+}

@@ -83,7 +83,7 @@ export function deterministicShorten(text, max, key) {
 
 /* Last resort: drop whole trailing words until it fits the platform metric, never mid-word; a
    single over-long word is hard-cut by characters. Never invents copy. */
-const DANGLERS = new Set('a an the and or but nor of to for with at by from as all into than your our their its my his her is are was were be been will can could should would if then also very actually really just only even still'.split(' '));
+const DANGLERS = new Set('a an the and or but nor of to for with at by from as all into than your our their its my his her is are was were be been will can could should would if then also very actually really just only even still so that because while which when where who whereas plus via per yet'.split(' '));
 /* A trimmed headline must never end mid-phrase ("Comment, approve, hire: all", "Collaborate on candidate").
    Marina, 20 Dec 2026: a saved title must never be a cut phrase. */
 export function isDangling(text) {
@@ -166,7 +166,9 @@ export async function lazyRepairFixKit(parsed, { platform = 'meta', format = '',
     disconnects: parsed.ad_landing_mismatch && parsed.ad_landing_mismatch.disconnects,
   };
   const check = () => validateFixKit({ platform, format, fixKit: fk, company, knownBrands, experiments: parsed.experiments, hasImage, isVideo, requireAngles: false, pageHeadline: '', ...advice })
-    .filter((x) => x.rule === 'length');
+    // The ad body is never shortened here: a body cut to fit read as a broken sentence ('...health, so', Marina
+    // 21 Dec 2026). The copy pass on open (api/_copy-pass.js, hook in roast-view.js) rewrites it complete instead.
+    .filter((x) => x.rule === 'length' && x.field !== 'body');
 
   let v = check();
   if (!v.length) return { ...empty, reason: 'within-limits' };
