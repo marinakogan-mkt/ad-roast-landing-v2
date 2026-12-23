@@ -2002,6 +2002,8 @@
         const sc = typeof r.adScore === 'number' ? r.adScore : null;
         const gv = sc != null ? SEV(sc) : null;
         const plat = platOf(r.platform);
+        // Expired report whose ad link also died and that has no ad text: nothing left to show or open.
+        if (r.expired && !cr.src && !r.head && !r.copy) return null;
         return (
           <a href={r.expired ? undefined : ('/?id=' + encodeURIComponent(r.reportId))} title={r.expired ? 'The full report expired (reports are kept 90 days). The ad and its score stay here.' : undefined} className={"block no-underline bg-white border rounded-2xl overflow-hidden" + (r.expired ? '' : ' card-lift')} style={{ borderColor: gv ? gv.bd : '#e8ecf1', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 22px rgba(11,15,26,.05)', cursor: r.expired ? 'default' : undefined }}>
             {/* The real ad creative, up top, like the live board (or the text ad when it has no image). */}
