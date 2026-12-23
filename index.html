@@ -4115,7 +4115,7 @@
       const [openOffers, setOpenOffers] = useState([]);
       const [openDeliv, setOpenDeliv] = useState([]);
       const [openSprint, setOpenSprint] = useState(null);
-      const [wwuTab, setWwuTab] = useState(() => { try { const h = (window.location.hash || '').replace('#', ''); return ['offer', 'examples', 'how', 'faq'].includes(h) ? h : 'offer'; } catch (e) { return 'offer'; } });
+      const [wwuTab, setWwuTab] = useState(() => { try { const h = (window.location.hash || '').replace('#', ''); return ['offer', 'deliverables', 'examples', 'how', 'faq'].includes(h) ? h : 'offer'; } catch (e) { return 'offer'; } });
       const [tier, setTier] = useState('roadmap');
       /* Quick "roast another ad" popup shown from the results header. */
       const [showReroast, setShowReroast] = useState(false);
@@ -6374,9 +6374,9 @@
           {/* TABS: one screen at a time, like the entry page */}
           <section id="wwu-tabs" className="max-w-5xl mx-auto px-4 pb-8 w-full scroll-mt-20">
             <div className="flex flex-nowrap justify-between sm:justify-start gap-0 sm:gap-2 border-b border-gray-200" role="tablist">
-              {[['offer', 'What we offer'], ['examples', 'Examples'], ['how', 'How it works'], ['faq', 'FAQs']].map(([k, l]) => (
+              {[['offer', 'What we offer'], ['deliverables', 'Deliverables'], ['examples', 'Examples'], ['how', 'How it works'], ['faq', 'FAQs']].map(([k, l]) => (
                 <button key={k} role="tab" aria-selected={wwuTab === k} data-wwu-tab={k} onClick={() => { setWwuTab(k); try { history.replaceState(null, '', '#' + k); } catch (e) {} }}
-                  className="bg-transparent border-none cursor-pointer font-semibold px-1.5 sm:px-5 py-3 whitespace-nowrap" style={{ fontSize: "clamp(12.5px, 3.5vw, 15.5px)", color: wwuTab === k ? '#0a66c2' : '#64748b', borderBottom: wwuTab === k ? '3px solid #0a66c2' : '3px solid transparent', marginBottom: -1 }}>{l}</button>
+                  className="bg-transparent border-none cursor-pointer font-semibold px-1 sm:px-4 py-3 whitespace-nowrap" style={{ fontSize: "clamp(10.5px, 3vw, 15.5px)", color: wwuTab === k ? '#0a66c2' : '#64748b', borderBottom: wwuTab === k ? '3px solid #0a66c2' : '3px solid transparent', marginBottom: -1 }}>{l}</button>
               ))}
             </div>
           </section>
@@ -6385,16 +6385,18 @@
           {/* PANELS: all four share one grid cell, so every tab has the same height and the page never jumps */}
           <div style={{ display: 'grid' }}>
           <div key="offer" data-wwu-panel="offer" aria-hidden={wwuTab !== 'offer'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'offer' ? 1 : 0, visibility: wwuTab === 'offer' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'offer' ? 'auto' : 'none' }}>
-          <section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
-              <div><div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
+<section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
+            <div><div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
             <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(28px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Two ways to work together.</h2>
             <p className="text-gray-400 mb-6 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>Same positioning first. You choose who ships it.</p>{ServiceOffer()}</div>
-              <div>{ServiceDeliverables()}</div>
-            </div>
           </section>
           </div>
-          <div key="examples" data-wwu-panel="examples" aria-hidden={wwuTab !== 'examples'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'examples' ? 1 : 0, visibility: wwuTab === 'examples' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'examples' ? 'auto' : 'none' }}>
+          <div key="deliverables" data-wwu-panel="deliverables" aria-hidden={wwuTab !== 'deliverables'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'deliverables' ? 1 : 0, visibility: wwuTab === 'deliverables' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'deliverables' ? 'auto' : 'none' }}>
+<section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
+            <div className="max-w-3xl">{ServiceDeliverables()}</div>
+          </section>
+          </div>
+<div key="examples" data-wwu-panel="examples" aria-hidden={wwuTab !== 'examples'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'examples' ? 1 : 0, visibility: wwuTab === 'examples' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'examples' ? 'auto' : 'none' }}>
           <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
             <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Their ads look great. Their buyers still leave.</h2>
@@ -6502,7 +6504,7 @@
           {/* NEXT: blue line to the next screen */}
           <section className="max-w-5xl mx-auto px-4 pb-16 w-full" style={{ minHeight: 100 }}>
             {(() => {
-              const order = ['offer', 'examples', 'how', 'faq']; const names = { offer: 'What we offer', examples: 'Examples', how: 'How it works', faq: 'FAQs' };
+              const order = ['offer', 'deliverables', 'examples', 'how', 'faq']; const names = { offer: 'What we offer', deliverables: 'Deliverables', examples: 'Examples', how: 'How it works', faq: 'FAQs' };
               const i = order.indexOf(wwuTab); const nx = order[i + 1];
               const go = (k) => { setWwuTab(k); try { history.replaceState(null, '', '#' + k); const el = document.getElementById('wwu-tabs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} };
               return nx
