@@ -81,6 +81,8 @@ export function danglingFields(rec) {
       if (t && (isDangling(t) || cutOfOriginal)) out.push({ field: f, index: i, text: t });
     });
   }
+  // The AD BODY (a plain string) is repaired too (Marina 21 Dec: the body 'One live view of every program health so' was cut).
+  if (typeof fk.body === 'string' && fk.body.trim() && isDangling(fk.body.trim())) out.push({ field: 'body', index: -1, text: fk.body.trim() });
   return out;
 }
 
@@ -91,18 +93,18 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
   const items = danglingFields(rec);
   const usage = { in: 0, out: 0 };
   let fixed = 0;
-  const setT = (f, i, t) => { if (fk[f][i] && typeof fk[f][i] === 'object') fk[f][i].text = t; else fk[f][i] = t; fixed++; };
+  const setT = (f, i, t) => { if (f === 'body') { fk.body = t; fixed++; return; } if (fk[f][i] && typeof fk[f][i] === 'object') fk[f][i].text = t; else fk[f][i] = t; fixed++; };
   const backup = Array.isArray(rec.fixkit_lazy_backup) ? rec.fixkit_lazy_backup : [];
   const rest = [];
   for (const it of items) {
-    const max = it.field === 'creative_headlines' ? l.creative_headline : l.headline;
+    const max = it.field === 'body' ? l.body : (it.field === 'creative_headlines' ? l.creative_headline : l.headline);
     const b = backup.find((x) => x.field === it.field && x.index === it.index && x.text);
     const cand = b ? (adLen(b.text, l.key) <= max ? b.text : wordTrimTo(b.text, max, l.key)) : null;
     if (cand && !isDangling(cand)) setT(it.field, it.index, cand); else rest.push({ ...it, max });
   }
   if (rest.length && apiKey) {
     model = model || process.env.FIXKIT_CREATIVE_MODEL || CREATIVE_MODEL_DEFAULT;
-    const sys = 'You rewrite ad headlines that were cut off mid-phrase. Return ONLY JSON mapping each id to a complete headline within its max characters, same meaning, same language, sentence case, no emoji, no invented facts or names.';
+    const sys = 'You rewrite ad headlines and ad body copy that were cut off mid-phrase (an id marked body is the main ad text: write it as ONE complete sentence or two, never ending on a connector). Return ONLY JSON mapping each id to a complete headline within its max characters, same meaning, same language, sentence case, no emoji, no invented facts or names.';
     const user = `Advertiser: ${rec.company || 'unknown'} on ${platform}. Ad text: ${String(rec.adCopy || '').slice(0, 300)}\nRewrite each (id, max, cut text):\n` + rest.map((r, k) => `- r${k} (max ${r.max}): ${JSON.stringify(r.text)}`).join('\n');
     const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 15000);
     try {
