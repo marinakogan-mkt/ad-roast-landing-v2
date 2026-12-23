@@ -117,24 +117,91 @@ async function handleMyRoasts(req, res) {
     roasts = (raw || [])
       .map(r => { try { return typeof r === 'string' ? JSON.parse(r) : r; } catch (e) { return null; } })
       .filter(r => r && emails.has((r.email || '').toLowerCase()))
-      .map(r => ({ reportId: r.reportId, ts: r.ts, company: r.company || '', platform: r.platform || '', icp: r.icp || '', adScore: r.adScore, lpScore: r.lpScore, matchScore: r.matchScore, img: r.img || null }));
+      .map(r => ({ reportId: r.reportId, ts: r.ts, company: r.company || '', website: r.website || '', platform: r.platform || '', icp: r.icp || '', adScore: r.adScore, lpScore: r.lpScore, matchScore: r.matchScore, img: r.img || null, ...(r.ad ? { ad: r.ad } : {}) }));
   } catch (e) { /* redis down -> return an empty list rather than erroring the dashboard */ }
-  /* Enrich each roast with its ad creative so the dashboard shows the real ad (like the live
-     board), not just a score. Newer roasts carry img in the summary; for older ones, pull the
-     creative hotlink from the report. Bounded to a page of the user's own roasts (dozens), and
-     we only include a hotlink URL (never the heavy inlined base64) to keep the response small. */
+  /* What each roast actually roasted (Marina, 21 dic 2026, ped-1221-roasted-ads-sin-imagen-sin-ads-buscador):
+     "My roasted ads" is a list of ROASTED ADS. Measured on her account (23 dic, 445 roasts): 73 cards had no
+     image, and 45 of those had no ad at all (landing-only roasts: no creative, no ad copy, nothing read from the
+     ad link), so they sat in the list as blank rows. For every roast we read a few small facts from its report
+     (is there a saved creative, the creative link, the ad headline/copy/CTA, video) and:
+       - a roast with no creative AND no ad copy is not an ad roast: it leaves the list (the report and its
+         link stay exactly as they are, /?id=<id> still opens it);
+       - a text-only ad (copy, no creative) is drawn as a text ad from its own headline and copy, never blank;
+       - a saved creative is served from the report (permanent), not from the hotlink, which expires (Meta).
+     The facts are read in Redis by a Lua script that returns only the small fields (reports can carry a
+     ~700 KB inline creative; we never pull that to the function), and cached per account in
+     roast:meta:v1:<email> so each report is read once. */
   try {
-    const need = roasts.filter(r => !r.img && r.reportId).slice(0, 60);
-    await Promise.all(need.map(async (r) => {
+    const metaKey = `roast:meta:v1:${email}`;
+    let cached = {};
+    try { cached = (await redis.hgetall(metaKey)) || {}; } catch (e) { cached = {}; }
+    const metaOf = (v) => { try { return v == null ? null : (typeof v === 'string' ? JSON.parse(v) : v); } catch (e) { return null; } };
+    const need = roasts.filter(r => r.reportId && !r.ad && !metaOf(cached[r.reportId])).slice(0, 300).map(r => r.reportId);
+    const fresh = {};
+    for (let i = 0; i < need.length; i += 40) {
+      const ids = need.slice(i, i + 40);
+      let vals = null;
+      try { vals = await redis.eval(ROAST_META_LUA, ids.map(id => `roast:report:${id}`), []); } catch (e) { vals = null; }
+      if (!Array.isArray(vals)) break; // Lua unavailable: leave these unknown (they stay in the list, as before)
+      ids.forEach((id, j) => { const m = metaOf(vals[j]); if (m) fresh[id] = m; });
+    }
+    if (Object.keys(fresh).length) {
       try {
-        const rep = await redis.get(`roast:report:${r.reportId}`);
-        const rec = rep ? (typeof rep === 'string' ? JSON.parse(rep) : rep) : null;
-        if (rec && rec.adImageUrl) r.img = rec.adImageUrl;
-      } catch (e) { /* skip this one */ }
-    }));
-  } catch (e) { /* enrichment is best-effort */ }
+        const h = {}; Object.keys(fresh).forEach(id => { h[id] = JSON.stringify(fresh[id]); });
+        await redis.hset(metaKey, h);
+        await redis.expire(metaKey, 60 * 60 * 24 * 90);
+      } catch (e) {}
+    }
+    const out = [];
+    for (const r of roasts) {
+      const m = r.ad || fresh[r.reportId] || metaOf(cached[r.reportId]);
+      if (m && m.gone) { out.push(r); continue; } // report expired: keep the row as it was
+      if (m) {
+        if (!m.a) continue; // no ad in this roast: not an ad roast, off the list
+        if (!r.img && m.i) r.img = m.i;
+        r.saved = !!m.s;
+        if (m.h) r.head = m.h;
+        if (m.c) r.copy = m.c;
+        if (m.t) r.cta = m.t;
+        if (m.v) r.video = true;
+        if (!r.website && m.w) r.website = m.w;
+      }
+      delete r.ad;
+      out.push(r);
+    }
+    roasts = out;
+  } catch (e) { /* enrichment is best-effort: the plain list still renders */ }
   return res.status(200).json({ success: true, email, roasts });
 }
+
+/* Reads, for each roast:report key, only the small facts My roasted ads needs (see handleMyRoasts).
+   a = the roast had an ad (a creative, or ad copy the model read), s = a creative is saved in the report
+   (inline or in roast:creative:<id>), i = the creative link, h/c/t = headline / first 240 chars of copy / CTA,
+   v = video, w = website. A missing report returns {gone:1}. */
+const ROAST_META_LUA = `
+local out = {}
+local function s(x) if type(x) == 'string' then return x end return '' end
+for i, k in ipairs(KEYS) do
+  local v = redis.call('GET', k)
+  if not v then
+    out[i] = '{"gone":1}'
+  else
+    local ok, o = pcall(cjson.decode, v)
+    if ok and type(o) == 'table' then
+      local copy = s(o.adText)
+      if copy == '' then copy = s(o.adCopy) end
+      local head = s(o.adHeadline)
+      local img = s(o.adImageUrl)
+      local saved = (s(o.adScreenshot) ~= '' or o.adCreativeKey == true or s(o.adCreativeUrl) ~= '')
+      if s(o.adCreativeUrl) ~= '' then img = s(o.adCreativeUrl) end
+      local hasAd = saved or img ~= '' or string.len(copy) >= 12 or string.len(head) >= 4
+      out[i] = cjson.encode({ a = hasAd and 1 or 0, s = saved and 1 or 0, i = img, h = string.sub(head, 1, 140), c = string.sub(copy, 1, 240), t = string.sub(s(o.adCta), 1, 40), v = (o.isVideo == true) and 1 or 0, w = s(o.website) })
+    else
+      out[i] = '{"gone":1}'
+    end
+  end
+end
+return out`;
 
 /* Move a roast account from one email to another. Renames the account record (plan +
    tokens) and the accounts set, moves the last-roast pointer, and records the old email as
@@ -328,15 +395,44 @@ async function handleLibraryCompanies(req, res) {
     });
     // Surface real boards first: the ones with scored ads (a count), newest by last board render.
     companies.sort((a, b) => (b.count || 0) - (a.count || 0) || (b.ts || 0) - (a.ts || 0));
-    return res.status(200).json({ success: true, companies });
+    return res.status(200).json({ success: true, companies: await withOwnCompanies(email, companies) });
   } catch (e) {
     return res.status(200).json({ success: true, companies: [] });
   }
 }
 
+/* The paid library rail also lists the companies THIS account roasted (Marina, 21 dic 2026,
+   ped-1221-biblioteca-lateral-incluir-roasts-propios): measured 23 dic, 155 of the 190 companies she roasted
+   were not in the shared library. They are mixed in for the session's own account only (the list is built
+   from the session email on every call, so nobody else ever sees them), without duplicates: a company already
+   in the library by domain or by name is just marked as theirs (mine: true) instead of added twice. */
+async function withOwnCompanies(email, lib) {
+  let mine = [];
+  try { mine = await myCompaniesFor(email); } catch (e) { mine = []; }
+  if (!mine.length) return lib;
+  const nk = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const byDom = new Map(), byName = new Map();
+  lib.forEach(c => { byDom.set(String(c.domain || '').toLowerCase(), c); const n = nk(c.name); if (n && !byName.has(n)) byName.set(n, c); });
+  const extra = [];
+  for (const c of mine) {
+    const hit = byDom.get(String(c.domain || '').toLowerCase()) || byName.get(nk(c.name));
+    if (hit) { hit.mine = true; if ((c.ts || 0) > (hit.ts || 0)) hit.ts = c.ts; continue; }
+    const row = { ...c, mine: true };
+    extra.push(row);
+    byDom.set(String(c.domain || '').toLowerCase(), row); const n = nk(c.name); if (n) byName.set(n, row);
+  }
+  return lib.concat(extra);
+}
+
 async function handleMyCompanies(req, res) {
   const email = await sessionRoastEmail(req);
   if (!email) return res.status(401).json({ error: 'Not signed in' });
+  return res.status(200).json({ success: true, companies: await myCompaniesFor(email) });
+}
+
+// The account's own roster (every company it roasted), newest first. Shared by my-companies and the paid
+// library rail, which mixes these in so a subscriber always finds the companies they roasted themselves.
+async function myCompaniesFor(email) {
   const domOf = (u) => String(u || '').toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/[\/?#].*$/, '');
   const realDom = (d) => !!(d && d.indexOf('.') > -1);
   try {
@@ -397,9 +493,9 @@ async function handleMyCompanies(req, res) {
         });
       }
     } catch (e) {}
-    return res.status(200).json({ success: true, companies });
+    return companies;
   } catch (e) {
-    return res.status(200).json({ success: true, companies: [] });
+    return [];
   }
 }
 

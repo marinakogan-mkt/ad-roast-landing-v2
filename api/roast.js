@@ -6,7 +6,7 @@ import { readSessionCookie } from './auth/_allowlist.js';
 import { marcarLead } from './_firsttouch.js';
 import { consumeToken, peekAccount, companyKey, checkCompanyAllowed, addCompany } from './_tokens.js';
 import { videoStoryboard, adIsVideo } from './_vframes.js';
-import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform, logClaudeUsage } from './_adlibrary.js';
+import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform, logClaudeUsage, shrinkImg } from './_adlibrary.js';
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
 import { attachFixCase } from './_fix-case.js';
 import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom } from './_platform-rules.js';
@@ -1441,9 +1441,16 @@ Return the JSON object defined in the output contract. All fields required.`;
             if (adImageUrl && typeof adImageUrl === 'string' && /^https?:\/\//i.test(adImageUrl.trim())) {
               record.adImageUrl = adImageUrl.trim();
             }
-            if (effShot && typeof effShot === 'string' && effShot.length < 700000) {
-              record.adScreenshot = effShot;
-              record.adScreenshotType = effShotType || 'image/jpeg';
+            /* A creative too big to keep (over ~1.3 MB of base64) used to keep only the hotlink, which expires
+               (Meta in days, LinkedIn in weeks): that is how cards in My roasted ads went blank (Marina, 21 dic
+               2026). Shrink it to the board size (640px WebP, ~40 KB) and keep that instead. */
+            let _keepShot = effShot, _keepType = effShotType;
+            if (_keepShot && typeof _keepShot === 'string' && _keepShot.length >= 700000) {
+              try { const sm = await shrinkImg({ media_type: effShotType || 'image/jpeg', data: String(_keepShot).replace(/^data:[^,]+,/, '') }); if (sm && sm.data && sm.data.length < _keepShot.length) { _keepShot = sm.data; _keepType = sm.media_type; } } catch (e) {}
+            }
+            if (_keepShot && typeof _keepShot === 'string' && _keepShot.length < 700000) {
+              record.adScreenshot = _keepShot;
+              record.adScreenshotType = _keepType || 'image/jpeg';
             } else if (effShot && typeof effShot === 'string' && effShot.length < 1300000) {
               /* Too big to inline next to the result JSON, but a hotlink (adImageUrl) would EXPIRE and
                  the dashboard/report would later go blank (this is why some cards showed no creative).
@@ -1458,7 +1465,9 @@ Return the JSON object defined in the output contract. All fields required.`;
               record.adImageUrl = adImageUrl;
             }
             await _redis.set(`roast:report:${reportId}`, JSON.stringify(record), { ex: 60 * 60 * 24 * 90 });
-            const summary = { reportId, ts, email: acctEmail, platform: platform || '', company: company || '', website: website || '', domain: _companyKey || '', adUrl: adUrl || '', icp: (icpDescription || '').slice(0, 160), adScore: parsed.overall_score ?? null, lpScore: parsed.landing_page_roast?.overall_score ?? null, matchScore: parsed.ad_landing_mismatch?.alignment_score ?? null, fixCase: parsed.fix_case?.case ?? null, landingStatus, img: (adImageUrl && typeof adImageUrl === 'string') ? adImageUrl : null };
+            const summary = { reportId, ts, email: acctEmail, platform: platform || '', company: company || '', website: website || '', domain: _companyKey || '', adUrl: adUrl || '', icp: (icpDescription || '').slice(0, 160), adScore: parsed.overall_score ?? null, lpScore: parsed.landing_page_roast?.overall_score ?? null, matchScore: parsed.ad_landing_mismatch?.alignment_score ?? null, fixCase: parsed.fix_case?.case ?? null, landingStatus, img: (adImageUrl && typeof adImageUrl === 'string') ? adImageUrl : null,
+              // What was roasted, for My roasted ads (same facts as ROAST_META_LUA in api/auth.js).
+              ad: (() => { const c = String(record.adText || record.adCopy || ''), h = String(record.adHeadline || ''), sv = !!(record.adScreenshot || record.adCreativeKey); const hasAd = sv || !!record.adImageUrl || c.length >= 12 || h.length >= 4; return { a: hasAd ? 1 : 0, s: sv ? 1 : 0, i: record.adImageUrl || '', h: h.slice(0, 140), c: c.slice(0, 240), t: String(record.adCta || '').slice(0, 40), v: record.isVideo ? 1 : 0, w: record.website || '' }; })() };
             await _redis.lpush('roast:index', JSON.stringify(summary));
             await _redis.ltrim('roast:index', 0, 999); // keep the most recent 1000
             if (acctEmail) await marcarLead(_redis, acctEmail, 'roast', req);

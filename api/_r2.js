@@ -196,9 +196,10 @@ export async function r2Clean(redis, { modo = 'huerfanas', token = null, hasta =
     const borrar = [], punteros = [];
     for (let i = 0; i < pg.items.length && bytes - borrar.reduce((s, x) => s + x.size, 0) > target; i++) {
       const it = pg.items[i], p = ptrs[i];
-      // Screenshots (a report's frozen landing, kept 90 days) and backups have no single pointer: they are only
+      // Screenshots (a report's frozen landing, kept 90 days), roast creatives (roast-img/, the ad a saved report
+      // roasted, pointer inside the report) and backups have no single pointer: they are only
       // cleared once their month is more than 4 months old.
-      if (/(^|\/)(shot|respaldo)\//.test(it.key) && !(/^\d{4}-\d{2}\//.test(it.key) && it.key.slice(0, 7) < viejoMes())) continue;
+      if (/(^|\/)(shot|respaldo|roast-img)\//.test(it.key) && !(/^\d{4}-\d{2}\//.test(it.key) && it.key.slice(0, 7) < viejoMes())) continue;
       const usado = p && pointsHere(vals[i], r2PublicUrl(it.key));
       if (modo === 'huerfanas' && usado) continue;
       borrar.push(it);

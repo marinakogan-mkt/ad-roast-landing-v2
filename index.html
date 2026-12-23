@@ -1939,6 +1939,7 @@
       const [roasts, setRoasts] = useState(null); // null = loading
       const [view, setView] = useState('all'); // 'company' | 'all' — "by company" hidden for now (Marina), default all
       const [selCo, setSelCo] = useState(null);
+      const [q, setQ] = useState(''); // search by company / ad (Marina, 21 dic 2026)
       useEffect(() => {
         let alive = true;
         fetch('/api/auth?action=my-roasts', { credentials: 'same-origin' })
@@ -1949,11 +1950,17 @@
       }, []);
       const fmtDate = (ts) => { try { return new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
       const platOf = (p) => { const s = (p || '').toLowerCase(); if (s.indexOf('linkedin') > -1) return 'LinkedIn'; if (s.indexOf('google') > -1) return 'Google'; if (s.indexOf('meta') > -1 || s.indexOf('facebook') > -1 || s.indexOf('instagram') > -1) return 'Meta'; return ''; };
+      // Search: company name, website, ad headline, ad copy and platform, so "notion" or a line of the ad both find it.
+      const shown = React.useMemo(() => {
+        const t = q.trim().toLowerCase();
+        if (!t || !roasts) return roasts;
+        return roasts.filter(r => [r.company, r.website, r.head, r.copy, r.platform].join(' ').toLowerCase().indexOf(t) !== -1);
+      }, [roasts, q]);
       const byCompany = React.useMemo(() => {
         const m = {};
-        (roasts || []).forEach(r => { const k = ((r.company || '').trim()) || 'Untitled'; (m[k] = m[k] || []).push(r); });
+        (shown || []).forEach(r => { const k = ((r.company || '').trim()) || 'Untitled'; (m[k] = m[k] || []).push(r); });
         return Object.keys(m).sort((a, b) => a.localeCompare(b)).map(k => ({ company: k, items: m[k] }));
-      }, [roasts]);
+      }, [shown]);
 
       // Route the creative through our origin (same trick as the board) so ad-blockers that
       // block licdn/googlesyndication by name can't hide it.
@@ -1962,21 +1969,46 @@
         try { return '/api/icp?p=' + btoa(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
         catch (e) { return '/api/icp?img=' + encodeURIComponent(u); }
       };
+      /* Where a card's creative comes from, in order (Marina, 21 dic 2026: no roasted ad without its image):
+         1) the copy saved with the report (/api/roast-view?action=creative), which also recovers an expired link
+            from the board's stored copy and then keeps it for good; 2) the original link through our proxy.
+         When neither loads, a text-only ad is drawn from its own headline and copy (TextAd), never a blank box. */
+      const creativeSrcs = (r) => {
+        const a = ['/api/roast-view?action=creative&id=' + encodeURIComponent(r.reportId)];
+        if (r.img && /^https?:\/\//.test(r.img)) a.push(imgProxy(r.img));
+        return a;
+      };
+      const useCreative = (r) => {
+        const srcs = creativeSrcs(r);
+        const [n, setN] = useState(0);
+        return { src: n < srcs.length ? srcs[n] : null, fail: () => setN(x => x + 1) };
+      };
+      const TextAd = ({ r, compact }) => {
+        const plat = platOf(r.platform);
+        const head = r.head || '';
+        const copy = r.copy || '';
+        if (!head && !copy) return <span className="grid place-items-center font-extrabold text-white" style={{ width: compact ? '58%' : 56, height: compact ? '58%' : 56, borderRadius: compact ? 8 : 12, background: '#94a3b8', fontSize: compact ? 15 : 24 }}>{(r.company || '?').charAt(0).toUpperCase()}</span>;
+        return (
+          <div className="text-left bg-white" style={{ width: '100%', height: '100%', borderRadius: compact ? 0 : 8, border: compact ? 'none' : '1px solid #e8ecf1', padding: compact ? 5 : 10, overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: compact ? 2 : 5 }}>
+            {!compact && <div className="flex items-center gap-1.5" style={{ fontSize: 10.5, color: '#6b7280', fontWeight: 600 }}>{plat && <PlatLogo plat={plat} size={11} />}<span className="truncate">{r.company || 'Ad'}</span>{r.video && <span style={{ marginLeft: 'auto', fontSize: 9, fontWeight: 700, color: '#0a66c2', background: '#eef4fb', borderRadius: 99, padding: '1px 6px' }}>VIDEO</span>}</div>}
+            {head && <div className="font-bold text-gray-900" style={{ fontSize: compact ? 8 : 12.5, lineHeight: 1.25, display: '-webkit-box', WebkitLineClamp: compact ? 3 : 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{head}</div>}
+            {copy && <div className="text-gray-600" style={{ fontSize: compact ? 7 : 11, lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: compact ? (head ? 2 : 5) : (head ? 3 : 5), WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{copy}</div>}
+            {!compact && r.cta && <span className="self-start font-semibold" style={{ marginTop: 'auto', fontSize: 10, color: '#0a66c2', border: '1px solid #0a66c2', borderRadius: 99, padding: '1px 8px' }}>{r.cta}</span>}
+          </div>
+        );
+      };
       const RoastCard = ({ r }) => {
-        const [broken, setBroken] = useState(false);
+        const cr = useCreative(r);
         const sc = typeof r.adScore === 'number' ? r.adScore : null;
         const gv = sc != null ? SEV(sc) : null;
         const plat = platOf(r.platform);
-        // Prefer the report's served creative (handles inline base64 AND hotlinks); fall back to a
-        // direct hotlink via our proxy if the summary already carries one.
-        const creativeUrl = r.img ? imgProxy(r.img) : ('/api/roast-view?action=creative&id=' + encodeURIComponent(r.reportId));
         return (
           <a href={'/?id=' + encodeURIComponent(r.reportId)} className="block no-underline card-lift bg-white border rounded-2xl overflow-hidden" style={{ borderColor: gv ? gv.bd : '#e8ecf1', boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 8px 22px rgba(11,15,26,.05)' }}>
-            {/* The real ad creative, up top, like the live board. */}
+            {/* The real ad creative, up top, like the live board (or the text ad when it has no image). */}
             <div className="grid place-items-center" style={{ height: 150, background: '#f8fafc', borderBottom: '1px solid #eef1f5', padding: 12, overflow: 'hidden', position: 'relative' }}>
-              {!broken
-                ? <img src={creativeUrl} alt={(r.company || 'ad') + ' creative'} loading="lazy" onError={() => setBroken(true)} style={{ maxWidth: '100%', maxHeight: 126, width: 'auto', height: 'auto', objectFit: 'contain', borderRadius: 6, boxShadow: '0 1px 4px rgba(11,15,26,.12)', display: 'block' }} />
-                : <span className="grid place-items-center font-extrabold text-white" style={{ width: 56, height: 56, borderRadius: 12, background: '#94a3b8', fontSize: 24 }}>{(r.company || '?').charAt(0).toUpperCase()}</span>}
+              {cr.src
+                ? <img key={cr.src} src={cr.src} alt={(r.company || 'ad') + ' creative'} loading="lazy" onError={cr.fail} onLoad={(e) => { if (e.currentTarget.naturalWidth < 3) cr.fail(); }} style={{ maxWidth: '100%', maxHeight: 126, width: 'auto', height: 'auto', objectFit: 'contain', borderRadius: 6, boxShadow: '0 1px 4px rgba(11,15,26,.12)', display: 'block' }} />
+                : <TextAd r={r} />}
               {gv && <span className="absolute inline-flex items-center gap-1 rounded-full font-bold" style={{ top: 8, right: 8, fontSize: 9, textTransform: 'uppercase', letterSpacing: '0.03em', color: gv.c, background: '#fff', border: '1px solid ' + gv.bd, padding: '2px 7px', boxShadow: '0 1px 3px rgba(11,15,26,.12)' }}><span style={{ width: 4, height: 4, borderRadius: 99, background: gv.c, display: 'inline-block' }} />{gv.label}</span>}
             </div>
             <div style={{ padding: 14 }}>
@@ -1995,15 +2027,14 @@
       };
       // A small square creative thumbnail (real ad), so the "By company" cards are visual, not dry.
       const CreativeThumb = ({ r }) => {
-        const [broken, setBroken] = useState(false);
+        const cr = useCreative(r);
         const plat = platOf(r.platform);
-        const url = r.img ? imgProxy(r.img) : ('/api/roast-view?action=creative&id=' + encodeURIComponent(r.reportId));
         return (
           <div className="grid place-items-center overflow-hidden relative" style={{ width: '100%', aspectRatio: '1 / 1', background: '#eef2f7', border: '1px solid #e8ecf1', borderRadius: 9 }}>
-            {!broken
-              ? <img src={url} alt="" loading="lazy" onError={() => setBroken(true)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              : <span className="grid place-items-center font-extrabold text-white" style={{ width: '58%', height: '58%', borderRadius: 8, background: '#94a3b8', fontSize: 15 }}>{(r.company || '?').charAt(0).toUpperCase()}</span>}
-            {broken && plat && <span className="absolute" style={{ bottom: 3, right: 3, opacity: 0.7 }}><PlatLogo plat={plat} size={12} /></span>}
+            {cr.src
+              ? <img key={cr.src} src={cr.src} alt="" loading="lazy" onError={cr.fail} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              : <TextAd r={r} compact />}
+            {!cr.src && plat && <span className="absolute" style={{ bottom: 3, right: 3, opacity: 0.7 }}><PlatLogo plat={plat} size={12} /></span>}
           </div>
         );
       };
@@ -2029,8 +2060,15 @@
             <div className="flex items-center justify-between gap-3 flex-wrap mb-5">
               <div>
                 <h1 className="font-bold text-gray-900" style={{ fontSize: 22, letterSpacing: '-0.01em' }}>Your roasted ads</h1>
-                <p className="text-gray-500" style={{ fontSize: 13, marginTop: 2 }}>{roasts === null ? 'Loading…' : (roasts.length + ' roast' + (roasts.length === 1 ? '' : 's') + ' across ' + byCompany.length + ' compan' + (byCompany.length === 1 ? 'y' : 'ies'))}</p>
+                <p className="text-gray-500" style={{ fontSize: 13, marginTop: 2 }}>{roasts === null ? 'Loading…' : ((q.trim() ? (shown.length + ' of ') : '') + roasts.length + ' roasted ad' + (roasts.length === 1 ? '' : 's') + ' across ' + byCompany.length + ' compan' + (byCompany.length === 1 ? 'y' : 'ies'))}</p>
               </div>
+              {roasts && roasts.length > 0 && (
+                <div className="relative" style={{ width: '100%', maxWidth: 340 }}>
+                  <svg className="absolute" style={{ left: 12, top: '50%', transform: 'translateY(-50%)' }} width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                  <input id="myroasts-search" type="search" value={q} onChange={(e) => { setQ(e.target.value); setSelCo(null); }} placeholder="Search by company or ad" aria-label="Search your roasted ads by company or ad"
+                    className="w-full bg-white border-2 rounded-full outline-none focus:border-blue-400" style={{ borderColor: '#e5e7eb', fontSize: 14, padding: '8px 14px 8px 34px' }} />
+                </div>
+              )}
               {/* "By company" toggle hidden for now (Marina); the dashboard defaults to All ads.
                   The by-company view code below is kept intact so it can be restored later. */}
             </div>
@@ -2042,6 +2080,13 @@
                 <div className="font-bold text-gray-900" style={{ fontSize: 18 }}>No roasted ads yet</div>
                 <p className="text-gray-500 mt-1.5" style={{ fontSize: 14, maxWidth: 380 }}>Roast your first ad and it will show up here, organized by company and platform.</p>
                 <button onClick={onClose} className="mt-5 font-bold text-white rounded-full hover:opacity-90 transition-opacity" style={{ fontSize: 14, padding: '10px 20px', background: '#0a66c2' }}>Roast an ad</button>
+              </div>
+            )}
+
+            {roasts && roasts.length > 0 && shown.length === 0 && (
+              <div className="text-center rounded-2xl border bg-white py-12 px-6" style={{ borderColor: '#e8ecf1' }}>
+                <div className="font-bold text-gray-900" style={{ fontSize: 16 }}>No roasted ads match "{q.trim()}"</div>
+                <button onClick={() => setQ('')} className="mt-3 font-semibold bg-transparent border-none cursor-pointer" style={{ fontSize: 13, color: '#0a66c2' }}>Clear search</button>
               </div>
             )}
 
@@ -2379,6 +2424,8 @@
               className="flex-1 min-w-0 flex items-center bg-transparent border-none cursor-pointer" style={{ padding: railOpen ? '7px 10px' : '7px 0', gap: 9, justifyContent: railOpen ? 'flex-start' : 'center' }}>
               <BrandLogo domain={co.domain} name={co.name} initial={String(co.name || co.domain || '?').charAt(0).toUpperCase()} color={active ? '#0a66c2' : (isHiddenRow ? '#cbd5e1' : '#94a3b8')} size={24} radius={6} />
               {railOpen && <span className="truncate font-semibold" style={{ fontSize: 13, color: active ? '#0a66c2' : (isHiddenRow ? '#9ca3af' : '#374151') }}>{co.name || co.domain}</span>}
+              {/* In the shared library, mark the companies this account roasted itself (only it gets them). */}
+              {railOpen && railLibrary && co.mine && <span title="You roasted this company" className="flex-none font-bold" style={{ fontSize: 9, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#0a66c2', background: '#eef4fb', borderRadius: 99, padding: '1px 6px', marginLeft: 'auto' }}>Yours</span>}
             </button>
             {railOpen && (
               <button onClick={(e) => { e.stopPropagation(); toggleHidden(co.domain); }} title={isHiddenRow ? 'Show in list again' : 'Hide from list'}
