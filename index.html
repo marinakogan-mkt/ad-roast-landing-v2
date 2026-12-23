@@ -1490,6 +1490,17 @@
         const col = (x, ya, yb) => { let a1 = 0, b1 = 0, c1 = 0, n = 0; for (let yy = Math.max(0, ya); yy < Math.min(H, yb); yy++) for (let xx = Math.max(0, x - 1); xx < Math.min(W, x + 2); xx++) { const p = px(d, xx, yy); a1 += p[0]; b1 += p[1]; c1 += p[2]; n++; } return n ? [a1 / n, b1 / n, c1 / n] : null; };
         if (r.y0 >= 6 && r.y1 <= H - 6) { r.topC = []; r.botC = []; let incons = 0, cnt = 0; for (let x = r.x0; x < r.x1; x++) { r.topC.push(col(x, r.y0 - 5, r.y0 - 1)); r.botC.push(col(x, r.y1 + 1, r.y1 + 5)); } const smooth = (arr) => arr.map((_, i) => { let a1 = 0, b1 = 0, c1 = 0, n = 0; for (let k = Math.max(0, i - 16); k <= Math.min(arr.length - 1, i + 16); k++) { if (!arr[k]) continue; a1 += arr[k][0]; b1 += arr[k][1]; c1 += arr[k][2]; n++; } return n ? [a1 / n, b1 / n, c1 / n] : null; }); r.topC = smooth(r.topC); r.botC = smooth(r.botC); for (let x = r.x0; x < r.x1; x += 8) { const tc = r.topC[x - r.x0], bc = r.botC[x - r.x0]; if (!tc || !bc) continue; const mid = [(tc[0] + bc[0]) / 2, (tc[1] + bc[1]) / 2, (tc[2] + bc[2]) / 2]; let hm = [0, 0, 0]; const ym = Math.floor((r.y0 + r.y1) / 2); const [L2, R2] = r.bgRow[ym - r.y0] || r.bgRow[0]; const t = (x - r.x0) / Math.max(1, r.w - 1); hm = [L2[0] + (R2[0] - L2[0]) * t, L2[1] + (R2[1] - L2[1]) * t, L2[2] + (R2[2] - L2[2]) * t]; incons += Math.abs(mid[0] - hm[0]) + Math.abs(mid[1] - hm[1]) + Math.abs(mid[2] - hm[2]); cnt++; } if (cnt && incons / cnt > 45) return null; /* the background is not smooth: a visible patch would show */ }
       }
+      /* PIXEL MASK (Marina 23 Dec: After must look like the original with only the headline changed): per block, mark the pixels that
+         differ from the row background (old text and its anti-aliased edge), grow them 4 px, and repaint only those. If the mask would
+         cover most of the block (textured background) fall back to repainting the whole block as before. */
+      for (const r of R) {
+        const m = new Uint8Array(r.w * r.h); let n = 0;
+        for (let y = r.y0; y < r.y1; y++) { const [L, Rr] = r.bgRow[y - r.y0]; for (let x = r.x0; x < r.x1; x++) { const t = (x - r.x0) / Math.max(1, r.w - 1); const p = px(d, x, y); const dist = Math.abs(p[0] - (L[0] + (Rr[0] - L[0]) * t)) + Math.abs(p[1] - (L[1] + (Rr[1] - L[1]) * t)) + Math.abs(p[2] - (L[2] + (Rr[2] - L[2]) * t)); if (dist > 26) { m[(y - r.y0) * r.w + (x - r.x0)] = 1; n++; } } }
+        const k = new Uint8Array(r.w * r.h);
+        for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) { if (!m[y * r.w + x]) continue; for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && yy < r.h && xx >= 0 && xx < r.w) k[yy * r.w + xx] = 1; } }
+        let kn = 0; for (let i = 0; i < k.length; i++) kn += k[i];
+        r.keep = kn < r.w * r.h * 0.6 ? k : null; r.maskFrac = kn / (r.w * r.h);
+      }
       // cover every rectangle with its own row-by-row background
       for (const r of R) {
         for (let y = r.y0; y < r.y1; y++) {
@@ -1499,7 +1510,9 @@
             const hc = [L[0] + (Rr[0] - L[0]) * t, L[1] + (Rr[1] - L[1]) * t, L[2] + (Rr[2] - L[2]) * t];
             let fc = hc;
             if (r.topC && r.botC) { const tc = r.topC[x - r.x0], bc = r.botC[x - r.x0]; if (tc && bc) { const vc = [tc[0] + (bc[0] - tc[0]) * u, tc[1] + (bc[1] - tc[1]) * u, tc[2] + (bc[2] - tc[2]) * u]; fc = [(hc[0] + vc[0]) / 2, (hc[1] + vc[1]) / 2, (hc[2] + vc[2]) / 2]; } }
-            cx.fillStyle = 'rgb(' + Math.round(fc[0]) + ',' + Math.round(fc[1]) + ',' + Math.round(fc[2]) + ')'; cx.fillRect(x, y, 1, 1); covered[y * W + x] = 1; }
+            covered[y * W + x] = 1;
+            if (r.keep && !r.keep[(y - r.y0) * r.w + (x - r.x0)]) continue; // PIXEL MASK: only the old text pixels (plus a halo) are repainted, the rest of the block stays as in the original
+            cx.fillStyle = 'rgb(' + Math.round(fc[0]) + ',' + Math.round(fc[1]) + ',' + Math.round(fc[2]) + ')'; cx.fillRect(x, y, 1, 1); }
         }
       }
       // new headline: in the bounding box of the rectangles, same colour, same alignment, about the original line size
@@ -1526,7 +1539,7 @@
       if (size < origLine * 0.55) return null; // would not read like the original
       cx.fillStyle = main.color; cx.textBaseline = 'middle'; cx.textAlign = align;
       const totalH = lines.length * size * 1.12; const y0 = by0 + (boxH - totalH) / 2 + size * 0.56;
-      lines.forEach((l, i) => cx.fillText(l, alignX, y0 + i * size * 1.12)); cv._dbg = { align, dens: +dens.toFixed(3), wgt, size, bands: be.length };
+      lines.forEach((l, i) => cx.fillText(l, alignX, y0 + i * size * 1.12)); cv._dbg = { align, dens: +dens.toFixed(3), wgt, size, bands: be.length, mask: R.map(r => +r.maskFrac.toFixed(2)), block: [bx0, by0, bx1, by1] };
       // exactness guard: every pixel outside the rectangles is byte-identical to the original
       const out = cx.getImageData(0, 0, W, H).data;
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (covered[y * W + x]) continue; const i = (y * W + x) * 4; if (out[i] !== d[i] || out[i + 1] !== d[i + 1] || out[i + 2] !== d[i + 2]) return null; }
