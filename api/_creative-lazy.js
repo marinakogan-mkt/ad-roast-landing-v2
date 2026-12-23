@@ -8,7 +8,7 @@
 // description and the roast's visual/headline critique), never from outside facts.
 import { fixKitLimits, adLen } from './_platform-rules.js';
 import { wordTrimTo, isDangling } from './_fixkit-lazy.js';
-import { bodyComplete, fitWholeSentences } from './_copy-pass.js';
+import { bodyComplete, fitWholeSentences, fixAcronyms } from './_copy-pass.js';
 
 export const CREATIVE_MODEL_DEFAULT = 'claude-sonnet-5';
 
@@ -203,6 +203,7 @@ SCORING (same rubric as the Title): 5 criteria, 2 points each: (1) new versus to
       let text = String((x && x.text) || '').replace(/\s+/g, ' ').trim();
       if (!text) continue;
       text = text.charAt(0).toUpperCase() + text.slice(1);
+      text = fixAcronyms(text, ctx);
       if (text.split(/\s+/).length > 12) continue;
       if (/playbook|straight from the source|the ultimate|everything you need|unlock|supercharge|seamless|game.?changer|revolutioni[sz]e|next level|secret to|learn how|discover how|get the (full |free )?(guide|report|ebook)|here'?s (how|the|what)/i.test(text)) continue;
       const nums = (text.match(/\d[\d.,]*%?/g) || []).filter((n) => n.length > 1);

@@ -1433,9 +1433,28 @@
       const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0);
       const orig = cx.getImageData(0, 0, W, H);
       const px = (d, x, y) => { const i = (y * W + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
-      const R = rects.map(r => { const pad = 2; const x0 = Math.max(0, Math.floor(r.x * W) - pad), y0 = Math.max(0, Math.floor(r.y * H) - pad); const x1 = Math.min(W, Math.ceil((r.x + r.w) * W) + pad), y1 = Math.min(H, Math.ceil((r.y + r.h) * H) + pad); return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 }; });
+      let R = rects.map(r => { const pad = 2; const x0 = Math.max(0, Math.floor(r.x * W) - pad), y0 = Math.max(0, Math.floor(r.y * H) - pad); const x1 = Math.min(W, Math.ceil((r.x + r.w) * W) + pad), y1 = Math.min(H, Math.ceil((r.y + r.h) * H) + pad); return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 }; });
       const d = orig.data; const covered = new Uint8Array(W * H);
       const textPix = [];
+      /* WHOLE HEADLINE BLOCK (Marina, 23 Dec 2026, Orca 'of AI Risk' left under the new headline): the model's rectangles can
+         cover only part of the old headline. Merge them into one block and grow it up, down, left and right while the next
+         rows/columns still hold text of the same block (small gaps only), so every line of the old headline is covered. */
+      {
+        const U = { x0: Math.min(...R.map(r => r.x0)), y0: Math.min(...R.map(r => r.y0)), x1: Math.max(...R.map(r => r.x1)), y1: Math.max(...R.map(r => r.y1)) };
+        const lineH = Math.max(8, Math.round(R.reduce((m, r) => m + r.h, 0) / R.length));
+        const avgc = (xa, xb, ya, yb) => { let a1 = 0, b1 = 0, c1 = 0, n = 0; for (let y = Math.max(0, ya); y < Math.min(H, yb); y++) for (let x = Math.max(0, xa); x < Math.min(W, xb); x++) { const p = px(d, x, y); a1 += p[0]; b1 += p[1]; c1 += p[2]; n++; } return n ? [a1 / n, b1 / n, c1 / n] : null; };
+        const rowText = (y) => { if (y < 0 || y >= H) return false; const Lc = avgc(U.x0 - 6, U.x0 - 1, y, y + 1) || avgc(U.x1 + 1, U.x1 + 6, y, y + 1); const Rc = avgc(U.x1 + 1, U.x1 + 6, y, y + 1) || Lc; if (!Lc) return false; let n = 0; for (let x = U.x0; x < U.x1; x++) { const t = (x - U.x0) / Math.max(1, U.x1 - U.x0 - 1); const p = px(d, x, y); if (Math.abs(p[0] - (Lc[0] + (Rc[0] - Lc[0]) * t)) + Math.abs(p[1] - (Lc[1] + (Rc[1] - Lc[1]) * t)) + Math.abs(p[2] - (Lc[2] + (Rc[2] - Lc[2]) * t)) > 150) n++; } return n >= Math.max(3, (U.x1 - U.x0) * 0.004); };
+        const gapMax = Math.max(8, Math.round(lineH * 0.2));
+        for (let dir = -1; dir <= 1; dir += 2) { let gap = 0, y = dir < 0 ? U.y0 - 1 : U.y1; while (y >= 0 && y < H && gap <= gapMax) { if (rowText(y)) { if (dir < 0) U.y0 = y - 1; else U.y1 = y + 2; gap = 0; } else gap++; y += dir; } }
+        U.y0 = Math.max(0, U.y0); U.y1 = Math.min(H, U.y1);
+        const colText = (x) => { if (x < 0 || x >= W) return false; let n = 0; for (let y = U.y0; y < U.y1; y++) { const Tc = avgc(x - 1, x + 2, U.y0 - 5, U.y0 - 1) || avgc(x - 1, x + 2, U.y1 + 1, U.y1 + 5); if (!Tc) return false; const p = px(d, x, y); if (Math.abs(p[0] - Tc[0]) + Math.abs(p[1] - Tc[1]) + Math.abs(p[2] - Tc[2]) > 150) n++; } return n >= 2; };
+        const gapX = Math.max(10, Math.round(lineH * 0.5));
+        for (let dir = -1; dir <= 1; dir += 2) { let gap = 0, x = dir < 0 ? U.x0 - 1 : U.x1; while (x >= 0 && x < W && gap <= gapX) { if (colText(x)) { if (dir < 0) U.x0 = x - 1; else U.x1 = x + 2; gap = 0; } else gap++; x += dir; } }
+        U.x0 = Math.max(0, U.x0); U.x1 = Math.min(W, U.x1);
+        R = [{ x0: U.x0, y0: U.y0, x1: U.x1, y1: U.y1, w: U.x1 - U.x0, h: U.y1 - U.y0 }];
+        // no leftovers: the strips just above and below the block hold no text of the old headline
+        for (const [ya, yb] of [[U.y0 - 4, U.y0], [U.y1, U.y1 + 4]]) for (let y = Math.max(0, ya); y < Math.min(H, yb); y++) if (rowText(y)) return null;
+      }
       for (const r of R) {
         const strip = (xa, xb, y) => { let a = 0, b = 0, c = 0, n = 0; for (let x = xa; x < xb; x++) { if (x < 0 || x >= W) continue; const p = px(d, x, y); a += p[0]; b += p[1]; c += p[2]; n++; } return n ? [a / n, b / n, c / n] : null; };
         const bgRow = [];
@@ -1465,11 +1484,21 @@
         let bands = 0, prev = false; for (const h of rowsWithText) { if (h && !prev) bands++; prev = h; } r.bands = Math.max(1, bands);
         r.bgRow = bgRow;
       }
+      // background above and below each block, column by column: the fill blends the row-wise and column-wise estimates
+      for (const r of R) {
+        const col = (x, ya, yb) => { let a1 = 0, b1 = 0, c1 = 0, n = 0; for (let yy = Math.max(0, ya); yy < Math.min(H, yb); yy++) for (let xx = Math.max(0, x - 1); xx < Math.min(W, x + 2); xx++) { const p = px(d, xx, yy); a1 += p[0]; b1 += p[1]; c1 += p[2]; n++; } return n ? [a1 / n, b1 / n, c1 / n] : null; };
+        if (r.y0 >= 6 && r.y1 <= H - 6) { r.topC = []; r.botC = []; let incons = 0, cnt = 0; for (let x = r.x0; x < r.x1; x++) { r.topC.push(col(x, r.y0 - 5, r.y0 - 1)); r.botC.push(col(x, r.y1 + 1, r.y1 + 5)); } const smooth = (arr) => arr.map((_, i) => { let a1 = 0, b1 = 0, c1 = 0, n = 0; for (let k = Math.max(0, i - 16); k <= Math.min(arr.length - 1, i + 16); k++) { if (!arr[k]) continue; a1 += arr[k][0]; b1 += arr[k][1]; c1 += arr[k][2]; n++; } return n ? [a1 / n, b1 / n, c1 / n] : null; }); r.topC = smooth(r.topC); r.botC = smooth(r.botC); for (let x = r.x0; x < r.x1; x += 8) { const tc = r.topC[x - r.x0], bc = r.botC[x - r.x0]; if (!tc || !bc) continue; const mid = [(tc[0] + bc[0]) / 2, (tc[1] + bc[1]) / 2, (tc[2] + bc[2]) / 2]; let hm = [0, 0, 0]; const ym = Math.floor((r.y0 + r.y1) / 2); const [L2, R2] = r.bgRow[ym - r.y0] || r.bgRow[0]; const t = (x - r.x0) / Math.max(1, r.w - 1); hm = [L2[0] + (R2[0] - L2[0]) * t, L2[1] + (R2[1] - L2[1]) * t, L2[2] + (R2[2] - L2[2]) * t]; incons += Math.abs(mid[0] - hm[0]) + Math.abs(mid[1] - hm[1]) + Math.abs(mid[2] - hm[2]); cnt++; } if (cnt && incons / cnt > 45) return null; /* the background is not smooth: a visible patch would show */ }
+      }
       // cover every rectangle with its own row-by-row background
       for (const r of R) {
         for (let y = r.y0; y < r.y1; y++) {
           const [L, Rr] = r.bgRow[y - r.y0];
-          for (let x = r.x0; x < r.x1; x++) { const t = (x - r.x0) / Math.max(1, r.w - 1); const i = (y * W + x) * 4; cx.fillStyle = 'rgb(' + Math.round(L[0] + (Rr[0] - L[0]) * t) + ',' + Math.round(L[1] + (Rr[1] - L[1]) * t) + ',' + Math.round(L[2] + (Rr[2] - L[2]) * t) + ')'; cx.fillRect(x, y, 1, 1); covered[y * W + x] = 1; }
+          for (let x = r.x0; x < r.x1; x++) {
+            const t = (x - r.x0) / Math.max(1, r.w - 1); const u = (y - r.y0) / Math.max(1, r.h - 1);
+            const hc = [L[0] + (Rr[0] - L[0]) * t, L[1] + (Rr[1] - L[1]) * t, L[2] + (Rr[2] - L[2]) * t];
+            let fc = hc;
+            if (r.topC && r.botC) { const tc = r.topC[x - r.x0], bc = r.botC[x - r.x0]; if (tc && bc) { const vc = [tc[0] + (bc[0] - tc[0]) * u, tc[1] + (bc[1] - tc[1]) * u, tc[2] + (bc[2] - tc[2]) * u]; fc = [(hc[0] + vc[0]) / 2, (hc[1] + vc[1]) / 2, (hc[2] + vc[2]) / 2]; } }
+            cx.fillStyle = 'rgb(' + Math.round(fc[0]) + ',' + Math.round(fc[1]) + ',' + Math.round(fc[2]) + ')'; cx.fillRect(x, y, 1, 1); covered[y * W + x] = 1; }
         }
       }
       // new headline: in the bounding box of the rectangles, same colour, same alignment, about the original line size

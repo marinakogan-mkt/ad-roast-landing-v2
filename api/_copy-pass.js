@@ -219,6 +219,20 @@ export async function copyPass(rec, { apiKey, model, withCreative = null, call =
   };
 }
 
+/* Acronyms keep their capitals (Marina 23 Dec 2026: the After image said "Your ai vulnerabilities"). A word written in
+   lower case or Title case that is a known acronym, or that appears in capitals (2 to 5 letters) in the roast's own
+   text (ad copy, landing, earlier headline), is written the way the source writes it. */
+const KNOWN_ACR = { ai: 'AI', api: 'API', apis: 'APIs', saas: 'SaaS', ciso: 'CISO', cisos: 'CISOs', cve: 'CVE', cves: 'CVEs', sdk: 'SDK', sdks: 'SDKs', roi: 'ROI', pdf: 'PDF', pdfs: 'PDFs', sso: 'SSO', mfa: 'MFA', iam: 'IAM', crm: 'CRM', b2b: 'B2B', b2c: 'B2C', llm: 'LLM', llms: 'LLMs', siem: 'SIEM', edr: 'EDR', xdr: 'XDR', sast: 'SAST', dast: 'DAST', sbom: 'SBOM', devsecops: 'DevSecOps', appsec: 'AppSec', mitre: 'MITRE', gdpr: 'GDPR', soc2: 'SOC 2' };
+export function fixAcronyms(text, ctx = '') {
+  const t = String(text || ''); if (!t) return t;
+  const fromCtx = {};
+  for (const m of String(ctx || '').matchAll(/\b[A-Z][A-Za-z]?[A-Z]{1,4}s?\b|\b[A-Z]{2,5}s?\b/g)) fromCtx[m[0].toLowerCase()] = m[0];
+  return t.replace(/\b[A-Za-z][A-Za-z0-9]{1,8}\b/g, (w) => {
+    const k = w.toLowerCase(); const want = fromCtx[k] || KNOWN_ACR[k];
+    return want && w !== want && (w === k || w === k.charAt(0).toUpperCase() + k.slice(1)) ? want : w;
+  });
+}
+
 /* RULE (Marina, 23 Dec 2026): the title under the creative must never be the headline written INSIDE the image
    (or a near copy of it). Applied with no model call on every fix kit we serve or save: titles that repeat the
    image's own headline (today's, or any new image headline) are moved behind the ones that do not, so the first
@@ -271,6 +285,7 @@ export function applyCopyPass(fk, res, { platform, format } = {}) {
   if (o.positioning) fk.positioning = o.positioning;
   fk.copy_pass = COPY_PASS_VERSION;
   try { distinctTitleFromImage(fk); } catch (e) {}
+  try { const ctx = [fk.creative_fix && fk.creative_fix.headline_before, fk.landing_page_headline, fk.landing_page_subhead, fk.body].join(' '); const fx = (x) => (x && typeof x === 'object') ? { ...x, text: fixAcronyms(x.text, ctx) } : fixAcronyms(x, ctx); for (const k of ['bar_headlines', 'headlines', 'creative_headlines']) if (Array.isArray(fk[k])) fk[k] = fk[k].map(fx); if (fk.body) fk.body = fixAcronyms(fk.body, ctx); } catch (e) {}
   try { normalizeFixKitFamilies(fk, { platform, format }); } catch (e) {}
   // normalize keeps {angle,text}; put the per-option line back.
   if (!google && Array.isArray(fk.bar_headlines) && changed.includes('titles')) fk.bar_headlines = fk.bar_headlines.map((x, i) => ({ ...x, why: (o.titles[i] || {}).why || '' }));
