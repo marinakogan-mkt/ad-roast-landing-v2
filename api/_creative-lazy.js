@@ -95,7 +95,7 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
   const l = fixKitLimits(platform, rec.adFormat || '');
   const items = danglingFields(rec);
   const usage = { in: 0, out: 0 };
-  let fixed = 0;
+  let fixed = 0; let err = null; let raw = null;
   const setT = (f, i, t) => { if (f === 'body') { fk.body = t; fixed++; return; } if (fk[f][i] && typeof fk[f][i] === 'object') fk[f][i].text = t; else fk[f][i] = t; fixed++; };
   const backup = Array.isArray(rec.fixkit_lazy_backup) ? rec.fixkit_lazy_backup : [];
   const rest = [];
@@ -112,16 +112,17 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
     const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 15000);
     try {
       const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-        body: JSON.stringify({ model, max_tokens: 300, thinking: { type: 'between_tools' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }), signal: ctrl.signal });
+        body: JSON.stringify({ model, max_tokens: 300, ...(/opus-5-5|sonnet-5-5|fable/.test(String(model)) ? { output_config: { effort: 'low' } } : { thinking: { type: 'disabled' } }), system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }), signal: ctrl.signal });
       const data = await resp.json();
+      if (!resp.ok) err = resp.status + ' ' + JSON.stringify(data && data.error || data).slice(0, 160);
       if (data && data.usage) { usage.in = data.usage.input_tokens || 0; usage.out = data.usage.output_tokens || 0; }
       const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
       const m = t && t.match(/\{[\s\S]*\}/);
-      const obj = m ? JSON.parse(m[0]) : {};
+      const obj = m ? JSON.parse(m[0]) : {}; raw = t.slice(0, 160);
       rest.forEach((r, k) => { const nt = String(obj['r' + k] || '').replace(/\s+/g, ' ').trim(); if (nt && adLen(nt, l.key) <= r.max && !isDangling(nt) && (r.field !== 'body' || bodyComplete(nt))) setT(r.field, r.index, nt); });
-    } catch (e) { /* keep as is */ } finally { clearTimeout(tm); }
+    } catch (e) { err = err || String(e && e.message).slice(0, 100); } finally { clearTimeout(tm); }
   }
-  return { fixed, total: items.length, usage, calls: rest.length && apiKey ? 1 : 0 };
+  return { fixed, total: items.length, err, raw, usage, calls: rest.length && apiKey ? 1 : 0 };
 }
 
 

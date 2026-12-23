@@ -780,11 +780,11 @@ export default async function handler(req, res) {
          same daily cap (FIXKIT_CREATIVE_CAP), bots never trigger it, saved so it never repeats. */
       let _titleDbg = null;
       try {
-        if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && rec.dangling_lazy !== 4
+        if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && rec.dangling_lazy !== 5
           && !isBotUA(req.headers['user-agent']) && rec.result && danglingFields(rec).length) {
           /* Own counter and cap (FIXKIT_TITLE_CAP, default 60), not the shared creative one: that one was already
              past its cap on 23 Dec, so the repair ran without a model, saved dangling_lazy=3 and never retried
-             (Mailchimp 'See which emails actually'). Marker is now 4; a capped open saves nothing and retries. */
+             (Mailchimp 'See which emails actually'). Marker is now 5; a capped open saves nothing and retries. */
           const dayKey2 = 'usage:titlerepair:' + new Date().toISOString().slice(0, 10);
           const cap2 = parseInt(process.env.FIXKIT_TITLE_CAP || '60', 10) || 60;
           let used2 = 0; try { used2 = parseInt((await redis.get(dayKey2)) || '0', 10) || 0; } catch (e) {}
@@ -795,8 +795,8 @@ export default async function handler(req, res) {
               const capped = used2 >= cap2;
               const out = await repairDangling(rec, { apiKey: capped ? '' : process.env.ANTHROPIC_API_KEY });
               if (out.calls) { try { await redis.incr(dayKey2); await redis.expire(dayKey2, 60 * 60 * 48); } catch (e) {} }
-              _titleDbg = { used: used2, cap: cap2, capped, fixed: out.fixed, total: out.total, calls: out.calls };
-              if (!(capped && out.fixed < out.total)) rec.dangling_lazy = 4;
+              _titleDbg = { used: used2, cap: cap2, capped, fixed: out.fixed, total: out.total, calls: out.calls, err: out.err, raw: out.raw };
+              if (!(capped && out.fixed < out.total)) rec.dangling_lazy = 5;
               if (out.fixed) { rec.dangling_lazy_ts = new Date().toISOString(); }
               try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
               console.log(`[AdRoast] dangling-lazy id=${id} fixed=${out.fixed}/${out.total} calls=${out.calls} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
