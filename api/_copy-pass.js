@@ -220,13 +220,15 @@ export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}
   const dims = (Array.isArray(rec.result && rec.result.issues) ? rec.result.issues : []).map((i) => `- ${i.title} ${i.score}/10`).join('\n');
   const user = `Platform: ${platform}\nBudget: ${bodyMin(l) ? bodyMin(l) + ' to ' : 'max '}${bodyMax(l)} characters including spaces (use the room); the first sentence ends inside the first ${l.body_hook || l.body}.\nAdvertiser: ${rec.company || ''}\nBuyer: ${String(rec.icp || '').slice(0, 300)}\nAd text today: ${String(rec.adCopy || '').slice(0, 600)}\nTitle today: ${rec.adHeadline || ''}\nScores:\n${dims}\nButton: ${barButton(rec) || 'none'}\nCurrent fix-kit body (too long, too short or badly formatted): ${String((rec.result && rec.result.fix_kit && rec.result.fix_kit.body) || '').slice(0, 600)}${rec.landingText ? '\n\nLANDING PAGE TEXT (the source for every claim; quote its nouns):\n' + landingExcerpt(rec.landingText) : ''}`;
   const usage = { in: 0, out: 0 }; let calls = 0; let body = '';
-  for (let k = 0; k < 2 && !body; k++) {
-    const res = await call(BODY_SYSTEM, k ? user + `\n\nYour last answer broke the budget or format. Write it again, ${bodyMin(l)} to ${bodyMax(l)} characters, one paragraph${l.body_hook ? ', first sentence inside ' + l.body_hook + ' characters' : ''}.` : user, { apiKey, model, maxTokens: 600 });
+  let last = ''; let lastWhy = '';
+  for (let k = 0; k < 3 && !body; k++) {
+    const again = k ? `\n\nYOUR LAST BODY: ${last}\nIT FAILED: ${lastWhy || 'empty or not JSON'}. Write it again, ${bodyMin(l)} to ${bodyMax(l)} characters counted with spaces, one paragraph${l.body_hook ? ', first sentence inside ' + l.body_hook + ' characters' : ''}${bodyMin(l) && last && adLen(last, l.key) < bodyMin(l) ? `; it is ${bodyMin(l) - adLen(last, l.key)} or more characters short: add one concrete sentence, from the landing, on what the button gives` : ''}.` : '';
+    const res = await call(BODY_SYSTEM, user + again, { apiKey, model, maxTokens: 1200 });
     calls++; usage.in += res.usage.in; usage.out += res.usage.out;
     const t = String(res.obj && res.obj.body && (res.obj.body.text || res.obj.body) || '').replace(/\s*\n+\s*/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!t) continue;
+    if (!t) { lastWhy = res.err || 'empty'; continue; }
     const v = checkCopy({ titles: [], body: t }, { platform, format, company: rec.company, knownBrands }).filter((x) => x.field === 'body');
-    if (!v.length) { body = t; }
+    if (!v.length) { body = t; } else { last = t; lastWhy = v.map((x) => x.why).join('; '); }
   }
   return { ok: !!body, out: { body, body_why: '' }, usage, calls, model };
 }
