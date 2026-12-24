@@ -1512,7 +1512,20 @@
             if (r.topC && r.botC) { const tc = r.topC[x - r.x0], bc = r.botC[x - r.x0]; if (tc && bc) { const vc = [tc[0] + (bc[0] - tc[0]) * u, tc[1] + (bc[1] - tc[1]) * u, tc[2] + (bc[2] - tc[2]) * u]; fc = [(hc[0] + vc[0]) / 2, (hc[1] + vc[1]) / 2, (hc[2] + vc[2]) / 2]; } }
             covered[y * W + x] = 1;
             if (r.keep && !r.keep[(y - r.y0) * r.w + (x - r.x0)]) continue; // PIXEL MASK: only the old text pixels (plus a halo) are repainted, the rest of the block stays as in the original
+            if (r.keep) { const q = (y - r.y0) * r.w + (x - r.x0); (r.fillR || (r.fillR = new Float32Array(r.w * r.h)))[q] = fc[0]; (r.fillG || (r.fillG = new Float32Array(r.w * r.h)))[q] = fc[1]; (r.fillB || (r.fillB = new Float32Array(r.w * r.h)))[q] = fc[2]; continue; }
             cx.fillStyle = 'rgb(' + Math.round(fc[0]) + ',' + Math.round(fc[1]) + ',' + Math.round(fc[2]) + ')'; cx.fillRect(x, y, 1, 1); }
+        }
+        if (r.keep && r.fillR) {
+          /* DIFFUSION FILL (Marina 23 Dec, Snyk ghost patches): the repainted pixels start from the edge estimate and are then relaxed
+             toward the average of their neighbours (original pixels outside the mask stay fixed), so the fill continues the real
+             background texture/gradient instead of a flat estimate. Zero API. */
+          const w = r.w, h = r.h, k = r.keep, fr = r.fillR, fg = r.fillG, fb = r.fillB;
+          const at = (c, xx, yy) => { const X = r.x0 + xx, Y = r.y0 + yy; if (xx >= 0 && yy >= 0 && xx < w && yy < h) { const q = yy * w + xx; if (k[q]) return (c === 0 ? fr : c === 1 ? fg : fb)[q]; } if (X < 0 || Y < 0 || X >= W || Y >= H) return null; return d[(Y * W + X) * 4 + c]; };
+          for (let it = 0; it < 140; it++) {
+            for (let c = 0; c < 3; c++) { const A = c === 0 ? fr : c === 1 ? fg : fb;
+              for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const q = y * w + x; if (!k[q]) continue; let sum = 0, n = 0, v; v = at(c, x - 1, y); if (v !== null) { sum += v; n++; } v = at(c, x + 1, y); if (v !== null) { sum += v; n++; } v = at(c, x, y - 1); if (v !== null) { sum += v; n++; } v = at(c, x, y + 1); if (v !== null) { sum += v; n++; } if (n) A[q] = sum / n; } }
+          }
+          const bd = cx.getImageData(r.x0, r.y0, w, h); for (let q = 0; q < w * h; q++) if (k[q]) { bd.data[q * 4] = fr[q]; bd.data[q * 4 + 1] = fg[q]; bd.data[q * 4 + 2] = fb[q]; bd.data[q * 4 + 3] = 255; } cx.putImageData(bd, r.x0, r.y0);
         }
       }
       // new headline: in the bounding box of the rectangles, same colour, same alignment, about the original line size
