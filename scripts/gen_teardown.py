@@ -195,6 +195,9 @@ def build(d):
 }})();
 </script>
 </body></html>'''
+    _errs = __import__('check_teardown_ads').check_html(html)
+    if _errs:
+        raise SystemExit('ad rules failed: ' + '; '.join(_errs))
     return html
 
 # ---------------------------------------------------------------------------
