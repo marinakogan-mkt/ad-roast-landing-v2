@@ -42,12 +42,16 @@ export function bodyComplete(t) {
 
 /* What a saved body owes: 'cut' (ends mid-sentence), 'over' (longer than what shows before "see more"),
    'format' (line breaks or emoji eat the visible lines), 'short' (under the platform's minimum, LinkedIn 130), or '' when it is fine. */
+/* Largest body that still shows whole before the feed's "see more" (LinkedIn 150, Meta 125, Google 90). */
+export function bodyMax(l) { return Math.min(l.body || Infinity, l.body_hook || Infinity); }
+
 export function bodyProblem(body, platform, format) {
   const t = String(body || '').trim();
   if (!t) return '';
   const l = fixKitLimits(platform, format);
   if (!bodyComplete(t)) return 'cut';
   if (l.body && adLen(t, l.key) > l.body) return 'over';
+  if (l.body_hook && adLen(t, l.key) > l.body_hook) return 'hook'; // 24 Dec: between the see-more cut (LinkedIn 150) and the 180 cap the message is cut by "see more" (roast a4864c28, 163 chars)
   if (/\n/.test(t) || EMOJI.test(t)) return 'format';
   if (l.body_min && adLen(t, l.key) < l.body_min) return 'short'; // LinkedIn 130-180 (Marina 23 Dec): a shorter saved body is rewritten once on open
   return '';
@@ -113,7 +117,7 @@ function limitsLine(l, withCreative) {
     `titles: max ${l.headline} characters each (aim for ${Math.floor(l.headline * 0.9)} or fewer)${google ? ' (Google headline)' : ' (the line under the image)'}`,
     withCreative ? `creative_headlines: max ${l.creative_headline} characters each` : 'creative_headlines: null (no image to rewrite)',
     l.body_min
-      ? `body: ${l.body_min} to ${l.body} characters INCLUDING spaces, complete sentences, never cut; the message is already inside the first ${l.body_hook || 150} characters (${l.key === 'linkedin' ? 'LinkedIn cuts there with "see more"' : 'the feed cuts there'}); not shorter than the ad it replaces unless that one rambles`
+      ? `body: ${l.body_min} to ${bodyMax(l)} characters INCLUDING spaces, complete sentences, never cut; the message is already inside the first ${l.body_hook || 150} characters (${l.key === 'linkedin' ? 'LinkedIn cuts there with "see more"' : 'the feed cuts there'}); not shorter than the ad it replaces unless that one rambles`
       : `body: max ${l.body} characters INCLUDING spaces (aim for ${Math.floor(l.body * 0.85)} to ${l.body - 5}); ${l.key === 'meta' ? 'Meta shows about this much in the feed before "see more"' : 'one Google description, no "see more"'}`,
   ].join('\n');
 }
@@ -139,7 +143,7 @@ export function checkCopy(out, { platform, format, company = '', knownBrands = [
   lineRules('creative_headlines', creative, l.creative_headline || 40);
   if (!body) bad('body', -1, 'missing');
   else {
-    if (adLen(body, l.key) > l.body) bad('body', -1, `${adLen(body, l.key)} chars, max ${l.body}`);
+    if (adLen(body, l.key) > bodyMax(l)) bad('body', -1, `${adLen(body, l.key)} chars, max ${bodyMax(l)}`);
     if (l.body_min && adLen(body, l.key) < l.body_min) bad('body', -1, `${adLen(body, l.key)} chars, min ${l.body_min} (too short: LinkedIn shows ${l.body_hook || 150} before see more)`);
     if (!bodyComplete(body)) bad('body', -1, 'does not end a complete sentence');
     if (/\n/.test(body) || EMOJI.test(body) || DASH.test(body) || /#\w/.test(body) || /!/.test(body)) bad('body', -1, 'line break, emoji, dash, hashtag or exclamation');
@@ -190,10 +194,10 @@ export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}
   model = model || (typeof process !== 'undefined' && process.env && process.env.FIXKIT_BODY_MODEL) || 'claude-sonnet-5-6';
   const knownBrands = Array.isArray(rec.result && rec.result.named_third_parties) ? rec.result.named_third_parties : [];
   const dims = (Array.isArray(rec.result && rec.result.issues) ? rec.result.issues : []).map((i) => `- ${i.title} ${i.score}/10`).join('\n');
-  const user = `Platform: ${platform}\nBudget: ${l.body_min ? l.body_min + ' to ' : 'max '}${l.body} characters including spaces; the whole message inside the first ${l.body_hook || l.body}.\nAdvertiser: ${rec.company || ''}\nBuyer: ${String(rec.icp || '').slice(0, 300)}\nAd text today: ${String(rec.adCopy || '').slice(0, 600)}\nTitle today: ${rec.adHeadline || ''}\nScores:\n${dims}\nCurrent fix-kit body (too long, too short or badly formatted): ${String((rec.result && rec.result.fix_kit && rec.result.fix_kit.body) || '').slice(0, 600)}`;
+  const user = `Platform: ${platform}\nBudget: ${l.body_min ? l.body_min + ' to ' : 'max '}${bodyMax(l)} characters including spaces; the whole message inside the first ${l.body_hook || l.body}.\nAdvertiser: ${rec.company || ''}\nBuyer: ${String(rec.icp || '').slice(0, 300)}\nAd text today: ${String(rec.adCopy || '').slice(0, 600)}\nTitle today: ${rec.adHeadline || ''}\nScores:\n${dims}\nCurrent fix-kit body (too long, too short or badly formatted): ${String((rec.result && rec.result.fix_kit && rec.result.fix_kit.body) || '').slice(0, 600)}`;
   const usage = { in: 0, out: 0 }; let calls = 0; let body = '';
   for (let k = 0; k < 2 && !body; k++) {
-    const res = await call(BODY_SYSTEM, k ? user + `\n\nYour last answer broke the budget or format. Write it again, ${l.body_min || 0} to ${l.body} characters, one paragraph.` : user, { apiKey, model, maxTokens: 600 });
+    const res = await call(BODY_SYSTEM, k ? user + `\n\nYour last answer broke the budget or format. Write it again, ${l.body_min || 0} to ${bodyMax(l)} characters, one paragraph.` : user, { apiKey, model, maxTokens: 600 });
     calls++; usage.in += res.usage.in; usage.out += res.usage.out;
     const t = String(res.obj && res.obj.body && (res.obj.body.text || res.obj.body) || '').replace(/\s*\n+\s*/g, ' ').replace(/\s+/g, ' ').trim();
     if (!t) continue;
@@ -239,7 +243,7 @@ export async function copyPass(rec, { apiKey, model, withCreative = null, call =
   const titles = keep('titles', clean(out.titles));
   const creative = withCreative ? keep('creative_headlines', clean(out.creative_headlines)) : [];
   let body = String(out.body && (out.body.text || out.body) || '').replace(/\s+/g, ' ').trim();
-  if (badIdx('body').size) body = fitWholeSentences(body, l.body, l.key);
+  if (badIdx('body').size) body = fitWholeSentences(body, bodyMax(l), l.key);
   return {
     ok: titles.length > 0 || creative.length > 0 || !!body,
     out: { positioning: String(out.positioning || '').trim(), titles, creative_headlines: creative, body, body_why: body ? String(out.body && out.body.improves || '').trim() : '' },
