@@ -607,7 +607,7 @@ export default async function handler(req, res) {
         const plat0 = rec.platform || (rec.result && rec.result.platform) || 'linkedin';
         const pv = process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.copypass) === '1';
         if (fk0 && typeof fk0 === 'object' && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])) {
-          if (!pv && process.env.FIXKIT_LAZY === '1' && rec.body_pass !== COPY_PASS_VERSION && bodyProblem(fk0.body, plat0, rec.adFormat || '')) {
+          if (!pv && process.env.FIXKIT_LAZY === '1' && (rec.body_pass !== COPY_PASS_VERSION || (rec.body_short_pass !== 1 && bodyProblem(fk0.body, plat0, rec.adFormat || '') === 'short')) && bodyProblem(fk0.body, plat0, rec.adFormat || '')) {
             // Own daily counter and cap (the shared lazy counter was already at 154/150 on 23 Dec, so the body repair never ran).
             const dk = 'usage:bodypass:' + new Date().toISOString().slice(0, 10);
             const cap = parseInt(process.env.FIXKIT_BODY_CAP || '60', 10) || 60;
@@ -621,6 +621,7 @@ export default async function handler(req, res) {
                 const out = pv ? await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY }) : await bodyOnlyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
                 try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {}
                 rec.body_pass = COPY_PASS_VERSION;
+                if (why === 'short') rec.body_short_pass = 1; // roasts passed before the 130 minimum: one more try, never repeated
                 if (out.ok && out.out.body) {
                   rec.body_pass_backup = fk0.body;
                   fk0.body = out.out.body; fk0.body_why = out.out.body_why || '';
