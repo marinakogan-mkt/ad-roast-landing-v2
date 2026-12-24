@@ -2,15 +2,15 @@
 """Checks every After ad in teardowns/*/index.html against the LinkedIn copy rules
 (Marina 23-24 Dec 2026): body 130-180 chars, ONE paragraph, first sentence inside
 125 chars, footer title <= 70; After has brand, copy, title and CTA; Before shows
-only the creative (no brand, copy, title, CTA). Exit 1 on any failure.
+the whole original ad (brand + creative; copy/title/CTA when the capture has them). Exit 1 on any failure.
 Usage: python3 scripts/check_teardown_ads.py [page.html ...]"""
 import sys, re, glob, html
 
 def check_html(h, name="page"):
     errs = []
     m = re.search(r'<(?:a|div) class="win ad today"(.*?)(?=<(?:a|div) class="win ad fix"|</div>\s*<p class="stitle"|$)', h, re.S)
-    if m and re.search(r'class="(adtop|adcopy|adfoot)"', m.group(1)):
-        errs.append("Before must show only the creative (adtop/adcopy/adfoot found)")
+    if m and 'class="win ad fix"' in h and not re.search(r'class="adtop"', m.group(1)):
+        errs.append("Before must show the whole original ad (brand missing)")
     f = re.search(r'class="win ad fix"(.*?)(?=<p class="stitle"|$)', h, re.S)
     if not f:
         return errs
