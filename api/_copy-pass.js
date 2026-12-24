@@ -10,6 +10,8 @@
    Each option carries one line ("improves") naming the roast dimension it fixes.
    One call, no image, no thinking, short output. It only replaces those fields: scores, issues, landing
    critique, experiments and next steps are never touched. Pure helpers are exported for the offline test. */
+import { CLAIM_CRITERIA, TITLE_RULE, CREATIVE_RULE, BODY_RULE, examplesBlock, barButton, titleVsButton, landingExcerpt } from './_copy-rules.js';
+export { barButton, titleVsButton } from './_copy-rules.js';
 import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
 
 export const COPY_PASS_VERSION = 1;
@@ -74,6 +76,7 @@ export function fitWholeSentences(t, max, key) {
 export function roastBrief(rec) {
   const r = rec.result || {};
   const fk = r.fix_kit || {};
+  const btn = barButton(rec);
   const lp = r.landing_page_roast || {};
   const mm = r.ad_landing_mismatch || {};
   const dims = (Array.isArray(r.issues) ? r.issues : []).map((i) => `- ${i.title || i.category} ${i.score}/10: ${String(i.explanation || '').slice(0, 220)}`).join('\n');
@@ -87,30 +90,37 @@ export function roastBrief(rec) {
     job ? `Ad job: ${job}` : '',
     `Ad text today: ${String(rec.adCopy || '').slice(0, 700)}`,
     rec.adHeadline ? `Title today (under the image): ${rec.adHeadline}` : '',
+    btn ? `BUTTON next to the title: "${btn}"${rec.adCta && String(rec.adCta).toLowerCase() !== btn.toLowerCase() ? ` (the ad runs "${rec.adCta}" today; the fix kit moves it to "${btn}")` : ''}` : '',
+    fk.button_cta_reason ? `Why that button: ${String(fk.button_cta_reason).slice(0, 200)}` : '',
     fk.creative_fix && fk.creative_fix.headline_before ? `Headline on the image today: ${fk.creative_fix.headline_before}` : '',
     `Overall ad score: ${r.overall_score}/10`,
     `Dimensions the roast scored:\n${dims}`,
     `Landing page ${lp.overall_score}/10. Headline: ${String(lp.headline_feedback || '').slice(0, 220)} CTA: ${String(lp.cta_feedback || '').slice(0, 200)} Trust: ${String(lp.trust_feedback || '').slice(0, 200)}`,
     `Ad to landing match ${mm.alignment_score}/10: ${String(mm.verdict || '').slice(0, 260)}`,
     disc ? `Disconnects:\n${disc}` : '',
+    rec.landingText ? `LANDING PAGE TEXT (the source for every claim; quote its nouns):\n${landingExcerpt(rec.landingText)}` : 'LANDING PAGE TEXT: not available; use only the ad, the landing critique above and the roast findings.',
     oldTitles.length ? `Titles already proposed (do not repeat their key words): ${oldTitles.join(' | ')}` : '',
     fk.landing_page_headline ? `Landing headline already proposed (do not repeat): ${fk.landing_page_headline}` : '',
   ].filter(Boolean).join('\n');
 }
 
-const SYSTEM = `You write the ad copy of an AdRoast fix kit: the title, the headline on the image and the ad body. You start from POSITIONING, never from the ad's own words.
+const SYSTEM = `You write the ad copy of an AdRoast fix kit: the title, the headline on the image and the ad body. You start from POSITIONING and the landing page text, never by rewording the ad's own lines.
 
 STEP 1, POSITIONING (internal, but return it): two lines covering buyer (the role), pain (concrete, in the buyer's words, what goes wrong for them), promise (what the product makes true for them), proof gap (what the ad claims without proof and which real proof the inputs contain, if any) and mismatch (what the landing page does differently from the ad).
 
-STEP 2, COPY that follows from the positioning and fixes the lowest dimensions the roast scored:
-- titles: 3 options. On LinkedIn and Meta this is the line under the image, next to the button: it completes the image's message and pushes the click. On Google it is a text headline. Each option takes a different angle (pain, outcome, proof, objection, offer, urgency). Lead with the buyer's specific pain or a concrete, countable outcome. A title never repeats the headline on the image (today's or the new ones), the titles already proposed or the landing headline: no two shared content words.
-- creative_headlines: 3 options for the words ON the image, readable at thumbnail size: a hook, the benefit or the proof. Different from every title and from today's image headline. EACH one is a full claim of 8 to 14 words that names this ad's concrete pain, result or mechanism (a subject and a consequence), never a short slogan or motto: option 2 and option 3 are exactly as specific as option 1. No invented numbers.
-- body: ONE paragraph that shows COMPLETE before the platform's "see more" cut. The character budget is a hard maximum, spaces and punctuation included. One or two complete sentences that end with a period: the pain, then what the product makes true. No line breaks, no emoji, no hashtags, no exclamation marks, no question that the next line does not answer. A body that would need more room is a body that says less, never a longer one.
+${CLAIM_CRITERIA}
+
+${examplesBlock()}
+
+STEP 2, COPY that follows from the positioning and the SHARED CRITERION, and fixes the lowest dimensions the roast scored:
+- ${TITLE_RULE}
+- ${CREATIVE_RULE}
+- ${BODY_RULE}
 - every option carries "improves": one line (max 14 words) that starts with the name of the dimension it lifts and its score today, e.g. "Benefit specificity 5/10: names the three things the view shows."
 
-RULES: use only facts in the inputs (never invent numbers, counts like "five tools", customers, quotes, awards or features). A "proof" angle needs real proof from the inputs (a number, a named exec, the page's own stat); with none, the product itself is the proof (what the buyer will see in the demo or the view), never "built for X" or "trusted by teams". Every option is specific to THIS buyer and THIS product: a line that would fit another vendor fails. Never name another company, product, customer, partner, competitor, analyst firm or ranking list; the advertiser's own name and products are fine. Write in the ad's language. Sentence case. No em dashes or en dashes. No cliches: unlock, supercharge, seamless, game-changer, revolutionize, next level, playbook, "from X to Y", "stop X, start Y", "turn X into Y". If a line could belong to any vendor in the category, rewrite it sharper. Count the characters of every string before you answer.
+RULES: use only facts in the inputs (never invent numbers, counts like "five tools", customers, quotes, awards or features). A "proof" angle needs real proof from the inputs (a number, a named exec, the page's own stat); with none, the product itself is the proof (what the buyer will see in the demo or the view), never "built for X" or "trusted by teams". Every option is specific to THIS buyer and THIS product: a line that would fit another vendor fails. Never name another company, product, customer, partner, competitor, analyst firm or ranking list; the advertiser's own name and products are fine. Write in the ad's language. Sentence case. No em dashes or en dashes. No cliches: unlock, supercharge, seamless, game-changer, revolutionize, next level, playbook, "from X to Y", "stop X, start Y". If a line could belong to any vendor in the category, rewrite it sharper. Count the characters of every string before you answer.
 
-Return ONLY JSON: {"positioning": "two lines", "titles": [{"angle": "", "text": "", "improves": ""}, x3], "creative_headlines": [{"angle": "", "text": "", "improves": ""}, x3] or null when told there is no image, "body": {"text": "", "improves": ""}}`;
+Return ONLY JSON: {"positioning": "two lines", "titles": [{"angle": "", "text": "", "gives": "LinkedIn/Meta: what the click on the button gives, max 8 words", "source": "the landing or ad phrase the claim rests on", "improves": ""}, x3], "creative_headlines": [{"angle": "", "text": "", "improves": ""}, x3] or null when told there is no image, "body": {"text": "", "improves": ""}}`;
 
 function limitsLine(l, withCreative) {
   const google = l.key.startsWith('google');
@@ -124,7 +134,7 @@ function limitsLine(l, withCreative) {
 }
 
 /* Violations of the copy rules, deterministic. */
-export function checkCopy(out, { platform, format, company = '', knownBrands = [], withCreative = false, avoid = [] } = {}) {
+export function checkCopy(out, { platform, format, company = '', knownBrands = [], withCreative = false, avoid = [], button = '' } = {}) {
   const l = fixKitLimits(platform, format);
   const v = [];
   const titles = familyItems(out && out.titles);
@@ -141,6 +151,7 @@ export function checkCopy(out, { platform, format, company = '', knownBrands = [
     if (CONNECTOR_END.test(t.replace(/[.!?]+$/, '').trim())) bad(field, i, 'ends mid-phrase');
   });
   lineRules('titles', titles, l.headline);
+  if (button && !l.key.startsWith('google')) titles.forEach((x, i) => { const w = titleVsButton(x.text, button); if (w) bad('titles', i, w); });
   lineRules('creative_headlines', creative, l.creative_headline || 76);
   creative.forEach((x, i) => { const w = creativeWordCount(x.text); if (w < CREATIVE_WORDS.min) bad('creative_headlines', i, `${w} words, a slogan: write a full claim of ${CREATIVE_WORDS.min} to ${CREATIVE_WORDS.max} words naming the concrete pain or result`); else if (w > CREATIVE_WORDS.max) bad('creative_headlines', i, `${w} words, max ${CREATIVE_WORDS.max}`); });
   if (!body) bad('body', -1, 'missing');
@@ -186,7 +197,13 @@ async function callModel(system, user, { apiKey, model, maxTokens = 3000, timeou
 /* Full pass: titles + creative headlines (when owed) + body. Returns { ok, out, violations, usage, calls }.
    out is already cleaned: options that still break a rule after the one retry are dropped, and the body is
    either complete and within the budget or '' (the caller then keeps what it had, never a cut text). */
-const BODY_SYSTEM = `You rewrite ONLY the ad body (primary text) of an AdRoast fix kit. ONE paragraph, no line breaks, no blank lines, no list or one-sentence-per-line stacking. A hook first, then one concrete idea per sentence, complete sentences ending with a period, the whole message inside the character budget given (it is what shows before the platform's "see more"). Use only facts from the inputs, never invent numbers, customers or features. No dashes, emoji, hashtags, exclamation marks or other company names. Return ONLY JSON: {"body": {"text": "", "improves": ""}}`;
+const BODY_SYSTEM = `You rewrite ONLY the ad body (primary text) of an AdRoast fix kit.
+
+${CLAIM_CRITERIA}
+
+${BODY_RULE}
+
+ONE paragraph, no line breaks, no blank lines, no list or one-sentence-per-line stacking. A hook first, then one concrete idea per sentence, complete sentences ending with a period, the whole message inside the character budget given (it is what shows before the platform's "see more"). Use only facts from the inputs, never invent numbers, customers or features. No dashes, emoji, hashtags, exclamation marks or other company names. Return ONLY JSON: {"body": {"text": "", "improves": ""}}`;
 
 /* Body only (lazy re-roast of old roasts, Marina 23 Dec 2026): one small call, cheapest model that passes. */
 export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}) {
@@ -231,12 +248,12 @@ export async function copyPass(rec, { apiKey, model, withCreative = null, call =
   }
   let out = res.obj;
   if (!out) return { ok: false, err: res.err, usage, calls };
-  let v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid });
+  let v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid, button: barButton(rec) });
   if (v.length) {
     const fixList = v.map((x) => `- ${x.field}${x.index >= 0 ? '[' + x.index + ']' : ''}: ${x.why}`).join('\n');
     const retry = await call(SYSTEM, `${user}\n\nYOUR LAST ANSWER:\n${JSON.stringify(out)}\n\nIT BREAKS THESE RULES, rewrite only those items and return the whole JSON again:\n${fixList}`, { apiKey, model });
     calls++; usage.in += retry.usage.in; usage.out += retry.usage.out;
-    if (retry.obj) { out = retry.obj; v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid }); }
+    if (retry.obj) { out = retry.obj; v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid, button: barButton(rec) }); }
   }
   // Clean: drop options still broken, body whole-sentences or ''.
   const badIdx = (f) => new Set(v.filter((x) => x.field === f).map((x) => x.index));

@@ -9,6 +9,7 @@
 import { fixKitLimits, adLen, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
 import { wordTrimTo, isDangling } from './_fixkit-lazy.js';
 import { bodyComplete, fitWholeSentences, fixAcronyms, checkCopy } from './_copy-pass.js';
+import { barButton, CLAIM_CRITERIA } from './_copy-rules.js';
 
 export const CREATIVE_MODEL_DEFAULT = 'claude-sonnet-5';
 
@@ -153,26 +154,28 @@ export async function fixTitles(rec, { apiKey, model } = {}) {
   const fk = rec.result.fix_kit;
   const platform = rec.platform || rec.result.platform || 'meta';
   const l = fixKitLimits(platform, rec.adFormat || '');
-  model = model || process.env.FIXKIT_FILL_MODEL || 'claude-haiku-5-5';
+  model = model || process.env.FIXKIT_FILL_MODEL || 'claude-sonnet-5-6'; // Sonnet since 24 Dec 2026 (Marina: one model above Haiku for titles)
   const arr = fk[sh.field];
   const keep = arr.map((x, i) => (sh.bad.includes(i) ? '' : txt(x).trim())).filter(Boolean);
   const need = sh.bad.length + sh.missing;
   const used = new Set(arr.filter((x, i) => !sh.bad.includes(i)).map((x) => String((x && x.angle) || '').toLowerCase()));
   const free = ['pain', 'outcome', 'proof', 'objection', 'offer', 'urgency'].filter((a) => !used.has(a));
   const sys = 'You write ad title options (the line under the image next to the button on LinkedIn/Meta, or a Google headline). Return ONLY JSON {"titles":[{"angle":"","text":""}]}. Each title: a different angle from the kept ones, a complete phrase (never ends on a connector), only facts present in the ad, no dashes, no emoji, no exclamation marks, never the name of any company other than the advertiser, not a copy of any kept title or of the ad headline. Respect the character limit strictly.';
+  const _btn = barButton(rec);
+  const sysR = sys + (_btn ? ` Each title sits next to the "${_btn}" button and is read with it as one line: it says what that click gets the buyer, never an isolated slogan, never a question.` : '') + '\n\n' + CLAIM_CRITERIA;
   const user = `Advertiser: ${rec.company || 'unknown'} on ${platform}. Ad text: ${String(rec.adCopy || '').slice(0, 400)}\nAd headline: ${String(rec.adHeadline || '').slice(0, 120)}\nLanding headline: ${String(fk.landing_page_headline || '').slice(0, 140)}\nKept titles: ${JSON.stringify(keep)}\nProblems with the old ones: ${sh.why.join('; ')}\nWrite ${need} new titles, max ${l.headline} characters each, angles from: ${free.join(', ')}.`;
   const usage = { in: 0, out: 0 }; let err = null; const fresh = [];
   const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 20000);
   try {
     const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: 400, ...(/opus-5-[56]|sonnet-5-[56]|fable/.test(String(model)) ? { output_config: { effort: 'low' } } : { thinking: { type: 'disabled' } }), system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }), signal: ctrl.signal });
+      body: JSON.stringify({ model, max_tokens: /haiku/.test(String(model)) ? 400 : 1200, ...(/opus-5-[56]|sonnet-5-[56]|fable/.test(String(model)) ? { output_config: { effort: 'low' } } : { thinking: { type: 'disabled' } }), system: [{ type: 'text', text: sysR }], messages: [{ role: 'user', content: user }] }), signal: ctrl.signal });
     const data = await resp.json();
     if (!resp.ok) err = resp.status + ' ' + JSON.stringify(data && data.error || data).slice(0, 160);
     if (data && data.usage) { usage.in = data.usage.input_tokens || 0; usage.out = data.usage.output_tokens || 0; }
     const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
     const m = t && t.match(/\{[\s\S]*\}/); const obj = m ? JSON.parse(m[0]) : {};
     const ctx = [fk.landing_page_headline, fk.landing_page_subhead, fk.body, rec.adCopy].join(' ');
-    const chk = (nt) => !checkCopy({ titles: [{ text: nt }, { text: nt }, { text: nt }], creative_headlines: [], body: 'x' }, { platform, format: rec.adFormat || '', company: rec.company || '' }).some((x) => x.field === 'titles' && x.index === 0);
+    const chk = (nt) => !checkCopy({ titles: [{ text: nt }, { text: nt }, { text: nt }], creative_headlines: [], body: 'x' }, { platform, format: rec.adFormat || '', company: rec.company || '', button: _btn }).some((x) => x.field === 'titles' && x.index === 0);
     for (const x of (Array.isArray(obj.titles) ? obj.titles : [])) {
       if (fresh.length >= need) break;
       const nt = fixAcronyms(String((x && x.text) || '').replace(/\s+/g, ' ').trim(), ctx);

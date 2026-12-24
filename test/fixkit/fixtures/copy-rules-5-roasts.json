@@ -1,0 +1,182 @@
+{
+ "a4864c28": {
+  "company": "Neuron7.ai",
+  "platform": "linkedin",
+  "button": "Request Demo",
+  "fix_kit": {
+   "bar_headlines": [
+    {
+     "angle": "mechanism",
+     "text": "See Neuron7 capture what worked and why on every service job"
+    },
+    {
+     "angle": "what you get",
+     "text": "Watch Neuron7 build proven paths to the right fix for each tech"
+    },
+    {
+     "angle": "proof",
+     "text": "Watch newly onboarded techs fix it like your 10-year veterans"
+    }
+   ],
+   "creative_headlines": [
+    {
+     "angle": "pain",
+     "text": "\"Fixed issue\" leaves the next technician guessing on the same equipment"
+    },
+    {
+     "angle": "mechanism",
+     "text": "Neuron7 learns from every resolution and guides the next tech step by step"
+    },
+    {
+     "angle": "outcome",
+     "text": "Fewer revisits and less downtime when every fix records the root cause"
+    }
+   ],
+   "body": "\"Fixed issue.\" tells the next technician nothing. Neuron7 guides techs step by step, captures what worked and why, and feeds it back into the system."
+  }
+ },
+ "9d0a5825": {
+  "company": "Atlassian (Jira)",
+  "platform": "meta",
+  "button": "Sign Up",
+  "fix_kit": {
+   "bar_headlines": [
+    {
+     "angle": "mechanism",
+     "text": "Add marketing, design, IT"
+    },
+    {
+     "angle": "proof",
+     "text": "Used by 300,000+ companies"
+    },
+    {
+     "angle": "offer",
+     "text": "Get Rovo with a work email"
+    }
+   ],
+   "creative_headlines": [
+    {
+     "angle": "pain to mechanism",
+     "text": "Every team plans work, tracks progress and moves faster in one shared place"
+    },
+    {
+     "angle": "mechanism",
+     "text": "Orchestrate work across your team and agents, with complete context"
+    },
+    {
+     "angle": "proof",
+     "text": "Companies in 200+ countries and territories already use Atlassian products"
+    }
+   ],
+   "body": "Siloed tools leave design, marketing and engineering out of sync. Jira gives them one shared place to plan and track work."
+  }
+ },
+ "e635ac16": {
+  "company": "Snyk",
+  "platform": "linkedin",
+  "button": "Download",
+  "fix_kit": {
+   "bar_headlines": [
+    {
+     "angle": "mechanism",
+     "text": "How an independent check fixes issues coding agents introduce"
+    },
+    {
+     "angle": "what you get",
+     "text": "Methods for keeping packages, models and MCP servers in check"
+    },
+    {
+     "angle": "objection",
+     "text": "Automated oversight that keeps pace with your coding agents"
+    }
+   ],
+   "creative_headlines": [
+    {
+     "angle": "pain",
+     "text": "AI-generated code lands faster than security can read every line of it"
+    },
+    {
+     "angle": "mechanism",
+     "text": "Snyk secures AI code as it's written and stops hardcoded secrets pre-commit"
+    },
+    {
+     "angle": "what you get",
+     "text": "Start with visibility, then automate governance of agents and packages"
+    }
+   ],
+   "body": "Your developers ship code faster than your security team can review it. This guide shows how to put an independent check on agents and their code."
+  }
+ },
+ "445928fa": {
+  "company": "ClickUp",
+  "platform": "linkedin",
+  "button": "Sign Up",
+  "fix_kit": {
+   "bar_headlines": [
+    {
+     "angle": "mechanism",
+     "text": "Turn repeat work into skills your coworkers can discover"
+    },
+    {
+     "angle": "what you get",
+     "text": "Free forever: Brain² sees your tasks, docs, and conversations"
+    },
+    {
+     "angle": "objection",
+     "text": "The more people use Brain², the more useful it gets for everyone"
+    }
+   ],
+   "creative_headlines": [
+    {
+     "angle": "pain",
+     "text": "Your best AI workflows sit in one head until they become team skills"
+    },
+    {
+     "angle": "mechanism",
+     "text": "Brain² learns your team's tone, shorthand and preferences for everyone"
+    },
+    {
+     "angle": "product as proof",
+     "text": "Brain² keeps team context in tasks and docs, not one person's head"
+    }
+   ],
+   "body": "Your team's best AI workflows live in one person's head. ClickUp turns repeat work into skills your team can discover. Free forever, no credit card."
+  }
+ },
+ "0da0296e": {
+  "company": "Kanopy Security",
+  "platform": "linkedin",
+  "button": "Request Demo",
+  "fix_kit": {
+   "bar_headlines": [
+    {
+     "angle": "mechanism",
+     "text": "See who has what permissions and who's overreaching, per agent"
+    },
+    {
+     "angle": "what you get",
+     "text": "A living map of each copilot, flow and model your teams built"
+    },
+    {
+     "angle": "proof",
+     "text": "Trace each access path from each agent to the sources it reads"
+    }
+   ],
+   "creative_headlines": [
+    {
+     "angle": "pain",
+     "text": "Over-shared agents become open doors to your business data"
+    },
+    {
+     "angle": "mechanism",
+     "text": "Kanopy tracks down orphaned and abandoned agents before they go rogue"
+    },
+    {
+     "angle": "outcome",
+     "text": "Spot where agents send data and stop exfiltration before it happens"
+    }
+   ],
+   "body": "Overprivileged agents are your next breach. Kanopy shows who has what permissions per agent and stops over-shared agents from becoming open doors."
+  }
+ }
+}

@@ -6,12 +6,15 @@
    ONE small Haiku call, once, saved (rec.fields_fill = FIELDS_FILL_VERSION), own daily counter. Texts that already exist are
    never changed. Nothing is saved unless every requested part passed the same rules as the rest of the fix kit. */
 import { fixKitLimits, adLen, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
-import { checkCopy } from './_copy-pass.js';
+import { checkCopy, barButton, modelParams } from './_copy-pass.js';
+import { CLAIM_CRITERIA, landingExcerpt } from './_copy-rules.js';
 import { similar } from './_creative-lazy.js';
 import { wordTrimTo, isDangling } from './_fixkit-lazy.js';
 
 export const FIELDS_FILL_VERSION = 1;
-export const FIELDS_FILL_MODEL = 'claude-haiku-5-5';
+/* Sonnet 5.6 since 24 Dec 2026 (Marina: "implement the better model, one more than Haiku"): these are the titles, image
+   headlines and landing lines the buyer reads; Haiku wrote slogans. FIXKIT_FILL_MODEL still overrides. */
+export const FIELDS_FILL_MODEL = 'claude-sonnet-5-6';
 const ANGLES = ['pain', 'outcome', 'proof', 'offer', 'objection', 'urgency'];
 const txt = (x) => (x && typeof x === 'object') ? String(x.text || '') : String(x || '');
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
@@ -48,11 +51,11 @@ export function buildPrompt(rec, need, platform) {
   const fk = rec.result.fix_kit;
   const parts = [];
   const shape = {};
-  if (need.bar) { shape.bar_angles = ['angle word for title 1', '...']; parts.push(`BAR TITLES (kept EXACTLY as they are): ${JSON.stringify(need.bar.have.map((x) => x.text))}. Return bar_angles: one angle word per title in the same order, each from: ${ANGLES.join(', ')}; use different angles when the text allows. If there are fewer than 3 titles, also return bar_new: [{"angle","text"}] to reach 3 (max ${fixKitLimits(platform, rec.adFormat || '').headline} characters each, a different angle each).`); shape.bar_new = []; }
+  if (need.bar) { shape.bar_angles = ['angle word for title 1', '...']; parts.push(`BAR TITLES (kept EXACTLY as they are): ${JSON.stringify(need.bar.have.map((x) => x.text))}. Return bar_angles: one angle word per title in the same order, each from: ${ANGLES.join(', ')}; use different angles when the text allows. If there are fewer than 3 titles, also return bar_new: [{"angle","text"}] to reach 3 (max ${fixKitLimits(platform, rec.adFormat || '').headline} characters each, a different angle each). Each new title sits right next to the "${barButton(rec)}" button and is read with it as one line: it says what that click gets the buyer (what the demo shows, what the guide contains, what they can do once signed up) or the concrete result it starts, in this product's terms. Never an isolated slogan, never a question, never the button's own words.`); shape.bar_new = []; }
   if (need.creative) { shape.creative_new = []; parts.push(`IMAGE HEADLINES (the words ON the picture) kept: ${JSON.stringify(need.creative.have.map((x) => x.text))}. Return creative_new: ${3 - need.creative.have.length} more [{"angle","text"}], each a FULL CLAIM of ${CREATIVE_WORDS.min} to ${CREATIVE_WORDS.max} words (at most ${need.creative.max} characters) that names this ad's concrete pain, result or mechanism with a subject and a consequence, never a short slogan or motto, as specific as the kept ones${need.creative.have.length ? '' : ' and as specific as each other'}, a different angle from the kept ones, readable at thumbnail size.`); }
   if (need.landing) { shape.landing_headlines_new = []; shape.landing_subheads_new = []; const n = 3 - Math.min(need.landing.h.length, need.landing.s.length); parts.push(`LANDING HERO kept: headlines ${JSON.stringify(need.landing.h)} / subheads ${JSON.stringify(need.landing.s)}. Return landing_headlines_new: ${3 - need.landing.h.length} more strings (max ${need.landing.hmax} characters) and landing_subheads_new: ${3 - need.landing.s.length} more strings (max ${need.landing.smax} characters, one or two sentences). Each new headline reads in one glance and continues the ad's promise from a different angle; each subhead pairs with the headline at the same position. Never the page's current headline.`); void n; }
-  const sys = 'You complete the AdRoast fix kit of a B2B ad roast. Return ONLY JSON with the keys requested. Rules for every text: facts only from the inputs, no invented numbers, customers or features, no dashes, no emoji, no exclamation marks, no other company names, complete phrases (never ends on a connector), different angle from every kept text and from each other.';
-  const user = `Advertiser: ${rec.company || 'unknown'} on ${platform}.\nAd text: ${clean(rec.adCopy).slice(0, 400)}\nAd headline: ${clean(rec.adHeadline).slice(0, 140)}\nFix-kit body: ${clean(fk.body).slice(0, 300)}\nLanding headline: ${clean(fk.landing_page_headline).slice(0, 140)}\nBuyer: ${clean(rec.icp && rec.icp.persona || rec.icp).slice(0, 200)}\n\n${parts.join('\n\n')}\n\nReturn JSON keys: ${Object.keys(shape).join(', ')}.`;
+  const sys = 'You complete the AdRoast fix kit of a B2B ad roast. Return ONLY JSON with the keys requested. Rules for every text: facts only from the inputs, no invented numbers, customers or features, no dashes, no emoji, no exclamation marks, no other company names, complete phrases (never ends on a connector), different angle from every kept text and from each other.\n\n' + CLAIM_CRITERIA;
+  const user = `Advertiser: ${rec.company || 'unknown'} on ${platform}.\nAd text: ${clean(rec.adCopy).slice(0, 400)}\nAd headline: ${clean(rec.adHeadline).slice(0, 140)}\nButton: ${barButton(rec) || 'none (Google)'}\nFix-kit body: ${clean(fk.body).slice(0, 300)}\nLanding headline: ${clean(fk.landing_page_headline).slice(0, 140)}\nBuyer: ${clean(rec.icp && rec.icp.persona || rec.icp).slice(0, 200)}${rec.landingText ? '\nLanding page text (source for every claim): ' + landingExcerpt(rec.landingText, 2500) : ''}\n\n${parts.join('\n\n')}\n\nReturn JSON keys: ${Object.keys(shape).join(', ')}.`;
   return { sys, user };
 }
 
@@ -60,7 +63,7 @@ async function callHaiku(sys, user, { apiKey, model }) {
   const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 20000);
   try {
     const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: 700, thinking: { type: 'disabled' }, system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }), signal: ctrl.signal });
+      body: JSON.stringify({ model, max_tokens: /haiku/.test(String(model)) ? 700 : 1500, ...(/haiku/.test(String(model)) ? { thinking: { type: 'disabled' } } : modelParams(model)), system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }), signal: ctrl.signal });
     const data = await resp.json();
     const usage = data && data.usage ? { in: data.usage.input_tokens || 0, out: data.usage.output_tokens || 0 } : { in: 0, out: 0 };
     if (!resp.ok) return { obj: null, usage, err: resp.status + ' ' + JSON.stringify(data && data.error || data).slice(0, 140) };
@@ -88,7 +91,7 @@ export async function fillFields(rec, { apiKey, model, call = callHaiku, creativ
   void ctx;
   const okLine = (t, max, kind) => {
     if (!t || adLen(t, l.key) > max || DASH.test(t) || /[!]/.test(t) || isDangling(t)) return false;
-    if (kind === 'title') return !checkCopy({ titles: [{ text: t }, { text: t }, { text: t }], creative_headlines: [], body: 'x' }, { platform, format: rec.adFormat || '', company: rec.company || '' }).some((x) => x.field === 'titles' && x.index === 0);
+    if (kind === 'title') return !checkCopy({ titles: [{ text: t }, { text: t }, { text: t }], creative_headlines: [], body: 'x' }, { platform, format: rec.adFormat || '', company: rec.company || '', button: barButton(rec) }).some((x) => x.field === 'titles' && x.index === 0);
     if (kind === 'creative') { const w = creativeWordCount(t); return w >= CREATIVE_WORDS.min && w <= CREATIVE_WORDS.max; }
     return true;
   };

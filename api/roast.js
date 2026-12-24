@@ -13,7 +13,7 @@ import { copyPass, applyCopyPass, bodyComplete, distinctTitleFromImage } from '.
 import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom, creativeRequired } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
-import { fillFields, FIELDS_FILL_VERSION } from './_fields-fill.js';
+import { fillFields, FIELDS_FILL_VERSION, FIELDS_FILL_MODEL } from './_fields-fill.js';
 import { r2PutShot, r2Ready } from './_r2.js';
 
 const _redis = new Redis({
@@ -1283,7 +1283,7 @@ Return the JSON object defined in the output contract. All fields required.`;
              fields change; skipped when the handler is past 30s (60s cap) or FIXKIT_COPY=off. */
           try {
             if (String(process.env.FIXKIT_COPY || 'on').toLowerCase() !== 'off' && Date.now() - _t0 < 30000 && process.env.ANTHROPIC_API_KEY) {
-              const rec = { platform, adFormat, company, icp: icpDescription, adCopy, adHeadline: _adHeadlineIn || '', result: parsed };
+              const rec = { platform, adFormat, company, icp: icpDescription, adCopy, adHeadline: _adHeadlineIn || '', adCta: String(_adCtaIn || meta.adCtaFound || ''), landingText: String(landingPageContent || landingCopy || '').slice(0, 6000), result: parsed };
               const cp = await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY, withCreative: creativeRequired(lim, fixKitImg) || (Array.isArray(parsed.fix_kit.creative_headlines) && parsed.fix_kit.creative_headlines.length > 0) });
               try { logClaudeUsage('fixkit-copy', cp.model || 'copy', { usage: { input_tokens: cp.usage.in, output_tokens: cp.usage.out } }, 'img=0'); } catch (e) {}
               const changed = applyCopyPass(parsed.fix_kit, cp, { platform, format: adFormat });
@@ -1298,9 +1298,9 @@ Return the JSON object defined in the output contract. All fields required.`;
              landing 3 headlines + 3 subheads. Part of creating the roast: no daily cap, no dependence on the lazy fill. */
           try {
             if (process.env.ANTHROPIC_API_KEY && Date.now() - _t0 < 50000 && parsed.fix_kit) {
-              const recF = { platform, adFormat, company, icp: icpDescription, adCopy, adHeadline: _adHeadlineIn || '', isVideo: !!fixKitImg.isVideo, result: parsed };
+              const recF = { platform, adFormat, company, icp: icpDescription, adCopy, adHeadline: _adHeadlineIn || '', adCta: String(_adCtaIn || meta.adCtaFound || ''), landingText: String(landingPageContent || landingCopy || '').slice(0, 6000), isVideo: !!fixKitImg.isVideo, result: parsed };
               const ff = await fillFields(recF, { apiKey: process.env.ANTHROPIC_API_KEY, creativeOwed: creativeRequired(lim, fixKitImg) });
-              try { logClaudeUsage('fixkit-fields', 'claude-haiku-5-5', { usage: { input_tokens: ff.usage.in, output_tokens: ff.usage.out } }, 'img=0'); } catch (e) {}
+              try { logClaudeUsage('fixkit-fields', FIELDS_FILL_MODEL, { usage: { input_tokens: ff.usage.in, output_tokens: ff.usage.out } }, 'img=0'); } catch (e) {}
               console.log(`[AdRoast] fixkit-fields ok=${ff.ok} calls=${ff.calls} applied=${Object.keys(ff.applied || {}).join('|')} err=${ff.err || ''}`);
               if (ff.ok && ff.calls) parsed.fields_fill_inline = FIELDS_FILL_VERSION;
             }
