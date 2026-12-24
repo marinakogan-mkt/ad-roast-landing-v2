@@ -60,6 +60,10 @@ export function barButton(rec) {
   return ctaLabel((rec && rec.adCta) || fk.button_cta || 'Learn More');
 }
 
+/* Shortest body that counts as using the room (Marina 24 Dec 2026, Neuron7 at the level of Max's version A: LinkedIn 160 to
+   180; a 146-character body reads short). Below it the body is rewritten with BODY_RULE. Other platforms: their body_min. */
+export const BODY_TARGET_MIN = { linkedin: 155 };
+export function bodyMin(l) { return BODY_TARGET_MIN[l.key] || l.body_min || 0; }
 /* Platform button casing: 'Learn more' -> 'Learn More', 'sign up' -> 'Sign Up'. */
 export function ctaLabel(x) {
   return String(x || '').replace(/\s+/g, ' ').trim().replace(/\b([a-z])/g, (m) => m.toUpperCase());
@@ -128,7 +132,7 @@ export function copyLineProblems(fk, { platform = 'linkedin', format = '', butto
     if (adLen(body, l.key) > max) out.push({ field: 'body', index: -1, why: `${adLen(body, l.key)} chars, max ${max}` });
     const first = (body.match(/^.*?[.!?](?=\s|$)/) || [body])[0];
     if (l.body_hook && adLen(first, l.key) > l.body_hook) out.push({ field: 'body', index: -1, why: `first sentence ${adLen(first, l.key)} chars, must end inside ${l.body_hook}` });
-    if (l.body_min && adLen(body, l.key) < l.body_min) out.push({ field: 'body', index: -1, why: `${adLen(body, l.key)} chars, min ${l.body_min}` });
+    if (bodyMin(l) && adLen(body, l.key) < bodyMin(l)) out.push({ field: 'body', index: -1, why: `${adLen(body, l.key)} chars, min ${bodyMin(l)}` });
     if (!/[.!?]["'\u201d\u2019)\]]*$/.test(body)) out.push({ field: 'body', index: -1, why: 'does not end a sentence' });
   }
   return out;

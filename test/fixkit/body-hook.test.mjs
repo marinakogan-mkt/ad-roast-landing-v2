@@ -21,3 +21,9 @@ test('a rewrite is accepted only inside 130..180 with the first sentence inside 
   assert.ok(r.ok);
   assert.equal(r.out.body, good);
 });
+test('LinkedIn body under 155 is short (Neuron7 146 after the refill), 160 is fine', () => {
+  const b146 = "If your case notes say 'Fixed issue,' the next technician learns nothing. Capture the real fix so your whole field team can use it on the next call.";
+  assert.ok(b146.length < 155);
+  assert.equal(bodyProblem(b146, 'linkedin', ''), 'short');
+  assert.equal(bodyProblem(b146 + ' Request a demo.', 'linkedin', ''), '');
+});
