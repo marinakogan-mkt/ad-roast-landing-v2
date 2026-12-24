@@ -41,7 +41,7 @@ export function bodyComplete(t) {
 }
 
 /* What a saved body owes: 'cut' (ends mid-sentence), 'over' (longer than what shows before "see more"),
-   'format' (line breaks or emoji eat the visible lines), or '' when it is fine. */
+   'format' (line breaks or emoji eat the visible lines), 'short' (under the platform's minimum, LinkedIn 130), or '' when it is fine. */
 export function bodyProblem(body, platform, format) {
   const t = String(body || '').trim();
   if (!t) return '';
@@ -49,6 +49,7 @@ export function bodyProblem(body, platform, format) {
   if (!bodyComplete(t)) return 'cut';
   if (l.body && adLen(t, l.key) > l.body) return 'over';
   if (/\n/.test(t) || EMOJI.test(t)) return 'format';
+  if (l.body_min && adLen(t, l.key) < l.body_min) return 'short'; // LinkedIn 130-180 (Marina 23 Dec): a shorter saved body is rewritten once on open
   return '';
 }
 
@@ -189,7 +190,7 @@ export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}
   model = model || (typeof process !== 'undefined' && process.env && process.env.FIXKIT_BODY_MODEL) || 'claude-sonnet-5-6';
   const knownBrands = Array.isArray(rec.result && rec.result.named_third_parties) ? rec.result.named_third_parties : [];
   const dims = (Array.isArray(rec.result && rec.result.issues) ? rec.result.issues : []).map((i) => `- ${i.title} ${i.score}/10`).join('\n');
-  const user = `Platform: ${platform}\nBudget: ${l.body_min ? l.body_min + ' to ' : 'max '}${l.body} characters including spaces; the whole message inside the first ${l.body_hook || l.body}.\nAdvertiser: ${rec.company || ''}\nBuyer: ${String(rec.icp || '').slice(0, 300)}\nAd text today: ${String(rec.adCopy || '').slice(0, 600)}\nTitle today: ${rec.adHeadline || ''}\nScores:\n${dims}\nCurrent fix-kit body (too long or badly formatted): ${String((rec.result && rec.result.fix_kit && rec.result.fix_kit.body) || '').slice(0, 600)}`;
+  const user = `Platform: ${platform}\nBudget: ${l.body_min ? l.body_min + ' to ' : 'max '}${l.body} characters including spaces; the whole message inside the first ${l.body_hook || l.body}.\nAdvertiser: ${rec.company || ''}\nBuyer: ${String(rec.icp || '').slice(0, 300)}\nAd text today: ${String(rec.adCopy || '').slice(0, 600)}\nTitle today: ${rec.adHeadline || ''}\nScores:\n${dims}\nCurrent fix-kit body (too long, too short or badly formatted): ${String((rec.result && rec.result.fix_kit && rec.result.fix_kit.body) || '').slice(0, 600)}`;
   const usage = { in: 0, out: 0 }; let calls = 0; let body = '';
   for (let k = 0; k < 2 && !body; k++) {
     const res = await call(BODY_SYSTEM, k ? user + `\n\nYour last answer broke the budget or format. Write it again, ${l.body_min || 0} to ${l.body} characters, one paragraph.` : user, { apiKey, model, maxTokens: 600 });
