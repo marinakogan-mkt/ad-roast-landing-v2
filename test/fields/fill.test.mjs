@@ -14,7 +14,14 @@ for (const id of ids) {
   const d = JSON.parse(fs.readFileSync(`${dir}/${id}.json`, 'utf8'));
   const rec = { ...d, result: JSON.parse(JSON.stringify(d.result)) };
   const owed = !!process.env.OWED; const need = fieldsToFill(rec, { creativeOwed: owed });
-  const out = await fillFields(rec, { call: fake(need), creativeOwed: owed });
+  // lazy path: ONE call per missing field (only: part), nothing else touched
+  let calls = 0; const out = { ok: true };
+  for (const part of Object.keys(need || {})) {
+    const o = await fillFields(rec, { call: fake(need), creativeOwed: owed, only: part });
+    calls += o.calls; if (!o.ok) { out.ok = false; out.err = part + ':' + o.err; }
+    if (Object.keys(o.applied).some((k) => k !== part)) { out.ok = false; out.err = 'touched other field'; }
+  }
+  console.log('  calls', calls, 'for', Object.keys(need || {}).join('+') || 'nothing');
   const fk = rec.result.fix_kit;
   const n = (k) => (Array.isArray(fk[k]) ? fk[k].length : 0);
   const row = { id, co: rec.company, plat: rec.platform, need: need ? Object.keys(need) : [], ok: out.ok, err: out.err || '', bar: n('bar_headlines'), creative: n('creative_headlines'), lh: n('landing_page_headlines'), ls: n('landing_page_subheads'), keptH1: fk.landing_page_headline === (d.result.fix_kit.landing_page_headline) };

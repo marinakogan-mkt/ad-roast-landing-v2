@@ -70,8 +70,10 @@ async function callHaiku(sys, user, { apiKey, model }) {
 
 /* Applies the model answer to rec.result.fix_kit in place. Returns { ok, applied:{bar,creative,landing}, err, usage, calls }.
    ok only when EVERY requested part passed (nothing half-saved: parts are applied together at the end). */
-export async function fillFields(rec, { apiKey, model, call = callHaiku, creativeOwed = false } = {}) {
+export async function fillFields(rec, { apiKey, model, call = callHaiku, creativeOwed = false, only = null } = {}) {
   const need = fieldsToFill(rec, { creativeOwed });
+  if (need && only) for (const k of Object.keys(need)) if (k !== only) delete need[k];   // ONE field per call (lazy path)
+  if (need && !Object.keys(need).length) return { ok: true, applied: {}, usage: { in: 0, out: 0 }, calls: 0 };
   if (!need) return { ok: true, applied: {}, usage: { in: 0, out: 0 }, calls: 0 };
   if (!apiKey && call === callHaiku) return { ok: false, err: 'nokey', applied: {}, usage: { in: 0, out: 0 }, calls: 0 };
   const fk = rec.result.fix_kit;

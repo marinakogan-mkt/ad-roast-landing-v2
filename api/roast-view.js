@@ -811,24 +811,32 @@ export default async function handler(req, res) {
          own counter and cap (FIXKIT_FIELDS_CAP, 60/day), same switch, bots never trigger it. */
       let _fieldsDbg = null;
       try {
-        if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && rec.fields_fill !== FIELDS_FILL_VERSION && (rec.fields_fill_tries || 0) < 2
-          && !isBotUA(req.headers['user-agent']) && rec.result && fieldsToFill(rec)) {
+        /* PER FIELD (Marina 24 Dec 2026: "just roast that part, not the whole page"): only the field that is missing
+           (bar | creative | landing) gets its own small Haiku call; each field is tried at most 2 times; the daily counter
+           counts FIELD calls (FIXKIT_FIELDS_CAP, default 300) and only limits this lazy path: new roasts fill inline. */
+        const need4 = (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent']) && rec.result) ? fieldsToFill(rec) : null;
+        if (need4) {
           const dayKey4 = 'usage:fieldsfill:' + new Date().toISOString().slice(0, 10);
-          const cap4 = parseInt(process.env.FIXKIT_FIELDS_CAP || '60', 10) || 60;
+          const cap4 = parseInt(process.env.FIXKIT_FIELDS_CAP || '300', 10) || 300;
           let used4 = 0; try { used4 = parseInt((await redis.get(dayKey4)) || '0', 10) || 0; } catch (e) {}
           const lock4 = 'roast:fieldsfill:' + id; let got4 = false;
           try { got4 = (await redis.set(lock4, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
           if (got4) {
             try {
-              if (used4 < cap4) {
-                const out = await fillFields(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+              rec.fields_tries = rec.fields_tries && typeof rec.fields_tries === 'object' ? rec.fields_tries : {};
+              _fieldsDbg = { used: used4, cap: cap4, fields: {} };
+              let touched = false;
+              for (const part of Object.keys(need4)) {
+                if ((rec.fields_tries[part] || 0) >= 2) { _fieldsDbg.fields[part] = 'tries'; continue; }
+                if (used4 >= cap4) { _fieldsDbg.capped = true; break; }
+                const out = await fillFields(rec, { apiKey: process.env.ANTHROPIC_API_KEY, only: part });
+                used4++; touched = true;
                 try { await redis.incr(dayKey4); await redis.expire(dayKey4, 60 * 60 * 48); } catch (e) {}
-                rec.fields_fill_tries = (rec.fields_fill_tries || 0) + 1;
-                _fieldsDbg = { used: used4, cap: cap4, ok: out.ok, applied: out.applied, err: out.err };
-                if (out.ok) { rec.fields_fill = FIELDS_FILL_VERSION; rec.fields_fill_ts = new Date().toISOString(); }
-                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
-                console.log(`[AdRoast] fields-fill id=${id} ok=${out.ok} err=${out.err || ''} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
-              } else _fieldsDbg = { used: used4, cap: cap4, capped: true };
+                rec.fields_tries[part] = (rec.fields_tries[part] || 0) + 1;
+                _fieldsDbg.fields[part] = out.ok ? 'ok' : (out.err || 'fail');
+                console.log(`[AdRoast] fields-fill id=${id} field=${part} ok=${out.ok} err=${out.err || ''} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
+              }
+              if (touched) { rec.fields_fill_ts = new Date().toISOString(); try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
             } catch (e) { console.error('[AdRoast] fields-fill error', e && e.message); }
             finally { try { await redis.del(lock4); } catch (e) {} }
           }
