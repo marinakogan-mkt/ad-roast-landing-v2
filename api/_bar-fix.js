@@ -98,7 +98,7 @@ export async function fixBarTitles(rec, { apiKey, model, call = callApi, homeTex
   rec.bar_fix_backup = Array.isArray(fk.bar_headlines) ? fk.bar_headlines : null;
   fk.bar_headlines = picked;
   if (!Array.isArray(fk.headlines) || fk.headlines.length < 3 || /linkedin|meta/i.test(platform)) fk.headlines = picked.map((x) => x.text);
-  if (rec.adCta) fk.button_cta = ctaLabel(rec.adCta);
+  if (rec.adCta && String(fk.button_cta || '').toLowerCase() !== ctaLabel(rec.adCta).toLowerCase()) { fk.button_cta = ctaLabel(rec.adCta); fk.button_cta_reason = 'The button the ad already runs: the titles under the image are written for it.'; }
   fk.bar_rules = COPY_RULES_VERSION;
   return { ok: true, why, titles: picked, usage, calls, model };
 }

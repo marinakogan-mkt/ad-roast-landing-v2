@@ -958,7 +958,7 @@ export default async function handler(req, res) {
       // The ad's REAL button (Marina 24 Dec 17:40, Snyk 'Learn more' vs fix kit 'Download'): in memory, no model, nothing saved.
       try {
         const fkv = viewResult && viewResult.fix_kit;
-        if (rec.adCta && fkv && typeof fkv === 'object' && fkv.button_cta && String(fkv.button_cta).toLowerCase() !== String(rec.adCta).trim().toLowerCase()) {
+        if (rec.adCta && fkv && typeof fkv === 'object' && fkv.button_cta && (String(fkv.button_cta).toLowerCase() !== String(rec.adCta).trim().toLowerCase() || !new RegExp(String(rec.adCta).trim().replace(/[^a-z ]/gi, ''), 'i').test(String(fkv.button_cta_reason || '')) && /\b(Download|Sign Up|Request Demo|Register|Subscribe|Learn More|Apply|Join|Book Now|Contact Us|Get Quote|Get Offer)\b/i.test(String(fkv.button_cta_reason || '')))) {
           viewResult = { ...viewResult, fix_kit: { ...fkv, button_cta: ctaLabel(rec.adCta), button_cta_reason: 'The button the ad already runs: the titles under the image are written for it.' } };
         }
       } catch (e) {}
