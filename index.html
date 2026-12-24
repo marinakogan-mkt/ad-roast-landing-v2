@@ -1622,7 +1622,7 @@
         if (orig && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result)) && fam.creative[0]) { try { const cv = composeAfterAny(orig, withAlt(cf, result), fam.creative[0].text); if (cv) afterImg = cv; } catch (e) {} }
         const cards = [
           { label: 'BEFORE', color: '#6b7280', body: beforeBody, img: orig, headline: nn(d.adHeadline || (mh ? mh[1] : '')), cta: nn(d.adCta || (mcta ? mcta[1] : '')), caption: '' },
-          { label: 'AFTER', color: '#0a66c2', body: fk.body || '', img: afterImg, headline: (fam.text[0] || {}).text || '', cta: fk.button_cta || (fk.ctas || [])[0] || '', caption: (afterImg === orig && fam.creative[0]) ? 'New image headline: ' + fam.creative[0].text : '' }
+          { label: 'AFTER', color: '#0a66c2', body: fk.body || '', img: afterImg, headline: (fam.text[0] || {}).text || '', cta: fk.button_cta || (fk.ctas || [])[0] || '', caption: '' }
         ];
         const plat = platform || d.platform || '';
         if (/google/i.test(plat) && !orig) { /* Google text ad: same Ad Library look on both sides (Marina, voice 24 Dec 2026) */
@@ -1723,7 +1723,6 @@
           const plain = origSrc
             ? (<div style={{ background: '#fff' }}>
                 <img src={origSrc} alt="" style={{ width: '100%', height: 'auto', display: 'block' }} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-                {imageText && <div className="px-3 py-2 text-[13px] font-semibold text-gray-800 border-t border-gray-100" style={{ lineHeight: 1.35 }}><span className="text-[10px] font-bold uppercase tracking-wide text-gray-400 mr-1.5">New image headline</span>{imageText}</div>}
               </div>)
             : (<div className="min-h-[72px] flex items-center justify-center px-5 py-5 text-center" style={{ background: '#f8fafc' }}>
                 {imageText
