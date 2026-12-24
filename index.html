@@ -1621,24 +1621,19 @@
         let afterImg = orig;
         if (orig && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result)) && fam.creative[0]) { try { const cv = composeAfterAny(orig, withAlt(cf, result), fam.creative[0].text); if (cv) afterImg = cv; } catch (e) {} }
         const cards = [
-          { label: 'BEFORE', only: true, color: '#6b7280', body: beforeBody, img: orig, headline: nn(d.adHeadline || (mh ? mh[1] : '')), cta: nn(d.adCta || (mcta ? mcta[1] : '')), caption: '' },
+          { label: 'BEFORE', color: '#6b7280', body: beforeBody, img: orig, headline: nn(d.adHeadline || (mh ? mh[1] : '')), cta: nn(d.adCta || (mcta ? mcta[1] : '')), caption: '' },
           { label: 'AFTER', color: '#0a66c2', body: fk.body || '', img: afterImg, headline: (fam.text[0] || {}).text || '', cta: fk.button_cta || (fk.ctas || [])[0] || '', caption: (afterImg === orig && fam.creative[0]) ? 'New image headline: ' + fam.creative[0].text : '' }
         ];
         const W = 760, PAD = 40, GAP = 40, FONT = '-apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
         const mc = document.createElement('canvas').getContext('2d'); mc.font = '500 22px ' + FONT;
-        const lay = cards.map((c) => { let lines = wrap(mc, c.body, W - 48); const sm = (window.__seeMore && window.__seeMore.lines) || 7; if (lines.length > sm) { lines = lines.slice(0, sm); lines[sm - 1] = String(lines[sm - 1]).replace(/\s+\S*$/, '') + ' ... see more'; } const ih = c.img ? Math.min(Math.round(W * (c.img.height || c.img.naturalHeight) / (c.img.width || c.img.naturalWidth)), 760) : (c.only ? 220 : 0); return { lines, ih }; });
-        const bodyH = Math.max(...lay.filter((l, k) => !cards[k].only).map((l) => l.lines.length)) * 30 + 24, imgH = Math.max(...lay.map((l) => l.ih)), barH = cards.some((c) => c.caption) ? 130 : 96;
+        const lay = cards.map((c) => { let lines = wrap(mc, c.body, W - 48); const sm = (window.__seeMore && window.__seeMore.lines) || 7; if (lines.length > sm) { lines = lines.slice(0, sm); lines[sm - 1] = String(lines[sm - 1]).replace(/\s+\S*$/, '') + ' ... see more'; } const ih = c.img ? Math.min(Math.round(W * (c.img.height || c.img.naturalHeight) / (c.img.width || c.img.naturalWidth)), 760) : 0; return { lines, ih }; });
+        const bodyH = Math.max(...lay.map((l) => l.lines.length)) * 30 + 24, imgH = Math.max(...lay.map((l) => l.ih)), barH = cards.some((c) => c.caption) ? 130 : 96;
         const cardH = 76 + bodyH + imgH + barH, H = PAD + 56 + cardH + PAD + 36;
         const cv = document.createElement('canvas'); cv.width = PAD * 2 + W * 2 + GAP; cv.height = H; const ctx = cv.getContext('2d');
         ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, cv.width, cv.height);
         cards.forEach((c, k) => {
           const x = PAD + k * (W + GAP), y = PAD + 56;
           ctx.fillStyle = c.color; ctx.font = '800 26px ' + FONT; ctx.textBaseline = 'alphabetic'; ctx.fillText(c.label, x, PAD + 36);
-          if (c.only) { /* Marina, voice 24 Dec 2026: Before = only the creative; After = the whole ad (brand, title, CTA) */
-            const oh = lay[k].ih || 360; ctx.fillStyle = '#fff'; ctx.fillRect(x, y, W, oh);
-            if (c.img) ctx.drawImage(c.img, x, y, W, oh); else { ctx.fillStyle = '#f8fafc'; ctx.fillRect(x, y, W, oh); ctx.fillStyle = '#9ca3af'; ctx.font = '600 20px ' + FONT; ctx.textAlign = 'center'; ctx.fillText('Text ad: no creative image', x + W / 2, y + oh / 2); ctx.textAlign = 'left'; }
-            ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 2; ctx.strokeRect(x, y, W, oh); return;
-          }
           ctx.fillStyle = '#fff'; ctx.fillRect(x, y, W, cardH); ctx.strokeStyle = '#e5e7eb'; ctx.lineWidth = 2; ctx.strokeRect(x, y, W, cardH);
           ctx.fillStyle = '#0a66c2'; ctx.beginPath(); ctx.arc(x + 40, y + 38, 20, 0, 7); ctx.fill();
           ctx.fillStyle = '#fff'; ctx.font = '700 22px ' + FONT; ctx.textAlign = 'center'; ctx.fillText(String(brand).charAt(0).toUpperCase(), x + 40, y + 46); ctx.textAlign = 'left';
