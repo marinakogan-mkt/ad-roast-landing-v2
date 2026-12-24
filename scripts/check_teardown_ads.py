@@ -11,6 +11,12 @@ def check_html(h, name="page"):
     m = re.search(r'<(?:a|div) class="win ad today"(.*?)(?=<(?:a|div) class="win ad fix"|</div>\s*<p class="stitle"|$)', h, re.S)
     if m and 'class="win ad fix"' in h and not re.search(r'class="adtop"', m.group(1)):
         errs.append("Before must show the whole original ad (brand missing)")
+    lw = re.search(r'<p class="lede"><span class="lw"><b>What works</b>(.*?)</span><span class="ll"><b>Where it leaks</b>(.*?)</span></p>', h, re.S)
+    if 'class="win ad fix"' in h:
+        if not lw: errs.append("lede must be two lines: What works / Where it leaks")
+        else:
+            for g in lw.groups():
+                if len(html.unescape(re.sub(r"<[^>]+>", "", g))) > 75: errs.append("lede line over 75 chars (one row)")
     f = re.search(r'class="win ad fix"(.*?)(?=<p class="stitle"|$)', h, re.S)
     if not f:
         return errs

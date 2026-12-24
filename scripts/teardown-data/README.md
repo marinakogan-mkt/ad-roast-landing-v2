@@ -40,6 +40,17 @@ Then verify locally (`python3 -m http.server`, open the page) and commit + push.
 The home "Full teardowns" grid in `index.html` is left alone on purpose (keep it
 a balanced four); add there by hand if wanted.
 
+## Before / After in the Ad Library format (24 Dec, built into the generator)
+
+Add `meta.ad` (the live ad as the Ad Library shows it: `brand`, `promo`, `body`, `domain`,
+`title`, `cta`, `detail_url`; leave `title`/`cta` empty when the real ad has none, never invent)
+and `meta.fix` (`body` 130-180 chars, `title` <= 70, `cta`, `ad_img`, optional `lp_img`), and
+`voice.lede` as `{works, leaks}` (one line each, <= 75 chars). With those the generator writes the
+Before/After blocks (both sides complete, pills `Before · their ad` / `Suggested fix`), and refuses
+to write the page when: the After body or title break the LinkedIn rules, the lede is a paragraph,
+or an After image carries old copy (Apple Vision reads the image, `scripts/ocr_image.swift`; most
+words must be in the After copy). Without `ad`/`fix` the legacy two-window page is built.
+
 ## Gotchas
 
 - No em/en dashes anywhere (project rule): hyphen, comma, colon. Double quotes in

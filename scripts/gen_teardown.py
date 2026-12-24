@@ -5,11 +5,15 @@ gen_teardowns.py that was lost with an old session scratchpad, matching the exac
 markup of teardowns/clickup/index.html. Self-contained: downloads the ad creative
 and a thum.io landing screenshot and base64-inlines them, so the page ships with
 no external image deps. No em/en dashes anywhere (project rule)."""
-import base64, io, json, math, sys, urllib.request, time
+import html as html_mod, os, base64, io, json, math, sys, urllib.request, time
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 def fetch(url, tries=4, min_bytes=1500):
+    if url.startswith("data:"):
+        return base64.b64decode(url.split(",", 1)[1])
+    if not url.startswith("http") and os.path.exists(url):   # local file (offline runs, PRUEBA=1)
+        return open(url, "rb").read()
     last = None
     for i in range(tries):
         try:
@@ -74,7 +78,7 @@ SCCHEV = '<svg class="scchev" width="15" height="15" viewBox="0 0 24 24" fill="n
 
 CSS = open(sys.argv[1] if len(sys.argv) > 1 else "/Users/marin/Downloads/ad-roast-live/teardowns/clickup/index.html", encoding="utf-8").read()
 import re
-CSS = re.search(r"<style>\n(.*?)\n</style>", CSS, re.S).group(1)
+CSS = re.search(r"<style>\n?(.*?)\n?</style>", CSS, re.S).group(1)
 
 def ring(score):
     C = 2 * math.pi * 22
@@ -107,6 +111,102 @@ def qa(q):
     return (f'<div class="qa"><button>{typo(q["q"])}<span>+</span></button>'
             f'<div class="a">{typo(q["a"])}</div></div>')
 
+# ---------------------------------------------------------------------------
+# Before / After in the LinkedIn Ad Library format (Marina 24 Dec, rows 19-22).
+# Both sides show the whole ad: brand, body, creative, title, CTA. The pills are
+# one wording everywhere (same as the roast product). The After body is held to
+# the LinkedIn rules (ad_rules: 130-180 chars, one paragraph, first sentence in
+# 125, title <= 70) by check_teardown_ads, run at the end of build().
+# ---------------------------------------------------------------------------
+PILL_BEFORE_AD, PILL_BEFORE_PAGE, PILL_FIX = "Before &middot; their ad", "Before &middot; their page", "Suggested fix"
+LEDE_MAX_LINE = 75     # each lede line must fit one row at 660px (live pages: 43-67)
+
+def baked_copy(img_path, brand=""):
+    """Words Apple Vision reads inside an After mockup (None when swift/Vision is unavailable)."""
+    import subprocess, shutil
+    if not shutil.which("swift") or not os.path.exists(img_path):
+        return None
+    try:
+        out = subprocess.run(["swift", os.path.join(os.path.dirname(os.path.abspath(__file__)), "ocr_image.swift"), img_path],
+                             capture_output=True, text=True, timeout=120).stdout
+    except Exception:
+        return None
+    return [w.lower() for w in re.findall(r"[A-Za-z]{3,}", out) if w.lower() not in brand.lower().split()]
+
+def _check_after_img(path, after_copy, brand, repo="."):
+    """Row 21: copy baked into an After image must be the NEW copy. If most of the words in the image are not in the
+    After copy (title + body), it is the old copy and the page is not generated: regenerate the image."""
+    words = baked_copy(os.path.join(repo, path.lstrip("/")), brand)
+    if not words or len(words) < 4:
+        return
+    have = set(re.findall(r"[a-z]{3,}", html_mod.unescape(re.sub(r"<[^>]+>", " ", after_copy)).lower()))
+    stale = [w for w in words if w not in have]
+    if len(stale) / len(words) > 0.4:
+        raise SystemExit("After image %s carries old copy (%d of %d words not in the After copy: %s): regenerate it with the new copy" % (
+            path, len(stale), len(words), " ".join(stale[:8])))
+
+def lede_html(lede):
+    """Row 22: the subtitle is two short lines, What works / Where it leaks."""
+    if not isinstance(lede, dict):
+        raise SystemExit("lede must be {works, leaks}, one short line each (<= %d chars); got a paragraph" % LEDE_MAX_LINE)
+    for k in ("works", "leaks"):
+        n = len(re.sub(r"&[a-z]+;", "x", typo(lede[k])))
+        if n > LEDE_MAX_LINE:
+            raise SystemExit("lede.%s is %d chars, max %d (one line)" % (k, n, LEDE_MAX_LINE))
+    return ('<p class="lede"><span class="lw"><b>What works</b>%s</span>'
+            '<span class="ll"><b>Where it leaks</b>%s</span></p>') % (typo(lede["works"]), typo(lede["leaks"]))
+
+def _ad_card(cls, label, mk, bar, pill, brand, promo, body, shot_html, domain, title, cta, href=None):
+    """One complete LinkedIn ad (brand block, copy, creative, footer with title + CTA)."""
+    foot = ""
+    if title or cta:
+        foot = ('<div class="adfoot"><div><span class="d">%s</span>%s</div>%s</div>'
+                % (esc(domain), ("<b>%s</b>" % typo(title)) if title else "", ("<i>%s</i>" % esc(cta)) if cta else ""))
+    inner = ('<div class="wl"><span class="mk">%s</span>%s</div>'
+             '<div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>%s</span></div>'
+             '<div class="adtop"><img data-adlogo alt=""><div><b>%s</b><small>%s</small></div></div>'
+             '<div class="adcopy">%s</div>'
+             '<div class="shot"><span class="stamp">%s %s</span>%s</div>%s') % (
+             mk, label, bar, brand, promo, typo(body), mk, pill, shot_html, foot)
+    if href:
+        return '<a class="win ad %s" href="%s" target="_blank" rel="noopener" title="See the ad">%s</a>' % (cls, href, inner)
+    return '<div class="win ad %s">%s</div>' % (cls, inner)
+
+def ba_html(d):
+    """Ad before/after + landing before/after from meta.ad / meta.fix (row 19-21)."""
+    a, f = d["ad"], d["fix"]
+    brand_w = typo(d["name"])
+    _check_after_img(f["ad_img"], f["body"] + " " + f["title"], d["name"], d.get("repo", "."))  # row 21
+    ad_uri, _ = img_datauri(d["ad_img"])
+    before = _ad_card("today", "Before: %s&rsquo;s live ad" % brand_w, "&#10005;", "LinkedIn &middot; sponsored", PILL_BEFORE_AD,
+                      a.get("brand", brand_w), a.get("promo", "Promoted"), a["body"],
+                      '<img src="%s" alt="%s LinkedIn ad">' % (ad_uri, esc(d["name"])),
+                      a.get("domain", d["domain"]), a.get("title", ""), a.get("cta", ""),
+                      href=a.get("detail_url") or ("https://www.adroast.in/?id=" + d["roast_id"]))
+    after = _ad_card("fix", "After: suggested fix (illustrative)", "&#10003;", "Mockup &middot; not a real ad", PILL_FIX,
+                     a.get("brand", brand_w), a.get("promo", "Promoted"), f["body"],
+                     '<img src="%s" loading="lazy" alt="%s">' % (f["ad_img"], esc(f.get("ad_alt", "Illustrative mockup, not a real %s ad" % d["name"]))),
+                     a.get("domain", d["domain"]), f["title"], f["cta"])
+    lp_uri, _ = img_datauri(d["lp_shot"])
+    lp_before = ('<a class="win lp today" href="%s" target="_blank" rel="noopener" title="Open %s"><div class="wl"><span class="mk">&#10005;</span>Before: their landing page</div>'
+                 '<div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>%s/</span></div>'
+                 '<div class="shot"><span class="stamp">&#10005; %s</span><img src="%s" alt="%s landing page screenshot"></div></a>') % (
+                 d.get("lp_url") or ("https://%s/" % d["domain"]), d["domain"], d["domain"], PILL_BEFORE_PAGE, lp_uri, esc(d["name"]))
+    lp_after = ""
+    if f.get("lp_img"):
+        _check_after_img(f["lp_img"], f["body"] + " " + f["title"], d["name"], d.get("repo", "."))
+        lp_after = ('<div class="win lp fix"><div class="wl"><span class="mk">&#10003;</span>After: suggested fix (illustrative)</div>'
+                    '<div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>Mockup &middot; not their real page</span></div>'
+                    '<div class="shot"><span class="stamp">&#10003; %s</span><img src="%s" loading="lazy" alt="Illustrative mockup, not a real %s page"></div></div>') % (PILL_FIX, f["lp_img"], esc(d["name"]))
+    out = ('<div class="sec">\n    <p class="stitle">Ad creative &middot; before and after</p>\n    <div class="bagrid">\n%s\n%s\n    </div>\n' % (before, after))
+    if lp_after:
+        out += ('    <p class="stitle" style="margin-top:22px">Landing page &middot; before and after</p>\n    <div class="bagrid">\n%s\n%s\n    </div>\n' % (lp_before, lp_after))
+    out += ('    <p class="fixnote">Mockups made by AdRoast: the copy comes from this roast&rsquo;s Fix Kit, placed on %s&rsquo;s own layout so you can see the fix. '
+            'They are not real %s assets, and %s did not make or approve them.</p>\n  </div>' % (brand_w, brand_w, brand_w))
+    return out
+
+LOGO_SCRIPT = "<script>/*adlogoinit*/(function(){var l=document.querySelector('.co-badge img');if(!l)return;document.querySelectorAll('img[data-adlogo]').forEach(function(i){i.src=l.src})})();</script>"
+
 def build(d):
     ad_uri, ad_n = datauri(d["ad_img"])
     lp_uri, lp_n = datauri(d["lp_shot"])
@@ -129,6 +229,18 @@ def build(d):
         f'<div class="rq">{typo(r["q"])}</div><div class="rgo">Read the teardown &rarr;</div></a>'
         for r in d["related"] if r["slug"] not in NO_LINK)
     h1 = "<br>".join(typo(l) for l in d["hook"])
+    full_ba = bool(d.get("ad") and d.get("fix"))
+    lede_block = lede_html(d["lede"]) if full_ba else '<p class="lede">%s</p>' % typo(d["lede"])
+    ba_block = ba_html(d) if full_ba else ""
+    legacy_stage = f'''  <div class="sec">
+    <p class="stitle">The ad and the page it lands on</p>
+    <div class="twostage">
+      <a class="win ad" href="{d.get("ad_detail_url") or ("https://www.adroast.in/?id=" + d["roast_id"])}" target="_blank" rel="noopener" title="See the ad"><div class="wl">The ad</div><div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>LinkedIn &middot; sponsored</span></div><div class="shot"><img src="{ad_uri}" alt="{esc(d["name"])} LinkedIn ad"></div></a>
+      <div class="arr">&rarr;</div>
+      <a class="win lp" href="{d.get("lp_url") or ("https://%s/" % d["domain"])}" target="_blank" rel="noopener" title="Open {d["domain"]}"><div class="wl">The landing page</div><div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>{d["domain"]}/</span></div><div class="shot"><img src="{lp_uri}" alt="{esc(d["name"])} landing page screenshot"></div></a>
+    </div>
+  </div>'''
+    stage_block = ba_block if full_ba else legacy_stage
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(d["title"])} | AdRoast</title>
 <meta name="description" content="{esc(d["meta_desc"])}">
@@ -145,20 +257,13 @@ def build(d):
 <main>
   <div class="eyebrow">Ad teardown &middot; B2B SaaS</div>
   <h1>{h1}</h1>
-  <p class="lede">{typo(d["lede"])}</p>
+  {lede_block}
   <div class="meta">
     <div class="co"><div class="co-badge"><img src="{logo_uri}" alt="{esc(d["name"])}"></div><div><div class="co-name">{d["name"]}</div><div class="co-dom">{d["domain"]} &middot; LinkedIn</div></div></div>
     <div class="score">{ring(d["score"])}<span class="cap">Ad-to-page<br>score</span></div>
   </div>
 
-  <div class="sec">
-    <p class="stitle">The ad and the page it lands on</p>
-    <div class="twostage">
-      <a class="win ad" href="{d.get("ad_detail_url") or ("https://www.adroast.in/?id=" + d["roast_id"])}" target="_blank" rel="noopener" title="See the ad"><div class="wl">The ad</div><div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>LinkedIn &middot; sponsored</span></div><div class="shot"><img src="{ad_uri}" alt="{esc(d["name"])} LinkedIn ad"></div></a>
-      <div class="arr">&rarr;</div>
-      <a class="win lp" href="{d.get("lp_url") or ("https://%s/" % d["domain"])}" target="_blank" rel="noopener" title="Open {d["domain"]}"><div class="wl">The landing page</div><div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>{d["domain"]}/</span></div><div class="shot"><img src="{lp_uri}" alt="{esc(d["name"])} landing page screenshot"></div></a>
-    </div>
-  </div>
+  {stage_block}
 
   <div class="sec">
     <p class="stitle">What the roast found &middot; tap to open each one</p>
@@ -194,6 +299,7 @@ def build(d):
   if('IntersectionObserver' in window){{var sc=document.querySelector('.scorecard');if(sc){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{bars();io.disconnect();}}}});}});io.observe(sc);}}else{{bars();}}}}else{{bars();}}
 }})();
 </script>
+{LOGO_SCRIPT if full_ba else ''}
 </body></html>'''
     _errs = __import__('check_teardown_ads').check_html(html)
     if _errs:
