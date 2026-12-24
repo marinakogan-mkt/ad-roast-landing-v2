@@ -6,7 +6,7 @@ const ids = process.argv.slice(3);
 const fake = (need) => async () => ({ usage: { in: 1, out: 1 }, obj: {
   bar_angles: ['pain', 'proof', 'offer'],
   bar_new: [{ angle: 'pain', text: 'Stop losing deals to a slow review queue' }, { angle: 'offer', text: 'See the checklist that cuts review time' }],
-  creative_new: [{ angle: 'Outcome', text: 'Ship faster with fewer reviews' }, { angle: 'Offer', text: 'Get the free framework today' }, { angle: 'Proof', text: 'Teams cut review time in weeks' }],
+  creative_new: [{ angle: 'Outcome', text: 'Ship faster because every review request gets a clear answer' }, { angle: 'Offer', text: 'Get the free framework your reviewers can apply this week' }, { angle: 'Proof', text: 'Teams that follow the steps clear their backlog in weeks' }],
   landing_headlines_new: ['Cut your review backlog in half', 'The faster path from request to approval'],
   landing_subheads_new: ['A practical approach built for busy teams who need results without extra headcount.', 'See how teams move from slow approvals to a clear, repeatable process in weeks.'] } });
 let bad = 0;
