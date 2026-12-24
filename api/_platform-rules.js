@@ -75,7 +75,7 @@ const RULES = /*RULES-JSON-START*/{
         "button": true,
         "bar": false,
         "creative": true,
-        "creative_headline": 40,
+        "creative_headline": 76,
         "creative_overlay": 40,
         "descriptions": false,
         "hard": true
@@ -89,7 +89,7 @@ const RULES = /*RULES-JSON-START*/{
         "button": true,
         "bar": true,
         "creative": true,
-        "creative_headline": 40,
+        "creative_headline": 76,
         "creative_overlay": 40,
         "descriptions": false,
         "hard": false
@@ -101,7 +101,7 @@ const RULES = /*RULES-JSON-START*/{
         "button": true,
         "bar": true,
         "creative": true,
-        "creative_headline": 40,
+        "creative_headline": 76,
         "creative_overlay": 40,
         "descriptions": false,
         "hard": false
@@ -120,7 +120,7 @@ const RULES = /*RULES-JSON-START*/{
   ],
   "limits_status": {
     "meta": "Meta 125/40/30 are the recommended lengths from Meta's ads guide (soft, in-feed truncation, not a rejection). PENDING: confirm against the official page before treating them as final; the Nov 2026 branch used 27/27.",
-    "fix_kit": "Lengths AdRoast's OWN generated copy must fit, per platform. String values point at limits.<platform>.<key> so a spec-page update reaches the fix kit too; \"@key\" points at another key of the same profile; numbers are AdRoast rules (creative_headline/creative_overlay 40 = legibility on the image, not a platform limit). headline is also the limit of bar_headlines (LinkedIn, Meta).",
+    "fix_kit": "Lengths AdRoast's OWN generated copy must fit, per platform. String values point at limits.<platform>.<key> so a spec-page update reaches the fix kit too; \"@key\" points at another key of the same profile; numbers are AdRoast rules (creative_headline 76 and creative_overlay 40 = legibility on the image (3 lines at phone-thumbnail size), not a platform limit). headline is also the limit of bar_headlines (LinkedIn, Meta).",
     "landing_copy": "AdRoast rules for the landing hero it writes (fix_kit.landing_page_headline(s) and landing_page_subhead(s)), the same on every platform: a hero headline a buyer reads in one glance (<= 90) and a subhead of one or two sentences (<= 200). Not a platform limit.",
     "fix_kit_meta_headline": "DECIDED (Marina, 11 dic 2026, card adroast-1211-fixkit-meta-limite): 27 = Meta's official headline length. limits.fix_kit.meta.headline is the ONLY place the Meta headline limit of generated copy lives (bar_headlines, headlines mirror, ctas via @headline)."
   }
@@ -182,6 +182,11 @@ export function seeMore(platform, format) {
   const lim = RULES.limits[l.key.startsWith('google') ? 'google' : l.key] || {};
   return { platform: l.key, lines: lim.see_more_lines || 0, chars: l.body_hook || l.body || 0, pre_wrap: true };
 }
+
+/* Words of an image headline (Marina 24 Dec 2026: the 2nd and 3rd were short slogans, "too reductionist"): each option is a
+   full claim that names the ad's concrete pain, result or mechanism, 8 to 14 words, 76 characters at most (3 lines on a phone). */
+export const CREATIVE_WORDS = { min: 8, max: 14 };
+export const creativeWordCount = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length;
 
 export function fixKitLimits(platform, format) {
   const key = fixKitKey(platform, format);

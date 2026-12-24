@@ -14,10 +14,10 @@ const fam = (texts) => texts.map((t, i) => ({ angle: ['pain', 'outcome', 'speed'
 const pad = (n, label = '') => (label + 'o'.repeat(Math.max(0, n - label.length))).slice(0, n);
 const lengthViolations = (v) => v.filter((x) => x.rule === 'length');
 
-test('ClickUp case: a LinkedIn bar headline over 70 and a creative headline over 40 are flagged', () => {
+test('ClickUp case: a LinkedIn bar headline over 70 and a creative headline over 76 are flagged', () => {
   const fixKit = {
     bar_headlines: fam([pad(82, 'Stop the chaos '), 'See every task in one place', 'One home for all team work']),
-    creative_headlines: fam([pad(41, 'All work '), 'One place', 'Move faster']),
+    creative_headlines: fam([pad(77, 'All work '), 'One place', 'Move faster']),
     body: 'Bring tasks and docs together so teams stop app switching.',
     ctas: ['Try it free'], button_cta: 'Learn More', rationale: 'Fits the platform and pushes the click.',
   };
@@ -28,7 +28,7 @@ test('ClickUp case: a LinkedIn bar headline over 70 and a creative headline over
   assert.equal(bar.max, 70);
   assert.ok(
     lengthViolations(v).some((x) => x.field === 'creative_headlines' && x.index === 0),
-    'the 41-char creative headline must be a length violation (max 40)',
+    'the 77-char creative headline must be a length violation (max 76)',
   );
 });
 

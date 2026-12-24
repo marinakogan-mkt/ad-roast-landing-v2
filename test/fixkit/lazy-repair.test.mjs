@@ -29,7 +29,7 @@ test('ClickUp case: an 82-char LinkedIn bar headline is brought within 70, offli
   const parsed = {
     fix_kit: {
       bar_headlines: fam([pad(82, 'Stop the chaos of scattered '), 'See every task in one place', 'One home for all team work']),
-      creative_headlines: fam([pad(41, 'All work '), 'One place', 'Move faster']),
+      creative_headlines: fam([pad(77, 'All work '), 'One place', 'Move faster']),
       body: 'Short body.', ctas: ['Try it free'], button_cta: 'Learn More', rationale: 'Fits.',
     },
     scores: { overall: 6 }, named_third_parties: [],

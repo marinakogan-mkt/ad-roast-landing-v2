@@ -5,7 +5,7 @@
    (3) landing page: 3 headlines and 3 subheads (option 1 is today's landing_page_headline / landing_page_subhead, kept as is).
    ONE small Haiku call, once, saved (rec.fields_fill = FIELDS_FILL_VERSION), own daily counter. Texts that already exist are
    never changed. Nothing is saved unless every requested part passed the same rules as the rest of the fix kit. */
-import { fixKitLimits, adLen } from './_platform-rules.js';
+import { fixKitLimits, adLen, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
 import { checkCopy } from './_copy-pass.js';
 import { similar } from './_creative-lazy.js';
 import { wordTrimTo, isDangling } from './_fixkit-lazy.js';
@@ -33,7 +33,9 @@ export function fieldsToFill(rec, { creativeOwed = false } = {}) {
   }
   // (2) image headlines to 3 (only roasts that already have some: the vision pass owns the first generation)
   const ch = Array.isArray(fk.creative_headlines) ? fk.creative_headlines.filter((x) => clean(txt(x))) : [];
-  if (l.creative && l.creative_headline && (ch.length >= 1 || creativeOwed) && ch.length < 3 && !rec.isVideo) need.creative = { have: ch.map((x) => ({ angle: String((x && x.angle) || ''), text: clean(txt(x)) })), max: l.creative_headline };
+  // too-short image headlines (7 words or fewer = a slogan, Marina 24 Dec) are replaced, the full claims are kept
+  const keep = ch.filter((x) => creativeWordCount(txt(x)) >= CREATIVE_WORDS.min);
+  if (l.creative && l.creative_headline && (ch.length >= 1 || creativeOwed) && (ch.length < 3 || keep.length < ch.length) && !rec.isVideo) need.creative = { keep, have: keep.map((x) => ({ angle: String((x && x.angle) || ''), text: clean(txt(x)) })), max: l.creative_headline };
   // (3) landing 3 + 3
   const lh = Array.isArray(fk.landing_page_headlines) ? fk.landing_page_headlines.map(clean).filter(Boolean) : [];
   const ls = Array.isArray(fk.landing_page_subheads) ? fk.landing_page_subheads.map(clean).filter(Boolean) : [];
@@ -47,7 +49,7 @@ function buildPrompt(rec, need, platform) {
   const parts = [];
   const shape = {};
   if (need.bar) { shape.bar_angles = ['angle word for title 1', '...']; parts.push(`BAR TITLES (kept EXACTLY as they are): ${JSON.stringify(need.bar.have.map((x) => x.text))}. Return bar_angles: one angle word per title in the same order, each from: ${ANGLES.join(', ')}; use different angles when the text allows. If there are fewer than 3 titles, also return bar_new: [{"angle","text"}] to reach 3 (max ${fixKitLimits(platform, rec.adFormat || '').headline} characters each, a different angle each).`); shape.bar_new = []; }
-  if (need.creative) { shape.creative_new = []; parts.push(`IMAGE HEADLINES (the words ON the picture) kept: ${JSON.stringify(need.creative.have.map((x) => x.text))}. Return creative_new: ${3 - need.creative.have.length} more [{"angle","text"}], each at most ${need.creative.max} characters, a different angle from the kept ones, readable at thumbnail size.`); }
+  if (need.creative) { shape.creative_new = []; parts.push(`IMAGE HEADLINES (the words ON the picture) kept: ${JSON.stringify(need.creative.have.map((x) => x.text))}. Return creative_new: ${3 - need.creative.have.length} more [{"angle","text"}], each a FULL CLAIM of ${CREATIVE_WORDS.min} to ${CREATIVE_WORDS.max} words (at most ${need.creative.max} characters) that names this ad's concrete pain, result or mechanism with a subject and a consequence, never a short slogan or motto, as specific as the kept ones${need.creative.have.length ? '' : ' and as specific as each other'}, a different angle from the kept ones, readable at thumbnail size.`); }
   if (need.landing) { shape.landing_headlines_new = []; shape.landing_subheads_new = []; const n = 3 - Math.min(need.landing.h.length, need.landing.s.length); parts.push(`LANDING HERO kept: headlines ${JSON.stringify(need.landing.h)} / subheads ${JSON.stringify(need.landing.s)}. Return landing_headlines_new: ${3 - need.landing.h.length} more strings (max ${need.landing.hmax} characters) and landing_subheads_new: ${3 - need.landing.s.length} more strings (max ${need.landing.smax} characters, one or two sentences). Each new headline reads in one glance and continues the ad's promise from a different angle; each subhead pairs with the headline at the same position. Never the page's current headline.`); void n; }
   const sys = 'You complete the AdRoast fix kit of a B2B ad roast. Return ONLY JSON with the keys requested. Rules for every text: facts only from the inputs, no invented numbers, customers or features, no dashes, no emoji, no exclamation marks, no other company names, complete phrases (never ends on a connector), different angle from every kept text and from each other.';
   const user = `Advertiser: ${rec.company || 'unknown'} on ${platform}.\nAd text: ${clean(rec.adCopy).slice(0, 400)}\nAd headline: ${clean(rec.adHeadline).slice(0, 140)}\nFix-kit body: ${clean(fk.body).slice(0, 300)}\nLanding headline: ${clean(fk.landing_page_headline).slice(0, 140)}\nBuyer: ${clean(rec.icp && rec.icp.persona || rec.icp).slice(0, 200)}\n\n${parts.join('\n\n')}\n\nReturn JSON keys: ${Object.keys(shape).join(', ')}.`;
@@ -87,6 +89,7 @@ export async function fillFields(rec, { apiKey, model, call = callHaiku, creativ
   const okLine = (t, max, kind) => {
     if (!t || adLen(t, l.key) > max || DASH.test(t) || /[!]/.test(t) || isDangling(t)) return false;
     if (kind === 'title') return !checkCopy({ titles: [{ text: t }, { text: t }, { text: t }], creative_headlines: [], body: 'x' }, { platform, format: rec.adFormat || '', company: rec.company || '' }).some((x) => x.field === 'titles' && x.index === 0);
+    if (kind === 'creative') { const w = creativeWordCount(t); return w >= CREATIVE_WORDS.min && w <= CREATIVE_WORDS.max; }
     return true;
   };
   const fit = (t, max) => { t = clean(t); return t && adLen(t, l.key) > max ? wordTrimTo(t, max, l.key) : t; };
@@ -131,7 +134,7 @@ export async function fillFields(rec, { apiKey, model, call = callHaiku, creativ
   // Parts that passed are applied even when another part fell short (ok stays false then, so the lazy path retries what is left).
 
   if (apply.bar) { fk.bar_headlines = apply.bar; if (!Array.isArray(fk.headlines) || fk.headlines.length < 3) fk.headlines = apply.bar.map((x) => x.text); }
-  if (apply.creative) fk.creative_headlines = [...(Array.isArray(fk.creative_headlines) ? fk.creative_headlines : []).filter((x) => clean(txt(x))), ...apply.creative];
+  if (apply.creative) { fk.creative_headlines = [...need.creative.keep, ...apply.creative]; if (fk.creative_fix && typeof fk.creative_fix === 'object' && fk.creative_headlines[0]) fk.creative_fix.headline_after = txt(fk.creative_headlines[0]); }
   if (apply.landing) { fk.landing_page_headlines = apply.landing.h; fk.landing_page_subheads = apply.landing.s; }
   return { ok: !fail, err: fail || '', applied: Object.fromEntries(Object.keys(apply).map((k) => [k, true])), usage, calls: 1 };
 }

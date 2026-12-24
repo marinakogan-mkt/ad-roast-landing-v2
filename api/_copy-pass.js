@@ -10,7 +10,7 @@
    Each option carries one line ("improves") naming the roast dimension it fixes.
    One call, no image, no thinking, short output. It only replaces those fields: scores, issues, landing
    critique, experiments and next steps are never touched. Pure helpers are exported for the offline test. */
-import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies } from './_platform-rules.js';
+import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
 
 export const COPY_PASS_VERSION = 1;
 /* Opus 5.5 by default: on the 5 test roasts (23 Dec, same prompt) it used the real proof in each roast (Mailchimp's
@@ -104,7 +104,7 @@ STEP 1, POSITIONING (internal, but return it): two lines covering buyer (the rol
 
 STEP 2, COPY that follows from the positioning and fixes the lowest dimensions the roast scored:
 - titles: 3 options. On LinkedIn and Meta this is the line under the image, next to the button: it completes the image's message and pushes the click. On Google it is a text headline. Each option takes a different angle (pain, outcome, proof, objection, offer, urgency). Lead with the buyer's specific pain or a concrete, countable outcome. A title never repeats the headline on the image (today's or the new ones), the titles already proposed or the landing headline: no two shared content words.
-- creative_headlines: 3 options for the words ON the image, readable at thumbnail size: a hook, the benefit or the proof. Different from every title and from today's image headline.
+- creative_headlines: 3 options for the words ON the image, readable at thumbnail size: a hook, the benefit or the proof. Different from every title and from today's image headline. EACH one is a full claim of 8 to 14 words that names this ad's concrete pain, result or mechanism (a subject and a consequence), never a short slogan or motto: option 2 and option 3 are exactly as specific as option 1. No invented numbers.
 - body: ONE paragraph that shows COMPLETE before the platform's "see more" cut. The character budget is a hard maximum, spaces and punctuation included. One or two complete sentences that end with a period: the pain, then what the product makes true. No line breaks, no emoji, no hashtags, no exclamation marks, no question that the next line does not answer. A body that would need more room is a body that says less, never a longer one.
 - every option carries "improves": one line (max 14 words) that starts with the name of the dimension it lifts and its score today, e.g. "Benefit specificity 5/10: names the three things the view shows."
 
@@ -141,7 +141,8 @@ export function checkCopy(out, { platform, format, company = '', knownBrands = [
     if (CONNECTOR_END.test(t.replace(/[.!?]+$/, '').trim())) bad(field, i, 'ends mid-phrase');
   });
   lineRules('titles', titles, l.headline);
-  lineRules('creative_headlines', creative, l.creative_headline || 40);
+  lineRules('creative_headlines', creative, l.creative_headline || 76);
+  creative.forEach((x, i) => { const w = creativeWordCount(x.text); if (w < CREATIVE_WORDS.min) bad('creative_headlines', i, `${w} words, a slogan: write a full claim of ${CREATIVE_WORDS.min} to ${CREATIVE_WORDS.max} words naming the concrete pain or result`); else if (w > CREATIVE_WORDS.max) bad('creative_headlines', i, `${w} words, max ${CREATIVE_WORDS.max}`); });
   if (!body) bad('body', -1, 'missing');
   else {
     if (adLen(body, l.key) > bodyMax(l)) bad('body', -1, `${adLen(body, l.key)} chars, max ${bodyMax(l)}`);
