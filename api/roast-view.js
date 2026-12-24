@@ -15,6 +15,7 @@ import { RULES_VERSION } from './_platform-rules.js';
 import { seeMore } from './_platform-rules.js';
 import { copyPass, bodyOnlyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage, fixAcronyms } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
+import { fieldsToFill, fillFields, FIELDS_FILL_VERSION } from './_fields-fill.js';
 import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, titlesToFix, fixTitles, TITLES_FIX_VERSION, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 import { metaImgKey, shrinkImg, storeImgObject, imgStoreReady } from './_adlibrary.js';
@@ -804,6 +805,35 @@ export default async function handler(req, res) {
         }
       } catch (e) { /* best-effort */ }
 
+      /* MISSING FIELDS ON OLD ROASTS (Marina 24 Dec 2026 via Receptor): titles under the ad with angle (x3), image headlines
+         topped up to 3, landing 3 headlines + 3 subheads. ONE Haiku call, once, saved (rec.fields_fill=1), max 2 tries,
+         own counter and cap (FIXKIT_FIELDS_CAP, 60/day), same switch, bots never trigger it. */
+      let _fieldsDbg = null;
+      try {
+        if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && rec.fields_fill !== FIELDS_FILL_VERSION && (rec.fields_fill_tries || 0) < 2
+          && !isBotUA(req.headers['user-agent']) && rec.result && fieldsToFill(rec)) {
+          const dayKey4 = 'usage:fieldsfill:' + new Date().toISOString().slice(0, 10);
+          const cap4 = parseInt(process.env.FIXKIT_FIELDS_CAP || '60', 10) || 60;
+          let used4 = 0; try { used4 = parseInt((await redis.get(dayKey4)) || '0', 10) || 0; } catch (e) {}
+          const lock4 = 'roast:fieldsfill:' + id; let got4 = false;
+          try { got4 = (await redis.set(lock4, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
+          if (got4) {
+            try {
+              if (used4 < cap4) {
+                const out = await fillFields(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+                try { await redis.incr(dayKey4); await redis.expire(dayKey4, 60 * 60 * 48); } catch (e) {}
+                rec.fields_fill_tries = (rec.fields_fill_tries || 0) + 1;
+                _fieldsDbg = { used: used4, cap: cap4, ok: out.ok, applied: out.applied, err: out.err };
+                if (out.ok) { rec.fields_fill = FIELDS_FILL_VERSION; rec.fields_fill_ts = new Date().toISOString(); }
+                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+                console.log(`[AdRoast] fields-fill id=${id} ok=${out.ok} err=${out.err || ''} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
+              } else _fieldsDbg = { used: used4, cap: cap4, capped: true };
+            } catch (e) { console.error('[AdRoast] fields-fill error', e && e.message); }
+            finally { try { await redis.del(lock4); } catch (e) {} }
+          }
+        }
+      } catch (e) { /* best-effort */ }
+
       /* CUT TITLES ON OPEN (Admin via Receptor, 20 Dec 2026): titles an older version saved cut mid-phrase are
          repaired once, from fixkit_lazy_backup when it has the original, else one small model call. Same switch,
          same daily cap (FIXKIT_CREATIVE_CAP), bots never trigger it, saved so it never repeats. */
@@ -868,6 +898,7 @@ export default async function handler(req, res) {
         body_pass_dbg: _bodyDbg,
         title_repair_dbg: _titleDbg,
         title_fill_dbg: _fillDbg,
+        fields_fill_dbg: _fieldsDbg,
         ...(_copyPv ? { copy_pass_dbg: _copyPv } : {}),
         icp: rec.icp || '',
         platform: rec.platform || 'meta',
