@@ -1577,6 +1577,12 @@
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (covered[y * W + x]) continue; const i = (y * W + x) * 4; if (out[i] !== d[i] || out[i + 1] !== d[i + 1] || out[i + 2] !== d[i + 2]) return null; }
       return cv;
     };
+    /* AFTER IMAGE OFF (Marina, voice 24 Dec 2026: "let's delete the image generation feature from the roast ... implement it again
+       once we have tested"). While false: no repainted After creative (CreativeAfter / composeAfter / composePlain are never mounted),
+       the After card shows body, title and CTA with no image block, and the "Share Before and After as an image" button is hidden.
+       The code below stays as is (the repaint guard is being built on it). To re-enable: set this to true AND env AFTER_IMAGE_ENABLED=1
+       on Vercel (the title locator in api/roast-view.js), only after the repaint guard passes on 5 real roasts. */
+    const AFTER_IMAGE_ENABLED = false;
     /* second chance: if the guards refuse the main rectangles, try the backup locator's rectangles (title_rects_alt, Haiku) */
     const withAlt = (cf, result) => { const r = Array.isArray(cf.title_rects) ? cf.title_rects.slice() : []; r.before = cf.headline_before || ''; if (result && imageCriticised(result)) r.plain = true; if (Array.isArray(cf.title_rects_alt) && cf.title_rects_alt.length) r.alt = cf.title_rects_alt; return r; };
     /* PLAIN AFTER (Marina 23 Dec: when the roast criticises the image, the After must NOT reuse it; plain background like the Monday afters).
@@ -8676,7 +8682,7 @@
                     );
                   })()}
                   {/* Visual before-vs-after: the rewrite rendered as a real ad + landing hero */}
-                  {!(fixCaseUi(result) || {}).keepAd && <ShareBeforeAfter result={result} platform={platform} />}
+                  {AFTER_IMAGE_ENABLED && !(fixCaseUi(result) || {}).keepAd && <ShareBeforeAfter result={result} platform={platform} />}
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="sparkles" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> {(fixCaseUi(result) || {}).keepAd ? 'Your ad: keep it as it runs today' : ((fixCaseUi(result) || {}).adTitle || 'Your rewritten ad')}{(fixCaseUi(result) || {}).recAd ? ' · recommended' : ''}</h3>
@@ -8685,7 +8691,7 @@
                       ) : (() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         const cf = result.fix_kit.creative_fix || {};
-                        return (<React.Fragment><BeforeAdMock id={(((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')} brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} platform={platform} hasImage={!!(fam.creative.length && (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || ''))} /><AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} afterImg={(fam.creative.length && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result))) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || ''), rects: withAlt(cf, result) } : null} origSrc={(fam.creative.length && (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')) : ''} platform={platform} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} /></React.Fragment>);
+                        return (<React.Fragment><BeforeAdMock id={(((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')} brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} platform={platform} hasImage={!!(fam.creative.length && (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || ''))} /><AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={!AFTER_IMAGE_ENABLED || (fam.google && !fam.creative.length)} afterImg={(AFTER_IMAGE_ENABLED && fam.creative.length && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result))) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || ''), rects: withAlt(cf, result) } : null} origSrc={(fam.creative.length && (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')) : ''} platform={platform} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} /></React.Fragment>);
                       })()}
                     </div>
                     {(fixCaseUi(result) || {}).keepLanding ? (
