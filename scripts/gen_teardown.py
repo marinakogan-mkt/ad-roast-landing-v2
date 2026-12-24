@@ -51,6 +51,10 @@ def img_datauri(url, max_w=1000, quality=82, min_bytes=1500):
     b = buf.getvalue()
     return "data:image/webp;base64,%s" % base64.b64encode(b).decode(), len(b)
 
+# Marina 24 dic 2026: Hyperproof and Semgrep pages stay published but are never linked from site pages.
+NO_LINK = ("hyperproof", "semgrep")
+
+
 def esc(t):
     return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
              .replace('"', "&quot;"))
@@ -123,7 +127,7 @@ def build(d):
     related = "".join(
         f'<a class="rcard" href="/teardowns/{r["slug"]}"><div class="rco">{r["name"]}</div>'
         f'<div class="rq">{typo(r["q"])}</div><div class="rgo">Read the teardown &rarr;</div></a>'
-        for r in d["related"])
+        for r in d["related"] if r["slug"] not in NO_LINK)
     h1 = "<br>".join(typo(l) for l in d["hook"])
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(d["title"])} | AdRoast</title>
@@ -191,6 +195,9 @@ def build(d):
 }})();
 </script>
 </body></html>'''
+    _errs = __import__('check_teardown_ads').check_html(html)
+    if _errs:
+        raise SystemExit('ad rules failed: ' + '; '.join(_errs))
     return html
 
 # ---------------------------------------------------------------------------
@@ -357,7 +364,7 @@ def build_embed(d):
     related = "".join(
         f'<a class="rcard" href="/teardowns/{r["slug"]}"><div class="rco">{r["name"]}</div>'
         f'<div class="rq">{typo(r["q"])}</div><div class="rgo">Read the teardown &rarr;</div></a>'
-        for r in d["related"])
+        for r in d["related"] if r["slug"] not in NO_LINK)
     h1 = "<br>".join(typo(l) for l in d["hook"])
     eyebrow = typo(d.get("eyebrow", "Ad teardown &middot; B2B SaaS"))
     has_score = isinstance(d.get("score"), int)
