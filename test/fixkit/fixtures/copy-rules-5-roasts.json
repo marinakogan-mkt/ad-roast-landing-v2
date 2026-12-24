@@ -6,16 +6,16 @@
   "fix_kit": {
    "bar_headlines": [
     {
-     "angle": "mechanism",
-     "text": "See Neuron7 capture what worked and why on every service job"
+     "angle": "",
+     "text": "See how Neuron7 captures what worked and why on service jobs"
     },
     {
-     "angle": "what you get",
-     "text": "Watch Neuron7 build proven paths to the right fix for each tech"
+     "angle": "",
+     "text": "Turn past resolutions into step-by-step guidance for your team"
     },
     {
-     "angle": "proof",
-     "text": "Watch newly onboarded techs fix it like your 10-year veterans"
+     "angle": "",
+     "text": "Watch AI learn from your experts as they work through repairs"
     }
    ],
    "creative_headlines": [
@@ -32,7 +32,7 @@
      "text": "Fewer revisits and less downtime when every fix records the root cause"
     }
    ],
-   "body": "\"Fixed issue.\" tells the next technician nothing. Neuron7 guides techs step by step, captures what worked and why, and feeds it back into the system."
+   "body": "\"Fixed issue.\" teaches your next technician nothing. Neuron7 captures what worked and why, then guides your team step by step. Request a demo to see guided troubleshooting."
   }
  },
  "9d0a5825": {
@@ -42,16 +42,16 @@
   "fix_kit": {
    "bar_headlines": [
     {
-     "angle": "mechanism",
-     "text": "Add marketing, design, IT"
+     "angle": "",
+     "text": "Orchestrate AI in one place"
     },
     {
-     "angle": "proof",
-     "text": "Used by 300,000+ companies"
+     "angle": "",
+     "text": "Cut manual handoffs in Jira"
     },
     {
-     "angle": "offer",
-     "text": "Get Rovo with a work email"
+     "angle": "",
+     "text": "Connect engineering and IT"
     }
    ],
    "creative_headlines": [
@@ -68,26 +68,26 @@
      "text": "Companies in 200+ countries and territories already use Atlassian products"
     }
    ],
-   "body": "Siloed tools leave design, marketing and engineering out of sync. Jira gives them one shared place to plan and track work."
+   "body": "Software, IT and business teams out of sync? Jira is collaboration software for all three. Sign up to get started in Jira."
   }
  },
  "e635ac16": {
   "company": "Snyk",
   "platform": "linkedin",
-  "button": "Download",
+  "button": "Learn More",
   "fix_kit": {
    "bar_headlines": [
     {
-     "angle": "mechanism",
-     "text": "How an independent check fixes issues coding agents introduce"
+     "angle": "",
+     "text": "Get the guide's methods for checking what your coding agents produce"
     },
     {
-     "angle": "what you get",
-     "text": "Methods for keeping packages, models and MCP servers in check"
+     "angle": "",
+     "text": "See how to build a clear view first, then enforce rules on AI output"
     },
     {
-     "angle": "objection",
-     "text": "Automated oversight that keeps pace with your coding agents"
+     "angle": "",
+     "text": "Find out what to put in place first when agents write your software"
     }
    ],
    "creative_headlines": [
@@ -104,7 +104,7 @@
      "text": "Start with visibility, then automate governance of agents and packages"
     }
    ],
-   "body": "Your developers ship code faster than your security team can review it. This guide shows how to put an independent check on agents and their code."
+   "body": "Your developers ship code faster than security can review it. Snyk is the independent check that fixes its issues. Our 6-step guide goes from visibility to automated governance."
   }
  },
  "445928fa": {
@@ -114,16 +114,16 @@
   "fix_kit": {
    "bar_headlines": [
     {
-     "angle": "mechanism",
-     "text": "Turn repeat work into skills your coworkers can discover"
+     "angle": "",
+     "text": "Save your go-to prompt as a Skill that colleagues can reuse"
     },
     {
-     "angle": "what you get",
-     "text": "Free forever: Brain² sees your tasks, docs, and conversations"
+     "angle": "",
+     "text": "Build your own agent and hand it your recurring requests"
     },
     {
-     "angle": "objection",
-     "text": "The more people use Brain², the more useful it gets for everyone"
+     "angle": "",
+     "text": "Give colleagues a Brain² that gets smarter every time you use it"
     }
    ],
    "creative_headlines": [
@@ -140,7 +140,7 @@
      "text": "Brain² keeps team context in tasks and docs, not one person's head"
     }
    ],
-   "body": "Your team's best AI workflows live in one person's head. ClickUp turns repeat work into skills your team can discover. Free forever, no credit card."
+   "body": "Your team's best AI workflows live in one person's head. In ClickUp, the more your team uses Brain², the more useful it gets for everyone. Sign up free forever, no credit card."
   }
  },
  "0da0296e": {
@@ -150,16 +150,16 @@
   "fix_kit": {
    "bar_headlines": [
     {
-     "angle": "mechanism",
-     "text": "See who has what permissions and who's overreaching, per agent"
+     "angle": "",
+     "text": "See what each agent can touch and which access exceeds its task"
     },
     {
-     "angle": "what you get",
-     "text": "A living map of each copilot, flow and model your teams built"
+     "angle": "",
+     "text": "See which citizen-built bots got more permissions than the task needs"
     },
     {
-     "angle": "proof",
-     "text": "Trace each access path from each agent to the sources it reads"
+     "angle": "",
+     "text": "Get an agentless view of keys and tokens sitting inside MCP servers"
     }
    ],
    "creative_headlines": [
@@ -176,7 +176,7 @@
      "text": "Spot where agents send data and stop exfiltration before it happens"
     }
    ],
-   "body": "Overprivileged agents are your next breach. Kanopy shows who has what permissions per agent and stops over-shared agents from becoming open doors."
+   "body": "Overprivileged agents are your next breach. Kanopy detects excess permissions, embedded business data and public exposure. Ask for your free 90-day Shadow AI assessment."
   }
  }
 }

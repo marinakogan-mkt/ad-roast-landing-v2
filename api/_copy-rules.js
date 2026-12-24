@@ -12,7 +12,9 @@
    named the product's mechanism in the buyer's nouns, never stretched one case-study number into a promise, and the title read
    as the promise of the button next to it. Limits per platform stay in _platform-rules.js (fixKitLimits). */
 
-export const COPY_RULES_VERSION = 1;
+import { fixKitLimits, adLen, copySimilarity, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
+
+export const COPY_RULES_VERSION = 2; // 2: real ad button first, bar title checks (final period, fragment, comma list), lazy bar fix (24 Dec 17:40)
 
 /* Good titles under the image, written with Max in the tickets and chosen by Marina (24 Dec). Shape only: never copied. */
 export const MAX_TITLE_EXAMPLES = [
@@ -33,22 +35,46 @@ export const CLAIM_CRITERIA = `SHARED CRITERION for every title, image headline 
 3. Name the product's mechanism concretely, in the buyer's own nouns: who does what with what (subject, action, object). A slogan, a motto, a category claim or "AI that helps teams" fails. "Turn X into Y" is fine when X and Y are concrete things from the landing.
 4. Specific to THIS buyer and THIS product: a line that would fit another vendor fails.`;
 
-export const TITLE_RULE = `titles: 3 options. On LinkedIn and Meta this is the line under the image that sits right next to the BUTTON given in the inputs: the buyer reads the title and then the button as ONE line, so every title is the promise that button delivers, never an isolated slogan. Each title says what the click gets the buyer (what they will see in the demo, what the guide or report contains, what they can do once signed up) or the concrete mechanism that click shows, in this product's own terms from the landing. Test each one by reading "<title>" then "<button>": if the two do not sound like one offer, or the title would work just as well with no button, rewrite it. Match the button's stage: Learn More / Download / Register promise content or an event, Request Demo promises what the demo shows for this buyer, Sign Up / Start Now promise what they can do right away. Use the room the limit gives (on LinkedIn a full line of 7 to 11 words, like the good examples; on Meta a short phrase inside 27 characters). No questions, no pain-only statements, never the button's own words. Each option takes a different angle (mechanism, what you get, proof, objection, offer). On Google it is a text headline: lead with the buyer's specific pain or a concrete outcome. A title never repeats the headline on the image (today's or the new ones), the titles already proposed or the landing headline: no two shared content words.`;
+export const TITLE_RULE = `titles: 3 options. On LinkedIn and Meta this is the line under the image that sits right next to the BUTTON given in the inputs: the buyer reads the title and then the button as ONE line, so every title is the promise that button delivers, never an isolated slogan. Each title says what the click gets the buyer (what they will see in the demo, what the guide or report contains, what they can do once signed up) or the concrete mechanism that click shows, in this product's own terms from the landing. Test each one by reading "<title>" then "<button>": if the two do not sound like one offer, or the title would work just as well with no button, rewrite it. Match the button's stage: Learn More / Download / Register promise content or an event, Request Demo promises what the demo shows for this buyer, Sign Up / Start Now promise what they can do right away. Use the room the limit gives (on LinkedIn a full line of 7 to 11 words, like the good examples; on Meta a COMPLETE short phrase with a verb inside 27 characters, 4 words or more, like "See every team's plan live", never a fragment, a label or a comma list). No final period. No questions, no pain-only statements, never the button's own words. Each option takes a different angle (mechanism, what you get, proof, objection, offer). On Google it is a text headline: lead with the buyer's specific pain or a concrete outcome. A title never repeats the headline on the image (today's or the new ones), the titles already proposed or the landing headline: no two shared content words.`;
 
 export const CREATIVE_RULE = `creative_headlines: 3 options for the words ON the image, readable at thumbnail size: the ad's pain in the buyer's words, the mechanism or the proof, built with the SHARED CRITERION. Different from every title and from today's image headline. EACH one is a full claim of 8 to 14 words that names this ad's concrete pain, result or mechanism (a subject and a consequence), never a short slogan or motto: option 2 and option 3 are exactly as specific as option 1. No final period. No invented numbers.`;
 
-export const BODY_RULE = `body: ONE paragraph that shows COMPLETE before the platform's "see more" cut. The character budget is a hard maximum, spaces and punctuation included. Built with the SHARED CRITERION: open on this ad's own pain in the buyer's words (the ad's own quote is fine), then what the product does about it, taken from the landing, then (if room is left) what the button gives. Complete sentences that end with a period. No line breaks, no emoji, no hashtags, no exclamation marks, no question that the next line does not answer. A body that would need more room is a body that says less, never a longer one.`;
+export const BODY_RULE = `body: ONE paragraph that shows COMPLETE before the platform's "see more" cut. The character budget is a hard maximum, spaces and punctuation included. Built with the SHARED CRITERION: open on this ad's own pain in the buyer's words (the ad's own quote is fine), then what the product does about it, taken from the landing, then a last sentence that says concretely what the button gives (what the demo shows, what the guide contains, what they can do once signed up). Use the room the budget gives: a short body that ends on a vague line ("feeds it back", "see how") fails. Never "leading enterprises", "trusted by", "teams like yours" or any number or customer that is not printed in the landing text. Complete sentences that end with a period. No line breaks, no emoji, no hashtags, no exclamation marks, no question that the next line does not answer. A body that would need more room is a body that says less, never a longer one.`;
 
 export function examplesBlock() {
   return `GOOD titles under the image (shape to aim for, never copy them):\n${MAX_TITLE_EXAMPLES.map((x) => `- "${x.text}" + [${x.button}]: ${x.why}`).join('\n')}\nBAD titles (what to avoid):\n${BAD_TITLE_EXAMPLES.map((x) => `- "${x.text}": ${x.why}`).join('\n')}`;
 }
 
-/* The button the title under the image runs with: the fix kit's own button first (the one the new titles ship with), else
-   the ad's real button, else "Learn More" (the platform default). '' on Google (no button next to a text headline). */
+/* The button the title under the image runs with: the ad's REAL button first (Marina 24 Dec 17:40: Snyk runs 'Learn more',
+   the fix kit said 'Download'), else the fix kit's button, else "Learn More" (the platform default). '' on Google (no button next to a text headline). */
 export function barButton(rec) {
   if (/google|youtube/i.test(String(rec && rec.platform || ''))) return '';
   const fk = (rec && rec.result && rec.result.fix_kit) || {};
-  return String(fk.button_cta || (rec && rec.adCta) || 'Learn More').trim();
+  return ctaLabel((rec && rec.adCta) || fk.button_cta || 'Learn More');
+}
+
+/* Platform button casing: 'Learn more' -> 'Learn More', 'sign up' -> 'Sign Up'. */
+export function ctaLabel(x) {
+  return String(x || '').replace(/\s+/g, ' ').trim().replace(/\b([a-z])/g, (m) => m.toUpperCase());
+}
+
+/* Shortest useful title under the image: below this it reads as a fragment (Jira 'Add marketing, design, IT'). */
+export const BAR_MIN_WORDS = { linkedin: 6, meta: 4 };
+
+/* Everything deterministic a saved or new bar title can fail; '' when fine. */
+export function barTitleProblem(t, { platform = 'linkedin', format = '', button = '' } = {}) {
+  t = String(t || '').trim();
+  const l = fixKitLimits(platform, format);
+  if (l.key.startsWith('google')) return '';
+  if (!t) return 'empty';
+  if (adLen(t, l.key) > l.headline) return `${adLen(t, l.key)} chars, max ${l.headline}`;
+  if (/[^.]\.\s*$/.test(t)) return 'ends with a period: a title under the image never does';
+  const w = titleVsButton(t, button); if (w) return w;
+  const n = t.split(/\s+/).filter(Boolean).length;
+  const min = BAR_MIN_WORDS[l.key] || 4;
+  if (n < min) return `${n} words, reads as a fragment: write a complete phrase of ${min}+ words`;
+  if ((t.match(/,/g) || []).length >= 2) return 'a comma list reads as a fragment: write one complete phrase';
+  return '';
 }
 
 /* A bar title that only works alone, not next to its button: a question, or a title that repeats the button's words. */
@@ -70,7 +96,6 @@ export function landingExcerpt(text, max = 3500) {
 
 /* Deterministic check of the three copy fields of a fix kit against this criterion and the platform limits (no model call).
    Used by the offline test on real roasts (test/fixkit/copy-rules.test.mjs). Returns a list of { field, index, why }. */
-import { fixKitLimits, adLen, copySimilarity, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
 export function copyLineProblems(fk, { platform = 'linkedin', format = '', button = '', company = '' } = {}) {
   const l = fixKitLimits(platform, format);
   const google = l.key.startsWith('google');
@@ -81,7 +106,7 @@ export function copyLineProblems(fk, { platform = 'linkedin', format = '', butto
   if (titles.length < 3) out.push({ field: 'titles', index: -1, why: `${titles.length} titles, needs 3` });
   titles.forEach((t, i) => {
     if (adLen(t, l.key) > l.headline) out.push({ field: 'titles', index: i, why: `${adLen(t, l.key)} chars, max ${l.headline}` });
-    const w = !google && titleVsButton(t, button); if (w) out.push({ field: 'titles', index: i, why: w });
+    const w = !google && barTitleProblem(t, { platform, format, button }); if (w && !/ chars, max /.test(w)) out.push({ field: 'titles', index: i, why: w });
     for (const c of creative) if (copySimilarity(t, c, company)) out.push({ field: 'titles', index: i, why: `repeats the image headline "${c}"` });
   });
   creative.forEach((c, i) => {
@@ -92,10 +117,29 @@ export function copyLineProblems(fk, { platform = 'linkedin', format = '', butto
   });
   const body = String(fk.body || '').trim();
   if (body) {
-    const max = Math.min(l.body || Infinity, l.body_hook || Infinity);
+    const max = l.body || l.body_hook || Infinity;
     if (adLen(body, l.key) > max) out.push({ field: 'body', index: -1, why: `${adLen(body, l.key)} chars, max ${max}` });
+    const first = (body.match(/^.*?[.!?](?=\s|$)/) || [body])[0];
+    if (l.body_hook && adLen(first, l.key) > l.body_hook) out.push({ field: 'body', index: -1, why: `first sentence ${adLen(first, l.key)} chars, must end inside ${l.body_hook}` });
     if (l.body_min && adLen(body, l.key) < l.body_min) out.push({ field: 'body', index: -1, why: `${adLen(body, l.key)} chars, min ${l.body_min}` });
     if (!/[.!?]["'\u201d\u2019)\]]*$/.test(body)) out.push({ field: 'body', index: -1, why: 'does not end a sentence' });
   }
   return out;
+}
+
+/* The advertiser's HOME page as plain text, for the lazy fixes of saved roasts (they did not keep the landing text). Marina,
+   24 Dec 17:40: "only the homepage" is available, so the home is the one source. 4 s timeout, '' on any failure. */
+export async function fetchHomeText(site, { timeoutMs = 4000 } = {}) {
+  let u = String(site || '').trim(); if (!u) return '';
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  try { const x = new URL(u); u = x.origin + '/'; } catch (e) { return ''; }
+  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36', Accept: 'text/html' }, redirect: 'follow', signal: ctrl.signal });
+    if (!r.ok) return '';
+    let h = (await r.text()).slice(0, 600000);
+    h = h.replace(/<(script|style|noscript|svg|template)[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+    h = h.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;|&rsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/&#x27;/g, "'");
+    return landingExcerpt(h, 6000);
+  } catch (e) { return ''; } finally { clearTimeout(tm); }
 }

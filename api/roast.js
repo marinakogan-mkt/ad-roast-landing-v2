@@ -1265,6 +1265,16 @@ Return the JSON object defined in the output contract. All fields required.`;
               parsed.fix_kit.button_cta_reason = `"${snapped.cta}" is the closest match on ${platform}'s pre-set button list.`;
             }
             parsed.fix_kit.button_cta = snapped.cta;
+            /* The ad's REAL button wins when the ad has one (Marina 24 Dec 2026 17:40: Snyk runs 'Learn more', the fix kit said
+               'Download'): the titles under the image are written for the button that actually runs. */
+            const _realCta = String(_adCtaIn || meta.adCtaFound || '').trim();
+            if (_realCta) {
+              const real = snapButtonCta(_realCta, platform);
+              if (real.cta.toLowerCase() === _realCta.toLowerCase() || real.cta !== 'Learn More' || /learn more/i.test(_realCta)) {
+                if (real.cta !== parsed.fix_kit.button_cta) parsed.fix_kit.button_cta_reason = `"${real.cta}" is the button the ad already runs; the titles under the image are written for it.`;
+                parsed.fix_kit.button_cta = real.cta;
+              }
+            }
           }
           if (!lim.bar) { parsed.fix_kit.bar_headline = null; parsed.fix_kit.bar_headlines = null; }
           if (!lim.creative) { parsed.fix_kit.creative_fix = null; parsed.fix_kit.creative_headlines = null; }

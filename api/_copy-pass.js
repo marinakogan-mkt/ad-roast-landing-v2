@@ -10,7 +10,7 @@
    Each option carries one line ("improves") naming the roast dimension it fixes.
    One call, no image, no thinking, short output. It only replaces those fields: scores, issues, landing
    critique, experiments and next steps are never touched. Pure helpers are exported for the offline test. */
-import { CLAIM_CRITERIA, TITLE_RULE, CREATIVE_RULE, BODY_RULE, examplesBlock, barButton, titleVsButton, landingExcerpt } from './_copy-rules.js';
+import { CLAIM_CRITERIA, TITLE_RULE, CREATIVE_RULE, BODY_RULE, examplesBlock, barButton, titleVsButton, barTitleProblem, landingExcerpt, COPY_RULES_VERSION } from './_copy-rules.js';
 export { barButton, titleVsButton } from './_copy-rules.js';
 import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
 
@@ -45,7 +45,10 @@ export function bodyComplete(t) {
 /* What a saved body owes: 'cut' (ends mid-sentence), 'over' (longer than what shows before "see more"),
    'format' (line breaks or emoji eat the visible lines), 'short' (under the platform's minimum, LinkedIn 130), or '' when it is fine. */
 /* Largest body that still shows whole before the feed's "see more" (LinkedIn 150, Meta 125, Google 90). */
-export function bodyMax(l) { return Math.min(l.body || Infinity, l.body_hook || Infinity); }
+/* 24 Dec 17:50 (Marina via coordinator): LinkedIn bodies use the room up to 180; the hook rule is that the FIRST sentence
+   ends inside the first 150 characters, so the message is read before "see more". */
+export function bodyMax(l) { return l.body || l.body_hook || Infinity; }
+export function firstSentenceLen(t, key) { const m = String(t || '').trim().match(/^.*?[.!?](?=\s|$)/); return m ? adLen(m[0], key) : adLen(String(t || ''), key); }
 
 export function bodyProblem(body, platform, format, ctx) {
   const t = String(body || '').trim();
@@ -53,7 +56,7 @@ export function bodyProblem(body, platform, format, ctx) {
   const l = fixKitLimits(platform, format);
   if (!bodyComplete(t)) return 'cut';
   if (l.body && adLen(t, l.key) > l.body) return 'over';
-  if (l.body_hook && adLen(t, l.key) > l.body_hook) return 'hook'; // 24 Dec: between the see-more cut (LinkedIn 150) and the 180 cap the message is cut by "see more" (roast a4864c28, 163 chars)
+  if (l.body_hook && firstSentenceLen(t, l.key) > l.body_hook) return 'hook'; // 24 Dec: between the see-more cut (LinkedIn 150) and the 180 cap the message is cut by "see more" (roast a4864c28, 163 chars)
   if (/\n/.test(t) || EMOJI.test(t)) return 'format';
   if (ctx && brandsIn(t, { company: ctx.company || '', knownBrands: ctx.knownBrands || [] }).length) return 'brand'; // 24 Dec: a saved body that names another company/product/list (Dropbox 2597ba0b: ChatGPT, Claude, Gemini) is rewritten once
   if (l.body_min && adLen(t, l.key) < l.body_min) return 'short'; // LinkedIn 130-180 (Marina 23 Dec): a shorter saved body is rewritten once on open
@@ -90,7 +93,7 @@ export function roastBrief(rec) {
     job ? `Ad job: ${job}` : '',
     `Ad text today: ${String(rec.adCopy || '').slice(0, 700)}`,
     rec.adHeadline ? `Title today (under the image): ${rec.adHeadline}` : '',
-    btn ? `BUTTON next to the title: "${btn}"${rec.adCta && String(rec.adCta).toLowerCase() !== btn.toLowerCase() ? ` (the ad runs "${rec.adCta}" today; the fix kit moves it to "${btn}")` : ''}` : '',
+    btn ? `BUTTON next to the title: "${btn}"${rec.adCta ? ' (the button the ad really runs)' : ''}` : '',
     fk.button_cta_reason ? `Why that button: ${String(fk.button_cta_reason).slice(0, 200)}` : '',
     fk.creative_fix && fk.creative_fix.headline_before ? `Headline on the image today: ${fk.creative_fix.headline_before}` : '',
     `Overall ad score: ${r.overall_score}/10`,
@@ -128,7 +131,7 @@ function limitsLine(l, withCreative) {
     `titles: max ${l.headline} characters each (aim for ${Math.floor(l.headline * 0.9)} or fewer)${google ? ' (Google headline)' : ' (the line under the image)'}`,
     withCreative ? `creative_headlines: max ${l.creative_headline} characters each` : 'creative_headlines: null (no image to rewrite)',
     l.body_min
-      ? `body: ${l.body_min} to ${bodyMax(l)} characters INCLUDING spaces, complete sentences, never cut; the message is already inside the first ${l.body_hook || 150} characters (${l.key === 'linkedin' ? 'LinkedIn cuts there with "see more"' : 'the feed cuts there'}); not shorter than the ad it replaces unless that one rambles`
+      ? `body: ${l.body_min} to ${bodyMax(l)} characters INCLUDING spaces (use the room: aim for ${bodyMax(l) - 15} to ${bodyMax(l) - 3}), complete sentences, never cut; the FIRST sentence ends inside the first ${l.body_hook || 150} characters (${l.key === 'linkedin' ? 'LinkedIn cuts there with "see more"' : 'the feed cuts there'}); not shorter than the ad it replaces unless that one rambles`
       : `body: max ${l.body} characters INCLUDING spaces (aim for ${Math.floor(l.body * 0.85)} to ${l.body - 5}); ${l.key === 'meta' ? 'Meta shows about this much in the feed before "see more"' : 'one Google description, no "see more"'}`,
   ].join('\n');
 }
@@ -151,12 +154,13 @@ export function checkCopy(out, { platform, format, company = '', knownBrands = [
     if (CONNECTOR_END.test(t.replace(/[.!?]+$/, '').trim())) bad(field, i, 'ends mid-phrase');
   });
   lineRules('titles', titles, l.headline);
-  if (button && !l.key.startsWith('google')) titles.forEach((x, i) => { const w = titleVsButton(x.text, button); if (w) bad('titles', i, w); });
+  if (!l.key.startsWith('google')) titles.forEach((x, i) => { const w = barTitleProblem(x.text, { platform, format, button }); if (w && !/ chars, max /.test(w)) bad('titles', i, w); });
   lineRules('creative_headlines', creative, l.creative_headline || 76);
   creative.forEach((x, i) => { const w = creativeWordCount(x.text); if (w < CREATIVE_WORDS.min) bad('creative_headlines', i, `${w} words, a slogan: write a full claim of ${CREATIVE_WORDS.min} to ${CREATIVE_WORDS.max} words naming the concrete pain or result`); else if (w > CREATIVE_WORDS.max) bad('creative_headlines', i, `${w} words, max ${CREATIVE_WORDS.max}`); });
   if (!body) bad('body', -1, 'missing');
   else {
     if (adLen(body, l.key) > bodyMax(l)) bad('body', -1, `${adLen(body, l.key)} chars, max ${bodyMax(l)}`);
+    if (l.body_hook && firstSentenceLen(body, l.key) > l.body_hook) bad('body', -1, `first sentence ends at ${firstSentenceLen(body, l.key)} chars: it must end inside the first ${l.body_hook} (see more)`);
     if (l.body_min && adLen(body, l.key) < l.body_min) bad('body', -1, `${adLen(body, l.key)} chars, min ${l.body_min} (too short: LinkedIn shows ${l.body_hook || 150} before see more)`);
     if (!bodyComplete(body)) bad('body', -1, 'does not end a complete sentence');
     if (/\n/.test(body) || EMOJI.test(body) || DASH.test(body) || /#\w/.test(body) || /!/.test(body)) bad('body', -1, 'line break, emoji, dash, hashtag or exclamation');
@@ -213,10 +217,10 @@ export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}
   model = model || (typeof process !== 'undefined' && process.env && process.env.FIXKIT_BODY_MODEL) || 'claude-sonnet-5-6';
   const knownBrands = Array.isArray(rec.result && rec.result.named_third_parties) ? rec.result.named_third_parties : [];
   const dims = (Array.isArray(rec.result && rec.result.issues) ? rec.result.issues : []).map((i) => `- ${i.title} ${i.score}/10`).join('\n');
-  const user = `Platform: ${platform}\nBudget: ${l.body_min ? l.body_min + ' to ' : 'max '}${bodyMax(l)} characters including spaces; the whole message inside the first ${l.body_hook || l.body}.\nAdvertiser: ${rec.company || ''}\nBuyer: ${String(rec.icp || '').slice(0, 300)}\nAd text today: ${String(rec.adCopy || '').slice(0, 600)}\nTitle today: ${rec.adHeadline || ''}\nScores:\n${dims}\nCurrent fix-kit body (too long, too short or badly formatted): ${String((rec.result && rec.result.fix_kit && rec.result.fix_kit.body) || '').slice(0, 600)}`;
+  const user = `Platform: ${platform}\nBudget: ${l.body_min ? l.body_min + ' to ' : 'max '}${bodyMax(l)} characters including spaces (use the room); the first sentence ends inside the first ${l.body_hook || l.body}.\nAdvertiser: ${rec.company || ''}\nBuyer: ${String(rec.icp || '').slice(0, 300)}\nAd text today: ${String(rec.adCopy || '').slice(0, 600)}\nTitle today: ${rec.adHeadline || ''}\nScores:\n${dims}\nButton: ${barButton(rec) || 'none'}\nCurrent fix-kit body (too long, too short or badly formatted): ${String((rec.result && rec.result.fix_kit && rec.result.fix_kit.body) || '').slice(0, 600)}${rec.landingText ? '\n\nLANDING PAGE TEXT (the source for every claim; quote its nouns):\n' + landingExcerpt(rec.landingText) : ''}`;
   const usage = { in: 0, out: 0 }; let calls = 0; let body = '';
   for (let k = 0; k < 2 && !body; k++) {
-    const res = await call(BODY_SYSTEM, k ? user + `\n\nYour last answer broke the budget or format. Write it again, ${l.body_min || 0} to ${bodyMax(l)} characters, one paragraph.` : user, { apiKey, model, maxTokens: 600 });
+    const res = await call(BODY_SYSTEM, k ? user + `\n\nYour last answer broke the budget or format. Write it again, ${l.body_min || 0} to ${bodyMax(l)} characters, one paragraph${l.body_hook ? ', first sentence inside ' + l.body_hook + ' characters' : ''}.` : user, { apiKey, model, maxTokens: 600 });
     calls++; usage.in += res.usage.in; usage.out += res.usage.out;
     const t = String(res.obj && res.obj.body && (res.obj.body.text || res.obj.body) || '').replace(/\s*\n+\s*/g, ' ').replace(/\s+/g, ' ').trim();
     if (!t) continue;
@@ -322,7 +326,7 @@ export function applyCopyPass(fk, res, { platform, format } = {}) {
   const google = /google|youtube/i.test(String(platform || ''));
   if (o.titles.length >= 2) {
     if (google) { fk.headlines = o.titles.map((x) => x.text); fk.headline_angles = o.titles.map((x) => x.angle); fk.headline_whys = o.titles.map((x) => x.why); }
-    else fk.bar_headlines = o.titles.map((x) => ({ angle: x.angle, text: x.text, why: x.why }));
+    else { fk.bar_headlines = o.titles.map((x) => ({ angle: x.angle, text: x.text, why: x.why })); fk.bar_rules = COPY_RULES_VERSION; }
     changed.push('titles');
   }
   if (o.creative_headlines.length >= 2) {

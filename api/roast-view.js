@@ -19,6 +19,8 @@ import { fieldsToFill, fillFields, FIELDS_FILL_VERSION } from './_fields-fill.js
 import { similar } from './_creative-lazy.js';
 import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, titlesToFix, fixTitles, TITLES_FIX_VERSION, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
+import { barTitlesOwed, fixBarTitles } from './_bar-fix.js';
+import { fetchHomeText, ctaLabel } from './_copy-rules.js';
 import { metaImgKey, shrinkImg, storeImgObject, imgStoreReady } from './_adlibrary.js';
 import crypto from 'crypto';
 
@@ -621,7 +623,7 @@ export default async function handler(req, res) {
             if (got && used < cap) {
               try {
                 const why = bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx);
-                const out = pv ? await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY }) : await bodyOnlyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+                const out = pv ? await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY }) : await bodyOnlyPass({ ...rec, landingText: await fetchHomeText(rec.website || rec.landingUrl || '') }, { apiKey: process.env.ANTHROPIC_API_KEY });
                 try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {}
                 rec.body_pass = COPY_PASS_VERSION;
                 if (why === 'hook' || why === 'over') rec.body_hook_pass = 1; // over the see-more cut (150): one rewrite, never repeated
@@ -853,6 +855,35 @@ export default async function handler(req, res) {
         }
       } catch (e) { /* best-effort */ }
 
+      /* BAR TITLES ON OPEN (Marina 24 Dec 2026 17:40, api/_bar-fix.js): only the titles under the image are rewritten when they
+         were written before the current criterion or fail its check (final period, fragment, question, wrong button). One
+         Sonnet call with the home page text, own daily counter (FIXKIT_BARFIX_CAP, default 150), 2 tries per roast, bots never. */
+      let _barFixDbg = null;
+      try {
+        const owed5 = (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent']) && rec.result && (rec.bar_fix_tries || 0) < 2) ? barTitlesOwed(rec) : '';
+        if (owed5) {
+          const dayKey5 = 'usage:barfix:' + new Date().toISOString().slice(0, 10);
+          const cap5 = parseInt(process.env.FIXKIT_BARFIX_CAP || '150', 10) || 150;
+          let used5 = 0; try { used5 = parseInt((await redis.get(dayKey5)) || '0', 10) || 0; } catch (e) {}
+          const lock5 = 'roast:barfix:' + id; let got5 = false;
+          try { got5 = (await redis.set(lock5, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
+          _barFixDbg = { why: owed5, used: used5, cap: cap5, got: got5 };
+          if (got5 && used5 < cap5) {
+            try {
+              const home = await fetchHomeText(rec.website || rec.landingUrl || '');
+              const out = await fixBarTitles(rec, { apiKey: process.env.ANTHROPIC_API_KEY, homeText: home });
+              try { await redis.incr(dayKey5); await redis.expire(dayKey5, 60 * 60 * 48); } catch (e) {}
+              rec.bar_fix_tries = (rec.bar_fix_tries || 0) + 1;
+              if (out.ok) rec.bar_fix_ts = new Date().toISOString();
+              _barFixDbg = { ..._barFixDbg, ok: out.ok, err: out.err || '', calls: out.calls, home: home.length };
+              try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+              console.log(`[AdRoast] bar-fix id=${id} why=${owed5} ok=${out.ok} err=${out.err || ''} home=${home.length} calls=${out.calls} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
+            } catch (e) { console.error('[AdRoast] bar-fix error', e && e.message); }
+            finally { try { await redis.del(lock5); } catch (e) {} }
+          }
+        }
+      } catch (e) { /* best-effort */ }
+
       /* CUT TITLES ON OPEN (Admin via Receptor, 20 Dec 2026): titles an older version saved cut mid-phrase are
          repaired once, from fixkit_lazy_backup when it has the original, else one small model call. Same switch,
          same daily cap (FIXKIT_CREATIVE_CAP), bots never trigger it, saved so it never repeats. */
@@ -906,6 +937,13 @@ export default async function handler(req, res) {
           if (fc && fc.case) viewResult = { ...viewResult, fix_case: { ...fc, view_attached: true } };
         }
       } catch (e) { viewResult = rec.result; }
+      // The ad's REAL button (Marina 24 Dec 17:40, Snyk 'Learn more' vs fix kit 'Download'): in memory, no model, nothing saved.
+      try {
+        const fkv = viewResult && viewResult.fix_kit;
+        if (rec.adCta && fkv && typeof fkv === 'object' && fkv.button_cta && String(fkv.button_cta).toLowerCase() !== String(rec.adCta).trim().toLowerCase()) {
+          viewResult = { ...viewResult, fix_kit: { ...fkv, button_cta: ctaLabel(rec.adCta), button_cta_reason: 'The button the ad already runs: the titles under the image are written for it.' } };
+        }
+      } catch (e) {}
 
       // Title under the creative is never the headline inside the image (Marina 23 Dec 2026); in memory, no model, nothing saved.
       try { if (viewResult && viewResult.fix_kit) { viewResult = { ...viewResult, fix_kit: { ...viewResult.fix_kit } }; { const f = viewResult.fix_kit; const ctx = [f.creative_fix && f.creative_fix.headline_before, f.landing_page_headline, f.landing_page_subhead, f.body, rec.adCopy].join(' '); const fx = (x) => (x && typeof x === 'object') ? { ...x, text: fixAcronyms(x.text, ctx) } : fixAcronyms(x, ctx); for (const k of ['bar_headlines', 'headlines', 'creative_headlines']) if (Array.isArray(f[k])) f[k] = f[k].map(fx); if (Array.isArray(f.creative_headlines)) f.creative_headlines = f.creative_headlines.map((x) => (x && typeof x === 'object') ? { ...x, text: String(x.text || '').replace(/\s*[.。]+$/, '') } : String(x || '').replace(/\s*[.。]+$/, '')); } distinctTitleFromImage(viewResult.fix_kit, rec.company || viewResult.company || ''); } } catch (e) {}
@@ -915,6 +953,7 @@ export default async function handler(req, res) {
         creative_lazy_dbg: _cdbg,
         creative_pass_dbg: _cp,
         body_pass_dbg: _bodyDbg,
+        bar_fix_dbg: _barFixDbg,
         title_repair_dbg: _titleDbg,
         title_fill_dbg: _fillDbg,
         fields_fill_dbg: _fieldsDbg,
