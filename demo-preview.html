@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>AdRoast interactive demo (preview)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#111827;background:#f8fafc}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:#eef2ff;color:#0a66c2;padding:4px 12px;border-radius:99px;font-weight:500}
+.pill i{width:6px;height:6px;border-radius:9px;background:#16a34a}
+h1{font-weight:300;font-size:clamp(26px,5vw,36px);margin:14px 0 6px;letter-spacing:-.4px}
+.sub{color:#6b7280;max-width:560px;margin:0 auto 22px}
+.app{background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 8px 30px rgba(15,23,42,.08);overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px solid #eef0f3;font-size:11px;color:#9ca3af}
+.bar b{background:#dcfce7;color:#15803d;border-radius:99px;padding:1px 8px;font-size:10px;text-transform:uppercase}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;background:#f8fafc;border-bottom:1px solid #eef0f3}
+.tab{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;border:1.5px solid #e5e7eb;background:#fff;font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.tab small{font-weight:700;font-size:10px;letter-spacing:.04em}
+.tab[aria-selected=true]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 15%,transparent)}
+.tab[aria-selected=true] small{color:var(--c)}
+.panel{display:none;padding:16px;min-height:340px;animation:f .25s}.panel.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.lead{color:#4b5563;margin:0 0 12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid #e5e7eb;border-radius:10px;padding:11px 13px;background:#fff}
+.card .h{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.card p{margin:4px 0 0;color:#6b7280;font-size:12.5px}
+.b{font-size:9px;font-weight:700;letter-spacing:.05em;border-radius:99px;padding:2px 7px;white-space:nowrap;height:fit-content}
+.cr{background:#fee2e2;color:#dc2626}.nw{background:#fef3c7;color:#d97706}.so{background:#dbeafe;color:#0a66c2}
+.fix{border-left:3px solid #16a34a;background:#f0fdf4;border-radius:8px;padding:9px 12px;margin-bottom:8px;font-weight:500}
+.ft{padding:12px;text-align:center;border-top:1px solid #eef0f3;background:#f8fafc}
+.ft a{display:inline-block;background:#0a66c2;color:#fff;border-radius:8px;padding:9px 18px;text-decoration:none;font-weight:600}
+@media(max-width:640px){.row{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.panel{min-height:0}}
+</style></head><body><div class="wrap">
+<div style="text-align:center"><span class="pill"><i></i>Interactive demo</span>
+<h1>Try a real roast, right here.</h1>
+<p class="sub">A real roast of Webflow's ad, all in one screen. Pick a question; nothing scrolls or jumps.</p></div>
+<div class="app"><div class="bar"><b>Live demo</b> adroast.in/report · Webflow · <span id="chip">AD SCORE 6/10</span></div>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" style="--c:#0a66c2" aria-selected="true" data-i="0">Q1 Am I targeting the right buyer?<small>AD SCORE 6/10</small></button>
+<button class="tab" role="tab" style="--c:#dc2626" aria-selected="false" data-i="1">Q2 Why aren't demos converting?<small>5 ISSUES</small></button>
+<button class="tab" role="tab" style="--c:#d97706" aria-selected="false" data-i="2">Q3 Where do I lose them?<small>LANDING 4/10</small></button>
+<button class="tab" role="tab" style="--c:#16a34a" aria-selected="false" data-i="3">Q4 What do I fix first?<small>FIX KIT</small></button></div>
+<div class="panel on"><p class="lead">We read the ICP off the site, then score how sharply the ad speaks to that exact buyer.</p>
+<div class="row"><div class="card"><div class="h">ICP</div><p>Marketing leaders (VP/Director of Marketing, Demand Gen, Growth) and digital-experience owners bottlenecked by slow dev cycles and legacy CMS.</p></div>
+<div class="card"><div class="h">Ad headline <span class="b nw">NEEDS WORK</span></div><p>“Test and personalize the site you already have.” On-target: speaks to marketing leaders bottlenecked by dev cycles.</p></div></div></div>
+<div class="panel"><p class="lead">Every issue scored against the buyer, worst first, with the line that costs the click.</p>
+<div class="row">
+<div class="card"><div class="h">Trust Signals <span class="b cr">CRITICAL 3</span></div><p>No customer, logo or proof in the creative, just the product screenshot and Webflow's own logo.</p></div>
+<div class="card"><div class="h">CTA Friction <span class="b cr">CRITICAL 4</span></div><p>The creative says “Book a walkthrough” but the button is the generic “Learn more.”</p></div>
+<div class="card"><div class="h">Benefit Specificity <span class="b nw">NEEDS WORK 5</span></div><p>“Let AI deliver the winning experience” is vague: no number, lift, or timeframe.</p></div>
+<div class="card"><div class="h">Headline Clarity <span class="b so">SOLID 7</span></div><p>Signals no rebuild needed, a real pain for teams on legacy CMS.</p></div>
+<div class="card"><div class="h">Visual-Copy Match <span class="b so">SOLID 7</span></div><p>A real “New test” panel backs the claim with product UI, not stock imagery.</p></div></div></div>
+<div class="panel"><p class="lead">We compare the ad's promise to the landing page and score the message drift.</p>
+<div class="row"><div class="card"><div class="h">Ad promise <span class="b nw">ALIGNMENT</span></div><p>“Book a walkthrough” and “let AI deliver the winning experience.”</p></div>
+<div class="card"><div class="h">Where it breaks <span class="b cr">LANDING 4/10</span></div><p>The page does not carry the ad's promise forward, so the scent breaks on arrival and the spend leaks.</p></div></div></div>
+<div class="panel"><p class="lead">A ready-to-ship rewrite of the ad, hero and CTA. Copy straight into the platform.</p>
+<div class="fix">Ship 10 landing page tests without an engineering ticket.</div>
+<div class="fix">Your site, but every visitor gets the version that converts.</div>
+<div class="fix">Stop waiting on dev sprints to test your homepage.</div></div>
+<div class="ft"><a href="/">Roast my own ad</a></div></div></div>
+<script>
+var T=document.querySelectorAll('.tab'),P=document.querySelectorAll('.panel'),ch=document.getElementById('chip');
+T.forEach(function(t){t.addEventListener('click',function(e){e.preventDefault();var i=+t.dataset.i;
+T.forEach(function(x,j){x.setAttribute('aria-selected',j==i)});P.forEach(function(p,j){p.classList.toggle('on',j==i)});
+ch.textContent=t.querySelector('small').textContent;})})
+</script></body></html>
