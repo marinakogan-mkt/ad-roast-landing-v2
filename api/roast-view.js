@@ -23,6 +23,7 @@ import { barTitlesOwed, fixBarTitles } from './_bar-fix.js';
 import { fetchHomeText, ctaLabel } from './_copy-rules.js';
 import { metaImgKey, shrinkImg, storeImgObject, imgStoreReady } from './_adlibrary.js';
 import crypto from 'crypto';
+import { refillCopy } from './_refill-copy.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
 
@@ -272,6 +273,23 @@ export default async function handler(req, res) {
       return res.status(200).json({ days: out, slice, recorte, ...(porBoard ? { boards } : {}) });
     } catch (e) {
       return res.status(500).json({ error: 'usage read failed' });
+    }
+  }
+
+  /* Admin-only: rewrite ONLY the ad body and the titles under the image of ONE roast (api/_refill-copy.js), Marina 24 Dec
+     2026 for a4864c28. Cookie session or admin key; ?action=refillcopy&id=<id>&go=1 (go=1 so a prefetch never fires it),
+     &again=1 to redo a roast already refilled. Outside the lazy daily caps; saved once; nothing else changes. */
+  if (req.query.action === 'refillcopy') {
+    res.setHeader('Cache-Control', 'no-store');
+    if (!(await isAdmin(req)) && !(await isAdminKey(req))) return res.status(401).json({ error: 'Admin only' });
+    if (String(req.query.go || '') !== '1') return res.status(400).json({ error: 'add go=1 to run it' });
+    try {
+      const r = await refillCopy(String(req.query.id || ''), { redis, apiKey: process.env.ANTHROPIC_API_KEY, again: String(req.query.again || '') === '1' });
+      console.log(`[AdRoast] refill-copy id=${req.query.id} status=${r.status} changed=${(r.body.changed || []).join(',')}`);
+      return res.status(r.status).json(r.body);
+    } catch (e) {
+      console.error('[AdRoast] refill-copy error', e && e.message);
+      return res.status(500).json({ ok: false, error: 'refill failed' });
     }
   }
 
