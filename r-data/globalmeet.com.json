@@ -61,7 +61,7 @@
     "No Proof"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/4690092264933059251"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12509270917439828064"
   },
   {
    "plat": "Google",
@@ -75,21 +75,21 @@
     "No Proof"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/1281860553060273097"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6273000959110736679"
   },
   {
    "plat": "Google",
-   "title": "GlobalMeet Always-On Meeting Support",
-   "head": "GlobalMeet Always-On Meeting Support",
+   "title": "Watch Demo - Request A Demo",
+   "head": "Watch Demo - Request A Demo",
    "score": 6,
-   "verdict": "Feature list is credible but generic, and no specific outcome or proof differentiates from any competitor.",
+   "verdict": "Scale and flawless experience land, but no proof or specificity to separate from rivals.",
    "tags": [
-    "Generic Hook",
-    "Thin Outcome",
-    "Weak Differentiator"
+    "Clear CTA",
+    "Vague Value",
+    "No Proof"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/5528919156313816913"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16186098816625316393"
   }
  ],
  "hidden": [
@@ -156,14 +156,14 @@
    "n": 2
   }
  ],
- "board_created": "2026-12-17T22:32:44",
+ "board_created": "2026-12-24T07:05:40",
  "known": [
   "0bd7a4f9",
   "1d7db228",
   "26c38c10",
   "342e3a2f",
   "378c70e8",
-  "7d06b8df",
+  "81401168",
   "882c2751",
   "8d5a26df",
   "8dca8621",
@@ -173,6 +173,6 @@
   "fa260d37",
   "ff9d66de"
  ],
- "sig": "17fceb676df33505",
- "gen": "2026-12-18T00:30:21Z"
+ "sig": "2c6d8ab6c39f4b02",
+ "gen": "2026-12-24T02:00:21Z"
 }

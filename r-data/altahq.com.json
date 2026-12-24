@@ -3,9 +3,9 @@
  "company": "Alta",
  "domain": "altahq.com",
  "buyer": "Buyers are VP Sales, Head of Sales Development, RevOps leaders, Head of Marketing, and Growth or Acquisition leads at B2B companies ranging from scaling startups to mid-market and enterprise, particularly those running or trying to build an",
- "to_fix": 11,
- "scored": 18,
- "avg": 6.2,
+ "to_fix": 12,
+ "scored": 24,
+ "avg": 6.4,
  "shown": [
   {
    "plat": "Google",
@@ -50,6 +50,21 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/18347249884168856313"
   },
   {
+   "plat": "Meta",
+   "title": "Reps close. Agents do the rest.",
+   "head": "Less prospecting, more closing · Put your closers back on deals · Reps close. Agents do the rest.",
+   "score": 6,
+   "verdict": "Puppy creative has zero relevance to the copy, killing scroll-stop alignment despite solid pain framing.",
+   "tags": [
+    "Sharp Hook",
+    "Mismatched Creative",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent.fvvi1-1.fna.fbcdn.net/v/t39.35426-6/776222386_1035295549373176_5399950231736202035_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=hXydiC6VHC0Q7kNvwEsJCF7&_nc_oc=Adq58j9CbRbBIQH7MMhRbBjDjCnFL2Ht300UFRkD2aV83vWFxGz2lVC8dik2BPNTzhS-LyuoVGNffqxqmZV6Ac6e&_nc_zt=14&_nc_ht=scontent.fvvi1-1.fna&_nc_gid=q0BM4fkg7nGz1BRPPxuuDg&_nc_ss=70389&oh=00_AQWfMVMLglFnahSMtZaLtBZCysleWUunaa5Wnym8q5v-hA&oe=6B3142B6",
+   "fresh": true
+  },
+  {
    "plat": "Google",
    "title": "AI Sales Automation Software",
    "head": "AI Sales Automation Software",
@@ -76,23 +91,13 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/14341918024234810335"
-  },
-  {
-   "plat": "Google",
-   "title": "Meet Katie, Your New AI SDR Agent",
-   "head": "Meet Katie - Your New AI SDR Agent",
-   "score": 6,
-   "verdict": "Clear ICP hook and calendar visual but no proof or specific outcome shown.",
-   "tags": [
-    "Clear Role Signal",
-    "No Proof",
-    "Vague Value"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/440706113112312215"
   }
  ],
  "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
   {
    "plat": "Google",
    "score": 6
@@ -129,9 +134,9 @@
   },
   {
    "plat": "Meta",
-   "scored": 0,
-   "fix": 0,
-   "best": null
+   "scored": 6,
+   "fix": 1,
+   "best": 8
   }
  ],
  "tags": [
@@ -140,16 +145,16 @@
    "n": 4
   },
   {
-   "t": "Good Sitelinks",
-   "n": 3
-  },
-  {
    "t": "No Proof",
-   "n": 3
+   "n": 4
   },
   {
    "t": "Weak CTA",
-   "n": 2
+   "n": 3
+  },
+  {
+   "t": "Good Sitelinks",
+   "n": 3
   },
   {
    "t": "Unbacked Claim",
@@ -160,27 +165,33 @@
    "n": 2
   }
  ],
- "board_created": "2026-12-19T10:02:42",
+ "board_created": "2026-12-23T15:01:02",
  "known": [
   "0110d3fa",
   "1581e034",
   "1ade70fd",
   "354c07c5",
   "3d252b2a",
+  "41bb856d",
   "4bc9af61",
   "5c1dca97",
+  "5d6306c0",
   "5d6d3f77",
+  "6737be01",
   "77ca3a94",
   "850dee62",
   "86174322",
   "96cbe473",
   "9e13b455",
+  "a145d9f1",
   "a3e22cec",
   "b54a0f0c",
+  "bd26f8e8",
   "c51694b6",
+  "e2ca9699",
   "e365e0c4",
   "eb2030fd"
  ],
- "sig": "a78db9b9880b5eaf",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "5a169b3fa70f6402",
+ "gen": "2026-12-24T02:00:21Z"
 }
