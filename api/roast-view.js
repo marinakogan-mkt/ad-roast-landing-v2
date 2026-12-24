@@ -276,6 +276,22 @@ export default async function handler(req, res) {
     }
   }
 
+  /* Admin-only (cookie session or admin key, never public): today's counter and cap of every lazy step, read from Redis
+     and from the same env defaults the steps use. Reads only, no API call, nothing written. ?action=caps */
+  if (req.query.action === 'caps') {
+    res.setHeader('Cache-Control', 'no-store');
+    if (!(await isAdmin(req)) && !(await isAdminKey(req))) return res.status(401).json({ error: 'Admin only' });
+    const day = new Date().toISOString().slice(0, 10);
+    const defs = [['bodypass', 'FIXKIT_BODY_CAP', 60], ['titlefix', 'FIXKIT_FILL_CAP', 60], ['titlerepair', 'FIXKIT_TITLE_CAP', 60], ['lazyfix', 'FIXKIT_LAZY_CAP', 300],
+      ['creativelazy', 'FIXKIT_CREATIVE_CAP', 150], ['creativepass', 'FIXKIT_CPASS_CAP', 60], ['fieldsfill', 'FIXKIT_FIELDS_CAP', 300], ['barfix', 'FIXKIT_BARFIX_CAP', 150]];
+    const out = {};
+    for (const [k, env, d] of defs) {
+      let used = null; try { used = parseInt((await redis.get('usage:' + k + ':' + day)) || '0', 10) || 0; } catch (e) {}
+      out[k] = { used, cap: parseInt(process.env[env] || String(d), 10) || d };
+    }
+    return res.status(200).json({ day, counters: out, lazy: process.env.FIXKIT_LAZY === '1', body_model: process.env.FIXKIT_BODY_MODEL || 'claude-sonnet-5-6' });
+  }
+
   /* Admin-only: rewrite ONLY the ad body and the titles under the image of ONE roast (api/_refill-copy.js), Marina 24 Dec
      2026 for a4864c28. Cookie session or admin key; ?action=refillcopy&id=<id>&go=1 (go=1 so a prefetch never fires it),
      &again=1 to redo a roast already refilled. Outside the lazy daily caps; saved once; nothing else changes. */
