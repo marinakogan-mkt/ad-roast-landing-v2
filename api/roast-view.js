@@ -603,12 +603,13 @@ export default async function handler(req, res) {
          PREVIEW ONLY: ?copypass=1 runs the full pass (titles, image headlines and body) in memory and saves nothing,
          to compare before/after on a real roast. */
       let _copyPv = null; let _bodyDbg = null;
+      const _bctx = { company: rec.company || '', knownBrands: Array.isArray(rec.result && rec.result.named_third_parties) ? rec.result.named_third_parties : [] };
       try {
         const fk0 = rec.result && rec.result.fix_kit;
         const plat0 = rec.platform || (rec.result && rec.result.platform) || 'linkedin';
         const pv = process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.copypass) === '1';
         if (fk0 && typeof fk0 === 'object' && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])) {
-          if (!pv && process.env.FIXKIT_LAZY === '1' && (rec.body_pass !== COPY_PASS_VERSION || (rec.body_short_pass !== 1 && bodyProblem(fk0.body, plat0, rec.adFormat || '') === 'short') || (rec.body_hook_pass !== 1 && /^(hook|over)$/.test(bodyProblem(fk0.body, plat0, rec.adFormat || '')))) && bodyProblem(fk0.body, plat0, rec.adFormat || '')) {
+          if (!pv && process.env.FIXKIT_LAZY === '1' && (rec.body_pass !== COPY_PASS_VERSION || (rec.body_short_pass !== 1 && bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx) === 'short') || (rec.body_brand_pass !== 1 && bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx) === 'brand') || (rec.body_hook_pass !== 1 && /^(hook|over)$/.test(bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx)))) && bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx)) {
             // Own daily counter and cap (the shared lazy counter was already at 154/150 on 23 Dec, so the body repair never ran).
             const dk = 'usage:bodypass:' + new Date().toISOString().slice(0, 10);
             const cap = parseInt(process.env.FIXKIT_BODY_CAP || '60', 10) || 60;
@@ -618,11 +619,12 @@ export default async function handler(req, res) {
             _bodyDbg = { got, used, cap };
             if (got && used < cap) {
               try {
-                const why = bodyProblem(fk0.body, plat0, rec.adFormat || '');
+                const why = bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx);
                 const out = pv ? await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY }) : await bodyOnlyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
                 try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {}
                 rec.body_pass = COPY_PASS_VERSION;
                 if (why === 'hook' || why === 'over') rec.body_hook_pass = 1; // over the see-more cut (150): one rewrite, never repeated
+                if (why === 'brand') rec.body_brand_pass = 1; // names another company: one rewrite, never repeated
                 if (why === 'short') rec.body_short_pass = 1; // roasts passed before the 130 minimum: one more try, never repeated
                 if (out.ok && out.out.body) {
                   rec.body_pass_backup = fk0.body;

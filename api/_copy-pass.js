@@ -45,7 +45,7 @@ export function bodyComplete(t) {
 /* Largest body that still shows whole before the feed's "see more" (LinkedIn 150, Meta 125, Google 90). */
 export function bodyMax(l) { return Math.min(l.body || Infinity, l.body_hook || Infinity); }
 
-export function bodyProblem(body, platform, format) {
+export function bodyProblem(body, platform, format, ctx) {
   const t = String(body || '').trim();
   if (!t) return '';
   const l = fixKitLimits(platform, format);
@@ -53,6 +53,7 @@ export function bodyProblem(body, platform, format) {
   if (l.body && adLen(t, l.key) > l.body) return 'over';
   if (l.body_hook && adLen(t, l.key) > l.body_hook) return 'hook'; // 24 Dec: between the see-more cut (LinkedIn 150) and the 180 cap the message is cut by "see more" (roast a4864c28, 163 chars)
   if (/\n/.test(t) || EMOJI.test(t)) return 'format';
+  if (ctx && brandsIn(t, { company: ctx.company || '', knownBrands: ctx.knownBrands || [] }).length) return 'brand'; // 24 Dec: a saved body that names another company/product/list (Dropbox 2597ba0b: ChatGPT, Claude, Gemini) is rewritten once
   if (l.body_min && adLen(t, l.key) < l.body_min) return 'short'; // LinkedIn 130-180 (Marina 23 Dec): a shorter saved body is rewritten once on open
   return '';
 }
