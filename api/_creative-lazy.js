@@ -126,6 +126,58 @@ export async function repairDangling(rec, { apiKey, model } = {}) {
 }
 
 
+/* ---- FILL TITLES TO 3 (Marina 24 Dec 2026 via Receptor): an older roast saved fewer than 3 title options
+   (Databricks 627b2fb0 had 1). On open, ONE small model call (Haiku) writes only the missing options: other angle,
+   inside the platform limit, not a copy of the ones kept, no dash/emoji, not cut. Saved once, own counter. ---- */
+const TFAM = ['bar_headlines', 'headlines'];
+export function titlesShort(rec) {
+  const fk = rec && rec.result && rec.result.fix_kit;
+  if (!fk || typeof fk !== 'object') return null;
+  const platform = rec.platform || rec.result.platform || 'meta';
+  const google = platform === 'google_search' || platform === 'google';
+  const f = google ? 'headlines' : 'bar_headlines';
+  const arr = Array.isArray(fk[f]) ? fk[f] : (Array.isArray(fk[TFAM[1]]) ? fk[TFAM[1]] : null);
+  if (!arr || !arr.length || arr.length >= 3) return null;
+  return { field: Array.isArray(fk[f]) ? f : TFAM[1], need: 3 - arr.length };
+}
+
+export async function fillTitles(rec, { apiKey, model } = {}) {
+  const sh = titlesShort(rec); if (!sh) return { ok: true, added: 0, calls: 0, usage: { in: 0, out: 0 } };
+  if (!apiKey) return { ok: false, err: 'nokey', added: 0, calls: 0, usage: { in: 0, out: 0 } };
+  const fk = rec.result.fix_kit;
+  const platform = rec.platform || rec.result.platform || 'meta';
+  const l = fixKitLimits(platform, rec.adFormat || '');
+  model = model || process.env.FIXKIT_FILL_MODEL || 'claude-haiku-5-5';
+  const keep = fk[sh.field].map((x) => txt(x).trim()).filter(Boolean);
+  const angles = ['pain', 'outcome', 'proof', 'objection', 'offer', 'urgency'];
+  const used = new Set(fk[sh.field].map((x) => String((x && x.angle) || '').toLowerCase()));
+  const free = angles.filter((a) => !used.has(a));
+  const sys = 'You write ad title options (the line under the image next to the button on LinkedIn/Meta, or a Google headline). Return ONLY JSON {"titles":[{"angle":"","text":""}]}. Each title: a different angle from the kept ones, a complete phrase (never ends on a connector), only facts present in the ad, no dashes, no emoji, no exclamation marks, no other company names, not a copy of any kept title or of the ad headline.';
+  const user = `Advertiser: ${rec.company || 'unknown'} on ${platform}. Ad text: ${String(rec.adCopy || '').slice(0, 400)}\nAd headline: ${String(rec.adHeadline || '').slice(0, 120)}\nLanding headline: ${String(fk.landing_page_headline || '').slice(0, 140)}\nKept titles: ${JSON.stringify(keep)}\nWrite ${sh.need} new titles, max ${l.headline} characters each, angles from: ${free.join(', ')}.`;
+  const usage = { in: 0, out: 0 }; let err = null; let added = 0;
+  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model, max_tokens: 300, ...(/opus-5-[56]|sonnet-5-[56]|fable/.test(String(model)) ? { output_config: { effort: 'low' } } : { thinking: { type: 'disabled' } }), system: [{ type: 'text', text: sys }], messages: [{ role: 'user', content: user }] }), signal: ctrl.signal });
+    const data = await resp.json();
+    if (!resp.ok) err = resp.status + ' ' + JSON.stringify(data && data.error || data).slice(0, 160);
+    if (data && data.usage) { usage.in = data.usage.input_tokens || 0; usage.out = data.usage.output_tokens || 0; }
+    const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
+    const m = t && t.match(/\{[\s\S]*\}/); const obj = m ? JSON.parse(m[0]) : {};
+    const ctx = [fk.landing_page_headline, fk.landing_page_subhead, fk.body, rec.adCopy].join(' ');
+    for (const x of (Array.isArray(obj.titles) ? obj.titles : [])) {
+      if (added >= sh.need) break;
+      const nt = fixAcronyms(String((x && x.text) || '').replace(/\s+/g, ' ').trim(), ctx);
+      if (!nt || adLen(nt, l.key) > l.headline || isDangling(nt) || /[\u2013\u2014!]|[\u{1F300}-\u{1FAFF}]/u.test(nt)) continue;
+      if ([...keep, rec.adHeadline || ''].some((k) => similar(k, nt))) continue;
+      if (fk[sh.field].some((k) => similar(txt(k), nt))) continue;
+      fk[sh.field].push(typeof fk[sh.field][0] === 'object' ? { angle: String((x && x.angle) || '').slice(0, 20), text: nt } : nt); added++;
+    }
+    if (sh.field === 'bar_headlines' && Array.isArray(fk.headlines)) fk.headlines = fk.bar_headlines.map((x) => txt(x));
+  } catch (e) { err = err || String(e && e.message).slice(0, 100); } finally { clearTimeout(tm); }
+  return { ok: added >= sh.need, added, err, usage, calls: 1 };
+}
+
 /* ---- CREATIVE PASS (Marina 20 Dec 2026 ~20:07 to ~20:18, via Receptor): one vision call that (a) READS the text that is
    printed on the ad image (so "Today" is real), and (b) writes the 3 on-image headline options with the same bar as the
    Title: 3 different named angles, within the platform limit, facts only from the ad, different from today's image

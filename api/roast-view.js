@@ -15,7 +15,7 @@ import { RULES_VERSION } from './_platform-rules.js';
 import { seeMore } from './_platform-rules.js';
 import { copyPass, bodyOnlyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage, fixAcronyms } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
-import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
+import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, titlesShort, fillTitles, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 import { metaImgKey, shrinkImg, storeImgObject, imgStoreReady } from './_adlibrary.js';
 import crypto from 'crypto';
@@ -776,6 +776,33 @@ export default async function handler(req, res) {
         }
       } catch (e) { /* best-effort */ }
 
+      /* FILL TITLES TO 3 (Marina 24 Dec 2026 via Receptor): an old roast with fewer than 3 title options gets the missing
+         ones from one small Haiku call, once, saved (rec.titles_fill=1). Own counter and cap (FIXKIT_FILL_CAP, 60/day),
+         same switch as the other lazy steps, bots never trigger it. */
+      let _fillDbg = null;
+      try {
+        if (process.env.FIXKIT_LAZY === '1' && process.env.ANTHROPIC_API_KEY && rec.titles_fill !== 1
+          && !isBotUA(req.headers['user-agent']) && rec.result && titlesShort(rec)) {
+          const dayKey3 = 'usage:titlefill:' + new Date().toISOString().slice(0, 10);
+          const cap3 = parseInt(process.env.FIXKIT_FILL_CAP || '60', 10) || 60;
+          let used3 = 0; try { used3 = parseInt((await redis.get(dayKey3)) || '0', 10) || 0; } catch (e) {}
+          const lock3 = 'roast:titlefill:' + id; let got3 = false;
+          try { got3 = (await redis.set(lock3, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
+          if (got3) {
+            try {
+              if (used3 < cap3) {
+                const out = await fillTitles(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
+                try { await redis.incr(dayKey3); await redis.expire(dayKey3, 60 * 60 * 48); } catch (e) {}
+                _fillDbg = { used: used3, cap: cap3, added: out.added, err: out.err };
+                if (out.ok) { rec.titles_fill = 1; rec.titles_fill_ts = new Date().toISOString(); try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
+                console.log(`[AdRoast] titles-fill id=${id} added=${out.added} err=${out.err || ''} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
+              } else _fillDbg = { used: used3, cap: cap3, capped: true };
+            } catch (e) { console.error('[AdRoast] titles-fill error', e && e.message); }
+            finally { try { await redis.del(lock3); } catch (e) {} }
+          }
+        }
+      } catch (e) { /* best-effort */ }
+
       /* CUT TITLES ON OPEN (Admin via Receptor, 20 Dec 2026): titles an older version saved cut mid-phrase are
          repaired once, from fixkit_lazy_backup when it has the original, else one small model call. Same switch,
          same daily cap (FIXKIT_CREATIVE_CAP), bots never trigger it, saved so it never repeats. */
@@ -839,6 +866,7 @@ export default async function handler(req, res) {
         creative_pass_dbg: _cp,
         body_pass_dbg: _bodyDbg,
         title_repair_dbg: _titleDbg,
+        title_fill_dbg: _fillDbg,
         ...(_copyPv ? { copy_pass_dbg: _copyPv } : {}),
         icp: rec.icp || '',
         platform: rec.platform || 'meta',
