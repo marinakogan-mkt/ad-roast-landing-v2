@@ -41,12 +41,37 @@ export const CREATIVE_RULE = `creative_headlines: 3 options for the words ON the
 
 /* The body Marina chose (24 Dec 2026 ~18:20, version A written with Max for Neuron7 a4864c28): "for tomorrow or for now, make
    sure that's applied in the product feature". Shape only, never copied. */
-export const MAX_BODY_EXAMPLE = { text: '"Fixed issue." "Replaced part, resolved." Your best techs don\'t write great notes. They don\'t have to. Neuron7 analyzes the parts they replaced and the fixes that worked.', why: 'opens on the ad\'s own quote (the pain the buyer recognizes), a short turn, then what the product does in the landing\'s nouns; every word earns its place, no closer about the button' };
-export const BAD_BODY_EXAMPLE = { text: "Fixed issue. Replaced part, resolved. If that's your case notes, your best technicians' knowledge dies with them. See how leading enterprises capture it instead.", why: 'a vague closer ("see how leading enterprises"), a claim the landing does not make, and the message runs past the see-more cut' };
+/* Body positioning (Marina, chat 24 Dec 2026, textual: "I think B is much better, could you do this style for the product?
+   (not talking about the characters but positioning)"). Max's B for Neuron7: a concrete fact of the buyer's market or the real
+   consequence of the problem first, then ONE sentence of mechanism + result ("learns from X, so Y stays"), ending on the
+   result. A number only when the home/landing text the product reads prints it (B's 70% is not on neuron7.ai, so the product
+   opens Neuron7 with the consequence instead). */
+export const MAX_BODY_EXAMPLE = { text: '70% of service organizations face significant knowledge loss from retiring technicians. Neuron7 learns from the cases your senior techs closed, so their fixes stay when they leave.', why: 'opens on a concrete fact of the buyer\'s market, then one sentence of mechanism (learns from the cases your senior techs closed) and result (their fixes stay), and it ends on the result' };
+export const MAX_BODY_EXAMPLE_NO_NUMBER = { text: 'When your senior techs retire, the fixes they never wrote down leave with them. Neuron7 learns from the cases they closed, so every technician gets their answer on the next call.', why: 'the same shape with no number on the page: the concrete consequence for the buyer first, then mechanism and result' };
+export const BAD_BODY_EXAMPLE = { text: "Fixed issue. Replaced part, resolved. If that's your case notes, your best technicians' knowledge dies with them. See how leading enterprises capture it instead.", why: 'repeats the ad\'s quote instead of a fact, a vague closer ("see how leading enterprises"), a claim the landing does not make' };
 
-export const BODY_RULE = `body: ONE paragraph that shows COMPLETE before the platform's "see more" cut. The character budget is a hard maximum, spaces and punctuation included. Built with the SHARED CRITERION, in this order: (1) open on this ad's own pain in the buyer's words, the ad's own quote in quotation marks when it has one; (2) a short turn, one sentence of 3 to 7 words that flips the pain (what the buyer no longer has to do); (3) what the product does about it, concretely, in the landing text's own nouns (subject, action, object). Only if room is left, a last sentence that says concretely what the button gives (what the demo shows, what the guide contains). Use the room: on LinkedIn aim for 160 to 180 characters, with the first sentence ending well inside the first 150. Never end on a vague line ("feeds it back", "see how", "learn more", "capture it instead"). Never "leading enterprises", "trusted by", "teams like yours" or any number or customer that is not printed in the landing text. Complete sentences that end with a period. No line breaks, no emoji, no hashtags, no exclamation marks, no question that the next line does not answer. A body that would need more room is a body that says less, never a longer one.
-GOOD body (shape to aim for, never copy it): "${MAX_BODY_EXAMPLE.text}" (${MAX_BODY_EXAMPLE.text.length} chars): ${MAX_BODY_EXAMPLE.why}.
+export const BODY_RULE = `body: ONE paragraph that shows COMPLETE before the platform's "see more" cut. The character budget is a hard maximum, spaces and punctuation included. POSITIONING, in this order: (1) OPEN ON A CONCRETE FACT about the buyer's market or problem: a statistic or number ONLY if it is printed in the LANDING PAGE TEXT given (copy it exactly, never round, never invent, never from memory); with no such number, open on the real, concrete consequence of the problem for this buyer (what they lose, when, to whom), not on the ad's own quote and not on a question; (2) ONE sentence of mechanism plus result: what the product learns from / reads / does with WHAT (the landing's own nouns), "so" what stays, stops or becomes true for the buyer. END ON THAT RESULT: no closer about the button, no "see how", "learn more", "request a demo to see it", "feeds it back", "into the system". Use the room: LinkedIn 155 to 180 characters, the first sentence ending inside the first 150. Never "leading enterprises", "trusted by", "teams like yours" or any number or customer that is not printed in the landing text. Complete sentences that end with a period. No line breaks, no emoji, no hashtags, no exclamation marks, no questions.
+GOOD body with a number on the page (shape, never copy): "${MAX_BODY_EXAMPLE.text}": ${MAX_BODY_EXAMPLE.why}.
+GOOD body with no number on the page: "${MAX_BODY_EXAMPLE_NO_NUMBER.text}": ${MAX_BODY_EXAMPLE_NO_NUMBER.why}.
 BAD body: "${BAD_BODY_EXAMPLE.text}": ${BAD_BODY_EXAMPLE.why}.`;
+
+/* A body that ends on a generic closer instead of the result ('' when fine). */
+const WEAK_END = /(see how[^.]*|learn more[^.]*|find out[^.]*|into the system|feeds? (it|that|this|them)[^.]*back[^.]*|and (much )?more|capture it instead|get started[^.]*|to see (it|how)[^.]*|request a demo[^.]*|book a demo[^.]*|sign up[^.]*)\.?["'\u201d\u2019]?$/i;
+export function bodyWeakEnd(t) {
+  const parts = String(t || '').trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+  const last = parts[parts.length - 1] || '';
+  return WEAK_END.test(last) ? `ends on a generic closer ("${last.slice(0, 50)}"): end on the result` : '';
+}
+
+/* Numbers in the body that the source text (landing/home + ad) does not print ('' when all are there or no source given). */
+export function bodyNumbersNotInSource(t, source) {
+  const src = String(source || ''); if (!src.trim()) return '';
+  const norm = (x) => x.replace(/[,\s]/g, '').toLowerCase();
+  const S = norm(src);
+  const nums = String(t || '').match(/\d[\d,.]*\s?(%|x\b|percent)?/gi) || [];
+  const miss = nums.map((n) => n.trim().replace(/[.,]$/, '')).filter((n) => !S.includes(norm(n)));
+  return miss.length ? `numbers not on the landing or the ad: ${miss.join(', ')} (use only what the page prints, or open on the consequence)` : '';
+}
 
 export function examplesBlock() {
   return `GOOD titles under the image (shape to aim for, never copy them):\n${MAX_TITLE_EXAMPLES.map((x) => `- "${x.text}" + [${x.button}]: ${x.why}`).join('\n')}\nBAD titles (what to avoid):\n${BAD_TITLE_EXAMPLES.map((x) => `- "${x.text}": ${x.why}`).join('\n')}`;
@@ -134,6 +159,7 @@ export function copyLineProblems(fk, { platform = 'linkedin', format = '', butto
     if (l.body_hook && adLen(first, l.key) > l.body_hook) out.push({ field: 'body', index: -1, why: `first sentence ${adLen(first, l.key)} chars, must end inside ${l.body_hook}` });
     if (bodyMin(l) && adLen(body, l.key) < bodyMin(l)) out.push({ field: 'body', index: -1, why: `${adLen(body, l.key)} chars, min ${bodyMin(l)}` });
     if (!/[.!?]["'\u201d\u2019)\]]*$/.test(body)) out.push({ field: 'body', index: -1, why: 'does not end a sentence' });
+    { const w = bodyWeakEnd(body); if (w) out.push({ field: 'body', index: -1, why: w }); }
   }
   return out;
 }

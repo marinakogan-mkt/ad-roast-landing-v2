@@ -10,7 +10,7 @@
    Each option carries one line ("improves") naming the roast dimension it fixes.
    One call, no image, no thinking, short output. It only replaces those fields: scores, issues, landing
    critique, experiments and next steps are never touched. Pure helpers are exported for the offline test. */
-import { CLAIM_CRITERIA, TITLE_RULE, CREATIVE_RULE, BODY_RULE, examplesBlock, barButton, titleVsButton, barTitleProblem, landingExcerpt, COPY_RULES_VERSION, bodyMin } from './_copy-rules.js';
+import { CLAIM_CRITERIA, TITLE_RULE, CREATIVE_RULE, BODY_RULE, examplesBlock, barButton, titleVsButton, barTitleProblem, landingExcerpt, COPY_RULES_VERSION, bodyMin, bodyWeakEnd, bodyNumbersNotInSource } from './_copy-rules.js';
 export { bodyMin, BODY_TARGET_MIN } from './_copy-rules.js';
 export { barButton, titleVsButton } from './_copy-rules.js';
 import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
@@ -138,7 +138,7 @@ function limitsLine(l, withCreative) {
 }
 
 /* Violations of the copy rules, deterministic. */
-export function checkCopy(out, { platform, format, company = '', knownBrands = [], withCreative = false, avoid = [], button = '' } = {}) {
+export function checkCopy(out, { platform, format, company = '', knownBrands = [], withCreative = false, avoid = [], button = '', source = '' } = {}) {
   const l = fixKitLimits(platform, format);
   const v = [];
   const titles = familyItems(out && out.titles);
@@ -166,6 +166,8 @@ export function checkCopy(out, { platform, format, company = '', knownBrands = [
     if (!bodyComplete(body)) bad('body', -1, 'does not end a complete sentence');
     if (/\n/.test(body) || EMOJI.test(body) || DASH.test(body) || /#\w/.test(body) || /!/.test(body)) bad('body', -1, 'line break, emoji, dash, hashtag or exclamation');
     if (brandsIn(body, { company, knownBrands }).length) bad('body', -1, 'names another company');
+    { const w = bodyWeakEnd(body); if (w) bad('body', -1, w); }
+    { const w = bodyNumbersNotInSource(body, source); if (w) bad('body', -1, w); }
   }
   // Sameness: titles vs titles, titles vs image headlines (new and today), and vs the lines to avoid.
   const pool = [...titles.map((x, i) => ({ f: 'titles', i, t: x.text })), ...creative.map((x, i) => ({ f: 'creative_headlines', i, t: x.text }))];
@@ -208,7 +210,7 @@ ${CLAIM_CRITERIA}
 
 ${BODY_RULE}
 
-ONE paragraph, no line breaks, no blank lines, no list or one-sentence-per-line stacking. A hook first, then one concrete idea per sentence, complete sentences ending with a period, the whole message inside the character budget given (it is what shows before the platform's "see more"). Use only facts from the inputs, never invent numbers, customers or features. No dashes, emoji, hashtags, exclamation marks or other company names. Return ONLY JSON: {"body": {"text": "", "improves": ""}}`;
+ONE paragraph, no line breaks, no blank lines, no list or one-sentence-per-line stacking. The fact first, then the mechanism and its result, complete sentences ending with a period, the whole message inside the character budget given (it is what shows before the platform's "see more"). Use only facts from the inputs, never invent numbers, customers or features. No dashes, emoji, hashtags, exclamation marks or other company names. Return ONLY JSON: {"body": {"text": "", "improves": ""}}`;
 
 /* Body only (lazy re-roast of old roasts, Marina 23 Dec 2026): one small call, cheapest model that passes. */
 export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}) {
@@ -227,7 +229,7 @@ export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}
     calls++; usage.in += res.usage.in; usage.out += res.usage.out;
     const t = String(res.obj && res.obj.body && (res.obj.body.text || res.obj.body) || '').replace(/\s*\n+\s*/g, ' ').replace(/\s+/g, ' ').trim();
     if (!t) { lastWhy = res.err || 'empty'; continue; }
-    const v = checkCopy({ titles: [], body: t }, { platform, format, company: rec.company, knownBrands }).filter((x) => x.field === 'body');
+    const v = checkCopy({ titles: [], body: t }, { platform, format, company: rec.company, knownBrands, source: rec.landingText ? rec.landingText + ' ' + (rec.adCopy || '') : '' }).filter((x) => x.field === 'body');
     if (!v.length) { body = t; } else { last = t; lastWhy = v.map((x) => x.why).join('; '); }
   }
   return { ok: !!body, out: { body, body_why: '' }, usage, calls, model };
@@ -255,12 +257,12 @@ export async function copyPass(rec, { apiKey, model, withCreative = null, call =
   }
   let out = res.obj;
   if (!out) return { ok: false, err: res.err, usage, calls };
-  let v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid, button: barButton(rec) });
+  let v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid, button: barButton(rec), source: rec.landingText ? rec.landingText + ' ' + (rec.adCopy || '') : '' });
   if (v.length) {
     const fixList = v.map((x) => `- ${x.field}${x.index >= 0 ? '[' + x.index + ']' : ''}: ${x.why}`).join('\n');
     const retry = await call(SYSTEM, `${user}\n\nYOUR LAST ANSWER:\n${JSON.stringify(out)}\n\nIT BREAKS THESE RULES, rewrite only those items and return the whole JSON again:\n${fixList}`, { apiKey, model });
     calls++; usage.in += retry.usage.in; usage.out += retry.usage.out;
-    if (retry.obj) { out = retry.obj; v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid, button: barButton(rec) }); }
+    if (retry.obj) { out = retry.obj; v = checkCopy(out, { platform, format, company: rec.company, knownBrands, withCreative, avoid, button: barButton(rec), source: rec.landingText ? rec.landingText + ' ' + (rec.adCopy || '') : '' }); }
   }
   // Clean: drop options still broken, body whole-sentences or ''.
   const badIdx = (f) => new Set(v.filter((x) => x.field === f).map((x) => x.index));

@@ -32,7 +32,7 @@
      "text": "Fewer revisits and less downtime when every fix records the root cause"
     }
    ],
-   "body": "\"Fixed issue.\" teaches your next technician nothing. Neuron7 captures what worked and why, then guides your team step by step. Request a demo to see guided troubleshooting."
+   "body": "When case notes skip what worked and why, your next technician starts the diagnosis over. Neuron7 captures both on every service interaction, so that fix guides the next call."
   }
  },
  "9d0a5825": {
@@ -68,7 +68,7 @@
      "text": "Companies in 200+ countries and territories already use Atlassian products"
     }
    ],
-   "body": "Software, IT and business teams out of sync? Jira is collaboration software for all three. Sign up to get started in Jira."
+   "body": "When software, IT and business teams fall out of sync, work drifts apart. Jira helps them stay aligned as they collaborate."
   }
  },
  "e635ac16": {
@@ -104,7 +104,7 @@
      "text": "Start with visibility, then automate governance of agents and packages"
     }
    ],
-   "body": "Your developers ship code faster than security can review it. Snyk is the independent check that fixes its issues. Our 6-step guide goes from visibility to automated governance."
+   "body": "When developers ship code faster than security can review it, flaws go unchecked. Snyk checks that code independently and governs their coding agents, so its issues get fixed."
   }
  },
  "445928fa": {
@@ -140,7 +140,7 @@
      "text": "Brain² keeps team context in tasks and docs, not one person's head"
     }
    ],
-   "body": "Your team's best AI workflows live in one person's head. In ClickUp, the more your team uses Brain², the more useful it gets for everyone. Sign up free forever, no credit card."
+   "body": "60% of work is lost in context, and AI is lost without it. Brain² sees your tasks, docs, and conversations, so the more your team uses it, the more useful it gets for everyone."
   }
  },
  "0da0296e": {
@@ -176,7 +176,7 @@
      "text": "Spot where agents send data and stop exfiltration before it happens"
     }
    ],
-   "body": "Overprivileged agents are your next breach. Kanopy detects excess permissions, embedded business data and public exposure. Ask for your free 90-day Shadow AI assessment."
+   "body": "An agent built to summarize but able to send email can leak your business data. Kanopy Security shows what each agent can reach, watches what it does and stops what it shouldn't."
   }
  }
 }

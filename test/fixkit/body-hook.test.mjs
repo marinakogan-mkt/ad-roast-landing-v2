@@ -13,7 +13,7 @@ test('LinkedIn: up to 180 is fine when the first sentence ends inside 150; a lon
   assert.equal(bodyProblem('A'.repeat(129) + '.', 'meta', ''), 'over');
 });
 test('a rewrite is accepted only inside 130..180 with the first sentence inside 150', async () => {
-  const good = "If your case notes say 'Fixed issue,' the next technician learns nothing. Neuron7 guides techs step by step and captures what worked and why. Request a demo to see it.";
+  const good = 'When your senior techs retire, the fixes they never wrote down leave with them. Neuron7 learns from the cases they closed, so every technician gets their answer next call.';
   let n = 0;
   const call = async () => { n++; return { obj: { body: { text: n === 1 ? longFirst : good } }, usage: { in: 1, out: 1 } }; };
   const r = await bodyOnlyPass({ platform: 'linkedin', company: 'Neuron7', result: { fix_kit: { body: longFirst } } }, { apiKey: 'x', call });
@@ -26,4 +26,19 @@ test('LinkedIn body under 155 is short (Neuron7 146 after the refill), 160 is fi
   assert.ok(b146.length < 155);
   assert.equal(bodyProblem(b146, 'linkedin', ''), 'short');
   assert.equal(bodyProblem(b146 + ' Request a demo.', 'linkedin', ''), '');
+});
+
+import { bodyWeakEnd, bodyNumbersNotInSource, BODY_RULE, MAX_BODY_EXAMPLE } from '../../api/_copy-rules.js';
+import { checkCopy } from '../../api/_copy-pass.js';
+test('body positioning B (Marina 24 Dec): fact first, mechanism + result last; numbers only from the page; no generic closer', () => {
+  assert.match(BODY_RULE, /OPEN ON A CONCRETE FACT/);
+  assert.match(MAX_BODY_EXAMPLE.text, /so their fixes stay/);
+  assert.match(bodyWeakEnd('Notes lose the fix. Neuron7 captures it. Request a demo to see it work.'), /closer/);
+  assert.match(bodyWeakEnd('A. And it feeds that intelligence back into the system.'), /closer/);
+  assert.equal(bodyWeakEnd('When senior techs retire, their fixes leave. Neuron7 learns from the cases they closed, so their fixes stay.'), '');
+  const home = 'Captured expert knowledge 46% faster resolutions';
+  assert.match(bodyNumbersNotInSource('70% of service organizations face knowledge loss.', home), /70%/);
+  assert.equal(bodyNumbersNotInSource('46% faster resolutions came from captured expert knowledge.', home), '');
+  const v = checkCopy({ titles: [], body: '70% of service organizations face significant knowledge loss from retiring technicians. Neuron7 learns from the cases your senior techs closed, so their fixes stay when they leave.' }, { platform: 'linkedin', source: home }).filter((x) => x.field === 'body');
+  assert.ok(v.some((x) => /numbers not on the landing/.test(x.why)));
 });
