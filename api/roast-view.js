@@ -16,6 +16,7 @@ import { seeMore } from './_platform-rules.js';
 import { copyPass, bodyOnlyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage, fixAcronyms } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
 import { fieldsToFill, fillFields, FIELDS_FILL_VERSION } from './_fields-fill.js';
+import { similar } from './_creative-lazy.js';
 import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, titlesToFix, fixTitles, TITLES_FIX_VERSION, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 import { metaImgKey, shrinkImg, storeImgObject, imgStoreReady } from './_adlibrary.js';
@@ -761,7 +762,9 @@ export default async function handler(req, res) {
               if (!_pv) { try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {} }
               if (out.ok) {
                 const fk = rec.result.fix_kit;
-                fk.creative_headlines = out.options;
+                /* The vision pass may return fewer than 3 valid options: keep the 3 the roast was created with (the creation
+                   call guarantees 3) in the empty slots instead of dropping to 1 or 2 (Marina 24 Dec 2026). */
+                { const merged = [...out.options]; for (const old of (Array.isArray(fk.creative_headlines) ? fk.creative_headlines : [])) { if (merged.length >= 3) break; const ot = (old && typeof old === 'object') ? String(old.text || '') : String(old || ''); if (ot.trim() && !merged.some((m) => similar(m.text, ot))) merged.push(old); } fk.creative_headlines = merged.slice(0, 3); }
                 if (!fk.creative_fix || typeof fk.creative_fix !== 'object') fk.creative_fix = { headline_before: '', overlay_after: '', why: '' };
                 fk.creative_fix.headline_before = out.headline_before || '';
                 fk.creative_headlines_generated = true;
