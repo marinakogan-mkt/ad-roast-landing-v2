@@ -769,7 +769,12 @@ export default async function handler(req, res) {
                 fk.creative_fix.headline_before = out.headline_before || '';
                 fk.creative_headlines_generated = true;
                 rec.creative_pass = CREATIVE_PASS_VERSION; rec.creative_pass_ts = new Date().toISOString();
-                try {
+                /* AFTER IMAGE OFF (Marina, voice 24 Dec 2026: "let's delete the image generation feature from the roast ... implement it
+                   again once we have tested"). The title locator (Haiku/Sonnet title_rects) only feeds the repainted After image, so it
+                   does not run while AFTER_IMAGE_ENABLED is not '1': no API spend. Headlines, creative_headlines and the fix kit are unchanged.
+                   To turn it back on: env AFTER_IMAGE_ENABLED=1 on Vercel AND const AFTER_IMAGE_ENABLED = true in index.html, only after the
+                   repaint guard passes on 5 real roasts (see reports/2026-12-24-apagar-imagen-after.md in gtm-flywheel). */
+                if (process.env.AFTER_IMAGE_ENABLED === '1') try {
                   const loc = await locateTitle(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
                   fk.creative_fix.title_rects = loc.ok ? loc.rects : []; if (loc.alt && loc.alt.length) fk.creative_fix.title_rects_alt = loc.alt;
                   fk.creative_fix.title_rects_usage = { in: (loc.usage && loc.usage.in) || 0, out: (loc.usage && loc.usage.out) || 0, model: loc.model || '', ...(loc.fellback ? { fellback: String(loc.fellback).slice(0, 80) } : {}) };
