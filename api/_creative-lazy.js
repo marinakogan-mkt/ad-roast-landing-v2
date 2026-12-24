@@ -271,6 +271,7 @@ SCORING (same rubric as the Title): 5 criteria, 2 points each: (1) new versus to
       let text = String((x && x.text) || '').replace(/\s+/g, ' ').trim();
       if (!text) continue;
       text = text.charAt(0).toUpperCase() + text.slice(1);
+      text = text.replace(/\s*[.。]+$/, '');
       text = fixAcronyms(text, ctx);
       { const w = creativeWordCount(text); if (w > CREATIVE_WORDS.max || w < CREATIVE_WORDS.min || adLen(text, 'linkedin') > 76) continue; }
       if (/playbook|straight from the source|the ultimate|everything you need|unlock|supercharge|seamless|game.?changer|revolutioni[sz]e|next level|secret to|learn how|discover how|get the (full |free )?(guide|report|ebook)|here'?s (how|the|what)/i.test(text)) continue;

@@ -44,7 +44,7 @@ export function fieldsToFill(rec, { creativeOwed = false } = {}) {
   return Object.keys(need).length ? need : null;
 }
 
-function buildPrompt(rec, need, platform) {
+export function buildPrompt(rec, need, platform) {
   const fk = rec.result.fix_kit;
   const parts = [];
   const shape = {};
@@ -114,7 +114,7 @@ export async function fillFields(rec, { apiKey, model, call = callHaiku, creativ
     const have = need.creative.have; const fresh = [];
     for (const x of (Array.isArray(obj.creative_new) ? obj.creative_new : [])) {
       if (have.length + fresh.length >= 3) break;
-      const t = fit(x && x.text, need.creative.max);
+      const t = fit(x && x.text, need.creative.max).replace(/\s*[.。]+$/, '');
       if (!okLine(t, need.creative.max, 'creative')) continue;
       if ([...have, ...fresh].some((k) => similar(k.text, t)) || similar(rec.adHeadline || '', t)) continue;
       fresh.push({ angle: clean(x && x.angle).slice(0, 30), text: t });
