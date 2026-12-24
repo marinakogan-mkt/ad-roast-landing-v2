@@ -17,7 +17,7 @@ const txt = (x) => (x && typeof x === 'object') ? String(x.text || '') : String(
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const DASH = /[\u2013\u2014]|\s-\s|--/;
 
-export function fieldsToFill(rec) {
+export function fieldsToFill(rec, { creativeOwed = false } = {}) {
   const r = rec && rec.result; const fk = r && r.fix_kit;
   if (!fk || typeof fk !== 'object') return null;
   const platform = rec.platform || r.platform || 'meta';
@@ -33,7 +33,7 @@ export function fieldsToFill(rec) {
   }
   // (2) image headlines to 3 (only roasts that already have some: the vision pass owns the first generation)
   const ch = Array.isArray(fk.creative_headlines) ? fk.creative_headlines.filter((x) => clean(txt(x))) : [];
-  if (l.creative && l.creative_headline && ch.length >= 1 && ch.length < 3 && !rec.isVideo) need.creative = { have: ch.map((x) => ({ angle: String((x && x.angle) || ''), text: clean(txt(x)) })), max: l.creative_headline };
+  if (l.creative && l.creative_headline && (ch.length >= 1 || creativeOwed) && ch.length < 3 && !rec.isVideo) need.creative = { have: ch.map((x) => ({ angle: String((x && x.angle) || ''), text: clean(txt(x)) })), max: l.creative_headline };
   // (3) landing 3 + 3
   const lh = Array.isArray(fk.landing_page_headlines) ? fk.landing_page_headlines.map(clean).filter(Boolean) : [];
   const ls = Array.isArray(fk.landing_page_subheads) ? fk.landing_page_subheads.map(clean).filter(Boolean) : [];
@@ -70,8 +70,8 @@ async function callHaiku(sys, user, { apiKey, model }) {
 
 /* Applies the model answer to rec.result.fix_kit in place. Returns { ok, applied:{bar,creative,landing}, err, usage, calls }.
    ok only when EVERY requested part passed (nothing half-saved: parts are applied together at the end). */
-export async function fillFields(rec, { apiKey, model, call = callHaiku } = {}) {
-  const need = fieldsToFill(rec);
+export async function fillFields(rec, { apiKey, model, call = callHaiku, creativeOwed = false } = {}) {
+  const need = fieldsToFill(rec, { creativeOwed });
   if (!need) return { ok: true, applied: {}, usage: { in: 0, out: 0 }, calls: 0 };
   if (!apiKey && call === callHaiku) return { ok: false, err: 'nokey', applied: {}, usage: { in: 0, out: 0 }, calls: 0 };
   const fk = rec.result.fix_kit;
@@ -126,11 +126,11 @@ export async function fillFields(rec, { apiKey, model, call = callHaiku } = {}) 
     void page;
     if (H.length + freshH.length >= 3 && S.length + freshS.length >= 3) apply.landing = { h: [...H, ...freshH].slice(0, 3), s: [...S, ...freshS].slice(0, 3) }; else fail = fail || `landing:${H.length + freshH.length}/${S.length + freshS.length}`;
   }
-  if (fail) return { ok: false, err: fail, applied: {}, usage, calls: 1 };
+  // Parts that passed are applied even when another part fell short (ok stays false then, so the lazy path retries what is left).
 
   if (apply.bar) { fk.bar_headlines = apply.bar; if (!Array.isArray(fk.headlines) || fk.headlines.length < 3) fk.headlines = apply.bar.map((x) => x.text); }
-  if (apply.creative) fk.creative_headlines = [...fk.creative_headlines.filter((x) => clean(txt(x))), ...apply.creative];
+  if (apply.creative) fk.creative_headlines = [...(Array.isArray(fk.creative_headlines) ? fk.creative_headlines : []).filter((x) => clean(txt(x))), ...apply.creative];
   if (apply.landing) { fk.landing_page_headlines = apply.landing.h; fk.landing_page_subheads = apply.landing.s; }
-  return { ok: true, applied: Object.fromEntries(Object.keys(apply).map((k) => [k, true])), usage, calls: 1 };
+  return { ok: !fail, err: fail || '', applied: Object.fromEntries(Object.keys(apply).map((k) => [k, true])), usage, calls: 1 };
 }
 function FIXKIT_FILL_DEFAULT() { return FIELDS_FILL_MODEL; }
