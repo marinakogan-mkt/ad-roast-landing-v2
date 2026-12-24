@@ -291,7 +291,7 @@ SCORING (same rubric as the Title): 5 criteria, 2 points each: (1) new versus to
   if (res.data && res.data.usage) { usage.in += res.data.usage.input_tokens || 0; usage.out += res.data.usage.output_tokens || 0; }
   if (!res.obj) return { ok: false, err: res.err || (res.data && res.data.error && res.data.error.message) || 'nojson', usage, calls };
   let c = clean(res.obj);
-  if (c.opts.length < 1) {
+  if (c.opts.length < 3) {
     const retry = await call(`\nYour first answer had only ${c.opts.length} valid options. Some were too close to today's image headline ("${c.before}"), the Title lines or each other, or too long (more than 12 words). Return all 3 again, each clearly different.`); calls++;
     if (retry.data && retry.data.usage) { usage.in += retry.data.usage.input_tokens || 0; usage.out += retry.data.usage.output_tokens || 0; }
     if (retry.obj) { const c2 = clean(retry.obj); if (c2.opts.length >= c.opts.length) c = { before: c2.before || c.before, opts: c2.opts }; }
