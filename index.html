@@ -1624,6 +1624,27 @@
           { label: 'BEFORE', color: '#6b7280', body: beforeBody, img: orig, headline: nn(d.adHeadline || (mh ? mh[1] : '')), cta: nn(d.adCta || (mcta ? mcta[1] : '')), caption: '' },
           { label: 'AFTER', color: '#0a66c2', body: fk.body || '', img: afterImg, headline: (fam.text[0] || {}).text || '', cta: fk.button_cta || (fk.ctas || [])[0] || '', caption: (afterImg === orig && fam.creative[0]) ? 'New image headline: ' + fam.creative[0].text : '' }
         ];
+        const plat = platform || d.platform || '';
+        if (/google/i.test(plat) && !orig) { /* Google text ad: same Ad Library look on both sides (Marina, voice 24 Dec 2026) */
+          const GW = 760, GP = 40, GG = 40, GF = '-apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
+          const gm = document.createElement('canvas').getContext('2d');
+          const gl = cards.map((c) => { const sp = googleSplit(c.headline, c.body); gm.font = '400 30px ' + GF; const hl = wrap(gm, sp.h, GW - 48).slice(0, 3); gm.font = '400 22px ' + GF; const dl = wrap(gm, sp.dsc, GW - 48).slice(0, 6); return { hl, dl, h: 24 + 30 + hl.length * 38 + 10 + dl.length * 31 + (c.cta ? 64 : 0) + 24 }; });
+          const gh = Math.max(...gl.map((l) => l.h)), GH = GP + 56 + gh + GP + 36;
+          const gc = document.createElement('canvas'); gc.width = GP * 2 + GW * 2 + GG; gc.height = GH; const gx = gc.getContext('2d');
+          gx.fillStyle = '#f1f5f9'; gx.fillRect(0, 0, gc.width, gc.height);
+          cards.forEach((c, k) => {
+            const x = GP + k * (GW + GG), y = GP + 56;
+            gx.fillStyle = c.color; gx.font = '800 26px ' + GF; gx.textBaseline = 'alphabetic'; gx.textAlign = 'left'; gx.fillText(c.label, x, GP + 36);
+            gx.fillStyle = '#fff'; gx.fillRect(x, y, GW, gh); gx.strokeStyle = '#e5e7eb'; gx.lineWidth = 2; gx.strokeRect(x, y, GW, gh);
+            let ty = y + 44; gx.font = '700 20px ' + GF; gx.fillStyle = '#111827'; gx.fillText('Sponsored', x + 24, ty);
+            const sw = gx.measureText('Sponsored').width; gx.font = '400 20px ' + GF; gx.fillStyle = '#4b5563'; gx.fillText('  \u00b7  ' + String(brand).slice(0, 30) + (d.domain ? '   ' + d.domain : ''), x + 24 + sw, ty);
+            ty += 14; gx.fillStyle = '#1a0dab'; gx.font = '400 30px ' + GF; gl[k].hl.forEach((ln) => { ty += 38; gx.fillText(ln, x + 24, ty); });
+            ty += 10; gx.fillStyle = '#4b5563'; gx.font = '400 22px ' + GF; gl[k].dl.forEach((ln) => { ty += 31; gx.fillText(ln, x + 24, ty); });
+            if (c.cta) { gx.font = '600 18px ' + GF; const tw = Math.min(gx.measureText(c.cta).width + 32, 240); ty += 16; gx.strokeStyle = '#d1d5db'; gx.lineWidth = 2; gx.strokeRect(x + 24, ty, tw, 36); gx.fillStyle = '#4b5563'; gx.fillText(String(c.cta).slice(0, 24), x + 40, ty + 25); }
+          });
+          gx.fillStyle = '#9ca3af'; gx.font = '600 18px ' + GF; gx.fillText('Roasted by AdRoast  \u00b7  adroast.in', GP, GH - 22);
+          return { cv: gc, brand };
+        }
         const W = 760, PAD = 40, GAP = 40, FONT = '-apple-system, "Segoe UI", Helvetica, Arial, sans-serif';
         const mc = document.createElement('canvas').getContext('2d'); mc.font = '500 22px ' + FONT;
         const lay = cards.map((c) => { let lines = wrap(mc, c.body, W - 48); const sm = (window.__seeMore && window.__seeMore.lines) || 7; if (lines.length > sm) { lines = lines.slice(0, sm); lines[sm - 1] = String(lines[sm - 1]).replace(/\s+\S*$/, '') + ' ... see more'; } const ih = c.img ? Math.min(Math.round(W * (c.img.height || c.img.naturalHeight) / (c.img.width || c.img.naturalWidth)), 760) : 0; return { lines, ih }; });
@@ -1638,13 +1659,13 @@
           ctx.fillStyle = '#0a66c2'; ctx.beginPath(); ctx.arc(x + 40, y + 38, 20, 0, 7); ctx.fill();
           ctx.fillStyle = '#fff'; ctx.font = '700 22px ' + FONT; ctx.textAlign = 'center'; ctx.fillText(String(brand).charAt(0).toUpperCase(), x + 40, y + 46); ctx.textAlign = 'left';
           ctx.fillStyle = '#111827'; ctx.font = '700 22px ' + FONT; ctx.fillText(String(brand).slice(0, 34), x + 72, y + 34);
-          ctx.fillStyle = '#9ca3af'; ctx.font = '400 16px ' + FONT; ctx.fillText('Sponsored', x + 72, y + 56);
+          ctx.fillStyle = '#9ca3af'; ctx.font = '400 16px ' + FONT; ctx.fillText(/meta|facebook|instagram/i.test(plat) ? 'Sponsored \u00b7 \ud83c\udf10' : 'Sponsored', x + 72, y + 56);
           ctx.fillStyle = '#374151'; ctx.font = '500 22px ' + FONT; lay[k].lines.forEach((ln, i) => ctx.fillText(ln, x + 24, y + 76 + 24 + i * 30));
           const iy = y + 76 + bodyH;
           if (c.img) { ctx.drawImage(c.img, x, iy, W, lay[k].ih); }
           const by = iy + imgH; ctx.fillStyle = '#f9fafb'; ctx.fillRect(x, by, W, barH); ctx.fillStyle = '#e5e7eb'; ctx.fillRect(x, by, W, 2);
           ctx.fillStyle = '#111827'; ctx.font = '700 22px ' + FONT; const co = c.caption ? 26 : 0; if (c.caption) { ctx.fillStyle = '#0a66c2'; ctx.font = '700 18px ' + FONT; ctx.fillText(wrap(ctx, c.caption, W - 48)[0], x + 24, by + 30); ctx.fillStyle = '#111827'; ctx.font = '700 22px ' + FONT; } const hl = wrap(ctx, c.headline, W - 48 - (c.cta ? 190 : 0)).slice(0, 2); hl.forEach((ln, i) => ctx.fillText(ln, x + 24, by + 38 + co + i * 28));
-          if (c.cta) { ctx.font = '600 18px ' + FONT; const tw = Math.min(ctx.measureText(c.cta).width + 36, 170); ctx.strokeStyle = '#d1d5db'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x + W - 24 - tw, by + 30 + co, tw, 38, 19) : ctx.rect(x + W - 24 - tw, by + 30 + co, tw, 38); ctx.stroke(); ctx.fillStyle = '#6b7280'; ctx.textAlign = 'center'; ctx.fillText(String(c.cta).slice(0, 16), x + W - 24 - tw / 2, by + 55 + co); ctx.textAlign = 'left'; }
+          if (c.cta) { ctx.font = '600 18px ' + FONT; const tw = Math.min(ctx.measureText(c.cta).width + 36, 170); const mt = /meta|facebook|instagram/i.test(plat); ctx.strokeStyle = '#d1d5db'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x + W - 24 - tw, by + 30 + co, tw, 38, mt ? 6 : 19) : ctx.rect(x + W - 24 - tw, by + 30 + co, tw, 38); if (mt) { ctx.fillStyle = '#e5e7eb'; ctx.fill(); } else ctx.stroke(); ctx.fillStyle = mt ? '#1f2937' : '#6b7280'; ctx.textAlign = 'center'; ctx.fillText(String(c.cta).slice(0, 16), x + W - 24 - tw / 2, by + 55 + co); ctx.textAlign = 'left'; }
         });
         ctx.fillStyle = '#9ca3af'; ctx.font = '600 18px ' + FONT; ctx.fillText('Roasted by AdRoast  ·  adroast.in', PAD, H - 22);
         return { cv, brand };
@@ -1667,7 +1688,7 @@
     /* BEFORE AS THE WHOLE AD (Marina, voice 23 Dec 2026: "whenever you bring an ad ... it should be the whole ad, company on top, the copy, the image,
        then the title and the CTA, as in the LinkedIn library. Before and after."): the real ad as it runs today, same card and same width as the After,
        so both are the same size. Copy, title and CTA come from the saved roast. */
-    const BeforeAdMock = ({ id, brand, logoDomain, hasImage }) => {
+    const BeforeAdMock = ({ id, brand, logoDomain, hasImage, platform }) => {
       const [d, setD] = useState(null);
       useEffect(() => { let dead = false; if (!id) return undefined; fetch('/api/roast-view?id=' + encodeURIComponent(id)).then((r) => r.json()).then((x) => { if (!dead) setD(x || {}); }).catch(() => { if (!dead) setD({}); }); return () => { dead = true; }; }, [id]);
       if (!d) return <div className="rounded-xl border border-gray-200 bg-white min-h-[120px] mb-4" />;
@@ -1677,12 +1698,12 @@
       const body = nn(m ? m[1] : raw.replace(/(?:\n|\|)\s*(?:Headline|CTA|Image text):[\s\S]*$/i, ''));
       return (<div className="mb-4">
         <div className="text-[11px] font-bold uppercase tracking-wide mb-1.5 text-gray-500">Before: the ad as it runs today</div>
-        <AdMockup headline={nn(d.adHeadline || (mh ? mh[1] : ''))} imageText="" body={body} cta={nn(d.adCta || (mcta ? mcta[1] : ''))} brand={d.company || brand} logoDomain={logoDomain} noImage={!hasImage} origSrc={hasImage ? '/api/roast-view?action=creative&id=' + encodeURIComponent(id) : ''} />
+        <AdMockup headline={nn(d.adHeadline || (mh ? mh[1] : ''))} imageText="" body={body} cta={nn(d.adCta || (mcta ? mcta[1] : ''))} brand={d.company || brand} logoDomain={logoDomain} platform={platform || d.platform} noImage={!hasImage} origSrc={hasImage ? '/api/roast-view?action=creative&id=' + encodeURIComponent(id) : ''} />
         <div className="text-[11px] font-bold uppercase tracking-wide mt-4 mb-1.5" style={{ color: '#0a66c2' }}>After: rewritten</div>
       </div>);
     };
 
-    const AdMockup = ({ headline, imageText, imageSub, body, cta, brand = 'Your brand', logoDomain = '', noImage = false, afterImg = null, origSrc = '' }) => (
+    const AdMockupCard = ({ headline, imageText, imageSub, body, cta, brand = 'Your brand', logoDomain = '', noImage = false, afterImg = null, origSrc = '', platform = '' }) => (
       <div className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm select-none" style={{ cursor: 'default' }}>
         <div className="p-3 flex items-center gap-2">
           {logoDomain
@@ -1690,7 +1711,7 @@
             : <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style={{ background: 'linear-gradient(135deg,#0a66c2,#3b82f6)' }}>{(brand || 'Y').charAt(0)}</div>}
           <div className="leading-tight min-w-0">
             <div className="text-sm font-semibold text-gray-900 truncate">{brand}</div>
-            <div className="text-[11px] text-gray-400">Sponsored</div>
+            <div className="text-[11px] text-gray-400">{/meta|facebook|instagram/i.test(platform) ? 'Sponsored \u00b7 \ud83c\udf10' : 'Sponsored'}</div>
           </div>
           <span className="ml-auto text-[9px] font-bold uppercase tracking-wide text-gray-400 bg-gray-100 rounded px-1.5 py-0.5">Preview</span>
         </div>
@@ -1714,12 +1735,32 @@
         <div className="p-3 flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50">
           <div className="min-w-0">
             {headline && <div className="text-sm font-semibold text-gray-900" style={{ lineHeight: 1.3 }}>{headline}</div>}
-            <div className="text-xs text-gray-400 truncate">{logoDomain || 'yourcompany.com'}</div>
+            <div className={'text-xs text-gray-400 truncate' + (/meta|facebook|instagram/i.test(platform) ? ' uppercase tracking-wide' : '')}>{logoDomain || 'yourcompany.com'}</div>
           </div>
-          {cta && <span className="flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold text-gray-500 border border-dashed border-gray-300 bg-white" style={{ cursor: 'default' }}>{cta}</span>}
+          {cta && (/meta|facebook|instagram/i.test(platform)
+            ? <span className="flex-shrink-0 px-4 py-1.5 rounded-md text-sm font-semibold text-gray-800 bg-gray-200" style={{ cursor: 'default' }}>{cta}</span>
+            : <span className="flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold text-gray-500 border border-dashed border-gray-300 bg-white" style={{ cursor: 'default' }}>{cta}</span>)}
         </div>
       </div>
     );
+
+
+    /* Marina, voice 24 Dec 2026: Before and After use the SAME format, the one the ad has live in the platform's Ad Library (brand, headline, body, CTA, creative).
+       Google text ads (no image) look like a search text ad: Sponsored, domain, blue headline, description. Meta and LinkedIn use the card. */
+    const googleSplit = (headline, body) => { let h = String(headline || '').trim(), dsc = String(body || '').trim(); if (!h && dsc) { const mm = dsc.match(/^(.{6,90}?)(?:\s+[-\u2013|]\s+|\.\s+)([\s\S]+)$/); if (mm) { h = mm[1].trim(); dsc = mm[2].trim(); } else { h = dsc; dsc = ''; } } return { h, dsc }; };
+    const AdMockup = (p) => {
+      if (!/google/i.test(p.platform || '') || p.origSrc) return <AdMockupCard {...p} />;
+      const { h, dsc } = googleSplit(p.headline, p.body); const dom = p.logoDomain || 'yourcompany.com';
+      return (
+        <div className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm select-none p-4" style={{ cursor: 'default' }}>
+          <div className="flex items-center gap-2 mb-1.5"><span className="text-[13px] font-bold text-gray-900">Sponsored</span><span className="text-gray-300">&middot;</span>
+            {p.logoDomain ? <BrandLogo domain={p.logoDomain} name={p.brand} size={18} radius={9} /> : null}<span className="text-[13px] text-gray-700 truncate">{p.brand}</span><span className="text-[12px] text-gray-500 truncate">{dom}</span><span className="ml-auto text-[9px] font-bold uppercase tracking-wide text-gray-400 bg-gray-100 rounded px-1.5 py-0.5">Preview</span></div>
+          {h && <div className="text-[20px] font-normal" style={{ color: '#1a0dab', lineHeight: 1.3 }}>{h}</div>}
+          {dsc && <div className="text-sm text-gray-600 mt-1" style={{ lineHeight: 1.5 }}>{dsc}</div>}
+          {p.cta && <div className="mt-2"><span className="inline-block px-3 py-1 rounded-md text-xs font-semibold text-gray-600 border border-gray-300">{p.cta}</span></div>}
+        </div>
+      );
+    };
 
     /* Mock landing-page hero (browser chrome + headline/subhead + CTA). */
     const LpMockup = ({ headline, subhead }) => (
@@ -8626,7 +8667,7 @@
                       ) : (() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         const cf = result.fix_kit.creative_fix || {};
-                        return (<React.Fragment><BeforeAdMock id={(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')} brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} hasImage={!!(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''))} /><AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} afterImg={(fam.creative.length && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result))) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''), rects: withAlt(cf, result) } : null} origSrc={(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) : ''} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} /></React.Fragment>);
+                        return (<React.Fragment><BeforeAdMock id={(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')} brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} platform={platform} hasImage={!!(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''))} /><AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} afterImg={(fam.creative.length && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result))) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''), rects: withAlt(cf, result) } : null} origSrc={(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) : ''} platform={platform} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} /></React.Fragment>);
                       })()}
                     </div>
                     {(fixCaseUi(result) || {}).keepLanding ? (
