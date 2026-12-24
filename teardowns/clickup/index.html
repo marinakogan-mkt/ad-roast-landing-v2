@@ -80,6 +80,9 @@ h1{font-size:clamp(30px,5.3vw,46px);font-weight:300;line-height:1.08;letter-spac
 .win .shot{position:relative}
 .win .stamp{width:240px;max-width:calc(100% - 20px);box-sizing:border-box;text-align:center;white-space:nowrap;position:absolute;top:10px;right:10px;line-height:1;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:8px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .win.today .stamp{background:#dc2626}.win.fix .stamp{background:#0f6e56}
+/* 24 Dec (Marina): pill bigger, at the bottom of the image so it never covers a headline; both ad copies reserve 4 lines so the two images start at the same height */
+.win .stamp{top:auto;bottom:12px;right:12px;width:auto;min-width:280px;font-size:15px;padding:12px 18px}
+@media(min-width:760px){.win.ad .adcopy{min-height:calc(1.4em*4 + 12px)!important}}
 .win.today .shot,.win.fix .shot{max-height:none}
 .fixnote{font-size:12.5px;color:var(--muted);margin:10px 2px 0;line-height:1.5}
 .batog{display:flex;justify-content:flex-end;margin:-4px 0 12px}.batog span{display:inline-flex;background:#f1f5f9;border-radius:999px;padding:3px}.batog button{border:0;background:transparent;color:#64748b;font:600 12.5px inherit;font-family:inherit;border-radius:999px;padding:6px 16px;cursor:pointer}.batog button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}.batog button[data-ba=before][aria-pressed=true]{color:#b91c1c}.batog button[data-ba=after][aria-pressed=true]{color:#047857}.bastack{display:grid}.win.lp .shot{max-height:185px}.bastack>div{grid-area:1/1;transition:opacity .2s}.bastack>.off{opacity:0;visibility:hidden;pointer-events:none}

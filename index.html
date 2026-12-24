@@ -1612,11 +1612,11 @@
         const id = result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '';
         const fk = result.fix_kit || {}; const fam = fixKitFamilies(fk, platform); const cf = fk.creative_fix || {};
         let d = {}; try { d = await (await fetch('/api/roast-view?id=' + encodeURIComponent(id))).json(); } catch (e) {}
-        const raw = String(d.adCopy || ''); const m = raw.match(/Primary text:\s*([\s\S]*?)(?:\n\s*Headline:|\n\s*CTA:|\n\s*Image text:|$)/i);
+        const raw = String(d.adCopy || ''); const m = raw.match(/Primary text:\s*([\s\S]*?)(?:(?:\n|\|)\s*Headline:|(?:\n|\|)\s*CTA:|(?:\n|\|)\s*Image text:|$)/i);
         const nn = (t) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return /^\(?none\)?$/i.test(t) ? '' : t; };
-        const beforeBody = nn(m ? m[1] : raw);
+        const beforeBody = nn(m ? m[1] : raw.replace(/(?:\n|\|)\s*(?:Headline|CTA|Image text):[\s\S]*$/i, ''));
         const brand = d.company || 'Your brand';
-        const mh = raw.match(/\n\s*Headline:\s*(.+)/i), mcta = raw.match(/\n\s*CTA:\s*(.+)/i);
+        const mh = raw.match(/(?:\n|\|)\s*Headline:\s*([^|\n]+)/i), mcta = raw.match(/(?:\n|\|)\s*CTA:\s*([^|\n]+)/i);
         const orig = (fam.creative.length && id) ? await loadImg('/api/roast-view?action=creative&id=' + encodeURIComponent(id)) : null;
         let afterImg = orig;
         if (orig && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result)) && fam.creative[0]) { try { const cv = composeAfterAny(orig, withAlt(cf, result), fam.creative[0].text); if (cv) afterImg = cv; } catch (e) {} }
@@ -1662,6 +1662,24 @@
         setBusy(false); setTimeout(() => setMsg(''), 2500);
       };
       return (<div className="mb-3 flex items-center gap-2"><button onClick={go} disabled={busy} data-share-ba="1" className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-gray-700 hover:border-blue-300 hover:text-blue-700 transition-colors cursor-pointer"><Icon name="copy" className="w-3.5 h-3.5" /> {busy ? 'Building the image...' : 'Share Before and After as an image'}</button>{msg && <span className="text-xs text-gray-500">{msg}</span>}</div>);
+    };
+
+    /* BEFORE AS THE WHOLE AD (Marina, voice 23 Dec 2026: "whenever you bring an ad ... it should be the whole ad, company on top, the copy, the image,
+       then the title and the CTA, as in the LinkedIn library. Before and after."): the real ad as it runs today, same card and same width as the After,
+       so both are the same size. Copy, title and CTA come from the saved roast. */
+    const BeforeAdMock = ({ id, brand, logoDomain, hasImage }) => {
+      const [d, setD] = useState(null);
+      useEffect(() => { let dead = false; if (!id) return undefined; fetch('/api/roast-view?id=' + encodeURIComponent(id)).then((r) => r.json()).then((x) => { if (!dead) setD(x || {}); }).catch(() => { if (!dead) setD({}); }); return () => { dead = true; }; }, [id]);
+      if (!d) return <div className="rounded-xl border border-gray-200 bg-white min-h-[120px] mb-4" />;
+      const raw = String(d.adCopy || ''); const m = raw.match(/Primary text:\s*([\s\S]*?)(?:(?:\n|\|)\s*Headline:|(?:\n|\|)\s*CTA:|(?:\n|\|)\s*Image text:|$)/i);
+      const nn = (t) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return /^\(?none\)?$/i.test(t) ? '' : t; };
+      const mh = raw.match(/(?:\n|\|)\s*Headline:\s*([^|\n]+)/i), mcta = raw.match(/(?:\n|\|)\s*CTA:\s*([^|\n]+)/i);
+      const body = nn(m ? m[1] : raw.replace(/(?:\n|\|)\s*(?:Headline|CTA|Image text):[\s\S]*$/i, ''));
+      return (<div className="mb-4">
+        <div className="text-[11px] font-bold uppercase tracking-wide mb-1.5 text-gray-500">Before: the ad as it runs today</div>
+        <AdMockup headline={nn(d.adHeadline || (mh ? mh[1] : ''))} imageText="" body={body} cta={nn(d.adCta || (mcta ? mcta[1] : ''))} brand={d.company || brand} logoDomain={logoDomain} noImage={!hasImage} origSrc={hasImage ? '/api/roast-view?action=creative&id=' + encodeURIComponent(id) : ''} />
+        <div className="text-[11px] font-bold uppercase tracking-wide mt-4 mb-1.5" style={{ color: '#0a66c2' }}>After: rewritten</div>
+      </div>);
     };
 
     const AdMockup = ({ headline, imageText, imageSub, body, cta, brand = 'Your brand', logoDomain = '', noImage = false, afterImg = null, origSrc = '' }) => (
@@ -8608,7 +8626,7 @@
                       ) : (() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         const cf = result.fix_kit.creative_fix || {};
-                        return <AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} afterImg={(fam.creative.length && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result))) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''), rects: withAlt(cf, result) } : null} origSrc={(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) : ''} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} />;
+                        return (<React.Fragment><BeforeAdMock id={(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')} brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} hasImage={!!(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''))} /><AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={fam.google && !fam.creative.length} afterImg={(fam.creative.length && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result))) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || ''), rects: withAlt(cf, result) } : null} origSrc={(fam.creative.length && (result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((result._reportId || ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || '')) : ''} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} /></React.Fragment>);
                       })()}
                     </div>
                     {(fixCaseUi(result) || {}).keepLanding ? (
