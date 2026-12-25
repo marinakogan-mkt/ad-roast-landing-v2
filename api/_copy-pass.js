@@ -16,10 +16,11 @@ export { barButton, titleVsButton } from './_copy-rules.js';
 import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
 
 export const COPY_PASS_VERSION = 1;
-/* Opus 5.5 by default: on the 5 test roasts (23 Dec, same prompt) it used the real proof in each roast (Mailchimp's
-   27x ROI and 14-day trial, Databricks' named exec) and passed every rule on the first try; Sonnet 5 invented counts
-   ("five tools") and needed a retry on 3 of 5. ~2c per roast at effort low ($4/$20 per MTok). Sonnet 5 is the fallback. */
-export const COPY_MODEL_DEFAULT = 'claude-opus-5-5';
+/* Sonnet 5.5 by default (Marina, 25 Dec 2026, card adroast-1223-miercoles option 2). Before: Opus 5.5, because on the
+   23 Dec test Sonnet 5 invented counts ("five tools"). Sonnet 5.5 was tested on 5 real roasts (monday, Databricks,
+   Mailchimp, Upwork, Cato) with the same prompt and the no-invention guard (bodyNumbersNotInSource + RULES).
+   Sonnet 5 stays the fallback on an API error. */
+export const COPY_MODEL_DEFAULT = 'claude-sonnet-5-5';
 export const COPY_MODEL_FALLBACK = 'claude-sonnet-5';
 /* Opus 5.5 rejects thinking:disabled (400): thinking is omitted and effort set low. Sonnet 5 takes disabled. */
 export function modelParams(model) {
@@ -123,6 +124,8 @@ STEP 2, COPY that follows from the positioning and the SHARED CRITERION, and fix
 - every option carries "improves": one line (max 14 words) that starts with the name of the dimension it lifts and its score today, e.g. "Benefit specificity 5/10: names the three things the view shows."
 
 RULES: use only facts in the inputs (never invent numbers, counts like "five tools", customers, quotes, awards or features). A "proof" angle needs real proof from the inputs (a number, a named exec, the page's own stat); with none, the product itself is the proof (what the buyer will see in the demo or the view), never "built for X" or "trusted by teams". Every option is specific to THIS buyer and THIS product: a line that would fit another vendor fails. Never name another company, product, customer, partner, competitor, analyst firm or ranking list; the advertiser's own name and products are fine. Write in the ad's language. Sentence case. No em dashes or en dashes. No cliches: unlock, supercharge, seamless, game-changer, revolutionize, next level, playbook, "from X to Y", "stop X, start Y". If a line could belong to any vendor in the category, rewrite it sharper. Count the characters of every string before you answer.
+
+If the landing page text is missing, garbled or looks like script code, ignore it and still answer: use only the ad text and the roast findings, and invent nothing to fill the gap. Never ask a question and never write anything outside the JSON.
 
 Return ONLY JSON: {"positioning": "two lines", "titles": [{"angle": "", "text": "", "gives": "LinkedIn/Meta: what the click on the button gives, max 8 words", "source": "the landing or ad phrase the claim rests on", "improves": ""}, x3], "creative_headlines": [{"angle": "", "text": "", "improves": ""}, x3] or null when told there is no image, "body": {"text": "", "improves": ""}}`;
 
