@@ -492,6 +492,15 @@ export default async function handler(req, res) {
   /* Serve a report's ad creative as a raw image (base64 stored inline -> decoded bytes; or a
      redirect to the hotlink). Lets the "My roasted ads" dashboard show the real creative without
      inlining heavy base64 into the roast list. Public, like the shareable report itself. */
+  /* AFTER IMAGE and BEFORE/AFTER GIF (Marina, voice 25 Dec 2026), built on the server from what the roast saved:
+     zero model calls, cached in R2 per input hash. Answers on preview deploys only until env AFTER_IMAGE_ENABLED=1
+     is set for Production. Dynamic import so sharp/resvg/gifenc never load on the normal report path. */
+  if (req.query.action === 'after' || req.query.action === 'gif') {
+    const mod = await import('./_after-gif.mjs');
+    if (!mod.afterGifEnabled()) return res.status(404).json({ error: 'off' });
+    return mod.afterGifHandler(req, res, { redis, id });
+  }
+
   if (req.query.action === 'creative') {
     try {
       const raw = await redis.get(`roast:report:${id}`);

@@ -18,6 +18,7 @@
     },
     "api/roast-view.js": {
       "maxDuration": 60,
+      "includeFiles": "api/_assets/**",
       "excludeFiles": "node_modules/ffmpeg-static/**"
     }
   },

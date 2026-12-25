@@ -1582,7 +1582,16 @@
        the After card shows body, title and CTA with no image block, and the "Share Before and After as an image" button is hidden.
        The code below stays as is (the repaint guard is being built on it). To re-enable: set this to true AND env AFTER_IMAGE_ENABLED=1
        on Vercel (the title locator in api/roast-view.js), only after the repaint guard passes on 5 real roasts. */
-    const AFTER_IMAGE_ENABLED = false;
+    /* 25 Dec 2026 rebuild: the After image is now built ON THE SERVER (api/_after-gif.mjs, same guard, plus residue and patch checks)
+       and the same picture feeds the page and the Before/After GIF. ON only on preview hosts until Marina publishes it; production
+       (adroast.in, koganmarina.com) stays off, and the server also answers 404 there unless env AFTER_IMAGE_ENABLED=1. */
+    const AFTER_IMAGE_ENABLED = (typeof window !== 'undefined') && !/(^|\.)(adroast\.in|koganmarina\.com)$/i.test(window.location.hostname);
+    const afterSrv = (id, kind) => '/api/roast-view?action=' + (kind || 'after') + '&id=' + encodeURIComponent(id || '');
+    /* the server After as an <img>; when the guard refuses (404) the fallback (original creative, or nothing) shows */
+    const CreativeAfterServer = ({ src, fallback }) => {
+      const [ok, setOk] = useState(null);
+      return (<React.Fragment><img src={src} alt="" onLoad={() => setOk(true)} onError={() => setOk(false)} style={{ width: '100%', height: 'auto', display: ok ? 'block' : 'none' }} />{ok === true ? null : (ok === false ? fallback : <div className="min-h-[96px]" style={{ background: '#f1f5f9' }} />)}</React.Fragment>);
+    };
     /* second chance: if the guards refuse the main rectangles, try the backup locator's rectangles (title_rects_alt, Haiku) */
     const withAlt = (cf, result) => { const r = Array.isArray(cf.title_rects) ? cf.title_rects.slice() : []; r.before = cf.headline_before || ''; if (result && imageCriticised(result)) r.plain = true; if (Array.isArray(cf.title_rects_alt) && cf.title_rects_alt.length) r.alt = cf.title_rects_alt; return r; };
     /* PLAIN AFTER (Marina 23 Dec: when the roast criticises the image, the After must NOT reuse it; plain background like the Monday afters).
@@ -1710,6 +1719,52 @@
       return (<div className="mb-3 flex items-center gap-2"><button onClick={go} disabled={busy} data-share-ba="1" className="inline-flex items-center gap-1.5 text-xs font-semibold rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-gray-700 hover:border-blue-300 hover:text-blue-700 transition-colors cursor-pointer"><Icon name="copy" className="w-3.5 h-3.5" /> {busy ? 'Building the image...' : 'Share Before and After as an image'}</button>{msg && <span className="text-xs text-gray-500">{msg}</span>}</div>);
     };
 
+    /* SHARE THE BEFORE / AFTER GIF WITH A SHORT MESSAGE (Marina, voice 25 Dec 2026). The GIF is built on the server
+       (api/_after-gif.mjs): Before and After in the same Ad Library format, the real ad first, then the rewrite. Nothing is
+       sent from here: the person copies the message, downloads the GIF or opens their phone's share sheet. */
+    const ShareGif = ({ result, platform, brand }) => {
+      const id = (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '');
+      const [open, setOpen] = useState(false); const [st, setSt] = useState('loading'); const [msg, setMsg] = useState(''); const [note, setNote] = useState('');
+      const plat = /google/i.test(platform || '') ? 'Google' : /meta|facebook|instagram/i.test(platform || '') ? 'Meta' : /linkedin/i.test(platform || '') ? 'LinkedIn' : '';
+      const reportUrl = 'https://www.adroast.in/report/' + id;
+      useEffect(() => { if (open && !msg) setMsg('Quick before and after of your ' + (plat ? plat + ' ' : '') + 'ad: same format, sharper headline, copy and CTA. Full roast: ' + reportUrl); }, [open]);
+      if (!id) return null;
+      const gif = afterSrv(id, 'gif');
+      const flash = (t) => { setNote(t); setTimeout(() => setNote(''), 2200); };
+      const fileName = (String(brand || 'adroast').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'adroast') + '-before-after.gif';
+      const getFile = async () => { const r = await fetch(gif + '&dl=1'); if (!r.ok) throw new Error('gif'); return new File([await r.blob()], fileName, { type: 'image/gif' }); };
+      const copy = async (t, done) => { try { await navigator.clipboard.writeText(t); flash(done); } catch (e) { flash('Could not copy'); } };
+      const download = async () => { try { const f = await getFile(); const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = fileName; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); flash('GIF saved'); } catch (e) { flash('Could not get the GIF'); } };
+      const canShare = typeof navigator !== 'undefined' && !!navigator.share;
+      const share = async () => { try { const f = await getFile(); if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: msg }); else await navigator.share({ text: msg, url: reportUrl }); } catch (e) { if (!(e && e.name === 'AbortError')) flash('Could not open sharing'); } };
+      const btn = 'inline-flex items-center gap-1.5 text-xs font-semibold rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-gray-700 hover:border-blue-300 hover:text-blue-700 transition-colors cursor-pointer';
+      if (!open) return (<div className="mb-3"><button onClick={() => setOpen(true)} data-share-gif="1" className={btn}><Icon name="copy" className="w-3.5 h-3.5" /> Share the Before and After as a GIF</button></div>);
+      return (
+        <div className="mb-4 rounded-xl border border-gray-200 bg-white p-3" data-share-gif-panel="1">
+          <div className="flex items-center justify-between mb-2"><div className="text-sm font-semibold text-gray-900">Before and After GIF</div><button onClick={() => setOpen(false)} className="text-xs text-gray-400 hover:text-gray-700 cursor-pointer">Close</button></div>
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="rounded-lg overflow-hidden border border-gray-100" style={{ background: '#f6f1ea', minHeight: 120 }}>
+              {st !== 'error' && <img src={gif} alt="Before and after of this ad" onLoad={() => setSt('ok')} onError={() => setSt('error')} style={{ width: '100%', height: 'auto', display: st === 'ok' ? 'block' : 'none' }} />}
+              {st === 'loading' && <div className="p-6 text-xs text-gray-500">Building the GIF (a few seconds the first time)...</div>}
+              {st === 'error' && <div className="p-6 text-xs text-gray-600">This ad's image could not be rebuilt cleanly, so there is no GIF for it yet. The rewrite is still in the Fix Kit below.</div>}
+            </div>
+            <div className="flex flex-col gap-2">
+              <label className="text-xs font-semibold text-gray-600" htmlFor="share-gif-msg">Message to send with it</label>
+              <textarea id="share-gif-msg" value={msg} onChange={(e) => setMsg(e.target.value.slice(0, 300))} rows={5} className="w-full text-sm rounded-lg border border-gray-200 p-2 text-gray-800" />
+              <div className="text-[11px] text-gray-400">{msg.length}/300</div>
+              <div className="flex flex-wrap gap-2">
+                <button onClick={() => copy(msg, 'Message copied')} className={btn}>Copy message</button>
+                <button onClick={download} disabled={st !== 'ok'} className={btn + (st !== 'ok' ? ' opacity-50' : '')}>Download GIF</button>
+                <button onClick={() => copy(window.location.origin + gif, 'GIF link copied')} disabled={st !== 'ok'} className={btn + (st !== 'ok' ? ' opacity-50' : '')}>Copy GIF link</button>
+                {canShare && <button onClick={share} disabled={st !== 'ok'} className={btn + (st !== 'ok' ? ' opacity-50' : '')}>Share...</button>}
+              </div>
+              {note && <div className="text-xs text-gray-500">{note}</div>}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
     /* BEFORE AS THE WHOLE AD (Marina, voice 23 Dec 2026: "whenever you bring an ad ... it should be the whole ad, company on top, the copy, the image,
        then the title and the CTA, as in the LinkedIn library. Before and after."): the real ad as it runs today, same card and same width as the After,
        so both are the same size. Copy, title and CTA come from the saved roast. */
@@ -1754,7 +1809,7 @@
                   ? <span className="text-base font-bold text-gray-800" style={{ lineHeight: 1.35 }}>{imageText}</span>
                   : <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Your creative</span>}
               </div>);
-          return afterImg ? <CreativeAfter src={afterImg.src} rects={afterImg.rects} text={imageText} fallback={plain} /> : plain;
+          return afterImg ? (afterImg.server ? <CreativeAfterServer src={afterImg.server} fallback={afterImg.crit ? null : plain} /> : <CreativeAfter src={afterImg.src} rects={afterImg.rects} text={imageText} fallback={plain} />) : plain;
         })()}
         <div className="p-3 flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50">
           <div className="min-w-0">
@@ -8682,7 +8737,7 @@
                     );
                   })()}
                   {/* Visual before-vs-after: the rewrite rendered as a real ad + landing hero */}
-                  {AFTER_IMAGE_ENABLED && !(fixCaseUi(result) || {}).keepAd && <ShareBeforeAfter result={result} platform={platform} />}
+                  {AFTER_IMAGE_ENABLED && !(fixCaseUi(result) || {}).keepAd && <ShareGif result={result} platform={platform} brand={(typeof roastedName !== 'undefined' && roastedName) || ''} />}
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
                       <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1.5"><Icon name="sparkles" className="w-3.5 h-3.5" style={{ color: '#0a66c2' }} /> {(fixCaseUi(result) || {}).keepAd ? 'Your ad: keep it as it runs today' : ((fixCaseUi(result) || {}).adTitle || 'Your rewritten ad')}{(fixCaseUi(result) || {}).recAd ? ' · recommended' : ''}</h3>
@@ -8691,7 +8746,7 @@
                       ) : (() => {
                         const fam = fixKitFamilies(result.fix_kit, platform);
                         const cf = result.fix_kit.creative_fix || {};
-                        return (<React.Fragment><BeforeAdMock id={(((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')} brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} platform={platform} hasImage={!!(fam.creative.length && (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || ''))} /><AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={!AFTER_IMAGE_ENABLED || (fam.google && !fam.creative.length)} afterImg={(AFTER_IMAGE_ENABLED && fam.creative.length && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result))) ? { src: '/api/roast-view?action=creative&id=' + encodeURIComponent(((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || ''), rects: withAlt(cf, result) } : null} origSrc={(fam.creative.length && (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')) : ''} platform={platform} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} /></React.Fragment>);
+                        return (<React.Fragment><BeforeAdMock id={(((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')} brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} platform={platform} hasImage={!!(fam.creative.length && (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || ''))} /><AdMockup headline={(fam.text[0] || {}).text} imageText={(fam.creative[0] || {}).text} imageSub={fam.creative.length ? cf.overlay_after : ''} noImage={!AFTER_IMAGE_ENABLED || (fam.google && !fam.creative.length)} afterImg={(AFTER_IMAGE_ENABLED && fam.creative.length && ((Array.isArray(cf.title_rects) && cf.title_rects.length) || imageCriticised(result))) ? { server: afterSrv(((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '', 'after'), crit: imageCriticised(result) } : null} origSrc={(fam.creative.length && (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')) ? '/api/roast-view?action=creative&id=' + encodeURIComponent((((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '')) : ''} platform={platform} body={result.fix_kit.body} cta={result.fix_kit.button_cta || (result.fix_kit.ctas || [])[0]}  brand={(typeof roastedName !== 'undefined' && roastedName) || 'Your brand'} logoDomain={typeof backDom !== 'undefined' ? backDom : ''} /></React.Fragment>);
                       })()}
                     </div>
                     {(fixCaseUi(result) || {}).keepLanding ? (
