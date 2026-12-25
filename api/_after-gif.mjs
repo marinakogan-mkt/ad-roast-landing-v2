@@ -28,7 +28,7 @@ import sharp from 'sharp';
 import { Resvg, initWasm } from '@resvg/resvg-wasm';
 import { r2Ready, r2Put, r2Path } from './_r2.js';
 
-export const AFTER_GIF_VERSION = 'ag3';
+export const AFTER_GIF_VERSION = 'ag4';
 
 /* ---------- assets: fonts and the resvg wasm, read once per process ---------- */
 function assetPath(name) {
@@ -59,7 +59,7 @@ const gifLib = async () => {
 
 /* ---------- text measuring (Inter advance widths, 1/1000 em, ASCII 32..126; same table as _board-og-image) ---------- */
 const IW = [232,325,392,650,655,859,674,209,409,409,565,680,303,469,298,390,688,489,630,659,678,645,660,595,661,660,298,303,680,680,680,563,1031,748,661,752,727,613,585,761,746,281,570,690,567,915,735,782,648,783,656,655,668,729,748,1036,714,724,667,409,390,409,488,477,497,580,635,587,635,598,386,633,624,272,272,582,272,912,622,614,632,632,409,562,389,622,586,850,574,586,572,409,374,409,680];
-const textW = (s, size, bold = true) => { const t = String(s == null ? '' : s); let u = 0; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i) - 32; u += (c >= 0 && c < IW.length) ? IW[c] : 600; } return u / 1000 * size * (bold ? 1 : 0.94); };
+const textW = (s, size, bold = true) => { const t = String(s == null ? '' : s); let u = 0; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i) - 32; u += (c >= 0 && c < IW.length) ? IW[c] : 600; } return u / 1000 * size * (bold ? 1 : 0.99); };
 const wrap = (text, size, maxw, bold = true) => { const out = []; let cur = ''; for (const w of String(text || '').split(/\s+/).filter(Boolean)) { const t = cur ? cur + ' ' + w : w; if (!cur || textW(t, size, bold) <= maxw) cur = t; else { out.push(cur); cur = w; } } if (cur) out.push(cur); return out; };
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const n1 = (v) => Math.round(v * 10) / 10;
@@ -258,13 +258,15 @@ const FW = 640, PAD = 20, CW = FW - PAD * 2;
 const BG = '#f6f1ea';
 const LABEL = { before: { text: 'BEFORE', sub: 'the ad as it runs today', color: '#c62828' }, after: { text: 'AFTER', sub: 'rewritten by AdRoast', color: '#1b7f3b' } };
 const monoColor = (s) => { let h = 0; for (const ch of String(s || 'a')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ['#0a66c2', '#2563eb', '#7c3aed', '#0891b2', '#db2777', '#ea580c', '#059669'][h % 7]; };
+function bodyOf(s) { let l = wrap(s.body, 15, CW - 40, false); if (l.length > 4) { l = l.slice(0, 4); l[3] = l[3].replace(/\s+\S*$/, '') + ' ...see more'; } return l; }
 function cardLayout(side, t) {
   const google = /google/i.test(t.platform || '') && !t.img;
-  const s = t[side]; const bodyLines = (() => { let l = wrap(s.body, 15, CW - 32, false); if (l.length > 4) { l = l.slice(0, 4); l[3] = l[3].replace(/\s+\S*$/, '') + ' ...see more'; } return l; })();
+  const s = t[side]; const bodyLines = bodyOf(s); const bodyN = Math.max(bodyOf(t.before).length, bodyOf(t.after).length);
   if (google) { const hl = wrap(s.headline || s.body, 21, CW - 32, false).slice(0, 2); const dl = wrap(s.headline ? s.body : '', 15, CW - 32, false).slice(0, 4); return { google, hl, dl, h: 52 + 26 + hl.length * 27 + 8 + dl.length * 21 + (s.cta ? 46 : 0) + 18 }; }
   const ih = t.imgH ? Math.round(CW * t.imgH / t.imgW) : 0; const imgH = Math.min(ih, Math.round(CW * 1.25));
   const hl = wrap(s.headline, 15, CW - 32 - (s.cta ? 150 : 0)).slice(0, 2);
-  return { google, bodyLines, imgH, hl, h: 52 + 64 + bodyLines.length * 21 + 12 + imgH + Math.max(64, 24 + hl.length * 20 + 26) + 18 };
+  const hlN = Math.max(wrap(t.before.headline, 15, CW - 32 - (t.before.cta ? 150 : 0)).slice(0, 2).length, wrap(t.after.headline, 15, CW - 32 - (t.after.cta ? 150 : 0)).slice(0, 2).length);
+  return { google, bodyLines, bodyN, imgH, hl, h: 52 + 64 + bodyN * 21 + 12 + imgH + Math.max(64, 24 + hlN * 20 + 26) + 18 };
 }
 function cardSvg(side, t, lay, H, imgUri) {
   const s = t[side]; const L = LABEL[side]; const meta = /meta|facebook|instagram/i.test(t.platform || '');
@@ -281,8 +283,8 @@ function cardSvg(side, t, lay, H, imgUri) {
   }
   const by = y0 + 14; o += `<circle cx="${x + 20}" cy="${by + 20}" r="20" fill="${monoColor(t.brand)}"/><text x="${x + 20}" y="${by + 27}" font-family="Inter" font-weight="700" font-size="18" fill="#fff" text-anchor="middle">${esc(String(t.brand).charAt(0).toUpperCase())}</text>`;
   o += `<text x="${x + 50}" y="${by + 16}" font-family="Inter" font-weight="700" font-size="15" fill="#111">${esc(String(t.brand).slice(0, 40))}</text><text x="${x + 50}" y="${by + 35}" font-family="Inter" font-size="12" fill="#666">${meta ? 'Sponsored' : 'Promoted'}</text>`;
-  let y = y0 + 64; lay.bodyLines.forEach((l, i) => { o += `<text x="${x}" y="${y + 15 + i * 21}" font-family="Inter" font-size="15" fill="#222">${esc(l)}</text>`; }); y += lay.bodyLines.length * 21 + 12;
-  if (imgUri && lay.imgH) { o += `<clipPath id="c${side}"><rect x="${PAD + 1}" y="${y}" width="${CW - 2}" height="${lay.imgH}"/></clipPath><image x="${PAD + 1}" y="${y}" width="${CW - 2}" height="${lay.imgH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${side})" href="${imgUri}" xlink:href="${imgUri}"/>`; }
+  let y = y0 + 64; lay.bodyLines.forEach((l, i) => { o += `<text x="${x}" y="${y + 15 + i * 21}" font-family="Inter" font-size="15" fill="#222">${esc(l)}</text>`; }); y += lay.bodyN * 21 + 12;
+  if (imgUri && lay.imgH) { o += `<rect x="${PAD + 1}" y="${y}" width="${CW - 2}" height="${lay.imgH}" fill="#ffffff"/><clipPath id="c${side}"><rect x="${PAD + 1}" y="${y}" width="${CW - 2}" height="${lay.imgH}"/></clipPath><image x="${PAD + 1}" y="${y}" width="${CW - 2}" height="${lay.imgH}" preserveAspectRatio="xMidYMid meet" clip-path="url(#c${side})" href="${imgUri}" xlink:href="${imgUri}"/>`; }
   y += lay.imgH; const barH = H - 18 - y - 2;
   o += `<rect x="${PAD + 1}" y="${y}" width="${CW - 2}" height="${barH}" fill="${meta ? '#f0f2f5' : '#f3f6f8'}"/>`;
   const hy = y + Math.max(14, (barH - lay.hl.length * 20 - 18) / 2) + 15; lay.hl.forEach((l, i) => { o += `<text x="${x}" y="${n1(hy + i * 20)}" font-family="Inter" font-weight="700" font-size="15" fill="#111">${esc(l)}</text>`; });
