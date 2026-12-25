@@ -3,9 +3,9 @@
  "company": "Cloudinary",
  "domain": "cloudinary.com",
  "buyer": "The core buyers are developers and engineering leads who need powerful media APIs to ship fast, alongside DAM managers, content operations leads, and digital marketers who must organize, govern, and distribute visual assets at scale, plus e",
- "to_fix": 12,
- "scored": 18,
- "avg": 5.1,
+ "to_fix": 10,
+ "scored": 17,
+ "avg": 5.2,
  "shown": [
   {
    "plat": "LinkedIn",
@@ -36,18 +36,18 @@
    "img": "https://media.licdn.com/dms/image/v2/D5610AQHOmU4SYDRgYg/image-shrink_1280/B56aGhyji6JcAc-/0/1793715747300/Fast_Win_adLinkedin03png?e=2147483647&v=beta&t=4kct5mQGRyuwn2HoBbyUPS7dMRK997amyPDYCDc8u7E"
   },
   {
-   "plat": "Google",
-   "title": "Free AI Cartoon Generator",
-   "head": "Free AI Cartoon Generator - Try It Free Online",
-   "score": 2,
-   "verdict": "Consumer cartoon tool for class projects has no overlap with enterprise visual asset buyers.",
+   "plat": "LinkedIn",
+   "title": "Looks Sharp, Loads Fast",
+   "head": "Looks Sharp, Loads Fast",
+   "score": 6,
+   "verdict": "Catchy headline and UI proof of delivery pipeline, but no conversion metric or customer name to justify the click.",
    "tags": [
-    "Wrong Buyer",
-    "Vague Offer",
-    "No Bridge"
+    "Sharp Hook",
+    "Product Shown",
+    "No Proof"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/14860920639878249254"
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFpFkKa2HmGwQ/image-shrink_1280/B56aGhyjZkHQAc-/0/1793715746694/Fast_Win_adLinkedin02png?e=2147483647&v=beta&t=aKqtlYc4SlwtXX0a68egvtTgYHq7TwQoikAoH4520cM"
   },
   {
    "plat": "Google",
@@ -64,18 +64,18 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/11583376264164728985"
   },
   {
-   "plat": "Meta",
-   "title": "Four Million Build with Cloudinary",
-   "head": "🎉 Four million of you now build with Cloudinary. Thank you. 💙",
-   "score": 5,
-   "verdict": "Milestone celebration lands as brand but the abstract blue grid kills scroll-stop power on Meta.",
+   "plat": "Google",
+   "title": "Free AI Cartoon Generator",
+   "head": "Free AI Cartoon Generator - Try It Free Online",
+   "score": 2,
+   "verdict": "Consumer cartoon tool for class projects has no overlap with enterprise visual asset buyers.",
    "tags": [
-    "Clear Proof",
-    "Thumb-stop Fail",
-    "Single Idea"
+    "Wrong Buyer",
+    "Vague Offer",
+    "No Bridge"
    ],
    "fix": "",
-   "img": "https://scontent-lhr11-1.xx.fbcdn.net/v/t39.35426-6/850210772_1773102521488649_4787894903335029836_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=9twV6L32ZIEQ7kNvwGx23h_&_nc_oc=AdrbkX_OlUrlj29x-r2HE9TUkMUNTTsl02RYK1zwGadmeTuK8aAh347I87OgYMOoPBkiv_ICQhHP-uyjta7vF7lH&_nc_zt=14&_nc_ht=scontent-lhr11-1.xx&_nc_gid=OxBQEc0WZbchZSIgGzK1JA&_nc_ss=70389&oh=00_AQWIaLp96rUUNoR8-Vju-O-f-L4KmAIWTaRAmLHG2t02Ug&oe=6B1438A6"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14860920639878249254"
   },
   {
    "plat": "Google",
@@ -108,55 +108,47 @@
   {
    "plat": "Google",
    "score": 5
-  },
-  {
-   "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
-   "score": 6
   }
  ],
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 6,
+   "scored": 7,
    "fix": 3,
    "best": 8
   },
   {
    "plat": "Google",
-   "scored": 11,
-   "fix": 8,
+   "scored": 10,
+   "fix": 7,
    "best": 8
   },
   {
    "plat": "Meta",
-   "scored": 1,
-   "fix": 1,
-   "best": 5
+   "scored": 0,
+   "fix": 0,
+   "best": null
   }
  ],
  "tags": [
   {
    "t": "Weak CTA",
-   "n": 9
-  },
-  {
-   "t": "Wrong Buyer",
    "n": 7
   },
   {
-   "t": "Vague Offer",
-   "n": 5
+   "t": "Wrong Buyer",
+   "n": 6
   },
   {
-   "t": "Thin Outcome",
-   "n": 3
+   "t": "Vague Offer",
+   "n": 4
   },
   {
    "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
    "n": 3
   },
   {
@@ -164,7 +156,7 @@
    "n": 2
   }
  ],
- "board_created": "2026-12-19T00:03:06",
+ "board_created": "2026-12-25T00:09:01",
  "known": [
   "049327e2",
   "12d63cd0",
@@ -172,18 +164,17 @@
   "367e89b9",
   "3cac2389",
   "56d665ec",
-  "5ccbe8ba",
+  "6f4ddcc8",
   "92e3dc01",
   "98fa9271",
   "a6b68ca8",
   "a7a0a1e1",
   "c2237e1a",
-  "c3e8c736",
   "c6d63734",
   "cf726dfa",
   "df5addf9",
   "e4e51388"
  ],
- "sig": "e20c5caa0ae4740f",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "44576ea853333ebf",
+ "gen": "2026-12-25T02:00:51Z"
 }

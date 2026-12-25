@@ -1,0 +1,174 @@
+{
+ "slug": "eftsure.com",
+ "company": "Eftsure",
+ "domain": "eftsure.com",
+ "buyer": "The buyer is a finance or treasury leader, including CFOs, Finance Managers, Financial Controllers, Accounts Payable Team Leads, Treasury Managers, and Payroll/HR Operations leads, at mid-market to large enterprises that run high volumes of",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Global Scams Are Growing Fast",
+   "head": "Protecting your payment processes has never been more critical. Cybercrime is in",
+   "score": 5,
+   "verdict": "Generic threat framing with no specific outcome or next step visible in the copy.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEXgMkFA3Toig/videocover-high/B56Zz1G_xLKsBk-/0/1773638779937/CybersecurityGuide2026mp4?e=2147483647&v=beta&t=peb2wRZXvtt4HSosvLv8BKHS_P0y-Z0fbzb1rcRovQE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "The Car's in Your Yard Now",
+   "head": "Make sure your vehicle purchases are paid to the right person.",
+   "score": 6,
+   "verdict": "Vivid scenario but targets private car buyers, not enterprise AP teams.",
+   "tags": [
+    "Wrong Buyer",
+    "Strong Visual",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFgUoBo6Zoz4w/image-shrink_1280/B4DaI0q.H_J0Ac-/0/1796180009902/AUTONEWVERSIONBRAND02builtonoriginalpng?e=2147483647&v=beta&t=7c8ZKpeY3BrUh-KpgRDElASDzRpl9nYg9QzRuUkfYjI"
+  },
+  {
+   "plat": "Google",
+   "title": "Protect Against Payment Fraud",
+   "head": "Protect Against Payment Fraud",
+   "score": 4,
+   "verdict": "Generic category headline with no specific outcome or differentiator.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16478254597003216766"
+  },
+  {
+   "plat": "Google",
+   "title": "Don't Pay the Wrong People",
+   "head": "Don't Pay the Wrong People",
+   "score": 5,
+   "verdict": "Headline is punchy but body is generic and sitelinks dilute the conversion focus.",
+   "tags": [
+    "Decent Hook",
+    "Vague Offer",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16660854172230182845"
+  },
+  {
+   "plat": "Google",
+   "title": "Eftsure Verification B2B Payment Protection",
+   "head": "Eftsure Verification B2B Payment Protection",
+   "score": 5,
+   "verdict": "Descriptive headline covers the category.",
+   "tags": [
+    "Category Claim",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3922917630606398226"
+  },
+  {
+   "plat": "Google",
+   "title": "Eftsure Payment Protection Software",
+   "head": "Eftsure Payment Protection Software",
+   "score": 5,
+   "verdict": "Branded keyword ad with clear sitelinks but no outcome or reason to prefer Eftsure.",
+   "tags": [
+    "Generic Hook",
+    "No Differentiator",
+    "Decent Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13865237841260278360"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 2,
+   "best": 9
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 6,
+   "best": 6
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "Decent Hook",
+   "n": 1
+  },
+  {
+   "t": "Weak Sitelinks",
+   "n": 1
+  }
+ ],
+ "board_created": "2026-12-25T00:00:59",
+ "known": [
+  "0d0a7adf",
+  "1cabbdde",
+  "2bb30705",
+  "3c03d1fb",
+  "40f98ac3",
+  "51b376db",
+  "560e611e",
+  "5a54447a",
+  "5faeea46",
+  "69f4e056",
+  "7525f353",
+  "7978607c",
+  "8c302fbd",
+  "c18e0250",
+  "d46cb584",
+  "d728adb6",
+  "e8495dd7",
+  "f1734053"
+ ],
+ "sig": "7821bef0ca09cea3",
+ "gen": "2026-12-25T02:00:51Z"
+}

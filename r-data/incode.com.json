@@ -1,0 +1,193 @@
+{
+ "slug": "incode.com",
+ "company": "Incode",
+ "domain": "incode.com",
+ "buyer": "Chief Risk Officers, Chief Compliance Officers, Chief Information Security Officers, Heads of Identity and Fraud, VP of Product or Engineering, and Digital Onboarding leads at mid-to-large enterprises that operate high-volume digital accoun",
+ "to_fix": 12,
+ "scored": 26,
+ "avg": 6.5,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Introducing Incode Know Your Agent",
+   "head": "Introducing Incode Know Your Agent",
+   "score": 6,
+   "verdict": "Stat hooks attention but the launch message stays at feature level with no outcome or next step.",
+   "tags": [
+    "Vague Launch",
+    "Feature Without Why",
+    "No Next Step"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQGnh61kIlO-kw/article-cover_image-shrink_720_1280/B4EaITl0MEG8AQ-/0/1795625011211?e=2147483647&v=beta&t=VFGfQffP2639fQH3DGhAtexsAVnQ7pgNl0rm4g2d2Bc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Introducing Incode Agent Detection",
+   "head": "Introducing Incode Agent Detection",
+   "score": 6,
+   "verdict": "Names a real new threat but stops at feature announcement with no outcome or clear next step.",
+   "tags": [
+    "Vague Launch",
+    "Feature Without Why",
+    "No Next Step"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E12AQGC-B7YH0Ejwg/article-cover_image-shrink_720_1280/B4EaKGNscAJQAU-/0/1797548067821?e=2147483647&v=beta&t=nB6vc1W9PnU9EqGve2Sm-IiPvvigDNpnCiHSx0J7Qdk"
+  },
+  {
+   "plat": "Google",
+   "title": "Verificación de Identidad LATAM",
+   "head": "Verificación de identidad - Verificació...",
+   "score": 5,
+   "verdict": "Headline, leaving the value proposition incomplete for the buyer.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10933540523276788514"
+  },
+  {
+   "plat": "Google",
+   "title": "Autenticación de Identidad LATAM",
+   "head": "Autenticación de Identidad - Verificación de Identidad",
+   "score": 6,
+   "verdict": "LATAM leadership claim adds proof but 'sin fricciones' is a generic benefit with no specific outcome.",
+   "tags": [
+    "Thin Outcome",
+    "Weak Sitelinks",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12415528946969849484"
+  },
+  {
+   "plat": "Meta",
+   "title": "Replace paper checks with biometric onboarding",
+   "head": "Learn more",
+   "score": 5,
+   "verdict": "Benefit is clear but no proof, number, or named outcome to earn the click.",
+   "tags": [
+    "No Proof",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent-dfw5-2.xx.fbcdn.net/v/t39.35426-6/886874852_4546584182221248_6646583626311153865_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=BflOerB4YBkQ7kNvwFT3YRs&_nc_oc=AdrzFlhc_7wwnU5Clcz5m6bPv6ZzrVQQQJmfIvpBw0xVYlNoMxElJzCSf3yxavz9WMLnaeipgho600enrWpgNknC&_nc_zt=14&_nc_ht=scontent-dfw5-2.xx&_nc_gid=OSbvO07WE5CQw8ZuQknefw&_nc_ss=70180&oh=00_AQS2PxLxv84E_15U2wBtNFVYiHzkwqQBwY9Fiug-TVigHg&oe=6B0753AD"
+  },
+  {
+   "plat": "Meta",
+   "title": "One Identity Layer App Kiosk Counter",
+   "head": "Learn more",
+   "score": 5,
+   "verdict": "Omnichannel angle is relevant but the value claim is thin and the CTA does nothing to advance the sale.",
+   "tags": [
+    "Vague Value",
+    "Weak CTA",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent-dfw6-1.xx.fbcdn.net/v/t39.35426-6/868225373_1652389310007595_3278865091625107884_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=IlXCfcsdG_sQ7kNvwEH2Xuc&_nc_oc=Adoy7HJsIXBZxFyiv6Rg3STub8anJLROhv9LagAtAu2YmD_YofHoj8Hy6Hlu7Ho4tpxkrCuVzXTW4eJBZ73GvcgM&_nc_zt=14&_nc_ht=scontent-dfw6-1.xx&_nc_gid=fGHmnGyflS3BjvW_yG_JyQ&_nc_ss=70180&oh=00_AQSM4sN7GeV8HtvbzprL5JVJRf683ugggf_fxMAmIEIetQ&oe=6B0751C7"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 7,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 8,
+   "fix": 3,
+   "best": 7
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Vague Launch",
+   "n": 2
+  },
+  {
+   "t": "Feature Without Why",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-25T00:01:12",
+ "known": [
+  "06b020b2",
+  "0814c0ef",
+  "1641695e",
+  "1ef35549",
+  "26db0aee",
+  "33f90ebc",
+  "36cf6016",
+  "3b843808",
+  "3fac8204",
+  "4e8e5d2a",
+  "4fc61a35",
+  "519144b8",
+  "602da61b",
+  "6e77d6a2",
+  "71d3204f",
+  "828dad79",
+  "86ae6142",
+  "9f1ca838",
+  "aa6c7739",
+  "aa9d9042",
+  "b7146f14",
+  "b9c04445",
+  "cadf870f",
+  "d27c0a8c",
+  "d4bc8661",
+  "e96b9d84"
+ ],
+ "sig": "f4f293a7b53762e6",
+ "gen": "2026-12-25T02:00:51Z"
+}

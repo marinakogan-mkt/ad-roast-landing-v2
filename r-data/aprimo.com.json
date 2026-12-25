@@ -4,36 +4,37 @@
  "domain": "aprimo.com",
  "buyer": "The core buyers are marketing technology and operations leaders (VP or Director of Marketing Operations, Marketing Technology, Brand, or Content Operations), digital asset managers or DAM administrators, and IT leaders who own the martech s",
  "to_fix": 8,
- "scored": 14,
- "avg": 6.3,
+ "scored": 16,
+ "avg": 6.2,
  "shown": [
+  {
+   "plat": "Google",
+   "title": "Leading DAM Technology",
+   "head": "Leading DAM Technology",
+   "score": 4,
+   "verdict": "Self-declared 'leading' claim and vague 'content lifecycle' body offer no specific outcome or proof.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14526631161360005684",
+   "fresh": true
+  },
   {
    "plat": "Google",
    "title": "Ready to see Aprimo in action?",
    "head": "Ready to see Aprimo in action?",
    "score": 4,
-   "verdict": "No value prop or pain point; pure brand name with a demo CTA does no selling.",
+   "verdict": "Generic demo invite with no value prop or proof to earn the click.",
    "tags": [
     "Vague Value",
     "No Proof",
     "Generic Hook"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/9421304966835322422"
-  },
-  {
-   "plat": "Google",
-   "title": "Digital Asset Management",
-   "head": "Digital Asset Management",
-   "score": 5,
-   "verdict": "Query match is solid but value prop stays vague with no specific outcome or proof.",
-   "tags": [
-    "Thin Outcome",
-    "Vague Offer",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/7437825519436752919"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12591795126478024566"
   },
   {
    "plat": "Google",
@@ -51,6 +52,35 @@
   },
   {
    "plat": "Google",
+   "title": "Digital Asset Management",
+   "head": "Digital Asset Management",
+   "score": 5,
+   "verdict": "Query match is solid but value prop stays vague with no specific outcome or proof.",
+   "tags": [
+    "Thin Outcome",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7437825519436752919"
+  },
+  {
+   "plat": "Google",
+   "title": "Aprimo Digital Asset Management",
+   "head": "Aprimo - Digital Asset Management",
+   "score": 5,
+   "verdict": "Broad platform list reads like a category page, not a compelling reason to act.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9843457702154973218",
+   "fresh": true
+  },
+  {
+   "plat": "Google",
    "title": "DAM Platforms and Solutions",
    "head": "DAM Platforms & Solutions",
    "score": 5,
@@ -62,34 +92,6 @@
    ],
    "fix": "",
    "img": "https://tpc.googlesyndication.com/archive/simgad/9707961042116507525"
-  },
-  {
-   "plat": "Google",
-   "title": "Enterprise DAM",
-   "head": "Enterprise DAM",
-   "score": 6,
-   "verdict": "Three concrete outcomes land well for the ICP but no proof or CTA to close the click.",
-   "tags": [
-    "Thin Outcome",
-    "No Proof",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/17183896394172828309"
-  },
-  {
-   "plat": "Google",
-   "title": "Compare Top DAM Platforms",
-   "head": "Compare Top DAM Platforms",
-   "score": 6,
-   "verdict": "Captures comparison-intent query well but Aprimo never asserts why it wins the comparison.",
-   "tags": [
-    "Off Query",
-    "Unbacked Claim",
-    "Weak CTA"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/15671130422720535055"
   }
  ],
  "hidden": [
@@ -111,7 +113,7 @@
   },
   {
    "plat": "Google",
-   "scored": 11,
+   "scored": 13,
    "fix": 8,
    "best": 8
   },
@@ -125,19 +127,19 @@
  "tags": [
   {
    "t": "No Proof",
-   "n": 6
+   "n": 7
   },
   {
    "t": "Weak CTA",
-   "n": 6
-  },
-  {
-   "t": "Vague Value",
-   "n": 3
+   "n": 5
   },
   {
    "t": "Generic Hook",
-   "n": 2
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 4
   },
   {
    "t": "Thin Outcome",
@@ -145,26 +147,28 @@
   },
   {
    "t": "Vague Offer",
-   "n": 1
+   "n": 2
   }
  ],
- "board_created": "2026-12-19T00:03:35",
+ "board_created": "2026-12-25T00:09:22",
  "known": [
-  "04f80dbc",
   "063f940a",
+  "3ee91f5c",
   "564578b6",
   "67e0c6c9",
-  "71b09c4d",
   "7c3bbdee",
   "8626c91e",
+  "8662e819",
   "891b6ea1",
+  "8b125674",
   "94c55e6d",
+  "a31c9b19",
+  "a8df1d19",
   "ad444e31",
   "ad8fbb5c",
   "cd4abfc9",
-  "d0c14349",
   "ec35d21a"
  ],
- "sig": "b13043e27724ef88",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "f5c09efa1f82f9b7",
+ "gen": "2026-12-25T02:00:51Z"
 }

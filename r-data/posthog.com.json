@@ -1,0 +1,135 @@
+{
+ "slug": "posthog.com",
+ "company": "PostHog",
+ "domain": "posthog.com",
+ "buyer": "Software engineers, product engineers, and product managers at startups and growth-stage B2B or B2C software companies who own a web or mobile product and are frustrated by fragmented tooling across analytics, session replay, error tracking",
+ "to_fix": 4,
+ "scored": 17,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "PostHog error tracking",
+   "head": "PostHog error tracking",
+   "score": 4,
+   "verdict": "Quirky analogy replaces any value proposition, leaving the buyer with nothing to act on.",
+   "tags": [
+    "No Value",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1476130391948275637"
+  },
+  {
+   "plat": "Google",
+   "title": "User behavior analytics.",
+   "head": "User behavior analytics.",
+   "score": 4,
+   "verdict": "Headline mirrors the query but the body is a forgettable tagline with no outcome, proof, or CTA.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15302418262910530572"
+  },
+  {
+   "plat": "Google",
+   "title": "Get PostHog error tracking",
+   "head": "Get PostHog error tracking",
+   "score": 5,
+   "verdict": "Customer-plus-code visibility is a real differentiator but the copy is repetitive and the CTA is implicit.",
+   "tags": [
+    "Thin Outcome",
+    "Weak CTA",
+    "Repetitive Copy"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1587253531410420163"
+  },
+  {
+   "plat": "Google",
+   "title": "PostHog log monitoring",
+   "head": "PostHog log monitoring",
+   "score": 5,
+   "verdict": "Category claim with no specific outcome or differentiator beyond an AI badge and a vague audience label.",
+   "tags": [
+    "Vague Value",
+    "Generic Claim",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15601891552507309938"
+  }
+ ],
+ "hidden": [],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 0,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "No Value",
+   "n": 1
+  },
+  {
+   "t": "Query Match",
+   "n": 1
+  },
+  {
+   "t": "No Differentiator",
+   "n": 1
+  }
+ ],
+ "board_created": "2026-12-25T00:09:43",
+ "known": [
+  "105f720e",
+  "410caeae",
+  "67679e6e",
+  "6c1440eb",
+  "6d0387cf",
+  "6ea4e7ba",
+  "71ae188f",
+  "92146fef",
+  "a751f795",
+  "c16ccf62",
+  "cb6586cb",
+  "daaec3f8",
+  "e249e3a8",
+  "e2a26a19",
+  "e30ad826",
+  "ef161df4"
+ ],
+ "sig": "287f90fd54765318",
+ "gen": "2026-12-25T02:00:51Z"
+}

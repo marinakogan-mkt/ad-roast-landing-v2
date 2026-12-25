@@ -3,8 +3,8 @@
  "company": "Kahua",
  "domain": "kahua.com",
  "buyer": "Capital Program Leaders, Program and Project Managers, Real Estate and Facilities Executives, General Contractors, Specialty Contractors, Defense Contractors, and IT, Finance, and Compliance teams at organizations that own, fund, or deliver",
- "to_fix": 11,
- "scored": 17,
+ "to_fix": 17,
+ "scored": 24,
  "avg": 5.9,
  "shown": [
   {
@@ -36,20 +36,6 @@
    "img": "https://media.licdn.com/dms/image/v2/D4D10AQGOZi0RnX_6xA/image-shrink_1280/B4DaJV6XgZGYAY-/0/1796737693924/Commercial_Ad_1png?e=2147483647&v=beta&t=PxXJzZtAFHWHzKGDL-Zvdv2ANAiaN8z1Q9JpRJ3TUCk"
   },
   {
-   "plat": "LinkedIn",
-   "title": "Protect Construction Margins",
-   "head": "Protect Construction Margins",
-   "score": 5,
-   "verdict": "Pain is real for GC segment but 'Built for builders' is generic with no differentiator or proof.",
-   "tags": [
-    "Good Segment Hook",
-    "Generic Hook",
-    "No Proof"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFB4JyEuPgxOw/image-shrink_1280/B4DaJV5HGqGcAc-/0/1796737364671/GC_Ad_1png?e=2147483647&v=beta&t=Wpc19C7ZiCQ1BmrO0lvQQkYgihkdEkqwh13Z2oKGU14"
-  },
-  {
    "plat": "Google",
    "title": "Project Management Platform Build Smarter",
    "head": "Project Management Platfrom - Build Smarter With Kahua - Learn The",
@@ -78,21 +64,45 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/6556256172630113373"
   },
   {
-   "plat": "Google",
-   "title": "Civil Construction Smart Management",
-   "head": "Civil Construction Software - Smart Construction Management",
+   "plat": "Meta",
+   "title": "One Platform for Capital Programs",
+   "head": "One platform for capital programs",
    "score": 5,
-   "verdict": "Broad category claim with no specific outcome or proof to earn the click.",
+   "verdict": "Right buyer, right pain, but no proof and CTA is missing from the ad unit.",
    "tags": [
-    "Generic Hook",
-    "Vague Offer",
-    "No Differentiator"
+    "No Proof",
+    "Weak CTA",
+    "Generic Hook"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/4901247605515958404"
+   "img": "https://scontent-cdg4-3.xx.fbcdn.net/v/t39.35426-6/915320240_2131875850868205_3261221407401769885_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=BtXApkdA8icQ7kNvwFUFsQ1&_nc_oc=Adpk6DFp4bJwc_HgpO3Xkj4yPwz_7In9RRPKruvgVpsQzSTQwr7G9LfAuDwuIexxu_Y&_nc_zt=14&_nc_ht=scontent-cdg4-3.xx&_nc_gid=QoBw3Viu9cArWlCNv0lRzg&_nc_ss=70389&oh=00_AQVl8YjKOoV2PUEFA1ZvecLUB8FDqQ6f4M2NrxPppyxg1A&oe=6B320A8E",
+   "fresh": true
+  },
+  {
+   "plat": "Meta",
+   "title": "Control Cost, Workflows, and Performance",
+   "head": "Built for Builders.",
+   "score": 6,
+   "verdict": "Clear category claim and visible CTA, but no proof and value stays at feature level.",
+   "tags": [
+    "No Proof",
+    "Feature Level",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://scontent-cdg4-3.xx.fbcdn.net/v/t39.35426-6/758964556_1213087941891211_6714680198622554016_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ns1s_a8_jhYQ7kNvwFASHay&_nc_oc=AdpolDHps_0g77LQI_lNdJ1poaGJN_RtWScEesOe1vtOt__YUEqD0LeecykzTwt4joQ&_nc_zt=14&_nc_ht=scontent-cdg4-3.xx&_nc_gid=6U6SumQ3R09H8aCbB08ZVw&_nc_ss=70389&oh=00_AQW7EKGNy8WAKvueubunKT3CMKDDbLc1AgV8dFekqcF9NA&oe=6B3210E6",
+   "fresh": true
   }
  ],
  "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
   {
    "plat": "Google",
    "score": 5
@@ -112,6 +122,18 @@
   {
    "plat": "LinkedIn",
    "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
   }
  ],
  "platforms": [
@@ -129,47 +151,54 @@
   },
   {
    "plat": "Meta",
-   "scored": 0,
-   "fix": 0,
-   "best": null
+   "scored": 7,
+   "fix": 6,
+   "best": 7
   }
  ],
  "tags": [
   {
    "t": "No Proof",
-   "n": 6
-  },
-  {
-   "t": "Generic Hook",
-   "n": 5
+   "n": 12
   },
   {
    "t": "Weak CTA",
-   "n": 5
+   "n": 8
   },
   {
-   "t": "Vague Offer",
-   "n": 4
+   "t": "Generic Hook",
+   "n": 7
   },
   {
    "t": "Vague Value",
-   "n": 4
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 5
   },
   {
    "t": "Segment Fit",
-   "n": 3
+   "n": 5
   }
  ],
- "board_created": "2026-12-19T10:02:42",
+ "board_created": "2026-12-25T00:06:46",
  "known": [
   "05a1b921",
   "248bc9d4",
   "26dd3e43",
   "286c4079",
+  "4253e46b",
   "44447d76",
   "48bcba8a",
+  "4ab53e6e",
+  "4b354e3b",
+  "4f23df07",
   "54cf9ca6",
+  "9193f300",
+  "9fcf89f7",
   "a4852b69",
+  "a838286c",
   "c83d5d7b",
   "d622c263",
   "d763a8a3",
@@ -180,6 +209,6 @@
   "f1a64a94",
   "fe34668e"
  ],
- "sig": "384d20960cd3fe4d",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "0446603fc4c0e74d",
+ "gen": "2026-12-25T02:00:51Z"
 }

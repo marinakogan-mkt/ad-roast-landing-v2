@@ -1,0 +1,186 @@
+{
+ "slug": "talon.one",
+ "company": "Talon.One",
+ "domain": "talon.one",
+ "buyer": "The buyer is a combination of Heads of Loyalty, CRM or Retention Marketers, Product Managers, and CTOs or Engineering leads at mid-market to enterprise consumer brands operating high-volume transaction environments across retail and ecommer",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Rising Star Award Winner",
+   "head": "I’m honored to have won the Rising Star Award at the Talon.One INCENTIVIZE Award",
+   "score": 4,
+   "verdict": "Award congratulations; little brand fluency and no clear buyer anchor.",
+   "tags": [],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGVSl2qyvGWLw/feedshare-shrink_1280/B4EaGxM9lJI8AI-/0/1793974327906?e=2147483647&v=beta&t=lY-kPDSxrvoSvyGDg8JZuH30FzVBZbAl4WbO21yUP4c"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "How to build brand value",
+   "head": "Brands rely on price reductions to drive revenue because customers want discount",
+   "score": 6,
+   "verdict": "Behavioral science angle is intriguing but asset preview is too thin to earn the download.",
+   "tags": [
+    "Weak Preview",
+    "No Asset Teaser",
+    "Broad Topic"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQEkb3XMTbCojw/feedshare-shrink_1280/B4EZ2Wr_VhJcAM-/0/1776349607632?e=2147483647&v=beta&t=SpPiy-jA70G5piyB8lUL5fO2LwKFHwyBPgaDUftdEmc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Peak season in numbers",
+   "head": "The average Black Friday discount rate increased to 26% as consumers turned to A",
+   "score": 6,
+   "verdict": "Timely data angle is relevant but zero preview of findings leaves no pull to click.",
+   "tags": [
+    "No Preview",
+    "Vague Asset",
+    "Relevant Topic"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D05AQHbIEddSX0Bbw/videocover-high/B4DaIx_Bm.JUBM-/0/1796170720822?e=2147483647&v=beta&t=oacmapCdUgbcIqocM_V-3EFzpoHVwaW0MjHNM9Dn504"
+  },
+  {
+   "plat": "Google",
+   "title": "Customer Loyalty Strategies",
+   "head": "Customer Loyalty Strategies",
+   "score": 5,
+   "verdict": "Headline targets an informational query but the body pitches a product, creating a split promise.",
+   "tags": [
+    "Split Promise",
+    "Off Query",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/14283724432844168835"
+  },
+  {
+   "plat": "Google",
+   "title": "Loyalty & Promotions API",
+   "head": "Loyalty & Promotions API",
+   "score": 5,
+   "verdict": "Headline targets technical buyers well but body repeats the same generic claim with no differentiator or CTA.",
+   "tags": [
+    "Good Role Signal",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13807112905989367534"
+  },
+  {
+   "plat": "Google",
+   "title": "Talon.One Promotion Software",
+   "head": "Talon.One Promotion Software",
+   "score": 5,
+   "verdict": "Category-level headline and vague outcome claim miss the specific pain that separates Talon.One from generic promo tools.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/9389632522945728304"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 9,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Thin Outcome",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "Relevant Query",
+   "n": 2
+  },
+  {
+   "t": "Split Promise",
+   "n": 1
+  }
+ ],
+ "board_created": "2026-12-25T00:01:24",
+ "known": [
+  "0a6833d7",
+  "14279fc9",
+  "1882d833",
+  "2a6b45ca",
+  "492ce607",
+  "4edd60fe",
+  "86068bac",
+  "89571828",
+  "975d3de6",
+  "99e80613",
+  "a470c1ca",
+  "ab7a2483",
+  "c6a80980",
+  "cd6c1499",
+  "e0998cd6",
+  "e39db8e4",
+  "f24759b2",
+  "f97cce54"
+ ],
+ "sig": "aa5717ec2cd5d7ca",
+ "gen": "2026-12-25T02:00:51Z"
+}
