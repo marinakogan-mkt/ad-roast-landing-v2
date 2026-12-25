@@ -1724,7 +1724,7 @@
        sent from here: the person copies the message, downloads the GIF or opens their phone's share sheet. */
     const ShareGif = ({ result, platform, brand }) => {
       const id = (((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || '');
-      const [open, setOpen] = useState(false); const [st, setSt] = useState('loading'); const [msg, setMsg] = useState(''); const [note, setNote] = useState('');
+      const [open, setOpen] = useState(() => /[?&]share=gif\b/.test(window.location.search)); const [st, setSt] = useState('loading'); const [msg, setMsg] = useState(''); const [note, setNote] = useState('');
       const plat = /google/i.test(platform || '') ? 'Google' : /meta|facebook|instagram/i.test(platform || '') ? 'Meta' : /linkedin/i.test(platform || '') ? 'LinkedIn' : '';
       const reportUrl = 'https://www.adroast.in/report/' + id;
       useEffect(() => { if (open && !msg) setMsg('Quick before and after of your ' + (plat ? plat + ' ' : '') + 'ad: same format, sharper headline, copy and CTA. Full roast: ' + reportUrl); }, [open]);
