@@ -3,9 +3,9 @@
  "company": "Doofinder",
  "domain": "doofinder.com",
  "buyer": "eCommerce store owners, heads of eCommerce, digital directors, SEO leads, and merchandising managers at online retailers running Shopify, WooCommerce, Magento, BigCommerce, PrestaShop, or custom storefronts, typically with catalogs large en",
- "to_fix": 7,
- "scored": 21,
- "avg": 6.8,
+ "to_fix": 12,
+ "scored": 29,
+ "avg": 6.6,
  "shown": [
   {
    "plat": "LinkedIn",
@@ -37,31 +37,33 @@
   },
   {
    "plat": "Google",
-   "title": "AI for Your E-Commerce Search",
-   "head": "AI for Your E-Commerce Search",
-   "score": 5,
-   "verdict": "Broad category claim with no specific outcome, proof, or differentiated hook.",
+   "title": "Doofinder Brand Name Only",
+   "head": "Doofinder",
+   "score": 3,
+   "verdict": "Brand name as headline wastes high-intent query, no value signal at all.",
    "tags": [
-    "Generic Hook",
     "Vague Offer",
-    "No Proof"
+    "Thin Outcome",
+    "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/8337542083333264393"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16891585785455116476",
+   "fresh": true
   },
   {
    "plat": "Google",
-   "title": "AI Search for eCommerce",
-   "head": "AI Search for eCommerce",
-   "score": 6,
-   "verdict": "Query-matched headline but body stays generic with no specific outcome.",
+   "title": "DooFinder for Magento",
+   "head": "Now: DooFinder for Magento",
+   "score": 5,
+   "verdict": "Platform match is good but 'top search technology' is vague and proof is absent.",
    "tags": [
-    "On Query",
     "Vague Offer",
-    "Good Sitelinks"
+    "Thin Outcome",
+    "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/376073521695732144"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16319285122257970498",
+   "fresh": true
   },
   {
    "plat": "Meta",
@@ -75,98 +77,127 @@
     "Weak CTA"
    ],
    "fix": "",
-   "img": "https://scontent-msp1-1.xx.fbcdn.net/v/t39.35426-6/749161398_2271885566880491_8091100014925087363_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ctgEH5Zyt8EQ7kNvwGcUyxW&_nc_oc=AdqVoyVQcRgMBPLtOXBxnnqPfDFUS20e0rPsfxJkkc90Apap75LsSk6g8TqzA_l6xr4&_nc_zt=14&_nc_ht=scontent-msp1-1.xx&_nc_gid=TSQsKv7VCsIKSuMRJDU0gA&_nc_ss=70389&oh=00_AQX5hwzbJu1tBa2Jg0kOQab86kXzJMn-G1yq8TCGK960kQ&oe=6B282ECB"
+   "img": "https://scontent.fyqm1-1.fna.fbcdn.net/v/t39.35426-6/749161398_2271885566880491_8091100014925087363_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=iCdfZquCsb0Q7kNvwFLfBov&_nc_oc=AdoVHqLknZlwxjTRrmJGAhtTnE_QVCp_ormcoUy9OERwyOEIEuR-pu9gvgcGYSLe5gucMjd4uwKqU3MW5wlIC1au&_nc_zt=14&_nc_ht=scontent.fyqm1-1.fna&_nc_gid=_CR0tyBTqvwCjF9scI50Fw&_nc_ss=70389&oh=00_AQWGa3LPntQdUylXlAli3hm27tbve2L4SrCU6pcAb8sN5Q&oe=6B324A4B"
   },
   {
-   "plat": "Meta",
-   "title": "Turn Visits into Sales Today",
-   "head": "Turn Visits into Sales Today",
-   "score": 6,
-   "verdict": "Headline promises conversion but body reverts to feature list with no specific outcome or proof.",
+   "plat": "Google",
+   "title": "WooCommerce Smart Search Bar Filter",
+   "head": "WooCommerce Smart Search Bar - WooCommerce Product Filter",
+   "score": 5,
+   "verdict": "Query match is solid but body copy is generic and no outcome or trial offer is stated.",
    "tags": [
-    "Weak Value",
-    "Feature List",
-    "Clear CTA"
+    "Vague Offer",
+    "Thin Outcome",
+    "Weak CTA"
    ],
    "fix": "",
-   "img": "https://scontent-msp1-1.xx.fbcdn.net/v/t39.35426-6/914355266_1127115723265655_4945545640484877184_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=O2WB5njDz4UQ7kNvwEuJ1L4&_nc_oc=AdoCqDwVFODseCljMpi7uEBHaTTDAm8JXhJ0lMU9QCeg4V2fqES5vvCWHeoRxQrDzw0&_nc_zt=14&_nc_ht=scontent-msp1-1.xx&_nc_gid=i3PgIeAloHmfIpWCG_QFrQ&_nc_ss=70389&oh=00_AQXrH17GASyw6JmFt4VVhAlTI-pO6LOJqQ2ekpD-U4cmXg&oe=6B28404B"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8920673402349464465",
+   "fresh": true
   }
  ],
  "hidden": [
   {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
    "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
    "score": 6
   }
  ],
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 5,
-   "fix": 3,
+   "scored": 6,
+   "fix": 4,
    "best": 8
   },
   {
    "plat": "Google",
-   "scored": 5,
-   "fix": 2,
-   "best": 7
+   "scored": 12,
+   "fix": 7,
+   "best": 8
   },
   {
    "plat": "Meta",
    "scored": 11,
-   "fix": 2,
+   "fix": 1,
    "best": 8
   }
  ],
  "tags": [
   {
-   "t": "No Proof",
-   "n": 5
-  },
-  {
-   "t": "Generic Hook",
-   "n": 3
-  },
-  {
-   "t": "Weak CTA",
-   "n": 3
+   "t": "Thin Outcome",
+   "n": 7
   },
   {
    "t": "Vague Offer",
-   "n": 2
+   "n": 6
   },
   {
-   "t": "Thin Outcome",
-   "n": 2
+   "t": "Weak CTA",
+   "n": 6
   },
   {
-   "t": "Vague Value",
-   "n": 1
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak Differentiator",
+   "n": 2
   }
  ],
- "board_created": "2026-12-18T15:01:00",
+ "board_created": "2026-12-25T15:03:49",
  "known": [
   "0ff4e84c",
-  "3389d925",
+  "111c561e",
+  "22e3c7c9",
+  "28b144c3",
   "34bd4158",
+  "37dbabd2",
   "4d349f93",
   "52177f9f",
   "68f7ef7b",
   "6b6a8006",
   "84764bd9",
   "88c5355b",
-  "92afeefc",
+  "89c86891",
+  "934b5e2a",
   "935e1194",
+  "9807411c",
   "9e752e64",
   "a2b44197",
-  "a4756b02",
   "ad35012a",
   "c25fab7a",
-  "c88e5b89",
+  "c2dc49df",
   "cd194ba2",
   "cfed4f42",
+  "de01aa48",
+  "e86bd2af",
+  "e9a2c1c4",
+  "fd9f0691",
   "ff233d23"
  ],
- "sig": "60ed481c56debfc9",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "2a2c9f671d9c4e8b",
+ "gen": "2026-12-26T02:02:31Z"
 }
