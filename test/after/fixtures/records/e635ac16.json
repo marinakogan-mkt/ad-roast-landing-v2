@@ -1,0 +1,118 @@
+{
+ "platform": "linkedin",
+ "company": "Snyk",
+ "website": "https://snyk.io",
+ "landingUrl": "https://snyk.io/",
+ "adUrl": "https://www.linkedin.com/ad-library/detail/1479976156",
+ "isVideo": false,
+ "adCopy": "Your developers ship code faster than your security team can review it. This 6-step guide introduces methods that close that gap, from foundational visibility to automated governance that scales. | Headline: Follow these steps toward effective AI code governance | CTA: Learn more",
+ "adHeadline": "Follow these steps toward effective AI code governance",
+ "adCta": "Learn more",
+ "result": {
+  "fix_kit": {
+   "bar_headlines": [
+    {
+     "angle": "what you get",
+     "text": "Get the guide to governing what your coding agents produce",
+     "why": "Guide on governing coding agent output"
+    },
+    {
+     "angle": "mechanism",
+     "text": "See how to bring coding agents and MCP servers under policy",
+     "why": "Methods for governing agents under policy"
+    },
+    {
+     "angle": "objection",
+     "text": "Read how AppSec can close the gap without slowing releases down",
+     "why": "Methods to close the AppSec gap"
+    }
+   ],
+   "body": "Code that ships faster than security can review it can carry flaws into your apps. Snyk independently checks the code from your coding agents and fixes the issues in it.",
+   "ctas": [
+    "Download the 6-step guide",
+    "Get your copy of the framework"
+   ],
+   "button_cta": "Learn More",
+   "button_cta_reason": "The button the ad already runs: the titles under the image are written for it.",
+   "creative_headlines": [
+    {
+     "angle": "Proof",
+     "text": "From visibility to automated governance, mapped in 6 steps",
+     "score": 7,
+     "why": "Pulls the real mechanism named in post, concrete claim, not a repeat of Title lines."
+    },
+    {
+     "angle": "pain: review backlog grows as ",
+     "text": "AI-generated code arrives faster than your security team can review it"
+    },
+    {
+     "angle": "result: governance applied aut",
+     "text": "Automated checks keep pace with developers shipping AI-written code"
+    }
+   ],
+   "creative_fix": {
+    "headline_before": "Stabilize, Optimize, Scale: A Prescriptive Path for AI Security",
+    "overlay_after": "Six steps. One framework. Real control.",
+    "why": "Drops vague consultant verbs, leads with the concrete step count readers actually want.",
+    "headline_after": "From visibility to automated governance, mapped in 6 steps",
+    "title_rects": [
+     {
+      "x": 0.085,
+      "y": 0.255,
+      "w": 0.42,
+      "h": 0.1,
+      "text": "Stabilize,"
+     },
+     {
+      "x": 0.085,
+      "y": 0.365,
+      "w": 0.74,
+      "h": 0.1,
+      "text": "Optimize, Scale:"
+     },
+     {
+      "x": 0.085,
+      "y": 0.46,
+      "w": 0.65,
+      "h": 0.1,
+      "text": "A Prescriptive Path"
+     },
+     {
+      "x": 0.085,
+      "y": 0.555,
+      "w": 0.5,
+      "h": 0.1,
+      "text": "for AI Security"
+     }
+    ],
+    "title_rects_usage": {
+     "in": 1087,
+     "out": 179,
+     "model": "claude-haiku-5-5"
+    }
+   },
+   "landing_page_headlines": [
+    "Your developers outpace your security review, here's the fix",
+    "Six steps to govern AI-generated code at scale",
+    "Snyk found a 240 euro item sold for one cent, see how"
+   ],
+   "landing_page_subheads": [
+    "Download the framework security teams use to add visibility and control without slowing down shipping.",
+    "A practical path from zero visibility to automated governance, built for teams shipping AI-generated code.",
+    "Real attack chains, real fixes. See how continuous testing catches what scanners miss, then get the framework."
+   ],
+   "landing_page_headline": "Your developers outpace your security review, here's the fix",
+   "landing_page_subhead": "Download the framework security teams use to add visibility and control without slowing down shipping.",
+   "rationale": "",
+   "headlines": [
+    "Get the guide to governing what your coding agents produce",
+    "See how to bring coding agents and MCP servers under policy",
+    "Read how AppSec can close the gap without slowing releases down"
+   ],
+   "bar_headline": "Your team ships AI code faster than you can review it",
+   "creative_headlines_generated": true,
+   "body_why": "",
+   "bar_rules": 2
+  }
+ }
+}

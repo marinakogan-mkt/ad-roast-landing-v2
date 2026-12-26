@@ -1,0 +1,159 @@
+{
+ "_doc": "After-image font library (SIL OFL 1.1 only). Built by scripts/build_after_fonts.py. after-dom.js loads these faces lazily; family names are prefixed ARF so they never clash with page fonts.",
+ "faces": [
+  {
+   "family": "ARF Inter",
+   "file": "Inter-opsz-wght.woff2",
+   "weight": "100 900",
+   "bytes": 876452
+  },
+  {
+   "family": "ARF DM Sans",
+   "file": "DMSans-opsz-wght.woff2",
+   "weight": "100 1000",
+   "bytes": 240004
+  },
+  {
+   "family": "ARF Plus Jakarta Sans",
+   "file": "PlusJakartaSans-VariableFont_wght.woff2",
+   "weight": "200 800",
+   "bytes": 175984
+  },
+  {
+   "family": "ARF Wix Madefor Display",
+   "file": "WixMadeforDisplay-wght.woff2",
+   "weight": "400 800",
+   "bytes": 159588
+  },
+  {
+   "family": "ARF Montserrat",
+   "file": "Montserrat-wght.woff2",
+   "weight": "100 900",
+   "bytes": 744776
+  },
+  {
+   "family": "ARF Poppins",
+   "file": "Poppins-Light.woff2",
+   "weight": "300",
+   "bytes": 161840
+  },
+  {
+   "family": "ARF Poppins",
+   "file": "Poppins-Regular.woff2",
+   "weight": "400",
+   "bytes": 160224
+  },
+  {
+   "family": "ARF Poppins",
+   "file": "Poppins-Medium.woff2",
+   "weight": "500",
+   "bytes": 158480
+  },
+  {
+   "family": "ARF Poppins",
+   "file": "Poppins-SemiBold.woff2",
+   "weight": "600",
+   "bytes": 157216
+  },
+  {
+   "family": "ARF Poppins",
+   "file": "Poppins-Bold.woff2",
+   "weight": "700",
+   "bytes": 155904
+  }
+ ],
+ "families": [
+  {
+   "family": "ARF Inter",
+   "classes": [
+    "grotesque",
+    "neo-grotesque"
+   ],
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ]
+  },
+  {
+   "family": "ARF DM Sans",
+   "classes": [
+    "geometric",
+    "grotesque"
+   ],
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ]
+  },
+  {
+   "family": "ARF Plus Jakarta Sans",
+   "classes": [
+    "geometric",
+    "rounded"
+   ],
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ]
+  },
+  {
+   "family": "ARF Wix Madefor Display",
+   "classes": [
+    "humanist",
+    "grotesque"
+   ],
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ]
+  },
+  {
+   "family": "ARF Montserrat",
+   "classes": [
+    "geometric",
+    "wide"
+   ],
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ]
+  },
+  {
+   "family": "ARF Poppins",
+   "classes": [
+    "geometric",
+    "rounded"
+   ],
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+   ]
+  }
+ ],
+ "compressed": false
+}

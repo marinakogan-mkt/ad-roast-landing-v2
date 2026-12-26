@@ -1,0 +1,108 @@
+{
+ "platform": "linkedin",
+ "company": "Kanopy Security",
+ "website": "kanopysecurity.com",
+ "landingUrl": "https://kanopysecurity.com/shadow-ai-governance/",
+ "adUrl": "https://www.linkedin.com/ad-library/detail/1578208304",
+ "isVideo": false,
+ "adCopy": "Overprivileged Agents Are Your Next Breach. Detect over-permissioned agents, embedded business data, and public exposure, automatically. Get a free 90-day Shadow AI assessment.",
+ "adHeadline": "",
+ "adCta": "",
+ "result": {
+  "fix_kit": {
+   "headlines": [
+    "See where citizen-built agents connect to more than tasks need",
+    "Watch how Kanopy spots a summarizer that can also send email",
+    "Get quick-fix actions for agents connected beyond their task"
+   ],
+   "body": "An agent built only to summarize may also send email with your enterprise data. Kanopy shows what each agent can reach, watches what it does and stops what it shouldn't.",
+   "ctas": [
+    "Get your free 90-day assessment",
+    "See your shadow AI footprint"
+   ],
+   "button_cta": "Request Demo",
+   "button_cta_reason": "The offer is a scoped assessment engagement, not self-serve signup, so Request Demo matches the sales-assisted next step better than Learn More.",
+   "landing_page_headline": "Find every overprivileged AI agent before it becomes a breach.",
+   "landing_page_subhead": "Kanopy maps agents, permissions, and data paths across Copilot Studio, Salesforce, UiPath, and ServiceNow, starting with a free 90-day assessment.",
+   "rationale": "Carries the ad's breach urgency and the assessment offer straight onto the page instead of dropping into generic platform branding, closing the promise gap.",
+   "creative_headlines": [
+    {
+     "angle": "excess access",
+     "text": "AI agents can quietly reach systems no one reviewed or approved"
+    },
+    {
+     "angle": "data exposure",
+     "text": "Business data stored inside agent configurations can leak without notice"
+    },
+    {
+     "angle": "public exposure",
+     "text": "Agents left publicly reachable can expose internal data to outsiders"
+    }
+   ],
+   "creative_fix": {
+    "headline_before": "Hardcoded Secrets. Overprivileged Agents. Suspicious Skills.",
+    "overlay_after": "",
+    "why": "Each option mirrors the post copy's single threat (overprivileged agents), fixing the mismatch flagged in the roast, using only stated facts.",
+    "title_rects": [
+     {
+      "x": 0.045,
+      "y": 0.225,
+      "w": 0.745,
+      "h": 0.1,
+      "text": "Hardcoded Secrets."
+     },
+     {
+      "x": 0.045,
+      "y": 0.315,
+      "w": 0.835,
+      "h": 0.1,
+      "text": "Overprivileged Agents."
+     },
+     {
+      "x": 0.045,
+      "y": 0.405,
+      "w": 0.615,
+      "h": 0.1,
+      "text": "Suspicious Skills."
+     }
+    ],
+    "title_rects_usage": {
+     "in": 2362,
+     "out": 142,
+     "model": "claude-haiku-5-5"
+    },
+    "headline_after": "AI agents can quietly reach systems no one reviewed or approved"
+   },
+   "creative_headlines_generated": true,
+   "body_why": "",
+   "bar_headlines": [
+    {
+     "angle": "mechanism",
+     "text": "See where citizen-built agents connect to more than tasks need",
+     "why": "View of agents with excess connections"
+    },
+    {
+     "angle": "proof by example",
+     "text": "Watch how Kanopy spots a summarizer that can also send email",
+     "why": "Demo of an excess permission example"
+    },
+    {
+     "angle": "what you get",
+     "text": "Get quick-fix actions for agents connected beyond their task",
+     "why": "Remediation buttons and guidance"
+    }
+   ],
+   "landing_page_headlines": [
+    "Find every overprivileged AI agent before it becomes a breach.",
+    "See which agents can reach data they should never touch",
+    "Start with a free 90-day Shadow AI assessment"
+   ],
+   "landing_page_subheads": [
+    "Kanopy maps agents, permissions, and data paths across Copilot Studio, Salesforce, UiPath, and ServiceNow, starting with a free 90-day assessment.",
+    "Kanopy surfaces over-permissioned agents, business data embedded in agent configurations, and publicly exposed endpoints across your connected platforms.",
+    "The assessment runs without a long procurement cycle, so your security team gets a clear map of agent access within the first 90 days."
+   ],
+   "bar_rules": 2
+  }
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "platform": "meta",
+ "company": "Figma",
+ "website": "https://www.figma.com",
+ "landingUrl": "https://weave.figma.com/",
+ "adUrl": "https://www.facebook.com/ads/library/?id=1095379736280932",
+ "isVideo": false,
+ "adCopy": "Primary text: Generate, edit, and refine with pro tools, then turn what works into a workflow your whole team can reuse. That's Figma Weave.\nHeadline: Chat with our team to learn more\nCTA: Book Now\nImage text: \"Figma Weave. A node-based canvas for generative AI.\" (node graph generating a cap product image)",
+ "adHeadline": "",
+ "adCta": "",
+ "result": {
+  "fix_kit": {
+   "headlines": [
+    "Save what works for reuse",
+    "Edit outputs with pro tools",
+    "Generate and refine visuals"
+   ],
+   "body": "AI images get lost when nobody can retrace the steps. Figma Weave saves them as a workflow your whole team can reuse.",
+   "ctas": [
+    "Try Figma Weave free",
+    "See the node canvas in"
+   ],
+   "button_cta": "Sign Up",
+   "button_cta_reason": "The LP's own primary action is self-serve 'Start Now', so a sales-call button like Book Now adds friction that doesn't match the product's actual funnel.",
+   "landing_page_headline": "Every AI model, one canvas, final assets fast",
+   "landing_page_subhead": "Generate, edit, and refine with Kling, Runway, Luma and more, then ship without switching tools.",
+   "rationale": "Replaces vague branding ('Artistic Intelligence') and a mismatched demo CTA with concrete product mechanics and a CTA that matches the self-serve reality of the LP.",
+   "creative_headlines": [
+    {
+     "angle": "Objection",
+     "text": "Built for one creator, not a shared team workflow",
+     "score": 8,
+     "why": "Names the team-claim gap directly, concrete to this product, no cliche, thumbnail-readable."
+    },
+    {
+     "angle": "Outcome",
+     "text": "Prompt it, mock it, ship the final asset",
+     "score": 7,
+     "why": "States concrete outcome from the visual flow, differs from post and headline, one idea."
+    },
+    {
+     "angle": "retracing lost steps",
+     "text": "When nobody can retrace AI image steps, the good version gets lost"
+    }
+   ],
+   "creative_fix": {
+    "headline_before": "A node-based canvas for generative AI.",
+    "overlay_after": "",
+    "why": "Each leads with a different hook, uses only the given copy facts, and surfaces the reusable-workflow benefit missing visually.",
+    "title_rects": [
+     {
+      "x": 0.06,
+      "y": 0.205,
+      "w": 0.67,
+      "h": 0.1,
+      "text": "A node-based"
+     },
+     {
+      "x": 0.06,
+      "y": 0.3,
+      "w": 0.31,
+      "h": 0.08,
+      "text": "canvas"
+     },
+     {
+      "x": 0.06,
+      "y": 0.37,
+      "w": 0.83,
+      "h": 0.085,
+      "text": "for generative AI."
+     }
+    ],
+    "title_rects_usage": {
+     "in": 532,
+     "out": 127,
+     "model": "claude-haiku-5-5"
+    },
+    "headline_after": "Built for one creator, not a shared team workflow"
+   },
+   "creative_headlines_generated": true,
+   "body_why": "Benefit Specificity 4/10: states the pain, then the concrete reuse outcome.",
+   "bar_headlines": [
+    {
+     "angle": "mechanism",
+     "text": "Save what works for reuse",
+     "why": "Save working processes to run again"
+    },
+    {
+     "angle": "what you get",
+     "text": "Edit outputs with pro tools",
+     "why": "Hands-on editing of generated visuals"
+    },
+    {
+     "angle": "offer",
+     "text": "Generate and refine visuals",
+     "why": "Start creating and refining imagery"
+    }
+   ],
+   "landing_page_headlines": [
+    "Every AI model, one canvas, final assets fast",
+    "Retrace every AI step, reuse it across the team",
+    "Turn one good generation into a repeatable workflow"
+   ],
+   "landing_page_subheads": [
+    "Generate, edit, and refine with Kling, Runway, Luma and more, then ship without switching tools.",
+    "Every generation is saved as a node-based workflow, so anyone on your team can trace how an image was made and run it again.",
+    "Build the chain once on a single canvas, then hand it to designers, engineers, and product managers to reuse on the next asset."
+   ],
+   "bar_rules": 2
+  }
+ }
+}

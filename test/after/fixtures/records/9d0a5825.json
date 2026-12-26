@@ -1,0 +1,106 @@
+{
+ "platform": "meta",
+ "company": "Atlassian (Jira)",
+ "website": "https://www.atlassian.com/software/jira",
+ "landingUrl": "https://www.atlassian.com/software/jira",
+ "adUrl": "https://www.facebook.com/ads/library/?id=2034203607490479",
+ "isVideo": false,
+ "adCopy": "Primary text: Jira helps teams stay in sync with seamless collaboration and true alignment.\nHeadline: The #1 project collaboration tool\nDescription: Get started in Jira\nCTA: Sign Up\nImage text: \"Stay in sync with Jira. The #1 project collaboration tool\" (Venn diagram of three circles, Atlassian Jira logo)",
+ "adHeadline": "",
+ "adCta": "",
+ "result": {
+  "fix_kit": {
+   "headlines": [
+    "Orchestrate AI in one place",
+    "Align engineering with IT",
+    "Swap silos for one place"
+   ],
+   "body": "Silos across engineering, marketing and IT mean manual handoffs. Jira lets you orchestrate work and AI agents in one place.",
+   "ctas": [
+    "See agents work inside Jira",
+    "Orchestrate your teams free"
+   ],
+   "button_cta": "Sign Up",
+   "button_cta_reason": "The LP flow is a frictionless work-email signup, so Sign Up matches intent better than a harder Learn More or Get Quote ask.",
+   "landing_page_headline": "Turn plans into agent-ready tasks",
+   "landing_page_subhead": "Orchestrate work across your team and agents, with complete context.",
+   "rationale": "The ad currently undersells Jira as generic collaboration software while the LP has already repositioned around AI agent orchestration, a much stronger and more differentiated hook worth surfacing earlier.",
+   "creative_headlines": [
+    {
+     "angle": "Outcome",
+     "text": "Turn plans into tasks your agents can run",
+     "score": 8,
+     "why": "New vs today's headline, concrete mechanism, rooted in LP gap, no cliche"
+    },
+    {
+     "angle": "Pain",
+     "text": "Cross-team work breaks down, not just out of sync",
+     "score": 7,
+     "why": "Names real pain missing from ad, concrete, distinct from post's sync claim"
+    },
+    {
+     "angle": "Objection",
+     "text": "Jira now runs tasks, not just tracks them",
+     "score": 7,
+     "why": "Answers mismatch objection, concrete claim, differs from generic collaboration line"
+    }
+   ],
+   "creative_fix": {
+    "headline_before": "Stay in sync with Jira",
+    "overlay_after": "",
+    "why": "",
+    "title_rects": [
+     {
+      "x": 0.22,
+      "y": 0.115,
+      "w": 0.56,
+      "h": 0.075,
+      "text": "Stay in sync"
+     },
+     {
+      "x": 0.29,
+      "y": 0.19,
+      "w": 0.42,
+      "h": 0.075,
+      "text": "with Jira"
+     }
+    ],
+    "title_rects_usage": {
+     "in": 532,
+     "out": 90,
+     "model": "claude-haiku-5-5"
+    }
+   },
+   "creative_headlines_generated": true,
+   "body_why": "Benefit specificity 3/10: names the silo pain and the AI orchestration outcome.",
+   "bar_headlines": [
+    {
+     "angle": "mechanism",
+     "text": "Orchestrate AI in one place",
+     "why": "Jira account to coordinate AI agents"
+    },
+    {
+     "angle": "what you get",
+     "text": "Align engineering with IT",
+     "why": "A shared place for both groups"
+    },
+    {
+     "angle": "objection",
+     "text": "Swap silos for one place",
+     "why": "One place instead of separate silos"
+    }
+   ],
+   "landing_page_headlines": [
+    "Turn plans into agent-ready tasks",
+    "Less manual handoff between teams",
+    "One place to plan, track and run work"
+   ],
+   "landing_page_subheads": [
+    "Orchestrate work across your team and agents, with complete context.",
+    "Engineering, marketing and IT can share one view of work, so handoffs stop being a bottleneck.",
+    "Plan the work, track progress and let AI agents pick up tasks with the context they need."
+   ],
+   "bar_rules": 2
+  }
+ }
+}

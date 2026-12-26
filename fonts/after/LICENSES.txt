@@ -1,0 +1,42 @@
+Fonts in this folder are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Copyright and license strings below are read from each font file's own name table.
+
+Inter (Inter[opsz,wght].ttf)
+  Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org https://openfontlicense.org
+
+DM Sans (DMSans[opsz,wght].ttf)
+  Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL https://scripts.sil.org/OFL
+
+Plus Jakarta Sans (PlusJakartaSans-VariableFont_wght.ttf)
+  Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL https://scripts.sil.org/OFL
+
+Wix Madefor Display (WixMadeforDisplay[wght].ttf)
+  Copyright 2021 The Wix Madefor Project Authors (https://github.com/wix/wixmadefor/)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL https://scripts.sil.org/OFL
+
+Montserrat (Montserrat[wght].ttf)
+  Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org https://openfontlicense.org
+
+Poppins (Poppins-Light.ttf)
+  Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL https://scripts.sil.org/OFL
+
+Poppins (Poppins-Regular.ttf)
+  Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL https://scripts.sil.org/OFL
+
+Poppins (Poppins-Medium.ttf)
+  Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL https://scripts.sil.org/OFL
+
+Poppins (Poppins-SemiBold.ttf)
+  Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL https://scripts.sil.org/OFL
+
+Poppins (Poppins-Bold.ttf)
+  Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+  License: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL https://scripts.sil.org/OFL

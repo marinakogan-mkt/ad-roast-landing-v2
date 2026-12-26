@@ -13,6 +13,9 @@ import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
 import { RULES_VERSION, enforceCharBudget, resolvePlatform, canonicalPlatform } from './_platform-rules.js';
 import { seeMore } from './_platform-rules.js';
+import { fixKitLimits } from './_platform-rules.js';
+import { recordUsage } from './_usage.js';
+import { AFTER_CAPTURE_VERSION, AFTER_CAPTURE_MODEL, MOCK_CAPTURES, validateCapture, captureLayers, afterPayload, afterHeadline } from './_after-capture.js';
 import { copyPass, bodyOnlyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage, fixAcronyms } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
 import { fieldsToFill, fillFields, FIELDS_FILL_VERSION } from './_fields-fill.js';
@@ -487,6 +490,54 @@ export default async function handler(req, res) {
   const { id } = req.query;
   if (!id) {
     return res.status(400).json({ error: 'Missing report ID' });
+  }
+
+  /* AFTER IMAGE, NEW METHOD (26 Dec 2026, ped-1226-generador-imagenes-dom-rerender-preview; api/_after-capture.js).
+     PREVIEW ONLY: on production this answers 404 and does nothing. Returns the layer capture + the headline, copy and
+     per-platform limits the browser renderer (after-dom.js) needs. The live Haiku capture runs only with AFTER_DOM_CAPTURE=1,
+     a human UA, its own daily cap (AFTER_DOM_CAP, default 40) and a lock, once per roast (cached roast:aftercap:v1:<id>).
+     Without the switch (and always under PRUEBA=1) only the 4 hand-written captures are served: $0. */
+  if (req.query.action === 'after-capture') {
+    if (process.env.VERCEL_ENV === 'production') return res.status(404).json({ ok: false, err: 'off' });
+    res.setHeader('Cache-Control', 'no-store');
+    if (isPrivateReport(id)) return res.status(404).json({ ok: false, err: 'private' });
+    try {
+      const raw = await redis.get(`roast:report:${id}`);
+      const rec = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : null;
+      if (!rec || !rec.result) return res.status(404).json({ ok: false, err: 'noreport' });
+      const pay = (cap, src) => res.status(200).json({ ...afterPayload(rec, cap, { fixKitLimits, resolvePlatform }), source: src });
+      if (!afterHeadline(rec)) return res.status(200).json({ ok: false, refuse: true, err: 'no_creative_fix' });
+      const ck = `roast:aftercap:v${AFTER_CAPTURE_VERSION}:${id}`;
+      let cached = null; try { const c = await redis.get(ck); cached = c ? (typeof c === 'string' ? JSON.parse(c) : c) : null; } catch (e) {}
+      if (cached && cached.capture) return pay(cached.capture, 'cache');
+      if (cached && cached.refuse) return res.status(200).json({ ok: false, refuse: true, err: cached.err, source: 'cache' });
+      const live = process.env.AFTER_DOM_CAPTURE === '1' && process.env.PRUEBA !== '1' && process.env.ANTHROPIC_API_KEY;
+      if (!live) {
+        if (MOCK_CAPTURES[id]) { const v = validateCapture(MOCK_CAPTURES[id]); return v.ok ? pay(v.capture, 'mock') : res.status(200).json({ ok: false, refuse: true, err: v.err, source: 'mock' }); }
+        return res.status(200).json({ ok: false, refuse: true, err: 'capture_off_in_this_preview' });
+      }
+      if (isBotUA(req.headers['user-agent']) || NOT_HUMAN_UA.test(String(req.headers['user-agent'] || ''))) return res.status(200).json({ ok: false, refuse: true, err: 'bot' });
+      const dk = 'usage:aftercap:' + new Date().toISOString().slice(0, 10);
+      const cap = parseInt(process.env.AFTER_DOM_CAP || '40', 10) || 40;
+      let used = 0; try { used = parseInt((await redis.get(dk)) || '0', 10) || 0; } catch (e) {}
+      if (used >= cap) return res.status(200).json({ ok: false, refuse: true, err: 'daily_cap' });
+      const lk = 'roast:aftercap:lock:' + id; let got = false;
+      try { got = (await redis.set(lk, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
+      if (!got) return res.status(200).json({ ok: false, refuse: true, err: 'busy_retry' });
+      try {
+        let b64 = rec.adScreenshot || ''; let mime = rec.adScreenshotType || '';
+        if (!b64 && rec.adCreativeKey) { try { const craw = await redis.get(`roast:creative:${id}`); const cc = craw ? (typeof craw === 'string' ? JSON.parse(craw) : craw) : null; if (cc && cc.b64) { b64 = cc.b64; mime = cc.type || mime; } } catch (e) {} }
+        if (!b64) return res.status(200).json({ ok: false, refuse: true, err: 'noimage' });
+        const out = await captureLayers(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
+        try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {}
+        try { recordUsage('after-capture', AFTER_CAPTURE_MODEL, { input_tokens: out.usage.in, output_tokens: out.usage.out }); } catch (e) {}
+        console.log(`[AdRoast] after-capture id=${id} ok=${out.ok} err=${out.err || ''} tok_in=${out.usage.in} tok_out=${out.usage.out} usd=${(out.cost_usd || 0).toFixed(5)}`);
+        if (out.ok) { try { await redis.set(ck, JSON.stringify({ capture: out.capture, ts: new Date().toISOString(), usage: out.usage }), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} return pay(out.capture, 'haiku'); }
+        // a refusal is cached too (the image will not change); a transport error is not, so the next open may retry
+        if (out.refuse || /^(keys|missing|background|swap|fit_x|move|keep|logo_box|font)/.test(String(out.err))) { try { await redis.set(ck, JSON.stringify({ refuse: true, err: out.err, ts: new Date().toISOString() }), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
+        return res.status(200).json({ ok: false, refuse: true, err: out.err });
+      } finally { try { await redis.del(lk); } catch (e) {} }
+    } catch (e) { return res.status(200).json({ ok: false, refuse: true, err: 'exc' }); }
   }
 
   /* Serve a report's ad creative as a raw image (base64 stored inline -> decoded bytes; or a
