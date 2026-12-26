@@ -10,7 +10,7 @@ import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform,
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
 import { attachFixCase } from './_fix-case.js';
 import { copyPass, applyCopyPass, bodyComplete, distinctTitleFromImage } from './_copy-pass.js';
-import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom, creativeRequired } from './_platform-rules.js';
+import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom, creativeRequired, enforceCharBudget } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
 import { fillFields, FIELDS_FILL_VERSION, FIELDS_FILL_MODEL } from './_fields-fill.js';
@@ -1315,6 +1315,14 @@ Return the JSON object defined in the output contract. All fields required.`;
               if (ff.ok && ff.calls) parsed.fields_fill_inline = FIELDS_FILL_VERSION;
             }
           } catch (e) { console.error('[AdRoast] fixkit-fields error:', e && e.message); }
+          /* CHARACTER BUDGET GATE (Marina, voice 26 Dec 2026, ped-1226-roast-titulos-dentro-del-limite): the copy pass and
+             the field fill run after enforceFixKit, so the final count happens here, zero tokens: every proposed title,
+             image line, CTA, description and body is held to its platform's no-truncation length and the fix kit
+             carries fix_kit.char_budget with each count. */
+          try {
+            const cb = enforceCharBudget(parsed.fix_kit, { platform, format: adFormat });
+            if (cb) console.log(`[AdRoast] fixkit-budget platform=${cb.platform} checked=${cb.checked} over_before=${cb.over_before} fixed=${cb.fixed.map((x) => x.field + ':' + x.action).join('|')} all_within=${cb.all_within}`);
+          } catch (e) { console.error('[AdRoast] fixkit-budget error:', e && e.message); }
         }
 
         console.log('[AdRoast] LP score:', parsed.landing_page_roast.overall_score);

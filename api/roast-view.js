@@ -11,7 +11,7 @@ import { isPrivateReport, readSessionCookie, PORTAL_ROLES } from './auth/_allowl
 import { roastVer } from './_roast-version.js';
 import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
-import { RULES_VERSION } from './_platform-rules.js';
+import { RULES_VERSION, enforceCharBudget } from './_platform-rules.js';
 import { seeMore } from './_platform-rules.js';
 import { copyPass, bodyOnlyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage, fixAcronyms } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
@@ -981,6 +981,9 @@ export default async function handler(req, res) {
 
       // Title under the creative is never the headline inside the image (Marina 23 Dec 2026); in memory, no model, nothing saved.
       try { if (viewResult && viewResult.fix_kit) { viewResult = { ...viewResult, fix_kit: { ...viewResult.fix_kit } }; { const f = viewResult.fix_kit; const ctx = [f.creative_fix && f.creative_fix.headline_before, f.landing_page_headline, f.landing_page_subhead, f.body, rec.adCopy].join(' '); const fx = (x) => (x && typeof x === 'object') ? { ...x, text: fixAcronyms(x.text, ctx) } : fixAcronyms(x, ctx); for (const k of ['bar_headlines', 'headlines', 'creative_headlines']) if (Array.isArray(f[k])) f[k] = f[k].map(fx); if (Array.isArray(f.creative_headlines)) f.creative_headlines = f.creative_headlines.map((x) => (x && typeof x === 'object') ? { ...x, text: String(x.text || '').replace(/\s*[.。]+$/, '') } : String(x || '').replace(/\s*[.。]+$/, '')); } distinctTitleFromImage(viewResult.fix_kit, rec.company || viewResult.company || ''); } } catch (e) {}
+      /* CHARACTER BUDGET GATE on the served copy (Marina, 26 Dec 2026): old and new roasts alike, every proposed line the
+         buyer sees fits its platform's no-truncation length; zero tokens, the saved record is not changed. */
+      try { if (viewResult && viewResult.fix_kit) { viewResult = { ...viewResult, fix_kit: { ...viewResult.fix_kit } }; const f = viewResult.fix_kit; for (const k of ['bar_headlines', 'headlines', 'creative_headlines', 'ctas', 'descriptions']) if (Array.isArray(f[k])) f[k] = f[k].slice(); if (f.creative_fix && typeof f.creative_fix === 'object') f.creative_fix = { ...f.creative_fix }; enforceCharBudget(f, { platform: rec.platform || viewResult.platform || '', format: rec.adFormat || '' }); } } catch (e) {}
       return res.status(200).json({
         result: viewResult,
         see_more: (() => { try { return seeMore(rec.platform || (rec.result && rec.result.platform) || 'linkedin', rec.adFormat || ''); } catch (e) { return null; } })(),

@@ -13,7 +13,7 @@
 import { CLAIM_CRITERIA, TITLE_RULE, CREATIVE_RULE, BODY_RULE, examplesBlock, barButton, titleVsButton, barTitleProblem, landingExcerpt, COPY_RULES_VERSION, bodyMin, bodyWeakEnd, bodyNumbersNotInSource } from './_copy-rules.js';
 export { bodyMin, BODY_TARGET_MIN } from './_copy-rules.js';
 export { barButton, titleVsButton } from './_copy-rules.js';
-import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
+import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies, CREATIVE_WORDS, creativeWordCount, budgetBasisLine } from './_platform-rules.js';
 
 export const COPY_PASS_VERSION = 1;
 /* Sonnet 5.5 by default (Marina, 25 Dec 2026, card adroast-1223-miercoles option 2). Before: Opus 5.5, because on the
@@ -247,7 +247,7 @@ export async function copyPass(rec, { apiKey, model, withCreative = null, call =
   if (withCreative == null) withCreative = !!l.creative && (Array.isArray(fk.creative_headlines) && fk.creative_headlines.length > 0 || !!(fk.creative_fix && fk.creative_fix.headline_before));
   const knownBrands = Array.isArray(rec.result && rec.result.named_third_parties) ? rec.result.named_third_parties : [];
   const avoid = [fk.creative_fix && fk.creative_fix.headline_before, rec.adHeadline, fk.landing_page_headline].filter(Boolean);
-  const user = `Platform: ${platform}\nLIMITS:\n${limitsLine(l, withCreative)}\n\nROAST:\n${roastBrief(rec)}`;
+  const user = `Platform: ${platform}\n${budgetBasisLine(platform, format)}\nLIMITS:\n${limitsLine(l, withCreative)}\n\nROAST:\n${roastBrief(rec)}`;
   const usage = { in: 0, out: 0 };
   let calls = 0;
   let res = await call(SYSTEM, user, { apiKey, model });

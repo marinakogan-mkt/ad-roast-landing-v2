@@ -10,7 +10,7 @@
    both when it applies a change). */
 const RULES = /*RULES-JSON-START*/{
   "version": "2026-12-11",
-  "last_checked": "2026-10-31",
+  "last_checked": "2026-12-26",
   "visible_before_see_more": {
     "why": "fix_kit.body is written to show COMPLETE before the feed's see-more cut (Marina, voice 21 Dec 2026), not to the platform maximum.",
     "linkedin": "150 characters show before 'see more' (LinkedIn official, linkedin.com/help/lms/answer/a426534); max 3000. Measured 23 Dec 2026 on 71 real LinkedIn ads: body 75 to 2870 chars, median 243, 87% longer than 125. Marina 23 Dec: what shows before 'see more' is the size to write everywhere. So fix_kit.body targets 130 to 180 characters as ONE paragraph with no line breaks, complete sentences, message inside the first 150, never cut; hard cap 3000. (Replaces the 125 phone-column rule of 23 Dec.)",
@@ -24,6 +24,7 @@ const RULES = /*RULES-JSON-START*/{
     "linkedin-single-image": "https://www.linkedin.com/help/lms/answer/a426534",
     "linkedin-ads-policy": "https://www.linkedin.com/legal/ads-policy",
     "meta-ads-guide": "https://www.facebook.com/business/ads-guide",
+    "meta-feed-image": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed",
     "meta-ads-policy": "https://transparency.meta.com/policies/ad-standards/"
   },
   "limits": {
@@ -119,7 +120,8 @@ const RULES = /*RULES-JSON-START*/{
     "- VISUAL-COPY MATCH on Google: for a Google SEARCH ad this dimension is headline-to-description-to-path coherence, never a visual. It stays that way EVEN when the ad arrives as a text-rendered search-result CARD image (a screenshot of the search result): that card IS the text ad, not a visual creative, so never score it \"no product shot\", \"just text\", or \"static card\", and never dock it for lacking imagery. Only a true Google Display or Demand Gen banner (real photography, illustration or product imagery) has a visual creative to score."
   ],
   "limits_status": {
-    "meta": "Meta 125/40/30 are the recommended lengths from Meta's ads guide (soft, in-feed truncation, not a rejection). PENDING: confirm against the official page before treating them as final; the Nov 2026 branch used 27/27.",
+    "meta": "Meta 125/40/30 score the ROASTED ad (soft, in-feed truncation, not a rejection). Checked live 26 Dec 2026 on the Facebook feed image ads guide (source_urls.meta-feed-image): Text Recommendations = primary text 50-150 characters, headline 27 characters, no description figure, no published hard maximum. The copy AdRoast WRITES uses 27 (limits.fix_kit.meta) and 125 for the body.",
+    "verified_2026_12_26": "Checked live 26 Dec 2026 (ped-1226-roast-titulos-dentro-del-limite). LinkedIn a426534: intro 150 to avoid truncation, 3000 max; headline 70 to avoid truncation, 200 max; description 100, 300 max. Google 7684791: headline 30, description 90, path 15 (hard, CJK counts 2). Meta: headline 27 and primary 50-150 are recommendations only. enforceCharBudget holds generated copy to the no-truncation figure.",
     "fix_kit": "Lengths AdRoast's OWN generated copy must fit, per platform. String values point at limits.<platform>.<key> so a spec-page update reaches the fix kit too; \"@key\" points at another key of the same profile; numbers are AdRoast rules (creative_headline 76 and creative_overlay 40 = legibility on the image (3 lines at phone-thumbnail size), not a platform limit). headline is also the limit of bar_headlines (LinkedIn, Meta).",
     "landing_copy": "AdRoast rules for the landing hero it writes (fix_kit.landing_page_headline(s) and landing_page_subhead(s)), the same on every platform: a hero headline a buyer reads in one glance (<= 90) and a subhead of one or two sentences (<= 200). Not a platform limit.",
     "fix_kit_meta_headline": "DECIDED (Marina, 11 dic 2026, card adroast-1211-fixkit-meta-limite): 27 = Meta's official headline length. limits.fix_kit.meta.headline is the ONLY place the Meta headline limit of generated copy lives (bar_headlines, headlines mirror, ctas via @headline)."
@@ -220,6 +222,16 @@ export function creativeRequired(l, { hasImage = false, isVideo = false } = {}) 
 
 /* The short per-request block for the USER message (the system prompt stays byte-identical, so
    the prompt cache is not broken). ~110-150 tokens. */
+/* One line, per platform, that tells the writer which figure is the budget (the no-truncation length) and
+   which is only the platform's hard maximum, so "200 allowed" never reads as "200 is fine" (Marina, 26 Dec 2026). */
+export function budgetBasisLine(platform, format) {
+  const l = fixKitLimits(platform, format);
+  const L = RULES.limits;
+  if (l.key.startsWith('google')) return `CHARACTER BUDGET (Google, hard: over = the ad will not save): headline ${L.google.headline}, description ${L.google.description}, display path ${L.google.display_path}; spaces and punctuation count, CJK characters count 2.`;
+  if (l.key === 'linkedin') return `CHARACTER BUDGET (LinkedIn: write to the no-truncation length, the hard maximum only says what saves): headline under the image ${L.linkedin.headline_truncate} (hard max ${L.linkedin.headline_max}), intro text ${L.linkedin.intro_truncate} before "see more" (hard max ${L.linkedin.intro_max}), description ${L.linkedin.description_truncate} (hard max ${L.linkedin.description_max}). Every title, CTA and image line you propose fits its budget; spaces and punctuation count.`;
+  return `CHARACTER BUDGET (Meta: recommended lengths, no published hard maximum, the feed cuts the rest): headline ${l.headline}, primary text ${L.meta.primary_visible} before "see more". Every title, CTA and image line you propose fits its budget; spaces and punctuation count.`;
+}
+
 export function fixKitLimitsPrompt(platform, format, opts = {}) {
   const l = fixKitLimits(platform, format);
   const name = { google_search: 'Google SEARCH ad (RSA)', google_display: 'Google DISPLAY / Demand Gen ad', linkedin: 'LinkedIn single image ad', meta: 'Meta (Facebook / Instagram) feed ad' }[l.key];
@@ -259,7 +271,7 @@ export function fixKitLimitsPrompt(platform, format, opts = {}) {
     l.landing_subhead ? `landing subheads at ${bud(l.landing_subhead)} or fewer` : '',
   ].filter(Boolean).join(', ');
   const firm = ` HARD BUDGETS (the system rejects anything over its maximum, so aim under): write ${budgets}. Count the characters of each string (spaces and punctuation count) BEFORE you answer and shorten any that is over its budget. All headline options (under the image, on the image, landing) must start with different first words and share no two content words. Never use a company, product or person name other than the advertiser's own.`;
-  return `FIX KIT LIMITS (${name}${l.hard ? ', hard limits: over = rejected' : ', over = cut off in the feed'}): ${parts.join('; ')}. ANGLES: ${fam.includes(' and ') ? `inside ${fam} each family uses` : `${fam} use`} 3 DIFFERENT named angles, and no option repeats or nearly repeats (same key words) any other option of either family or landing_page_headline. No third-party brand, customer, partner, competitor or ranking list in any fix field, rationale, experiment, next step, quick win or disconnect fix.${firm}`;
+  return `${budgetBasisLine(platform, format)}\nFIX KIT LIMITS (${name}${l.hard ? ', hard limits: over = rejected' : ', over = cut off in the feed'}): ${parts.join('; ')}. ANGLES: ${fam.includes(' and ') ? `inside ${fam} each family uses` : `${fam} use`} 3 DIFFERENT named angles, and no option repeats or nearly repeats (same key words) any other option of either family or landing_page_headline. No third-party brand, customer, partner, competitor or ranking list in any fix field, rationale, experiment, next step, quick win or disconnect fix.${firm}`;
 }
 
 /* Third-party names a generated fix might use. Marina's rule (23 nov 2026, kept 11 dec): an
@@ -712,4 +724,140 @@ export function trimFixKit(fixKit, violations, { platform, format, company = '',
   if (creativeRequired(l, { hasImage, isVideo }) && !familyItems(fk.creative_headlines).length && !(fk.creative_fix && fk.creative_fix.headline_after)) needsRewrite = true;
   if (needsRewrite) fk.needs_rewrite = true;
   return { trimmed: [...trimmed], needsRewrite };
+}
+
+/* ===== CHARACTER BUDGET GATE (Marina, voice 26 Dec 2026 11:52, ped-1226-roast-titulos-dentro-del-limite:
+   "make sure that the product itself, like our roast, proposes titles within the character budget").
+   The generator already gets the limits in its prompt (fixKitLimitsPrompt, copy pass limitsLine), and
+   enforceFixKit / copyPass re-ask once when a line is over. But passes that run AFTER that check (copy pass,
+   acronym fix, field fill, view-time edits) used to reach the buyer with no final count. This is the last,
+   zero-token gate, run on every fix kit we save AND every fix kit we serve:
+     - counts every proposed ad field the way the platform counts it (adLen: Google CJK = 2);
+     - the budget is the NO-TRUNCATION figure (what the buyer sees whole), never the hard maximum:
+       LinkedIn title 70 (hard 200), intro 150 before "see more" (hard 3000; AdRoast body target per
+       limits.fix_kit.linkedin), Meta headline 27 (no published hard max), primary 125, Google 30 / 90 (hard);
+     - a title / CTA / description / image line over budget is dropped when another option fits, else cut at a
+       word boundary without a dangling connector; the body keeps whole sentences only (never a cut sentence);
+     - writes fix_kit.char_budget = { platform, checked, over_before, fixed, all_within, fields[] } so the
+       output itself shows each line's count against its budget and the platform's hard maximum.
+   Mutates fk, returns the report. Landing hero lines are AdRoast's own rule (limits.landing_copy), not a
+   platform's: reported, never cut here (trimFixKit owns them). */
+const _DANGLE = /\b(a|an|the|and|or|but|nor|of|to|for|with|without|at|by|from|as|into|onto|than|your|our|their|its|his|her|my|so|that|because|while|which|when|where|who|plus|via|per|yet|is|are|was|were|be|will|can|in|on|across|about|over|under|before|after|through|within|instead|using|every|each|any|no|not)$/i;
+/* A line cut to max without cutting a word: first the longest clause that fits (before ", so / with / by / across /
+   for / before / without / while / and / instead of / that / which"), when it keeps at least 55% of the budget and
+   4 words; else the longest run of whole words, with any dangling connector or article removed. '' when nothing fits. */
+const _CLAUSE = /,|;|\s(?=(?:so|with|without|by|across|for|before|after|while|and|instead of|because|that|which|through|using|from)\s)/gi;
+export function wordFit(text, max, key) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!max || adLen(t, key) <= max) return t;
+  const tidy = (c) => { c = c.replace(/[\s,;:\-\u2013\u2014]+$/, ''); while (_DANGLE.test(c) && c.includes(' ')) c = c.replace(/\s+\S+$/, '').replace(/[\s,;:]+$/, ''); return _DANGLE.test(c) ? '' : c; };
+  let clause = '';
+  for (const m of t.matchAll(_CLAUSE)) {
+    const c = tidy(t.slice(0, m.index));
+    if (c && adLen(c, key) <= max && adLen(c, key) > adLen(clause, key)) clause = c;
+  }
+  if (clause && adLen(clause, key) >= max * 0.55 && clause.split(' ').length >= 4) return clause;
+  const words = t.split(' ');
+  while (words.length > 1) {
+    words.pop();
+    const c = tidy(words.join(' '));
+    if (c && adLen(c, key) <= max) return c;
+  }
+  return '';
+}
+function _fitSentences(text, max, key) {
+  let acc = '';
+  for (const s of String(text || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).filter(Boolean)) {
+    const next = acc ? acc + ' ' + s : s;
+    if (adLen(next, key) > max) break;
+    acc = next;
+  }
+  return acc;
+}
+/* Platform hard maximum behind each budget (null = the platform publishes none). */
+function _hardMax(lkey, field) {
+  const L = RULES.limits;
+  if (lkey.startsWith('google')) return field === 'body' || field === 'descriptions' ? L.google.description : (field === 'creative_headlines' || field === 'creative_fix.overlay_after' ? null : L.google.headline);
+  if (lkey === 'linkedin') return field === 'body' ? L.linkedin.intro_max : (field === 'creative_headlines' || field === 'creative_fix.overlay_after' ? null : L.linkedin.headline_max);
+  return null; // Meta: recommended lengths only
+}
+export function enforceCharBudget(fk, { platform, format } = {}) {
+  if (!fk || typeof fk !== 'object') return null;
+  const l = fixKitLimits(platform, format);
+  const key = l.key;
+  const google = key.startsWith('google');
+  const fields = [];
+  const fixed = [];
+  let overBefore = 0;
+  const txt = (x) => (x && typeof x === 'object' ? String(x.text || '') : String(x || ''));
+  const setTxt = (x, t) => (x && typeof x === 'object' ? { ...x, text: t } : t);
+  const list = (field, max) => {
+    const arr = fk[field];
+    if (!max || !Array.isArray(arr) || !arr.length) return;
+    const over = arr.map((x) => adLen(txt(x), key) > max);
+    const nOver = over.filter(Boolean).length;
+    overBefore += nOver;
+    let next = arr;
+    if (nOver) {
+      const keepIdx = arr.map((_, i) => i).filter((i) => !over[i]);
+      if (keepIdx.length) {
+        next = keepIdx.map((i) => arr[i]);
+        arr.forEach((x, i) => { if (over[i]) fixed.push({ field, index: i, action: 'dropped', len: adLen(txt(x), key), max, text: txt(x) }); });
+        if (field === 'headlines') for (const side of ['headline_angles', 'headline_whys']) if (Array.isArray(fk[side]) && fk[side].length === arr.length) fk[side] = keepIdx.map((i) => fk[side][i]);
+      } else {
+        next = arr.map((x, i) => { const cut = wordFit(txt(x), max, key); fixed.push({ field, index: i, action: cut ? 'cut_at_word' : 'emptied', len: adLen(txt(x), key), max, text: txt(x), after: cut }); return setTxt(x, cut); }).filter((x) => txt(x));
+      }
+      fk[field] = next;
+    }
+    next.forEach((x, i) => fields.push({ field, index: i, len: adLen(txt(x), key), max, hard_max: _hardMax(key, field) }));
+  };
+  const textField = google ? 'headlines' : 'bar_headlines';
+  list(textField, l.headline);
+  if (!google && Array.isArray(fk.bar_headlines)) {
+    // the plain mirrors follow the surviving bar titles
+    fk.headlines = fk.bar_headlines.map(txt);
+    fk.bar_headline = fk.headlines[0] || null;
+  } else if (!google) list('headlines', l.headline);
+  if (l.creative && l.creative_headline) list('creative_headlines', l.creative_headline);
+  if (l.descriptions) list('descriptions', l.description);
+  list('ctas', l.cta);
+  if (fk.creative_fix && typeof fk.creative_fix === 'object') {
+    const cr = Array.isArray(fk.creative_headlines) ? fk.creative_headlines.map(txt).filter(Boolean) : [];
+    if (cr.length) fk.creative_fix.headline_after = cr[0];
+    const ov = String(fk.creative_fix.overlay_after || '');
+    if (ov && l.creative_overlay) {
+      if (adLen(ov, key) > l.creative_overlay) { overBefore++; const cut = wordFit(ov, l.creative_overlay, key); fixed.push({ field: 'creative_fix.overlay_after', index: null, action: cut ? 'cut_at_word' : 'emptied', len: adLen(ov, key), max: l.creative_overlay, text: ov, after: cut }); fk.creative_fix.overlay_after = cut; }
+      fields.push({ field: 'creative_fix.overlay_after', index: null, len: adLen(fk.creative_fix.overlay_after, key), max: l.creative_overlay, hard_max: null });
+    }
+  }
+  const body = String(fk.body || '');
+  if (body && l.body) {
+    if (adLen(body, key) > l.body) {
+      overBefore++;
+      let cut = _fitSentences(body, l.body, key);
+      if (!cut && google && Array.isArray(fk.descriptions)) { const k = fk.descriptions.findIndex((d) => d && adLen(d, key) <= l.body); if (k >= 0) cut = fk.descriptions.splice(k, 1)[0]; }
+      fixed.push({ field: 'body', index: null, action: cut ? 'whole_sentences' : 'emptied', len: adLen(body, key), max: l.body, text: body, after: cut });
+      fk.body = cut;
+      if (!cut) fk.needs_rewrite = true;
+    }
+    fields.push({ field: 'body', index: null, len: adLen(fk.body, key), max: l.body, hard_max: _hardMax(key, 'body'), ...(l.body_hook ? { visible_before_see_more: l.body_hook } : {}) });
+  }
+  for (const f of ['landing_page_headline', 'landing_page_subhead']) {
+    const t = String(fk[f] || '');
+    if (t) fields.push({ field: f, index: null, len: [...t].length, max: f.endsWith('headline') ? l.landing_headline : l.landing_subhead, hard_max: null, rule: 'adroast' });
+  }
+  if (!familyItems(fk[textField]).length && !(Array.isArray(fk.headlines) && fk.headlines.length)) fk.needs_rewrite = true;
+  const adFields = fields.filter((x) => x.rule !== 'adroast');
+  const report = {
+    platform: key,
+    basis: 'no-truncation length (the buyer sees the whole line); hard_max = the platform maximum, null when none is published',
+    checked: adFields.length,
+    over_before: overBefore,
+    fixed,
+    all_within: adFields.every((x) => !x.max || x.len <= x.max),
+    fields,
+    verified: RULES.last_checked,
+  };
+  fk.char_budget = report;
+  return report;
 }
