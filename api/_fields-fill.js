@@ -5,7 +5,7 @@
    (3) landing page: 3 headlines and 3 subheads (option 1 is today's landing_page_headline / landing_page_subhead, kept as is).
    ONE small Haiku call, once, saved (rec.fields_fill = FIELDS_FILL_VERSION), own daily counter. Texts that already exist are
    never changed. Nothing is saved unless every requested part passed the same rules as the rest of the fix kit. */
-import { fixKitLimits, adLen, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
+import { fixKitLimits, adLen, CREATIVE_WORDS, creativeWordCount , resolvePlatform } from './_platform-rules.js';
 import { checkCopy, barButton, modelParams } from './_copy-pass.js';
 import { CLAIM_CRITERIA, landingExcerpt } from './_copy-rules.js';
 import { similar } from './_creative-lazy.js';
@@ -23,9 +23,9 @@ const DASH = /[\u2013\u2014]|\s-\s|--/;
 export function fieldsToFill(rec, { creativeOwed = false } = {}) {
   const r = rec && rec.result; const fk = r && r.fix_kit;
   if (!fk || typeof fk !== 'object') return null;
-  const platform = rec.platform || r.platform || 'meta';
+  const platform = (resolvePlatform(rec) || 'meta');
   const l = fixKitLimits(platform, rec.adFormat || '');
-  const google = platform === 'google_search' || platform === 'google';
+  const google = /google|youtube/.test(String(platform));
   const need = {};
   // (1) bar titles with angle: only where the platform has the bar under the image
   if (!google && l.bar !== false && !(Array.isArray(fk.bar_headlines) && fk.bar_headlines.length >= 3)) {
@@ -82,7 +82,7 @@ export async function fillFields(rec, { apiKey, model, call = callHaiku, creativ
   if (!need) return { ok: true, applied: {}, usage: { in: 0, out: 0 }, calls: 0 };
   if (!apiKey && call === callHaiku) return { ok: false, err: 'nokey', applied: {}, usage: { in: 0, out: 0 }, calls: 0 };
   const fk = rec.result.fix_kit;
-  const platform = rec.platform || rec.result.platform || 'meta';
+  const platform = (resolvePlatform(rec) || 'meta');
   const l = fixKitLimits(platform, rec.adFormat || '');
   const { sys, user } = buildPrompt(rec, need, platform);
   const { obj, usage, err } = await call(sys, user, { apiKey, model: model || process.env.FIXKIT_FILL_MODEL || FIXKIT_FILL_DEFAULT() });

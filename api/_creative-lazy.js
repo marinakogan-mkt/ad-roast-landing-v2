@@ -6,7 +6,7 @@
 // so it never runs again. Live product feature => the paid product API (not Max). Scores and every other
 // field stay untouched. Options come from the roast's own findings (ad copy, headline, CTA, the visual
 // description and the roast's visual/headline critique), never from outside facts.
-import { fixKitLimits, adLen, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
+import { fixKitLimits, adLen, CREATIVE_WORDS, creativeWordCount , resolvePlatform } from './_platform-rules.js';
 import { wordTrimTo, isDangling } from './_fixkit-lazy.js';
 import { bodyComplete, fitWholeSentences, fixAcronyms, checkCopy } from './_copy-pass.js';
 import { barButton, CLAIM_CRITERIA } from './_copy-rules.js';
@@ -18,7 +18,7 @@ export function owesCreativeHeadlines(rec) {
   const fk = r && r.fix_kit;
   if (!fk || typeof fk !== 'object') return false;
   if (Array.isArray(fk.creative_headlines) && fk.creative_headlines.some((x) => x && String(x.text || x).trim())) return false;
-  const platform = rec.platform || r.platform || 'meta';
+  const platform = (resolvePlatform(rec) || 'meta');
   const l = fixKitLimits(platform, rec.adFormat || '');
   if (!l.creative || !l.creative_headline) return false;
   if (rec.isVideo) return false;
@@ -28,7 +28,7 @@ export function owesCreativeHeadlines(rec) {
 export async function generateCreativeHeadlines(rec, { apiKey, model } = {}) {
   model = model || process.env.FIXKIT_CREATIVE_MODEL || CREATIVE_MODEL_DEFAULT;
   const r = rec.result || {};
-  const platform = rec.platform || r.platform || 'meta';
+  const platform = (resolvePlatform(rec) || 'meta');
   const l = fixKitLimits(platform, rec.adFormat || '');
   const max = l.creative_headline;
   const issues = (Array.isArray(r.issues) ? r.issues : []).filter((i) => i && /visual|headline|creative|image/i.test(String(i.title || '')))
@@ -92,7 +92,7 @@ export function danglingFields(rec) {
 
 export async function repairDangling(rec, { apiKey, model } = {}) {
   const fk = rec.result.fix_kit;
-  const platform = rec.platform || rec.result.platform || 'meta';
+  const platform = (resolvePlatform(rec) || 'meta');
   const l = fixKitLimits(platform, rec.adFormat || '');
   const items = danglingFields(rec);
   const usage = { in: 0, out: 0 };
@@ -136,8 +136,8 @@ export const TITLES_FIX_VERSION = 2;
 export function titlesToFix(rec) {
   const fk = rec && rec.result && rec.result.fix_kit;
   if (!fk || typeof fk !== 'object') return null;
-  const platform = rec.platform || rec.result.platform || 'meta';
-  const google = platform === 'google_search' || platform === 'google';
+  const platform = (resolvePlatform(rec) || 'meta');
+  const google = /google|youtube/.test(String(platform));
   const f = Array.isArray(fk[google ? 'headlines' : 'bar_headlines']) ? (google ? 'headlines' : 'bar_headlines') : (Array.isArray(fk.headlines) ? 'headlines' : null);
   if (!f || !fk[f].length) return null;
   const titles = fk[f].map((x) => ({ text: txt(x) }));
@@ -152,7 +152,7 @@ export async function fixTitles(rec, { apiKey, model } = {}) {
   const sh = titlesToFix(rec); if (!sh) return { ok: true, added: 0, calls: 0, usage: { in: 0, out: 0 } };
   if (!apiKey) return { ok: false, err: 'nokey', added: 0, calls: 0, usage: { in: 0, out: 0 } };
   const fk = rec.result.fix_kit;
-  const platform = rec.platform || rec.result.platform || 'meta';
+  const platform = (resolvePlatform(rec) || 'meta');
   const l = fixKitLimits(platform, rec.adFormat || '');
   model = model || process.env.FIXKIT_FILL_MODEL || 'claude-sonnet-5-6'; // Sonnet since 24 Dec 2026 (Marina: one model above Haiku for titles)
   const arr = fk[sh.field];
@@ -215,7 +215,7 @@ export function similar(a, b) {
 export function owesCreativePass(rec) {
   const r = rec && rec.result; const fk = r && r.fix_kit;
   if (!fk || typeof fk !== 'object' || rec.creative_pass === CREATIVE_PASS_VERSION) return false;
-  const platform = rec.platform || r.platform || 'meta';
+  const platform = (resolvePlatform(rec) || 'meta');
   const l = fixKitLimits(platform, rec.adFormat || '');
   if (!l.creative || !l.creative_headline || rec.isVideo) return false;
   return !!(rec.adScreenshot || rec.adCreativeKey);
@@ -224,7 +224,7 @@ export function owesCreativePass(rec) {
 export async function creativePass(rec, { apiKey, model, b64, mime } = {}) {
   model = model || process.env.FIXKIT_CREATIVE_MODEL || CREATIVE_MODEL_DEFAULT;
   const r = rec.result || {}; const fk = r.fix_kit || {};
-  const platform = rec.platform || r.platform || 'meta';
+  const platform = (resolvePlatform(rec) || 'meta');
   const l = fixKitLimits(platform, rec.adFormat || '');
   const img = String(b64 || rec.adScreenshot || '').replace(/^data:[^,]+,/, '');
   if (!img) return { ok: false, err: 'noimage', usage: { in: 0, out: 0 } };

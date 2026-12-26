@@ -25,7 +25,126 @@ const RULES = /*RULES-JSON-START*/{
     "linkedin-ads-policy": "https://www.linkedin.com/legal/ads-policy",
     "meta-ads-guide": "https://www.facebook.com/business/ads-guide",
     "meta-feed-image": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed",
-    "meta-ads-policy": "https://transparency.meta.com/policies/ad-standards/"
+    "meta-ads-policy": "https://transparency.meta.com/policies/ad-standards/",
+    "linkedin-carousel": "https://www.linkedin.com/help/lms/answer/88137",
+    "linkedin-carousel-specs": "https://business.linkedin.com/advertise/ads/sponsored-content/carousel-ads/specs",
+    "linkedin-video": "https://www.linkedin.com/help/lms/answer/a424737",
+    "linkedin-document": "https://www.linkedin.com/help/lms/answer/a493903",
+    "linkedin-message": "https://www.linkedin.com/help/lms/answer/a425533",
+    "linkedin-conversation": "https://www.linkedin.com/help/lms/answer/a426057",
+    "linkedin-text": "https://www.linkedin.com/help/lms/answer/a423705",
+    "linkedin-event-specs": "https://business.linkedin.com/advertise/ads/sponsored-content/event-ads/specs",
+    "meta-feed-link-clicks": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed/link-clicks",
+    "meta-stories": "https://www.facebook.com/business/ads-guide/update/image/facebook-story/outcome-sales",
+    "meta-reels": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+    "meta-carousel": "https://www.facebook.com/business/ads-guide/update/carousel",
+    "google-sitelinks": "https://support.google.com/google-ads/answer/2375416",
+    "google-callouts": "https://support.google.com/google-ads/answer/6079510",
+    "google-display": "https://support.google.com/google-ads/answer/17090561",
+    "google-pmax": "https://support.google.com/google-ads/answer/14528373",
+    "google-pmax-short-description": "https://support.google.com/google-ads/answer/15865045",
+    "google-demand-gen": "https://support.google.com/google-ads/answer/17091672",
+    "google-video": "https://support.google.com/google-ads/answer/17091270",
+    "youtube-in-feed": "https://support.google.com/google-ads/answer/6227733"
+  },
+  "specs_status": "SINGLE SOURCE OF TRUTH for character counts per platform, format and part (ped-1226-roast-limites-exactos-por-plataforma-y-parte, Marina typed 26 Dec 13:41: 'get the characters quantity accurately for each platform and each part of the ad'). Every number read live on 26 Dec 2026 on the page named by src (a key of source_urls). budget = the no-truncation length (what the buyer sees whole) and is what AdRoast ENFORCES on the copy it writes; hard = the platform maximum (null = none published). A string value 'platform.key' points at limits (kept there because scripts/refresh_platform_rules.py re-reads those pages monthly). preset = a fixed button list, no character count. adroast = AdRoast's own rule, not a platform figure. X, TikTok and Reddit are not roast platforms and no official figure could be read (help.x.com 403, TikTok help gives none, Reddit help 404), so they have no spec.",
+  "specs": {
+    "linkedin": {
+      "single_image": { "label": "LinkedIn single image ad", "src": "linkedin-single-image", "parts": {
+        "intro": { "label": "Intro text", "budget": "linkedin.intro_truncate", "hard": "linkedin.intro_max" },
+        "headline": { "label": "Headline (under the image)", "budget": "linkedin.headline_truncate", "hard": "linkedin.headline_max" },
+        "description": { "label": "Description", "budget": "linkedin.description_truncate", "hard": "linkedin.description_max" },
+        "cta": { "label": "CTA button", "preset": true } } },
+      "carousel": { "label": "LinkedIn carousel ad", "src": "linkedin-carousel", "parts": {
+        "intro": { "label": "Intro text", "budget": 150, "hard": 255 },
+        "headline": { "label": "Card headline", "budget": 45, "hard": null, "src": "linkedin-carousel-specs" },
+        "cta": { "label": "CTA button", "preset": true } } },
+      "video": { "label": "LinkedIn video ad", "src": "linkedin-video", "parts": {
+        "intro": { "label": "Intro text", "budget": 150, "hard": 3000 },
+        "headline": { "label": "Headline", "budget": 70, "hard": 200 },
+        "cta": { "label": "CTA button", "preset": true } } },
+      "document": { "label": "LinkedIn document ad", "src": "linkedin-document", "parts": {
+        "intro": { "label": "Intro text", "budget": 150, "hard": 3000 },
+        "headline": { "label": "Headline", "budget": 70, "hard": 200 },
+        "cta": { "label": "CTA button", "preset": true } } },
+      "message": { "label": "LinkedIn message ad", "src": "linkedin-message", "parts": {
+        "headline": { "label": "Subject", "budget": 60, "hard": 60 },
+        "intro": { "label": "Message body", "budget": 1500, "hard": 1500 },
+        "cta": { "label": "CTA button label", "budget": 20, "hard": 20 } } },
+      "conversation": { "label": "LinkedIn conversation ad", "src": "linkedin-conversation", "parts": {
+        "intro": { "label": "Intro message", "budget": 8000, "hard": 8000 },
+        "cta": { "label": "CTA button label", "budget": 25, "hard": 25 } } },
+      "text": { "label": "LinkedIn text ad", "src": "linkedin-text", "parts": {
+        "headline": { "label": "Headline", "budget": 25, "hard": 25 },
+        "description": { "label": "Description", "budget": 75, "hard": 75 } } },
+      "event": { "label": "LinkedIn event ad", "src": "linkedin-event-specs", "parts": {
+        "intro": { "label": "Intro text", "budget": 600, "hard": 600 },
+        "headline": { "label": "Event name", "budget": 255, "hard": 255 } } }
+    },
+    "meta": {
+      "feed": { "label": "Meta feed ad (Facebook / Instagram)", "src": "meta-feed-link-clicks", "parts": {
+        "intro": { "label": "Primary text", "budget": "meta.primary_visible", "hard": null, "note": "page recommends 50 to 150; 125 = what shows before See more" },
+        "headline": { "label": "Headline", "budget": 27, "hard": null },
+        "description": { "label": "Link description", "budget": 27, "hard": null, "adroast": true, "note": "no figure on the page; AdRoast holds it to the headline's 27" },
+        "cta": { "label": "CTA button", "preset": true } } },
+      "stories": { "label": "Meta Stories ad", "src": "meta-stories", "parts": {
+        "intro": { "label": "Primary text", "budget": 125, "hard": null },
+        "headline": { "label": "Headline", "budget": 40, "hard": null },
+        "cta": { "label": "CTA button", "preset": true } } },
+      "reels": { "label": "Meta Reels ad", "src": "meta-reels", "parts": {
+        "intro": { "label": "Primary text", "budget": 44, "hard": null },
+        "headline": { "label": "Headline", "budget": 40, "hard": null, "adroast": true, "note": "no figure on the Reels page; AdRoast uses the Stories 40" },
+        "cta": { "label": "CTA button", "preset": true } } },
+      "carousel": { "label": "Meta carousel ad (Facebook feed)", "src": "meta-carousel", "parts": {
+        "intro": { "label": "Primary text", "budget": 80, "hard": null },
+        "headline": { "label": "Card headline", "budget": 20, "hard": null },
+        "description": { "label": "Card description", "budget": 18, "hard": null },
+        "cta": { "label": "CTA button", "preset": true } } }
+    },
+    "google": {
+      "search": { "label": "Google Search responsive search ad", "src": "google-rsa", "parts": {
+        "headline": { "label": "Headline (3 to 15)", "budget": "google.headline", "hard": "google.headline" },
+        "description": { "label": "Description (2 to 4)", "budget": "google.description", "hard": "google.description" },
+        "path": { "label": "Display path (each of 2)", "budget": "google.display_path", "hard": "google.display_path" },
+        "sitelink_text": { "label": "Sitelink text", "budget": 25, "hard": 25, "src": "google-sitelinks" },
+        "sitelink_description": { "label": "Sitelink description line", "budget": 35, "hard": 35, "src": "google-sitelinks", "note": "35 is not printed on the sitelinks page (Google Ads UI and community answer); held to it anyway" },
+        "callout": { "label": "Callout", "budget": 25, "hard": 25, "src": "google-callouts" } } },
+      "display": { "label": "Google responsive display ad", "src": "google-display", "parts": {
+        "headline": { "label": "Short headline (1 to 5)", "budget": 30, "hard": 30 },
+        "long_headline": { "label": "Long headline", "budget": 90, "hard": 90 },
+        "description": { "label": "Description (1 to 5)", "budget": 90, "hard": 90 },
+        "business_name": { "label": "Business name", "budget": 25, "hard": 25 },
+        "cta": { "label": "CTA button", "preset": true } } },
+      "pmax": { "label": "Google Performance Max asset group", "src": "google-pmax", "parts": {
+        "headline": { "label": "Headline (3 to 15)", "budget": 30, "hard": 30 },
+        "long_headline": { "label": "Long headline (1 to 5)", "budget": 90, "hard": 90 },
+        "description": { "label": "Description (2 to 5)", "budget": 90, "hard": 90 },
+        "short_description": { "label": "Short description (one)", "budget": 60, "hard": 60, "src": "google-pmax-short-description" },
+        "business_name": { "label": "Business name", "budget": 25, "hard": 25 },
+        "cta": { "label": "CTA button", "preset": true } } },
+      "demand_gen": { "label": "Google Demand Gen ad", "src": "google-demand-gen", "parts": {
+        "headline": { "label": "Headline", "budget": 40, "hard": 40 },
+        "description": { "label": "Description", "budget": 90, "hard": 90 },
+        "business_name": { "label": "Business name", "budget": 25, "hard": 25 },
+        "cta": { "label": "CTA button", "preset": true } } }
+    },
+    "youtube": {
+      "video": { "label": "YouTube video ad (video responsive / action)", "src": "google-video", "parts": {
+        "headline": { "label": "Headline", "budget": 30, "hard": 30 },
+        "long_headline": { "label": "Long headline", "budget": 90, "hard": 90 },
+        "description": { "label": "Description", "budget": 90, "hard": 90 },
+        "cta": { "label": "Call to action text", "budget": 10, "hard": 10 } } },
+      "in_feed": { "label": "YouTube in-feed video ad", "src": "youtube-in-feed", "parts": {
+        "headline": { "label": "Headline (2 lines of 40)", "budget": 40, "hard": 100 },
+        "description": { "label": "Description line (2 lines)", "budget": 35, "hard": 35 } } }
+    },
+    "adroast": {
+      "label": "AdRoast legibility and landing rules (not platform limits)",
+      "parts": {
+        "creative_headline": { "label": "Image headline (words on the image)", "budget": 76, "hard": null, "adroast": true },
+        "creative_overlay": { "label": "Image supporting line", "budget": 40, "hard": null, "adroast": true },
+        "landing_headline": { "label": "Landing hero headline", "budget": 90, "hard": null, "adroast": true },
+        "landing_subhead": { "label": "Landing subhead", "budget": 200, "hard": null, "adroast": true } } }
   },
   "limits": {
     "google": {
@@ -130,6 +249,113 @@ const RULES = /*RULES-JSON-START*/{
 
 export const RULES_VERSION = RULES.version;
 
+/* ===== PLATFORM OF THE LIVE AD (ped-1226-roast-limites-exactos-por-plataforma-y-parte) =====
+   The BambooHR roast 62f566ac is a Meta ad (adUrl facebook.com/ads/library) but its After was written to LinkedIn
+   limits (147/150, 69/70): every reader had its own fallback ('linkedin' in some files, 'meta' in others) and a
+   builder took the platform from a chat line instead of the record. One resolver now: the ad's own URL wins (it is
+   the live ad), then the declared platform, then the platform written inside the ad text "[Ad URL: ... (platform: x)]".
+   '' when nothing is known (callers must not guess). */
+export function platformFromUrl(url) {
+  const u = String(url || '');
+  if (/(?:facebook|fb|instagram)\.com\/ads\/library|facebook\.com\/|instagram\.com\//i.test(u)) return 'meta';
+  if (/linkedin\.com\//i.test(u)) return 'linkedin';
+  if (/youtube\.com\/|youtu\.be\//i.test(u)) return 'youtube';
+  if (/adstransparency\.google\.com|google\.com\/ads|googleadservices/i.test(u)) return 'google';
+  return '';
+}
+export function canonicalPlatform(p) {
+  const s = String(p || '').toLowerCase();
+  if (/meta|facebook|instagram/.test(s)) return 'meta';
+  if (/youtube/.test(s)) return 'youtube';
+  if (/google/.test(s)) return 'google';
+  if (/linkedin/.test(s)) return 'linkedin';
+  return '';
+}
+export function resolvePlatform(rec = {}) {
+  const r = rec || {};
+  const fromUrl = platformFromUrl(r.adUrl) || platformFromUrl(String(r.adCopy || '').trim().match(/^https?:\/\/\S+$/) ? r.adCopy : '');
+  if (fromUrl) return fromUrl;
+  const declared = canonicalPlatform(r.platform) || canonicalPlatform(r.result && r.result.platform);
+  if (declared) return declared;
+  const tag = String(r.adCopy || r.adText || '').match(/\(platform: (\w+)\)/);
+  return tag ? canonicalPlatform(tag[1]) : '';
+}
+
+/* The spec (platform x format x part) that governs a roast. Format words: LinkedIn carousel / video / document /
+   message (inmail, sponsored messaging) / conversation / text / event, default single_image; Meta stories / reels /
+   carousel, default feed; Google display / pmax / demand_gen, default search (a video goes to youtube.video);
+   YouTube in_feed, default video. Each part comes back resolved: {label, budget, hard, preset, adroast, src, url}. */
+function _num(v) {
+  if (typeof v === 'number' || v === null || v === undefined) return v === undefined ? null : v;
+  if (/^\w+\.\w+$/.test(v)) { const [p, k] = v.split('.'); return RULES.limits[p] ? RULES.limits[p][k] : null; }
+  return null;
+}
+export function specFormat(platform, format, { isVideo = false } = {}) {
+  const p = canonicalPlatform(platform) || 'linkedin';
+  const f = String(format || '').toLowerCase().replace(/[\s-]+/g, '_');
+  if (p === 'linkedin') {
+    if (/carousel/.test(f)) return ['linkedin', 'carousel'];
+    if (/document/.test(f)) return ['linkedin', 'document'];
+    if (/inmail|message|sponsored_messaging/.test(f)) return ['linkedin', 'message'];
+    if (/conversation/.test(f)) return ['linkedin', 'conversation'];
+    if (/^text/.test(f)) return ['linkedin', 'text'];
+    if (/event/.test(f)) return ['linkedin', 'event'];
+    if (/video/.test(f) || isVideo) return ['linkedin', 'video'];
+    return ['linkedin', 'single_image'];
+  }
+  if (p === 'meta') {
+    if (/stor/.test(f)) return ['meta', 'stories'];
+    if (/reel/.test(f)) return ['meta', 'reels'];
+    if (/carousel/.test(f)) return ['meta', 'carousel'];
+    return ['meta', 'feed'];
+  }
+  if (p === 'youtube') return ['youtube', /in_feed|discovery/.test(f) ? 'in_feed' : 'video'];
+  if (/pmax|performance_max/.test(f)) return ['google', 'pmax'];
+  if (/demand_gen|demandgen|discovery/.test(f)) return ['google', 'demand_gen'];
+  if (/display/.test(f)) return ['google', 'display'];
+  if (/youtube|video/.test(f)) return ['youtube', 'video'];
+  return ['google', 'search'];
+}
+export function specFor(platform, format, opts = {}) {
+  const [p, f] = specFormat(platform, format, opts);
+  const s = RULES.specs[p][f];
+  const parts = {};
+  for (const [k, v] of Object.entries(s.parts)) {
+    const src = v.src || s.src;
+    parts[k] = { label: v.label, budget: v.preset ? null : _num(v.budget), hard: v.preset ? null : _num(v.hard), preset: !!v.preset, adroast: !!v.adroast, src, url: RULES.source_urls[src] || null, ...(v.note ? { note: v.note } : {}) };
+  }
+  for (const [k, v] of Object.entries(RULES.specs.adroast.parts)) if (!(p === 'google' && f === 'search' && k.startsWith('creative'))) parts[k] = { label: v.label, budget: v.budget, hard: null, preset: false, adroast: true, src: 'adroast', url: null };
+  return { platform: p, format: f, id: `${p}.${f}`, label: s.label, src: s.src, url: RULES.source_urls[s.src] || null, checked: RULES.last_checked, parts };
+}
+/* Every platform x format x part in the table (the coverage test walks this). */
+export function allSpecs() {
+  const out = [];
+  for (const [p, fmts] of Object.entries(RULES.specs)) {
+    if (p === 'adroast') continue;
+    for (const f of Object.keys(fmts)) out.push(specFor(p === 'youtube' ? 'youtube' : p, p === 'google' && f === 'search' ? '' : f));
+  }
+  return out;
+}
+/* Which fix_kit field carries each spec part (the validator and the gate read this; the coverage test fails when a
+   spec part has no field here). Fields are on fix_kit; '[].x' = a key of each item. */
+export const PART_FIELDS = {
+  intro: ['body'],
+  headline: ['bar_headlines', 'headlines', 'ctas'],
+  description: ['descriptions', 'description', 'link_description', 'card_descriptions'],
+  long_headline: ['long_headlines', 'long_headline'],
+  short_description: ['short_description'],
+  business_name: ['business_name'],
+  path: ['paths', 'display_paths'],
+  sitelink_text: ['sitelinks[].text'],
+  sitelink_description: ['sitelinks[].description1', 'sitelinks[].description2'],
+  callout: ['callouts'],
+  cta: ['button_cta'],
+  creative_headline: ['creative_headlines'],
+  creative_overlay: ['creative_fix.overlay_after'],
+  landing_headline: ['landing_page_headline', 'landing_page_headlines'],
+  landing_subhead: ['landing_page_subhead', 'landing_page_subheads'],
+};
+
 export function platformRulesPrompt() {
   return RULES.prompt.join('\n').replace(/\{(\w+)\.(\w+)\}/g, (_, platform, key) => RULES.limits[platform][key]);
 }
@@ -167,7 +393,8 @@ export function mechanicalPolicyFlags({ platform, adText, visualDescription } = 
 export function fixKitKey(platform, format) {
   const p = String(platform || '').toLowerCase();
   if (/meta|facebook|instagram/.test(p)) return 'meta';
-  if (/google|youtube/.test(p)) return String(format || '').toLowerCase() === 'display' ? 'google_display' : 'google_search';
+  if (/youtube/.test(p)) return 'google_display';
+  if (/google/.test(p)) return /display|pmax|performance|demand|discovery|youtube|video/.test(String(format || '').toLowerCase()) ? 'google_display' : 'google_search';
   return 'linkedin';
 }
 
@@ -190,7 +417,7 @@ export function seeMore(platform, format) {
 export const CREATIVE_WORDS = { min: 8, max: 14 };
 export const creativeWordCount = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length;
 
-export function fixKitLimits(platform, format) {
+export function fixKitLimits(platform, format, opts = {}) {
   const key = fixKitKey(platform, format);
   const raw = RULES.limits.fix_kit[key] || RULES.limits.fix_kit.linkedin;
   const out = { key };
@@ -208,6 +435,24 @@ export function fixKitLimits(platform, format) {
   const lc = RULES.limits.landing_copy || {};
   out.landing_headline = lc.headline;
   out.landing_subhead = lc.subhead;
+  /* Per format and part (RULES.specs, the single table): the spec's no-truncation budget replaces the profile
+     default part by part. Single image / feed / search / display give the same numbers as before. */
+  const spec = specFor(platform, format, opts);
+  const P = spec.parts;
+  const b = (k) => (P[k] && !P[k].preset && typeof P[k].budget === 'number' ? P[k].budget : null);
+  out.spec = spec;
+  if (b('headline')) { out.headline = b('headline'); if (raw.cta === '@headline' || /headline/.test(String(raw.cta))) out.cta = out.headline; }
+  const keepLinkedinBody = spec.platform === 'linkedin' && ['single_image', 'video', 'document'].includes(spec.format);
+  if (b('intro') && !keepLinkedinBody) {
+    out.body = b('intro'); out.body_hook = Math.min(b('intro'), out.body_hook || b('intro'));
+    if (out.body_min && out.body_min >= out.body) delete out.body_min;
+  }
+  if (!b('intro') && b('description') && key.startsWith('google')) out.body = b('description');
+  if (b('description')) out.description = b('description');
+  for (const k of ['long_headline', 'short_description', 'business_name', 'path', 'sitelink_text', 'sitelink_description', 'callout']) if (b(k)) out[k] = b(k);
+  if (b('cta')) out.button_max = b('cta');
+  if (P.cta && !P.cta.preset && b('cta')) out.button_text = true; // a typed CTA label, not a preset list
+  if (!P.headline) { out.headline_absent = true; }
   return out;
 }
 
@@ -224,17 +469,23 @@ export function creativeRequired(l, { hasImage = false, isVideo = false } = {}) 
    the prompt cache is not broken). ~110-150 tokens. */
 /* One line, per platform, that tells the writer which figure is the budget (the no-truncation length) and
    which is only the platform's hard maximum, so "200 allowed" never reads as "200 is fine" (Marina, 26 Dec 2026). */
-export function budgetBasisLine(platform, format) {
-  const l = fixKitLimits(platform, format);
+export function budgetBasisLine(platform, format, opts = {}) {
+  const l = fixKitLimits(platform, format, opts);
   const L = RULES.limits;
+  if (!['linkedin.single_image', 'meta.feed', 'google.search', 'google.display'].includes(l.spec.id)) {
+    const parts = Object.entries(l.spec.parts).filter(([k, v]) => !v.adroast || !/^(creative|landing)/.test(k)).filter(([, v]) => !v.adroast)
+      .map(([, v]) => (v.preset ? `${v.label} from the preset list` : `${v.label} ${v.budget}${v.hard && v.hard !== v.budget ? ` (hard max ${v.hard})` : (v.hard ? ' (hard)' : '')}`));
+    return `CHARACTER BUDGET (${l.spec.label}: write to the no-truncation length; null hard max = none published): ${parts.join(', ')}. Every line you propose fits the budget of its part; spaces and punctuation count.`;
+  }
   if (l.key.startsWith('google')) return `CHARACTER BUDGET (Google, hard: over = the ad will not save): headline ${L.google.headline}, description ${L.google.description}, display path ${L.google.display_path}; spaces and punctuation count, CJK characters count 2.`;
   if (l.key === 'linkedin') return `CHARACTER BUDGET (LinkedIn: write to the no-truncation length, the hard maximum only says what saves): headline under the image ${L.linkedin.headline_truncate} (hard max ${L.linkedin.headline_max}), intro text ${L.linkedin.intro_truncate} before "see more" (hard max ${L.linkedin.intro_max}), description ${L.linkedin.description_truncate} (hard max ${L.linkedin.description_max}). Every title, CTA and image line you propose fits its budget; spaces and punctuation count.`;
   return `CHARACTER BUDGET (Meta: recommended lengths, no published hard maximum, the feed cuts the rest): headline ${l.headline}, primary text ${L.meta.primary_visible} before "see more". Every title, CTA and image line you propose fits its budget; spaces and punctuation count.`;
 }
 
 export function fixKitLimitsPrompt(platform, format, opts = {}) {
-  const l = fixKitLimits(platform, format);
-  const name = { google_search: 'Google SEARCH ad (RSA)', google_display: 'Google DISPLAY / Demand Gen ad', linkedin: 'LinkedIn single image ad', meta: 'Meta (Facebook / Instagram) feed ad' }[l.key];
+  const l = fixKitLimits(platform, format, opts);
+  const name = { google_search: 'Google SEARCH ad (RSA)', google_display: 'Google DISPLAY / Demand Gen ad', linkedin: 'LinkedIn single image ad', meta: 'Meta (Facebook / Instagram) feed ad' }[l.key]
+  const nameFull = ['linkedin.single_image', 'meta.feed', 'google.search', 'google.display'].includes(l.spec.id) ? name : l.spec.label;
   const google = l.key.startsWith('google');
   const needCreative = creativeRequired(l, opts);
   const parts = [
@@ -271,7 +522,7 @@ export function fixKitLimitsPrompt(platform, format, opts = {}) {
     l.landing_subhead ? `landing subheads at ${bud(l.landing_subhead)} or fewer` : '',
   ].filter(Boolean).join(', ');
   const firm = ` HARD BUDGETS (the system rejects anything over its maximum, so aim under): write ${budgets}. Count the characters of each string (spaces and punctuation count) BEFORE you answer and shorten any that is over its budget. All headline options (under the image, on the image, landing) must start with different first words and share no two content words. Never use a company, product or person name other than the advertiser's own.`;
-  return `${budgetBasisLine(platform, format)}\nFIX KIT LIMITS (${name}${l.hard ? ', hard limits: over = rejected' : ', over = cut off in the feed'}): ${parts.join('; ')}. ANGLES: ${fam.includes(' and ') ? `inside ${fam} each family uses` : `${fam} use`} 3 DIFFERENT named angles, and no option repeats or nearly repeats (same key words) any other option of either family or landing_page_headline. No third-party brand, customer, partner, competitor or ranking list in any fix field, rationale, experiment, next step, quick win or disconnect fix.${firm}`;
+  return `${budgetBasisLine(platform, format)}\nFIX KIT LIMITS (${nameFull}${l.hard ? ', hard limits: over = rejected' : ', over = cut off in the feed'}): ${parts.join('; ')}. ANGLES: ${fam.includes(' and ') ? `inside ${fam} each family uses` : `${fam} use`} 3 DIFFERENT named angles, and no option repeats or nearly repeats (same key words) any other option of either family or landing_page_headline. No third-party brand, customer, partner, competitor or ranking list in any fix field, rationale, experiment, next step, quick win or disconnect fix.${firm}`;
 }
 
 /* Third-party names a generated fix might use. Marina's rule (23 nov 2026, kept 11 dec): an
@@ -481,6 +732,35 @@ export function pageHeadlineFrom({ landingText = '', headlineFeedback = '' } = {
    copy too: brand rule only. Landing hero (2026-12-11 v3): brand, length (limits.landing_copy)
    and same_as_page (equal to pageHeadline, the page's current headline). Advice AdRoast writes
    (next_steps, quick_wins, disconnects[].fix, button_cta_reason, creative_fix.why): brand only. */
+/* The spec parts beyond title / body / ctas / Google descriptions / image lines: link description (LinkedIn, Meta),
+   long headline, short description, business name, display paths, sitelinks, callouts. Only what the kit carries.
+   [{field, index, text, max, part}] */
+export function extraParts(fk, l) {
+  const out = [];
+  if (!fk || typeof fk !== 'object') return out;
+  const t = (x) => (x && typeof x === 'object' ? String(x.text || '') : String(x || ''));
+  const add = (field, part, max) => {
+    if (!max) return;
+    const m = field.match(/^(\w+)\[\]\.(\w+)$/);
+    if (m) { (Array.isArray(fk[m[1]]) ? fk[m[1]] : []).forEach((it, i) => { const v = it && typeof it === 'object' ? String(it[m[2]] || '') : ''; if (v) out.push({ field, index: i, text: v, max, part }); }); return; }
+    const v = fk[field];
+    if (Array.isArray(v)) v.forEach((x, i) => { if (t(x)) out.push({ field, index: i, text: t(x), max, part }); });
+    else if (t(v)) out.push({ field, index: null, text: t(v), max, part });
+  };
+  const google = l.key.startsWith('google');
+  for (const f of ['description', 'link_description', 'card_descriptions']) add(f, 'description', l.description);
+  if (google && !l.descriptions) add('descriptions', 'description', l.description);
+  for (const f of ['long_headlines', 'long_headline']) add(f, 'long_headline', l.long_headline);
+  add('short_description', 'short_description', l.short_description);
+  add('business_name', 'business_name', l.business_name);
+  for (const f of ['paths', 'display_paths']) add(f, 'path', l.path);
+  add('sitelinks[].text', 'sitelink_text', l.sitelink_text);
+  add('sitelinks[].description1', 'sitelink_description', l.sitelink_description);
+  add('sitelinks[].description2', 'sitelink_description', l.sitelink_description);
+  add('callouts', 'callout', l.callout);
+  return out;
+}
+
 export function validateFixKit({ platform, format, fixKit, company = '', knownBrands = [], buttons = null, experiments = null, hasImage = false, isVideo = false, requireAngles = false, pageHeadline = '', nextSteps = null, quickWins = null, disconnects = null } = {}) {
   const out = [];
   if (!fixKit || typeof fixKit !== 'object') return out;
@@ -564,7 +844,10 @@ export function validateFixKit({ platform, format, fixKit, company = '', knownBr
   if (l.descriptions) arr(fixKit.descriptions).forEach((d, i) => { const t = str(d); len('descriptions', i, t, l.description); brand('descriptions', i, t); editorial('descriptions', i, t); });
   arr(fixKit.ctas).forEach((c, i) => { const t = str(c); len('ctas', i, t, l.cta); brand('ctas', i, t); editorial('ctas', i, t); });
 
+  // Every other part of the spec that the kit carries (ped-1226: each platform AND each part).
+  for (const x of extraParts(fixKit, l)) { len(x.field, x.index, x.text, x.max); brand(x.field, x.index, x.text); editorial(x.field, x.index, x.text); }
   const btn = str(fixKit.button_cta).trim();
+  if (l.button_max && btn && adLen(btn, l.key) > l.button_max) out.push({ field: 'button_cta', index: null, rule: 'length', severity: 'hard', len: adLen(btn, l.key), max: l.button_max, text: btn });
   if (!l.button && btn) out.push({ field: 'button_cta', index: null, rule: 'button_not_allowed', severity: 'hard', text: btn });
   if (l.button && Array.isArray(buttons) && buttons.length && !buttons.includes(btn)) out.push({ field: 'button_cta', index: null, rule: 'button_invalid', severity: 'hard', text: btn });
 
@@ -742,6 +1025,9 @@ export function trimFixKit(fixKit, violations, { platform, format, company = '',
        output itself shows each line's count against its budget and the platform's hard maximum.
    Mutates fk, returns the report. Landing hero lines are AdRoast's own rule (limits.landing_copy), not a
    platform's: reported, never cut here (trimFixKit owns them). */
+/* A finished line never ends on these (an article, possessive, conjunction or a preposition that needs its object). Narrower
+   than _DANGLE on purpose: "join in", "keep using", "sign up" are complete. */
+const _DANGLE_END = /\b(a|an|the|and|or|but|nor|of|to|for|with|without|at|by|from|as|than|your|our|their|its|my|so|that|because|while|which|via|per|is|are|was|were|be|will|can|every|each|any)$/i;
 const _DANGLE = /\b(a|an|the|and|or|but|nor|of|to|for|with|without|at|by|from|as|into|onto|than|your|our|their|its|his|her|my|so|that|because|while|which|when|where|who|plus|via|per|yet|is|are|was|were|be|will|can|in|on|across|about|over|under|before|after|through|within|instead|using|every|each|any|no|not)$/i;
 /* A line cut to max without cutting a word: first the longest clause that fits (before ", so / with / by / across /
    for / before / without / while / and / instead of / that / which"), when it keeps at least 55% of the budget and
@@ -774,16 +1060,31 @@ function _fitSentences(text, max, key) {
   }
   return acc;
 }
-/* Platform hard maximum behind each budget (null = the platform publishes none). */
-function _hardMax(lkey, field) {
-  const L = RULES.limits;
-  if (lkey.startsWith('google')) return field === 'body' || field === 'descriptions' ? L.google.description : (field === 'creative_headlines' || field === 'creative_fix.overlay_after' ? null : L.google.headline);
-  if (lkey === 'linkedin') return field === 'body' ? L.linkedin.intro_max : (field === 'creative_headlines' || field === 'creative_fix.overlay_after' ? null : L.linkedin.headline_max);
-  return null; // Meta: recommended lengths only
+/* Which spec part a fix_kit field is, and the platform hard maximum behind its budget (null = none published). */
+const FIELD_PART = {};
+for (const [part, fields] of Object.entries(PART_FIELDS)) for (const f of fields) if (!FIELD_PART[f]) FIELD_PART[f] = part;
+FIELD_PART.ctas = 'written_cta';
+FIELD_PART.descriptions = 'description';
+function _partOf(field) { return FIELD_PART[field] || field; }
+function _hardMax(l, field) {
+  const part = _partOf(field);
+  const P = (l.spec && l.spec.parts) || {};
+  if (part === 'intro' && !P.intro && P.description) return P.description.hard;
+  if (part === 'written_cta') return P.headline ? P.headline.hard : null;
+  return P[part] ? P[part].hard : null;
 }
-export function enforceCharBudget(fk, { platform, format } = {}) {
+function _partLabel(l, field) {
+  const part = _partOf(field);
+  const P = (l.spec && l.spec.parts) || {};
+  if (part === 'intro' && !P.intro && P.description) return P.description.label.replace(/ \(.*\)$/, '') + ' (the body)';
+  if (part === 'written_cta') return 'Written CTA (copy and creative)';
+  return P[part] ? P[part].label : field;
+}
+export function enforceCharBudget(fk, { platform, format, isVideo = false, rec = null } = {}) {
   if (!fk || typeof fk !== 'object') return null;
-  const l = fixKitLimits(platform, format);
+  // The live ad's platform wins (ped-1226): a record passed in is resolved, never a guessed default.
+  const plat = rec ? (resolvePlatform(rec) || platform) : (canonicalPlatform(platform) || platform);
+  const l = fixKitLimits(plat, format, { isVideo });
   const key = l.key;
   const google = key.startsWith('google');
   const fields = [];
@@ -794,7 +1095,8 @@ export function enforceCharBudget(fk, { platform, format } = {}) {
   const list = (field, max) => {
     const arr = fk[field];
     if (!max || !Array.isArray(arr) || !arr.length) return;
-    const over = arr.map((x) => adLen(txt(x), key) > max);
+    // over the budget, or a line that ends on a dangling word ("...fits your"): both are a broken line
+    const over = arr.map((x) => adLen(txt(x), key) > max || (field !== 'creative_headlines' && _DANGLE_END.test(txt(x).trim().replace(/[.!?]$/, '')) && txt(x).trim().split(/\s+/).length > 1));
     const nOver = over.filter(Boolean).length;
     overBefore += nOver;
     let next = arr;
@@ -802,14 +1104,15 @@ export function enforceCharBudget(fk, { platform, format } = {}) {
       const keepIdx = arr.map((_, i) => i).filter((i) => !over[i]);
       if (keepIdx.length) {
         next = keepIdx.map((i) => arr[i]);
-        arr.forEach((x, i) => { if (over[i]) fixed.push({ field, index: i, action: 'dropped', len: adLen(txt(x), key), max, text: txt(x) }); });
+        arr.forEach((x, i) => { if (over[i]) fixed.push({ field, index: i, action: 'dropped', reason: adLen(txt(x), key) > max ? 'over_budget' : 'ends_on_a_dangling_word', len: adLen(txt(x), key), max, text: txt(x) }); });
         if (field === 'headlines') for (const side of ['headline_angles', 'headline_whys']) if (Array.isArray(fk[side]) && fk[side].length === arr.length) fk[side] = keepIdx.map((i) => fk[side][i]);
       } else {
-        next = arr.map((x, i) => { const cut = wordFit(txt(x), max, key); fixed.push({ field, index: i, action: cut ? 'cut_at_word' : 'emptied', len: adLen(txt(x), key), max, text: txt(x), after: cut }); return setTxt(x, cut); }).filter((x) => txt(x));
+        const undangle = (t0) => { let c = t0.trim().replace(/[.!?]$/, ''); while (_DANGLE_END.test(c) && c.includes(' ')) c = c.replace(/\s+\S+$/, '').replace(/[\s,;:]+$/, ''); return c; };
+        next = arr.map((x, i) => { const cut = adLen(txt(x), key) > max ? wordFit(txt(x), max, key) : undangle(txt(x)); fixed.push({ field, index: i, action: cut ? 'cut_at_word' : 'emptied', len: adLen(txt(x), key), max, text: txt(x), after: cut }); return setTxt(x, cut); }).filter((x) => txt(x));
       }
       fk[field] = next;
     }
-    next.forEach((x, i) => fields.push({ field, index: i, len: adLen(txt(x), key), max, hard_max: _hardMax(key, field) }));
+    next.forEach((x, i) => fields.push({ field, index: i, part: _partOf(field), label: _partLabel(l, field), len: adLen(txt(x), key), max, hard_max: _hardMax(l, field) }));
   };
   const textField = google ? 'headlines' : 'bar_headlines';
   list(textField, l.headline);
@@ -827,7 +1130,7 @@ export function enforceCharBudget(fk, { platform, format } = {}) {
     const ov = String(fk.creative_fix.overlay_after || '');
     if (ov && l.creative_overlay) {
       if (adLen(ov, key) > l.creative_overlay) { overBefore++; const cut = wordFit(ov, l.creative_overlay, key); fixed.push({ field: 'creative_fix.overlay_after', index: null, action: cut ? 'cut_at_word' : 'emptied', len: adLen(ov, key), max: l.creative_overlay, text: ov, after: cut }); fk.creative_fix.overlay_after = cut; }
-      fields.push({ field: 'creative_fix.overlay_after', index: null, len: adLen(fk.creative_fix.overlay_after, key), max: l.creative_overlay, hard_max: null });
+      fields.push({ field: 'creative_fix.overlay_after', index: null, part: 'creative_overlay', label: _partLabel(l, 'creative_fix.overlay_after'), len: adLen(fk.creative_fix.overlay_after, key), max: l.creative_overlay, hard_max: null });
     }
   }
   const body = String(fk.body || '');
@@ -840,16 +1143,47 @@ export function enforceCharBudget(fk, { platform, format } = {}) {
       fk.body = cut;
       if (!cut) fk.needs_rewrite = true;
     }
-    fields.push({ field: 'body', index: null, len: adLen(fk.body, key), max: l.body, hard_max: _hardMax(key, 'body'), ...(l.body_hook ? { visible_before_see_more: l.body_hook } : {}) });
+    fields.push({ field: 'body', index: null, part: 'intro', label: _partLabel(l, 'body'), len: adLen(fk.body, key), max: l.body, hard_max: _hardMax(l, 'body'), ...(l.body_hook ? { visible_before_see_more: l.body_hook } : {}) });
+  }
+  // Every other part the kit carries (link description, long headline, short description, business name, paths,
+  // sitelinks, callouts): a list item over budget is dropped when another fits, else cut at a word; a single field is cut.
+  for (const x of extraParts(fk, l)) {
+    const n = adLen(x.text, key);
+    let finalText = x.text;
+    if (n > x.max) {
+      overBefore++;
+      let cut = wordFit(x.text, x.max, key);
+      if (!cut && x.part === 'path') cut = x.text.slice(0, x.max).replace(/[-_/][^-_/]*$/, '') || x.text.slice(0, x.max);
+      const m = x.field.match(/^(\w+)\[\]\.(\w+)$/);
+      if (m) { fk[m[1]][x.index] = { ...fk[m[1]][x.index], [m[2]]: cut }; }
+      else if (x.index === null) fk[x.field] = cut;
+      else fk[x.field][x.index] = typeof fk[x.field][x.index] === 'object' ? { ...fk[x.field][x.index], text: cut } : cut;
+      fixed.push({ field: x.field, index: x.index, action: cut ? 'cut_at_word' : 'emptied', len: n, max: x.max, text: x.text, after: cut });
+      finalText = cut;
+    }
+    if (!finalText) continue; // emptied: removed from the kit, listed in fixed
+    fields.push({ field: x.field, index: x.index, part: x.part, label: _partLabel(l, x.part === 'description' ? 'description' : x.field), len: adLen(finalText, key), max: x.max, hard_max: (l.spec.parts[x.part] || {}).hard ?? null });
+  }
+  for (const f of ['descriptions', 'callouts', 'paths', 'display_paths']) if (Array.isArray(fk[f])) fk[f] = fk[f].filter((v) => String(v && typeof v === 'object' ? v.text : v || '').trim());
+  // The button: a preset label (no count), or a typed label with its own limit (LinkedIn message 20, conversation 25, YouTube 10).
+  const btn = String(fk.button_cta || '').trim();
+  if (btn && (l.button || l.button_max)) {
+    if (l.button_max) {
+      if (adLen(btn, key) > l.button_max) { overBefore++; const cut = wordFit(btn, l.button_max, key); fixed.push({ field: 'button_cta', index: null, action: cut ? 'cut_at_word' : 'emptied', len: adLen(btn, key), max: l.button_max, text: btn, after: cut }); fk.button_cta = cut || null; }
+      fields.push({ field: 'button_cta', index: null, part: 'cta', label: _partLabel(l, 'button_cta'), len: adLen(fk.button_cta, key), max: l.button_max, hard_max: (l.spec.parts.cta || {}).hard ?? null });
+    } else fields.push({ field: 'button_cta', index: null, part: 'cta', label: _partLabel(l, 'button_cta'), len: adLen(btn, key), max: null, hard_max: null, preset: true });
   }
   for (const f of ['landing_page_headline', 'landing_page_subhead']) {
     const t = String(fk[f] || '');
-    if (t) fields.push({ field: f, index: null, len: [...t].length, max: f.endsWith('headline') ? l.landing_headline : l.landing_subhead, hard_max: null, rule: 'adroast' });
+    if (t) fields.push({ field: f, index: null, part: _partOf(f), label: _partLabel(l, f), len: [...t].length, max: f.endsWith('headline') ? l.landing_headline : l.landing_subhead, hard_max: null, rule: 'adroast' });
   }
   if (!familyItems(fk[textField]).length && !(Array.isArray(fk.headlines) && fk.headlines.length)) fk.needs_rewrite = true;
   const adFields = fields.filter((x) => x.rule !== 'adroast');
   const report = {
     platform: key,
+    spec: l.spec.id,
+    spec_label: l.spec.label,
+    source_url: l.spec.url,
     basis: 'no-truncation length (the buyer sees the whole line); hard_max = the platform maximum, null when none is published',
     checked: adFields.length,
     over_before: overBefore,

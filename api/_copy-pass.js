@@ -13,7 +13,7 @@
 import { CLAIM_CRITERIA, TITLE_RULE, CREATIVE_RULE, BODY_RULE, examplesBlock, barButton, titleVsButton, barTitleProblem, landingExcerpt, COPY_RULES_VERSION, bodyMin, bodyWeakEnd, bodyNumbersNotInSource } from './_copy-rules.js';
 export { bodyMin, BODY_TARGET_MIN } from './_copy-rules.js';
 export { barButton, titleVsButton } from './_copy-rules.js';
-import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies, CREATIVE_WORDS, creativeWordCount, budgetBasisLine } from './_platform-rules.js';
+import { fixKitLimits, adLen, brandsIn, copySimilarity, familyItems, normalizeFixKitFamilies, CREATIVE_WORDS, creativeWordCount, budgetBasisLine , resolvePlatform } from './_platform-rules.js';
 
 export const COPY_PASS_VERSION = 1;
 /* Sonnet 5.5 by default (Marina, 25 Dec 2026, card adroast-1223-miercoles option 2). Before: Opus 5.5, because on the
@@ -86,7 +86,7 @@ export function roastBrief(rec) {
   const mm = r.ad_landing_mismatch || {};
   const dims = (Array.isArray(r.issues) ? r.issues : []).map((i) => `- ${i.title || i.category} ${i.score}/10: ${String(i.explanation || '').slice(0, 220)}`).join('\n');
   const job = r.ad_job && r.ad_job.label ? `${r.ad_job.label}${r.ad_job.dims ? ' (' + Object.entries(r.ad_job.dims).map(([k, v]) => k + ' ' + v).join(', ') + ')' : ''}` : '';
-  const oldTitles = familyItems(/google/i.test(rec.platform || '') ? fk.headlines : (fk.bar_headlines || fk.headlines)).map((x) => x.text);
+  const oldTitles = familyItems(/google|youtube/i.test(resolvePlatform(rec)) ? fk.headlines : (fk.bar_headlines || fk.headlines)).map((x) => x.text);
   const disc = (Array.isArray(mm.disconnects) ? mm.disconnects : []).map((d) => `- ${d.problem}: ${d.fix}`).join('\n');
   return [
     `Advertiser: ${rec.company || 'unknown'}`,
@@ -217,7 +217,7 @@ ONE paragraph, no line breaks, no blank lines, no list or one-sentence-per-line 
 
 /* Body only (lazy re-roast of old roasts, Marina 23 Dec 2026): one small call, cheapest model that passes. */
 export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}) {
-  const platform = rec.platform || 'linkedin';
+  const platform = resolvePlatform(rec) || 'linkedin';
   const format = rec.adFormat || '';
   const l = fixKitLimits(platform, format);
   model = model || (typeof process !== 'undefined' && process.env && process.env.FIXKIT_BODY_MODEL) || 'claude-sonnet-5-6';
@@ -239,7 +239,7 @@ export async function bodyOnlyPass(rec, { apiKey, model, call = callModel } = {}
 }
 
 export async function copyPass(rec, { apiKey, model, withCreative = null, call = callModel } = {}) {
-  const platform = rec.platform || 'linkedin';
+  const platform = resolvePlatform(rec) || 'linkedin';
   const format = rec.adFormat || '';
   const l = fixKitLimits(platform, format);
   const fk = (rec.result && rec.result.fix_kit) || {};

@@ -5,7 +5,7 @@
    barTitleProblem, ONLY bar_headlines are rewritten (3 options), with the shared criterion of api/_copy-rules.js, the ad's
    real button and the advertiser's home page text. One Sonnet call, own daily counter (roast-view: usage:barfix:<day>,
    FIXKIT_BARFIX_CAP), at most 2 tries per roast, nothing else in the roast changes. LinkedIn and Meta only. */
-import { fixKitLimits, adLen, copySimilarity } from './_platform-rules.js';
+import { fixKitLimits, adLen, copySimilarity , resolvePlatform } from './_platform-rules.js';
 import { CLAIM_CRITERIA, TITLE_RULE, examplesBlock, barButton, barTitleProblem, ctaLabel, landingExcerpt, COPY_RULES_VERSION } from './_copy-rules.js';
 import { checkCopy, modelParams, fixAcronyms } from './_copy-pass.js';
 
@@ -17,7 +17,7 @@ const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 export function barTitlesOwed(rec) {
   const r = rec && rec.result; const fk = r && r.fix_kit;
   if (!fk || typeof fk !== 'object') return '';
-  const platform = rec.platform || r.platform || 'linkedin';
+  const platform = (resolvePlatform(rec) || 'linkedin');
   const l = fixKitLimits(platform, rec.adFormat || '');
   if (l.key.startsWith('google') || l.bar === false) return '';
   const arr = (Array.isArray(fk.bar_headlines) ? fk.bar_headlines : []).map(txt).map(clean).filter(Boolean);
@@ -45,7 +45,7 @@ async function callApi(system, user, { apiKey, model }) {
 
 export function barFixPrompt(rec, homeText) {
   const r = rec.result || {}; const fk = r.fix_kit || {};
-  const platform = rec.platform || r.platform || 'linkedin';
+  const platform = (resolvePlatform(rec) || 'linkedin');
   const l = fixKitLimits(platform, rec.adFormat || '');
   const button = barButton(rec);
   const img = [fk.creative_fix && fk.creative_fix.headline_before, ...(Array.isArray(fk.creative_headlines) ? fk.creative_headlines.map(txt) : [])].map(clean).filter(Boolean);

@@ -11,7 +11,7 @@ import { isPrivateReport, readSessionCookie, PORTAL_ROLES } from './auth/_allowl
 import { roastVer } from './_roast-version.js';
 import { leerLeads } from './_firsttouch.js';
 import { leerJina } from './_jinauso.js';
-import { RULES_VERSION, enforceCharBudget } from './_platform-rules.js';
+import { RULES_VERSION, enforceCharBudget, resolvePlatform, canonicalPlatform } from './_platform-rules.js';
 import { seeMore } from './_platform-rules.js';
 import { copyPass, bodyOnlyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, distinctTitleFromImage, fixAcronyms } from './_copy-pass.js';
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
@@ -76,7 +76,7 @@ async function runMigration(id, rec, mode) {
     payload = {
       action: 'migrate',
       migrateReportId: id,
-      platform: rec.platform || '', offerType: rec.offerType || '', offerDetail: rec.offerDetail || '',
+      platform: (resolvePlatform(rec) && resolvePlatform(rec) !== canonicalPlatform(rec.platform)) ? resolvePlatform(rec) : (rec.platform || ''), offerType: rec.offerType || '', offerDetail: rec.offerDetail || '',
       icpDescription: rec.icp || '',
       adCopy: rec.adText || '',            // frozen resolved ad text -> never re-scraped
       visualDescription: rec.visualDescription || '',
@@ -643,7 +643,7 @@ export default async function handler(req, res) {
       const _bctx = { company: rec.company || '', knownBrands: Array.isArray(rec.result && rec.result.named_third_parties) ? rec.result.named_third_parties : [] };
       try {
         const fk0 = rec.result && rec.result.fix_kit;
-        const plat0 = rec.platform || (rec.result && rec.result.platform) || 'linkedin';
+        const plat0 = (resolvePlatform(rec) || 'linkedin');
         const pv = process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.copypass) === '1';
         if (fk0 && typeof fk0 === 'object' && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])) {
           if (!pv && process.env.FIXKIT_LAZY === '1' && (rec.body_pass !== COPY_PASS_VERSION || (rec.body_short_pass !== 1 && bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx) === 'short') || (rec.body_brand_pass !== 1 && bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx) === 'brand') || (rec.body_hook_pass !== 1 && /^(hook|over)$/.test(bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx)))) && bodyProblem(fk0.body, plat0, rec.adFormat || '', _bctx)) {
@@ -702,7 +702,7 @@ export default async function handler(req, res) {
             try { gotLock = (await redis.set(lockKey, '1', { nx: true, ex: 60 })) === 'OK'; } catch (e) {}
             if (gotLock) {
               try {
-                const platform = rec.platform || (rec.result && rec.result.platform) || 'meta';
+                const platform = (resolvePlatform(rec) || 'meta');
                 const hasImage = !!(rec.adScreenshot || rec.adImageUrl || rec.adCreativeKey);
                 const out = await lazyRepairFixKit(rec.result, {
                   platform, format: rec.adFormat || '', company: rec.company || '',
@@ -952,7 +952,7 @@ export default async function handler(req, res) {
       // PREVIEW ONLY (?copypass=1, never production): the full copy pass in memory, after every lazy step, nothing saved.
       try {
         if (process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.copypass) === '1' && process.env.ANTHROPIC_API_KEY && rec.result && rec.result.fix_kit) {
-          const plat1 = rec.platform || rec.result.platform || 'linkedin';
+          const plat1 = (resolvePlatform(rec) || 'linkedin');
           rec = JSON.parse(JSON.stringify(rec));
           const out = await copyPass(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
           const changed = applyCopyPass(rec.result.fix_kit, out, { platform: plat1, format: rec.adFormat || '' });
@@ -983,10 +983,10 @@ export default async function handler(req, res) {
       try { if (viewResult && viewResult.fix_kit) { viewResult = { ...viewResult, fix_kit: { ...viewResult.fix_kit } }; { const f = viewResult.fix_kit; const ctx = [f.creative_fix && f.creative_fix.headline_before, f.landing_page_headline, f.landing_page_subhead, f.body, rec.adCopy].join(' '); const fx = (x) => (x && typeof x === 'object') ? { ...x, text: fixAcronyms(x.text, ctx) } : fixAcronyms(x, ctx); for (const k of ['bar_headlines', 'headlines', 'creative_headlines']) if (Array.isArray(f[k])) f[k] = f[k].map(fx); if (Array.isArray(f.creative_headlines)) f.creative_headlines = f.creative_headlines.map((x) => (x && typeof x === 'object') ? { ...x, text: String(x.text || '').replace(/\s*[.。]+$/, '') } : String(x || '').replace(/\s*[.。]+$/, '')); } distinctTitleFromImage(viewResult.fix_kit, rec.company || viewResult.company || ''); } } catch (e) {}
       /* CHARACTER BUDGET GATE on the served copy (Marina, 26 Dec 2026): old and new roasts alike, every proposed line the
          buyer sees fits its platform's no-truncation length; zero tokens, the saved record is not changed. */
-      try { if (viewResult && viewResult.fix_kit) { viewResult = { ...viewResult, fix_kit: { ...viewResult.fix_kit } }; const f = viewResult.fix_kit; for (const k of ['bar_headlines', 'headlines', 'creative_headlines', 'ctas', 'descriptions']) if (Array.isArray(f[k])) f[k] = f[k].slice(); if (f.creative_fix && typeof f.creative_fix === 'object') f.creative_fix = { ...f.creative_fix }; enforceCharBudget(f, { platform: rec.platform || viewResult.platform || '', format: rec.adFormat || '' }); } } catch (e) {}
+      try { if (viewResult && viewResult.fix_kit) { viewResult = { ...viewResult, fix_kit: { ...viewResult.fix_kit } }; const f = viewResult.fix_kit; for (const k of ['bar_headlines', 'headlines', 'creative_headlines', 'ctas', 'descriptions']) if (Array.isArray(f[k])) f[k] = f[k].slice(); if (f.creative_fix && typeof f.creative_fix === 'object') f.creative_fix = { ...f.creative_fix }; enforceCharBudget(f, { platform: (resolvePlatform(rec) || viewResult.platform || ''), format: rec.adFormat || '', isVideo: !!rec.isVideo }); } } catch (e) {}
       return res.status(200).json({
         result: viewResult,
-        see_more: (() => { try { return seeMore(rec.platform || (rec.result && rec.result.platform) || 'linkedin', rec.adFormat || ''); } catch (e) { return null; } })(),
+        see_more: (() => { try { return seeMore((resolvePlatform(rec) || 'linkedin'), rec.adFormat || ''); } catch (e) { return null; } })(),
         creative_lazy_dbg: _cdbg,
         creative_pass_dbg: _cp,
         body_pass_dbg: _bodyDbg,
@@ -996,7 +996,7 @@ export default async function handler(req, res) {
         fields_fill_dbg: _fieldsDbg,
         ...(_copyPv ? { copy_pass_dbg: _copyPv } : {}),
         icp: rec.icp || '',
-        platform: rec.platform || 'meta',
+        platform: (resolvePlatform(rec) && resolvePlatform(rec) !== canonicalPlatform(rec.platform)) ? resolvePlatform(rec) : (rec.platform || 'meta'),
         company: rec.company || '',
         website: rec.website || '',
         landingUrl: rec.landingUrl || '',

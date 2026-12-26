@@ -1288,7 +1288,16 @@
     };
 
     /* One-click copy line for Fix Kit rewrites. Shows a check for ~1.4s. */
-    const CopyLine = ({ text, muted }) => {
+    /* Character count of one fix-kit line against its platform part budget (fix_kit.char_budget, written by the server gate;
+       ped-1226-roast-limites-exactos-por-plataforma-y-parte). null when the kit has no count for it. */
+    const budgetRow = (fk, field, index) => {
+      const rows = (fk && fk.char_budget && Array.isArray(fk.char_budget.fields)) ? fk.char_budget.fields : [];
+      return rows.find(r => r.field === field && (r.index === index || (index == null && r.index == null))) || null;
+    };
+    const CountTag = ({ row }) => (row && row.max ? (
+      <span title={(row.label || '') + (row.hard_max ? ' · platform max ' + row.hard_max : ' · no published platform max')} className={"flex-shrink-0 mt-0.5 text-[10px] font-semibold tabular-nums " + (row.len > row.max ? "text-red-600" : "text-gray-400")}>{row.len}/{row.max}</span>
+    ) : null);
+    const CopyLine = ({ text, muted, count }) => {
       const [done, setDone] = useState(false);
       const doCopy = (e) => {
         e.preventDefault();
@@ -1299,6 +1308,7 @@
         <button onClick={doCopy} title="Click to copy"
           className="group w-full text-left rounded-lg border border-gray-200 bg-gray-50 hover:bg-white hover:border-blue-300 transition-colors cursor-pointer p-2.5 flex items-start gap-2">
           <span className={"flex-1 text-sm " + (muted ? "text-gray-600" : "text-gray-800")}>{text}</span>
+          <CountTag row={count} />
           <span className="flex-shrink-0 mt-0.5">
             {done
               ? <Icon name="check" className="w-4 h-4 text-green-600" />
@@ -8807,6 +8817,19 @@
                     </div>
                   )}
 
+                  {/* Character count per part (ped-1226): every proposed line against the budget of its part on THIS ad's platform and format */}
+                  {result.fix_kit.char_budget && Array.isArray(result.fix_kit.char_budget.fields) && result.fix_kit.char_budget.fields.length > 0 && !(fixCaseUi(result) || {}).keepAd && (
+                    <div className="mt-5 rounded-xl border border-gray-200 p-3 text-xs text-gray-600" style={{ lineHeight: 1.5 }}>
+                      <div className="font-bold uppercase tracking-wide text-gray-500 mb-1">Characters per part · {result.fix_kit.char_budget.spec_label || result.fix_kit.char_budget.platform}</div>
+                      <div className="flex flex-wrap gap-x-4 gap-y-1">
+                        {(() => { const seen = {}; return result.fix_kit.char_budget.fields.filter(r => r.max || r.preset).map(r => { const k = r.label || r.field; const n = (seen[k] = (seen[k] || 0) + 1); return (
+                          <span key={r.field + ':' + r.index} className="tabular-nums"><span className="text-gray-500">{k}{n > 1 || (r.index != null) ? ' ' + ((r.index || 0) + 1) : ''}</span> <b className={r.max && r.len > r.max ? 'text-red-600' : 'text-gray-800'}>{r.preset ? 'preset' : r.len + '/' + r.max}</b></span>
+                        ); }); })()}
+                      </div>
+                      <div className="mt-1 text-gray-400">{result.fix_kit.char_budget.all_within ? 'Every line fits without truncation.' : 'A line is over its budget.'} Budget = the length shown without truncation; platform max in the tooltip.</div>
+                    </div>
+                  )}
+
                   {/* Creative family: the words ON the image, today vs 3 options with their angle (LinkedIn, Meta, Google Display) */}
                   {(() => {
                     const fam = fixKitFamilies(result.fix_kit, platform);
@@ -8826,14 +8849,14 @@
                           {fam.creative.map((h, i) => (
                             <div key={i}>
                               <AngleTag angle={h.angle} />
-                              <CopyLine text={h.text} />
+                              <CopyLine text={h.text} count={budgetRow(result.fix_kit, 'creative_headlines', i)} />
                               {h.score ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}><b style={{ color: h.score >= 7 ? '#15803d' : h.score >= 5 ? '#b45309' : '#b91c1c' }}>{h.score}/10</b> · {h.why}</p> : h.why ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}>{h.why}</p> : null}
                             </div>
                           ))}
                           {cf.overlay_after && (
                             <div>
                               <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400 mb-1">Supporting line</div>
-                              <CopyLine text={cf.overlay_after} muted />
+                              <CopyLine text={cf.overlay_after} muted count={budgetRow(result.fix_kit, 'creative_fix.overlay_after', null)} />
                             </div>
                           )}
                         </div>
@@ -8853,7 +8876,7 @@
                             {fam.text.map((h, i) => (
                               <div key={i}>
                                 <AngleTag angle={h.angle} />
-                                <CopyLine text={h.text} />
+                                <CopyLine text={h.text} count={budgetRow(result.fix_kit, fam.google ? 'headlines' : 'bar_headlines', i)} />
                                 {h.why ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}>{h.why}</p> : null}
                               </div>
                             ))}
@@ -8864,21 +8887,21 @@
                     <div className="space-y-4">
                       <div>
                         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Ad body</h3>
-                        <CopyLine text={result.fix_kit.body} muted />
+                        <CopyLine text={result.fix_kit.body} muted count={budgetRow(result.fix_kit, 'body', null)} />
                         {result.fix_kit.body_why ? <p className="text-xs text-gray-500 mt-1" style={{ lineHeight: 1.45 }}>{result.fix_kit.body_why}</p> : null}
                       </div>
                       {Array.isArray(result.fix_kit.descriptions) && result.fix_kit.descriptions.length > 0 && (
                         <div>
                           <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">More descriptions</h3>
                           <div className="space-y-2">
-                            {result.fix_kit.descriptions.map((d, i) => (<CopyLine key={i} text={d} />))}
+                            {result.fix_kit.descriptions.map((d, i) => (<CopyLine key={i} text={d} count={budgetRow(result.fix_kit, 'descriptions', i)} />))}
                           </div>
                         </div>
                       )}
                       <div>
                         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">{result.fix_kit.button_cta ? 'Written CTAs (copy & creative)' : 'CTAs'}</h3>
                         <div className="space-y-2">
-                          {(result.fix_kit.ctas || []).map((cta, i) => (<CopyLine key={i} text={cta} />))}
+                          {(result.fix_kit.ctas || []).map((cta, i) => (<CopyLine key={i} text={cta} count={budgetRow(result.fix_kit, 'ctas', i)} />))}
                         </div>
                       </div>
                     </div>

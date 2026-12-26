@@ -12,7 +12,7 @@
    named the product's mechanism in the buyer's nouns, never stretched one case-study number into a promise, and the title read
    as the promise of the button next to it. Limits per platform stay in _platform-rules.js (fixKitLimits). */
 
-import { fixKitLimits, adLen, copySimilarity, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
+import { fixKitLimits, adLen, copySimilarity, CREATIVE_WORDS, creativeWordCount , resolvePlatform } from './_platform-rules.js';
 
 export const COPY_RULES_VERSION = 2; // 2: real ad button first, bar title checks (final period, fragment, comma list), lazy bar fix (24 Dec 17:40)
 
@@ -80,7 +80,7 @@ export function examplesBlock() {
 /* The button the title under the image runs with: the ad's REAL button first (Marina 24 Dec 17:40: Snyk runs 'Learn more',
    the fix kit said 'Download'), else the fix kit's button, else "Learn More" (the platform default). '' on Google (no button next to a text headline). */
 export function barButton(rec) {
-  if (/google|youtube/i.test(String(rec && rec.platform || ''))) return '';
+  if (/google|youtube/i.test(resolvePlatform(rec || {}))) return '';
   const fk = (rec && rec.result && rec.result.fix_kit) || {};
   return ctaLabel((rec && rec.adCta) || fk.button_cta || 'Learn More');
 }

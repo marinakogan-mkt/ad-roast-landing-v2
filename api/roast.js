@@ -10,7 +10,7 @@ import { scoreAdsCached, dropJunkCreatives, ownedByAdvertiser, ownedPerPlatform,
 import { JOBS, normalizeJob, isConversionJob, scoreFromDims, cleanDims, rubricPrompt } from './_rubrics.js';
 import { attachFixCase } from './_fix-case.js';
 import { copyPass, applyCopyPass, bodyComplete, distinctTitleFromImage } from './_copy-pass.js';
-import { platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom, creativeRequired, enforceCharBudget } from './_platform-rules.js';
+import { resolvePlatform, canonicalPlatform, platformRulesPrompt, RULES_VERSION, mechanicalPolicyFlags, fixKitLimits, fixKitLimitsPrompt, validateFixKit, trimFixKit, normalizeFixKitFamilies, pageHeadlineFrom, creativeRequired, enforceCharBudget } from './_platform-rules.js';
 import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
 import { fillFields, FIELDS_FILL_VERSION, FIELDS_FILL_MODEL } from './_fields-fill.js';
@@ -511,7 +511,11 @@ async function handler(req, res) {
   }
 
   const { adHeadline: _adHeadlineIn, adCta: _adCtaIn } = req.body || {};
-  const { platform, offerType, offerDetail, icpDescription, landingUrl, adCopy, visualDescription, hasImage, landingCopy, variants, isAdvancedAudit, adScreenshot, adScreenshotType, adImageUrl, company, website, adUrl, forceFresh, isVideo: isVideoIn } = body;
+  const { platform: platformIn, offerType, offerDetail, icpDescription, landingUrl, adCopy, visualDescription, hasImage, landingCopy, variants, isAdvancedAudit, adScreenshot, adScreenshotType, adImageUrl, company, website, adUrl, forceFresh, isVideo: isVideoIn } = body;
+  /* The live ad's platform drives every limit (ped-1226-roast-limites-exactos-por-plataforma-y-parte): the ad's own URL
+     (Meta / LinkedIn / Google library link) wins over the declared platform; nothing known = what the caller sent. */
+  const _platLive = resolvePlatform({ platform: platformIn, adUrl, adCopy });
+  const platform = _platLive && _platLive !== canonicalPlatform(platformIn) ? _platLive : (platformIn || _platLive || '');
   let isVideo = isVideoIn;
 
   /* MIGRATION RE-ROAST (internal only). When a stored report was scored under an older
@@ -1320,7 +1324,7 @@ Return the JSON object defined in the output contract. All fields required.`;
              image line, CTA, description and body is held to its platform's no-truncation length and the fix kit
              carries fix_kit.char_budget with each count. */
           try {
-            const cb = enforceCharBudget(parsed.fix_kit, { platform, format: adFormat });
+            const cb = enforceCharBudget(parsed.fix_kit, { platform, format: adFormat, isVideo: !!fixKitImg.isVideo });
             if (cb) console.log(`[AdRoast] fixkit-budget platform=${cb.platform} checked=${cb.checked} over_before=${cb.over_before} fixed=${cb.fixed.map((x) => x.field + ':' + x.action).join('|')} all_within=${cb.all_within}`);
           } catch (e) { console.error('[AdRoast] fixkit-budget error:', e && e.message); }
         }
