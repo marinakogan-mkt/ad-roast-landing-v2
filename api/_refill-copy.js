@@ -9,6 +9,7 @@
 import { bodyOnlyPass, COPY_PASS_VERSION } from './_copy-pass.js';
 import { fixBarTitles } from './_bar-fix.js';
 import { fetchHomeText, barButton } from './_copy-rules.js';
+import { reportTtl } from './_retention.js';
 
 export const REFILL_COPY_VERSION = 1;
 export const REFILL_ID = /^[a-z0-9]{6,40}$/i;
@@ -51,7 +52,7 @@ export async function refillCopy(id, { redis, apiKey, callBody, callTitles, fetc
     rec.refill_copy_ts = new Date().toISOString();
     // Mark the lazy passes as done so an open never rewrites what was just written.
     rec.body_pass = COPY_PASS_VERSION; rec.body_hook_pass = 1; rec.body_brand_pass = 1; rec.body_short_pass = 1;
-    await redis.set(key, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 });
+    await redis.set(key, JSON.stringify(rec), { ex: reportTtl(rec) });
     return { status: 200, body: { ok: true, id, changed, button: barButton(rec), body: fk.body, body_len: String(fk.body || '').length, bar_headlines: fk.bar_headlines, home_len: home.length, usage: { body: b.usage, titles: t.usage } } };
   } finally { try { await redis.del(lk); } catch (e) {} }
 }

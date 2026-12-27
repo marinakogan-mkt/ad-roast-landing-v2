@@ -24,6 +24,7 @@ import { fetchHomeText, ctaLabel } from './_copy-rules.js';
 import { metaImgKey, shrinkImg, storeImgObject, imgStoreReady } from './_adlibrary.js';
 import crypto from 'crypto';
 import { refillCopy } from './_refill-copy.js';
+import { reportTtl, isOwnerEmail, REPORT_TTL_OWNER_S } from './_retention.js';
 
 const NOTION_DATABASE_ID = 'ca2dbc99d48c4ca8ab59375cf76d62cb';
 
@@ -290,6 +291,36 @@ export default async function handler(req, res) {
       out[k] = { used, cap: parseInt(process.env[env] || String(d), 10) || d };
     }
     return res.status(200).json({ day, counters: out, lazy: process.env.FIXKIT_LAZY === '1', body_model: process.env.FIXKIT_BODY_MODEL || 'claude-sonnet-5-6' });
+  }
+
+  /* Admin-only (cookie session or admin key): how long each report key has left (api/_retention.js: 365 d for Marina's
+     own roasts, 90 d otherwise). Reads only. ?action=retention&ids=a,b,c (max 20). With &extend=1&go=1 it also raises
+     Marina's own reports in roast:index (newest 1000) to 365 d: only keys that exist, only upward, nobody else's. */
+  if (req.query.action === 'retention') {
+    res.setHeader('Cache-Control', 'no-store');
+    if (!(await isAdmin(req)) && !(await isAdminKey(req))) return res.status(401).json({ error: 'Admin only' });
+    const days = (t) => (typeof t === 'number' && t > 0) ? Math.round(t / 864) / 100 : t;
+    const keysOf = (id) => [`roast:report:${id}`, `roast:creative:${id}`, `shot:report:${id}`];
+    if (req.query.extend === '1' && req.query.go === '1') {
+      let rows = []; try { rows = await redis.lrange('roast:index', 0, 999); } catch (e) {}
+      const ids = new Set();
+      for (const r of rows || []) { try { const x = typeof r === 'string' ? JSON.parse(r) : r; if (x && x.reportId && isOwnerEmail(x.email)) ids.add(String(x.reportId)); } catch (e) {} }
+      let raised = 0, keys = 0;
+      for (const id of ids) {
+        for (const k of keysOf(id)) {
+          try { const t = await redis.ttl(k); if (t > 0 && t < REPORT_TTL_OWNER_S - 86400) { keys++; if (await redis.expire(k, REPORT_TTL_OWNER_S)) raised++; } } catch (e) {}
+        }
+      }
+      return res.status(200).json({ ok: true, owner_reports: ids.size, keys_below_365: keys, raised });
+    }
+    const ids = String(req.query.ids || '').split(',').map((s) => s.trim()).filter((s) => /^[a-z0-9]{4,40}$/i.test(s)).slice(0, 20);
+    const out = [];
+    for (const id of ids) {
+      let rec = null; try { const raw = await redis.get(`roast:report:${id}`); rec = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : null; } catch (e) {}
+      const ttl = {}; for (const k of keysOf(id)) { try { ttl[k.split(':').slice(0, 2).join(':')] = days(await redis.ttl(k)); } catch (e) {} }
+      out.push({ id, found: !!rec, owner: rec ? (isOwnerEmail(rec.email) ? 'marina' : (rec.email ? 'other' : 'anonymous')) : null, rule_days: rec ? reportTtl(rec) / 86400 : null, ttl_days: ttl });
+    }
+    return res.status(200).json({ items: out });
   }
 
   /* Admin-only: rewrite ONLY the ad body and the titles under the image of ONE roast (api/_refill-copy.js), Marina 24 Dec
@@ -668,7 +699,7 @@ export default async function handler(req, res) {
                   fk0.body = out.out.body; fk0.body_why = out.out.body_why || '';
                   rec.body_pass_ts = new Date().toISOString();
                 } else if (why === 'cut') { rec.body_pass_backup = fk0.body; fk0.body = ''; fk0.needs_rewrite = true; }
-                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {}
                 console.log(`[AdRoast] body-pass id=${id} why=${why} ok=${out.ok} model=${out.model} calls=${out.calls} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
               } catch (e) { console.error('[AdRoast] body-pass error', e && e.message); }
               finally { try { await redis.del(lk); } catch (e) {} }
@@ -716,7 +747,7 @@ export default async function handler(req, res) {
                   rec.fixkit_lazy_backup = out.before; // original over-limit values
                   rec.fixkit_lazy_ts = new Date().toISOString();
                 }
-                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+                try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {}
                 if (out.changed) {
                   console.log(`[AdRoast] fixkit-lazy id=${id} repaired=${out.repaired.length} det=${s.byDeterministic} model=${s.byModel} trim=${s.byTrim} leftover=${out.leftover} calls=${s.calls} tok_in=${s.tokIn} tok_out=${s.tokOut}`);
                 }
@@ -763,7 +794,7 @@ export default async function handler(req, res) {
                   fk.creative_headlines_generated = true;
                   rec.creative_lazy = 1;
                   rec.creative_lazy_ts = new Date().toISOString();
-                  try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+                  try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {}
                 }
                 console.log(`[AdRoast] creative-lazy id=${id} ok=${out.ok} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
               } catch (e) { console.error('[AdRoast] creative-lazy error', e && e.message); }
@@ -816,7 +847,7 @@ export default async function handler(req, res) {
                   fk.creative_fix.title_rects_usage = { in: (loc.usage && loc.usage.in) || 0, out: (loc.usage && loc.usage.out) || 0, model: loc.model || '', ...(loc.fellback ? { fellback: String(loc.fellback).slice(0, 80) } : {}) };
                   _cp.rects = loc.ok ? loc.rects.length : ('err:' + loc.err);
                 } catch (e) { fk.creative_fix.title_rects = []; }
-                if (!_pv) { try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
+                if (!_pv) { try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {} }
               }
               console.log(`[AdRoast] creative-pass id=${id} ok=${out.ok} err=${out.err || ''} calls=${out.calls} tok_in=${out.usage && out.usage.in} tok_out=${out.usage && out.usage.out}`);
             } catch (e) { console.error('[AdRoast] creative-pass error', e && e.message); }
@@ -843,7 +874,7 @@ export default async function handler(req, res) {
                 const out = await fixTitles(rec, { apiKey: process.env.ANTHROPIC_API_KEY });
                 try { await redis.incr(dayKey3); await redis.expire(dayKey3, 60 * 60 * 48); } catch (e) {}
                 _fillDbg = { used: used3, cap: cap3, added: out.added, err: out.err };
-                if (out.ok) { rec.titles_fix = TITLES_FIX_VERSION; rec.titles_fix_ts = new Date().toISOString(); try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
+                if (out.ok) { rec.titles_fix = TITLES_FIX_VERSION; rec.titles_fix_ts = new Date().toISOString(); try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {} }
                 console.log(`[AdRoast] titles-fill id=${id} added=${out.added} err=${out.err || ''} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
               } else _fillDbg = { used: used3, cap: cap3, capped: true };
             } catch (e) { console.error('[AdRoast] titles-fill error', e && e.message); }
@@ -882,7 +913,7 @@ export default async function handler(req, res) {
                 _fieldsDbg.fields[part] = out.ok ? 'ok' : (out.err || 'fail');
                 console.log(`[AdRoast] fields-fill id=${id} field=${part} ok=${out.ok} err=${out.err || ''} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
               }
-              if (touched) { rec.fields_fill_ts = new Date().toISOString(); try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
+              if (touched) { rec.fields_fill_ts = new Date().toISOString(); try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {} }
             } catch (e) { console.error('[AdRoast] fields-fill error', e && e.message); }
             finally { try { await redis.del(lock4); } catch (e) {} }
           }
@@ -910,7 +941,7 @@ export default async function handler(req, res) {
               rec.bar_fix_tries = (rec.bar_fix_tries || 0) + 1;
               if (out.ok) rec.bar_fix_ts = new Date().toISOString();
               _barFixDbg = { ..._barFixDbg, ok: out.ok, err: out.err || '', calls: out.calls, home: home.length };
-              try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+              try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {}
               console.log(`[AdRoast] bar-fix id=${id} why=${owed5} ok=${out.ok} err=${out.err || ''} home=${home.length} calls=${out.calls} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
             } catch (e) { console.error('[AdRoast] bar-fix error', e && e.message); }
             finally { try { await redis.del(lock5); } catch (e) {} }
@@ -941,7 +972,7 @@ export default async function handler(req, res) {
               _titleDbg = { used: used2, cap: cap2, capped, fixed: out.fixed, total: out.total, calls: out.calls, err: out.err, raw: out.raw };
               if (!(capped && out.fixed < out.total)) rec.dangling_lazy = 5;
               if (out.fixed) { rec.dangling_lazy_ts = new Date().toISOString(); }
-              try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+              try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {}
               console.log(`[AdRoast] dangling-lazy id=${id} fixed=${out.fixed}/${out.total} calls=${out.calls} tok_in=${out.usage.in} tok_out=${out.usage.out}`);
             } catch (e) { console.error('[AdRoast] dangling-lazy error', e && e.message); }
             finally { try { await redis.del(lock2); } catch (e) {} }

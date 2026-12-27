@@ -40,6 +40,7 @@ import { isAdminKey } from './_adminkey.js';
 import { r2CountRead, r2Usage, r2Clean, r2PutShot, r2Ready, r2Backup } from './_r2.js';
 import { pingNewBoard } from './_indexnow.js';
 import { renderShot } from './_shot.js';
+import { followReportTtl } from './_retention.js';
 
 // Admin emails (the portal master role) — the only accounts allowed to force a re-score of a board.
 const ADMIN_EMAILS = new Set(((PORTAL_ROLES.find(r => r.mode === 'master') || {}).emails || []).map(e => String(e).toLowerCase()));
@@ -705,7 +706,13 @@ ${items}
       return buf.toString('base64');
     };
     const pin = async (val) => {
-      try { if (pinKey && _redis && val) await _redis.set(pinKey, val, { ex: 60 * 60 * 24 * 90 }); } catch (e) {}
+      // The pin lives as long as its report (365 d for Marina's own roasts, 90 d otherwise: api/_retention.js).
+      try {
+        if (pinKey && _redis && val) {
+          let left = -2; try { left = await _redis.ttl('roast:report:' + reportId); } catch (e) {}
+          await _redis.set(pinKey, val, { ex: followReportTtl(left) });
+        }
+      } catch (e) {}
     };
     // A frozen per-report copy wins over the url cache and the live render, and is served even if the
     // key is now unset (the pin is a stored image, independent of the current key).

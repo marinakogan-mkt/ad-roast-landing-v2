@@ -26,6 +26,7 @@ import { peekAccount } from './_tokens.js';
 import { onNewSignup } from './_welcome.js';
 import { marcarLead } from './_firsttouch.js';
 import { NEWS_OPTIN_KEY, NEWS_ASK_KEY } from './_newsletter.js';
+import { reportTtl } from './_retention.js';
 import { fetchLinkedInAds } from './_adlibrary.js';
 import { handleProtectedResource, handleAuthServerMetadata, handleRegister, handleAuthorize, handleToken, safeNext } from './_oauth.js';
 
@@ -807,7 +808,7 @@ async function handleBackfillCreatives(req, res) {
       const rec = t.rec;
       delete rec.adScreenshot; delete rec.adScreenshotType; delete rec.adCreativeKey; delete rec.adImageUrl;
       try { await redis.del(`roast:creative:${t.id}`); } catch (e) {}
-      try { await redis.set(`roast:report:${t.id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 365 }); } catch (e) {}
+      try { await redis.set(`roast:report:${t.id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {}
       try {
         const list = await redis.lrange('roast:index', 0, 999);
         for (let i = 0; i < list.length; i++) { let s; try { s = typeof list[i] === 'string' ? JSON.parse(list[i]) : list[i]; } catch (e) { continue; } if (s && s.reportId === t.id) { s.img = null; await redis.lset('roast:index', i, JSON.stringify(s)); break; } }
@@ -862,10 +863,10 @@ async function handleBackfillCreatives(req, res) {
       rec.adImageUrl = match.img;
       if (img.b64.length < 700000) { rec.adScreenshot = img.b64; rec.adScreenshotType = img.type; }
       else {
-        await redis.set(`roast:creative:${t.id}`, JSON.stringify({ b64: img.b64, type: img.type }), { ex: 60 * 60 * 24 * 365 });
+        await redis.set(`roast:creative:${t.id}`, JSON.stringify({ b64: img.b64, type: img.type }), { ex: reportTtl(rec) });
         rec.adCreativeKey = true; rec.adScreenshotType = img.type;
       }
-      await redis.set(`roast:report:${t.id}`, JSON.stringify(rec), { ex: 60 * 60 * 24 * 365 });
+      await redis.set(`roast:report:${t.id}`, JSON.stringify(rec), { ex: reportTtl(rec) });
       // Reflect the creative in the roast:index summary so dashboards/board previews show it too.
       try {
         const list = await redis.lrange('roast:index', 0, 999);

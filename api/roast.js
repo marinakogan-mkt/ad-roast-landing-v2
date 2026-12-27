@@ -15,6 +15,7 @@ import { PROMPT_VERSION, roastVer } from './_roast-version.js';
 import { renderShot } from './_shot.js';
 import { fillFields, FIELDS_FILL_VERSION, FIELDS_FILL_MODEL } from './_fields-fill.js';
 import { r2PutShot, r2Ready } from './_r2.js';
+import { reportTtl } from './_retention.js';
 
 const _redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
@@ -559,7 +560,7 @@ async function handler(req, res) {
       oldRec.result.policy_flags = flags;
       oldRec.ver = roastVer();
       oldRec.migratedTs = Date.now();
-      await _redis.set(`roast:report:${idM}`, JSON.stringify(oldRec), { ex: 60 * 60 * 24 * 90 });
+      await _redis.set(`roast:report:${idM}`, JSON.stringify(oldRec), { ex: reportTtl(oldRec) });
       return res.status(200).json({ _migratedFlags: true, policy_flags: flags });
     } catch (e) {
       console.error('[AdRoast migrate-flags] write-back failed:', e && e.message);
@@ -1407,7 +1408,7 @@ Return the JSON object defined in the output contract. All fields required.`;
               oldRec.result = cleanResult;
               oldRec.ver = roastVer();
               oldRec.migratedTs = Date.now();
-              await _redis.set(`roast:report:${idM}`, JSON.stringify(oldRec), { ex: 60 * 60 * 24 * 90 });
+              await _redis.set(`roast:report:${idM}`, JSON.stringify(oldRec), { ex: reportTtl(oldRec) });
               // Update the matching roast:index summary row's scores in place (same id, no new row).
               try {
                 const rows = await _redis.lrange('roast:index', 0, 999);
@@ -1507,7 +1508,7 @@ Return the JSON object defined in the output contract. All fields required.`;
                  the dashboard/report would later go blank (this is why some cards showed no creative).
                  Store the creative in its OWN key so it stays PERMANENT (roast-view serves it from there). */
               try {
-                await _redis.set(`roast:creative:${reportId}`, JSON.stringify({ b64: effShot, type: effShotType || 'image/jpeg' }), { ex: 60 * 60 * 24 * 90 });
+                await _redis.set(`roast:creative:${reportId}`, JSON.stringify({ b64: effShot, type: effShotType || 'image/jpeg' }), { ex: reportTtl(acctEmail) });
                 record.adCreativeKey = true;
                 record.adScreenshotType = effShotType || 'image/jpeg';
               } catch (e) { if (adImageUrl && typeof adImageUrl === 'string') record.adImageUrl = adImageUrl; }
@@ -1515,7 +1516,7 @@ Return the JSON object defined in the output contract. All fields required.`;
               // No usable base64 at all: keep the hotlink so the report can at least try to show it.
               record.adImageUrl = adImageUrl;
             }
-            await _redis.set(`roast:report:${reportId}`, JSON.stringify(record), { ex: 60 * 60 * 24 * 90 });
+            await _redis.set(`roast:report:${reportId}`, JSON.stringify(record), { ex: reportTtl(record) });
             const summary = { reportId, ts, email: acctEmail, platform: platform || '', company: company || '', website: website || '', domain: _companyKey || '', adUrl: adUrl || '', icp: (icpDescription || '').slice(0, 160), adScore: parsed.overall_score ?? null, lpScore: parsed.landing_page_roast?.overall_score ?? null, matchScore: parsed.ad_landing_mismatch?.alignment_score ?? null, fixCase: parsed.fix_case?.case ?? null, landingStatus, img: (adImageUrl && typeof adImageUrl === 'string') ? adImageUrl : null,
               // What was roasted, for My roasted ads (same facts as ROAST_META_LUA in api/auth.js).
               ad: (() => { const c = String(record.adText || record.adCopy || ''), h = String(record.adHeadline || ''), sv = !!(record.adScreenshot || record.adCreativeKey); const hasAd = sv || !!record.adImageUrl || c.length >= 12 || h.length >= 4; return { a: hasAd ? 1 : 0, s: sv ? 1 : 0, i: record.adImageUrl || '', h: h.slice(0, 140), c: c.slice(0, 240), t: String(record.adCta || '').slice(0, 40), v: record.isVideo ? 1 : 0, w: record.website || '' }; })() };
@@ -1557,7 +1558,7 @@ Return the JSON object defined in the output contract. All fields required.`;
                     try { await _redis.set(urlCacheKey, shotB64, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
                   }
                 }
-                if (shotB64) await _redis.set(`shot:report:${reportId}`, shotB64, { ex: 60 * 60 * 24 * 90 });
+                if (shotB64) await _redis.set(`shot:report:${reportId}`, shotB64, { ex: reportTtl(acctEmail) });
               }
             } catch (e) { /* landing shot is best-effort; the lazy first-view pin still covers it */ }
           } catch (e) { console.error('[AdRoast] roast index error:', e.message); }
