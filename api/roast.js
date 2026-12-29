@@ -16,6 +16,7 @@ import { renderShot } from './_shot.js';
 import { fillFields, FIELDS_FILL_VERSION, FIELDS_FILL_MODEL } from './_fields-fill.js';
 import { r2PutShot, r2Ready } from './_r2.js';
 import { reportTtl } from './_retention.js';
+import { readRoaster, roasterComplete } from './_roaster.js';
 
 const _redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
@@ -34,6 +35,7 @@ async function roastAccountEmail(req) {
     const apiKey = (bearer && bearer[1]) || req.headers['x-api-key'] || (req.query && req.query.key) || '';
     if (apiKey && /^ak_[A-Za-z0-9_]+$/.test(String(apiKey))) {
       const em = await _redis.get(`roast:apikey:${apiKey}`);
+      if (em) req._viaApiKey = true; // scripts, MCP and Apify: nobody is there to answer the who-is-roasting screens
       // The Apify Store Actor runs on the owner's key and sends x-adroast-as: apify, so its customers'
       // roasts land in the service account instead of Marina's own roast list. Owner key only.
       if (em && String(em).trim().toLowerCase() === 'marina.kogan@adroast.in' && String(req.headers['x-adroast-as'] || '').toLowerCase() === 'apify') return 'marina.kogan@brandswithpurpose.us';
@@ -649,6 +651,18 @@ async function handler(req, res) {
     } catch (e) { _companyKey = _companyKey || null; }
   }
 
+  /* Who is roasting (Marina, 29 Dec 2026): a person on the website tells us company, name and LinkedIn once,
+     before the roast runs (api/_roaster.js). Stops here, before any scraping or model call, and the client
+     asks one question per screen, then resends the same payload. Never asked: API key / MCP / Apify, the
+     admin audit, migrations, unlimited (internal) accounts. Redis trouble fails open. */
+  let roaster = null;
+  if (acctEmail && !redisDown && !isMigrate && !req._viaApiKey) {
+    try { roaster = await readRoaster(_redis, acctEmail); } catch (e) { roaster = null; }
+    if (roaster && !roasterComplete(roaster) && !isAdvancedAudit && _plan !== 'unlimited') {
+      return res.status(200).json({ needsProfile: true, profile: roaster });
+    }
+  }
+
   /* Dedupe (token optimization): an identical re-roast — byte-identical inputs —
      returns the previously generated result from cache with NO Anthropic call and
      NO token spend. Keyed per-account so one account can never mint roasts off
@@ -674,7 +688,7 @@ async function handler(req, res) {
       if (hit && hit.overall_score) {
         hit._deduped = true;
         hit._version = API_VERSION;
-        hit._entitlement = { authed: true, email: acctEmail, full: true, remaining: (acctBal && typeof acctBal.tokens === 'number') ? acctBal.tokens : null, plan: (acctBal && acctBal.plan) || 'free' };
+        hit._entitlement = { authed: true, email: acctEmail, full: true, remaining: (acctBal && typeof acctBal.tokens === 'number') ? acctBal.tokens : null, plan: (acctBal && acctBal.plan) || 'free', ...(roaster ? { profile: roaster } : {}) };
         console.log('[AdRoast v4] Dedupe hit — served cached roast, no model call, no token spent for', acctEmail);
         return res.status(200).json(hit);
       }
@@ -1573,6 +1587,8 @@ Return the JSON object defined in the output contract. All fields required.`;
           parsed._entitlement = { authed: !!acctEmail, email: acctEmail || null, full: true, remaining: null, plan: null };
         }
 
+        // Last step, after every write above, so the answers never reach a stored report or cache.
+        if (roaster) parsed._entitlement = { ...parsed._entitlement, profile: roaster };
         return res.status(200).json(parsed);
       }
     }

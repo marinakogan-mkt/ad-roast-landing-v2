@@ -27,6 +27,7 @@ import { onNewSignup } from './_welcome.js';
 import { marcarLead } from './_firsttouch.js';
 import { NEWS_OPTIN_KEY, NEWS_ASK_KEY } from './_newsletter.js';
 import { reportTtl } from './_retention.js';
+import { saveRoaster, moveRoaster } from './_roaster.js';
 import { fetchLinkedInAds } from './_adlibrary.js';
 import { handleProtectedResource, handleAuthServerMetadata, handleRegister, handleAuthorize, handleToken, safeNext } from './_oauth.js';
 
@@ -226,6 +227,7 @@ async function migrateAccountEmail(oldRaw, newRaw) {
       if (!existing) await redis.set(`roast:acct:${newEmail}`, typeof raw === 'string' ? raw : JSON.stringify(raw));
       await redis.del(`roast:acct:${oldEmail}`);
     }
+    try { await moveRoaster(redis, oldEmail, newEmail); } catch (e) {}
     try { await redis.sadd('roast:accounts', newEmail); await redis.srem('roast:accounts', oldEmail); } catch (e) {}
     try {
       const lr = await redis.get(`roast:last:${oldEmail}`);
@@ -356,6 +358,20 @@ async function sessionRoastEmail(req) {
     if (s && s.mode === 'roast' && s.email) return String(s.email).trim().toLowerCase();
   } catch (e) {}
   return null;
+}
+/* Who is roasting: saves one or more of { company, name, linkedin } on the signed-in account (api/_roaster.js). */
+async function handleRoasterProfile(req, res) {
+  const email = await sessionRoastEmail(req);
+  if (!email) return res.status(401).json({ error: 'Please sign in again.' });
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
+  try {
+    const r = await saveRoaster(redis, email, body && typeof body === 'object' ? body : {});
+    if (!r.ok) return res.status(400).json({ error: r.error, field: r.field || null });
+    return res.status(200).json({ success: true, complete: r.complete });
+  } catch (e) {
+    return res.status(500).json({ error: 'Could not save that. Please try again.' });
+  }
 }
 async function handleApiKey(req, res) {
   const email = await sessionRoastEmail(req);
@@ -942,6 +958,9 @@ export default async function handler(req, res) {
       case 'api-key':
         if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
         return await handleApiKey(req, res);
+      case 'roaster-profile':
+        if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+        return await handleRoasterProfile(req, res);
       case 'my-companies':
         if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
         return await handleMyCompanies(req, res);

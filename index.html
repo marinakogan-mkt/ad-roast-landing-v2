@@ -4189,6 +4189,85 @@
       } catch (e) { console.error('Notion error:', e); return null; }
     };
 
+    /* Marina's new-roast email: who roasted (account + the who-is-roasting answers), every input the roast had,
+       and the result. The answers and the account email only ever go here, never in the saved report. */
+    const roastAlertEmail = (data, sent, shareLink) => {
+      const p = sent || {}, ent = data._entitlement || {}, who = ent.profile || {};
+      const adScore = (data.overall_score != null ? data.overall_score : 'N/A');
+      const lpScore = data.landing_page_roast?.overall_score || 'N/A';
+      const matchScore = data.ad_landing_mismatch?.alignment_score || 'N/A';
+      const v = (x) => String(x == null ? '' : x).trim() || '-';
+      const cut = (x, n) => { const t = v(x); return t.length > n ? t.slice(0, n) + '…' : t; };
+      // The EmailJS template HTML-escapes the subject ("/" arrives as "&#x2F;"), so none of those characters there.
+      const subj = (x) => String(x || '').replace(/[&<>"'`=/]/g, ' ').replace(/\s+/g, ' ').trim();
+      const subjScore = (x) => (x === 'N/A' ? '-' : `${x} of 10`);
+      const roastedBy = [subj([who.name, who.company].filter(Boolean).join(', ')), subj(ent.email)].filter(Boolean).join(' | ') || '-';
+      const offer = (OFFER_OPTIONS.find(o => o.id === p.offerType) || {}).label || p.offerType;
+      const board = p.source === 'ad-library';
+      const offerLine = p.offerType === 'other' ? (String(p.offerDetail || '').trim() || (board ? 'not asked on a board roast (read from the ad)' : 'Other')) : v(offer);
+      const plan = ent.plan ? `${ent.plan}${typeof ent.remaining === 'number' ? `, ${ent.remaining} roasts left` : ''}` : '-';
+      const creative = p.adImageUrl || (p.adScreenshot ? 'uploaded (see the report)' : '');
+      return {
+        subject: `🔥 New roast by ${roastedBy} | Ad: ${subjScore(adScore)} | LP: ${subjScore(lpScore)} | ${subj(p.platform) || '-'}`,
+        message: `Someone just ran a roast.\n\n👤 ROASTED BY: ${roastedBy}\nEmail: ${v(ent.email)}\nName: ${v(who.name)}\nCompany: ${v(who.company)}\nLinkedIn: ${v(who.linkedin)}\nPlan: ${plan}\n\n${shareLink ? `🔗 VIEW FULL REPORT\n${shareLink}\n\n` : ''}🏢 COMPANY ROASTED: ${v(p.company)}\n🔎 WEBSITE: ${v(p.website)}\n📱 PLATFORM: ${v(p.platform)}\n🎯 OFFER: ${offerLine}\n🌐 LANDING URL: ${v(p.landingUrl)}\n📣 AD LINK: ${v(p.adUrl)}\n🖼 CREATIVE: ${v(creative)}${p.isVideo ? ' (video ad)' : ''}\n🧭 STARTED FROM: ${board ? 'live ads board' : 'the roast form'}\n\n📊 SCORES\n• Ad: ${adScore}/10\n• LP: ${lpScore}/10\n• Match: ${matchScore}/10\n\n👥 ICP\n${v(p.icpDescription)}\n\n📝 AD COPY\n${cut(p.adCopy, 2000)}${String(p.visualDescription || '').trim() ? `\n\n👁 VISUAL DESCRIPTION\n${cut(p.visualDescription, 1000)}` : ''}${String(p.landingCopy || '').trim() ? `\n\n📄 LANDING COPY THEY PASTED\n${cut(p.landingCopy, 2000)}` : ''}\n\n🎯 AD VERDICT\n${data.icp_mismatch || '-'}\n\n🔗 AD-LANDING MISMATCH\n${data.ad_landing_mismatch?.verdict || 'N/A'}\n${data.ad_landing_mismatch?.disconnects?.map(d => '• ' + d.problem).join('\n') || ''}\n\n🌐 LANDING PAGE ISSUES\n${data.landing_page_roast?.top_issues?.join('\n') || 'N/A'}\n\n✏️ FIX KIT\nHeadlines:\n${(data.fix_kit?.headlines || []).join('\n')}\n\nBody: ${data.fix_kit?.body || '-'}\nCTAs: ${(data.fix_kit?.ctas || []).join(', ')}`
+      };
+    };
+
+    /* Who is roasting, one question per screen (Marina, 29 Dec 2026): email (the sign-in gate), company, name,
+       LinkedIn, with a bar on top that says how many steps are left. */
+    const ROASTER_STEPS = ['email', 'company', 'name', 'linkedin'];
+    const RoasterBar = ({ step }) => {
+      const n = ROASTER_STEPS.indexOf(step) + 1, total = ROASTER_STEPS.length, left = total - n;
+      return (
+        <div className="mb-5" role="progressbar" aria-label="Steps to your roast" aria-valuemin={1} aria-valuemax={total} aria-valuenow={n}>
+          <div className="flex gap-1.5 mb-2">{ROASTER_STEPS.map((s, i) => <span key={s} style={{ flex: 1, height: 6, borderRadius: 99, background: i < n ? '#0a66c2' : '#e2e8f0' }} />)}</div>
+          <div className="flex items-center justify-between text-xs font-semibold text-gray-500"><span>Step {n} of {total}</span><span>{left === 0 ? 'Last step' : left === 1 ? '1 step left' : left + ' steps left'}</span></div>
+        </div>
+      );
+    };
+    const ROASTER_ASK = {
+      company: { title: 'Which company do you work for?', label: 'Company', placeholder: 'Acme', auto: 'organization', type: 'text' },
+      name: { title: "What's your name?", label: 'Full name', placeholder: 'Jane Doe', auto: 'name', type: 'text' },
+      linkedin: { title: "What's your LinkedIn profile?", label: 'LinkedIn profile link', placeholder: 'linkedin.com/in/yourname', auto: 'url', type: 'text' }
+    };
+    /* `have` = what the account already answered: those screens are skipped. Each answer is saved on Next, so
+       someone who leaves halfway continues where they stopped. */
+    const RoasterSteps = ({ have, onDone, onBack }) => {
+      const [steps] = useState(() => ROASTER_STEPS.filter(s => s !== 'email' && !(have && have[s])));
+      const [i, setI] = useState(0);
+      const [vals, setVals] = useState({});
+      const [busy, setBusy] = useState(false);
+      const [err, setErr] = useState('');
+      const step = steps[i], ask = ROASTER_ASK[step];
+      if (!ask) return null;
+      const next = async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        setErr(''); setBusy(true);
+        try {
+          const r = await fetch('/api/auth?action=roaster-profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ [step]: vals[step] || '' }) });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.success) { setErr(d.error || 'Could not save that. Please try again.'); setBusy(false); return; }
+          setBusy(false);
+          if (i + 1 < steps.length) setI(i + 1); else onDone();
+        } catch (e2) { setErr('Could not save that. Please try again.'); setBusy(false); }
+      };
+      return (
+        <div className="min-h-screen grid place-items-center px-4" style={{ background: '#f6f8fb' }}>
+          <form data-roaster-profile={step} onSubmit={next} noValidate className="bg-white rounded-2xl border border-gray-200 w-full max-w-md p-6 sm:p-8" style={{ boxShadow: '0 1px 2px rgba(11,15,26,.04), 0 12px 32px rgba(11,15,26,.08)' }}>
+            <RoasterBar step={step} />
+            <h1 className="text-xl font-bold text-gray-900 mb-1.5">{ask.title}</h1>
+            <p className="text-sm text-gray-500 mb-4">We ask once. It never appears on your report.</p>
+            <label htmlFor="roaster-input" className="block text-xs font-semibold text-gray-500 mb-1">{ask.label}</label>
+            <input key={step} id="roaster-input" name={step} type={ask.type} autoComplete={ask.auto} autoFocus maxLength={step === 'linkedin' ? 600 : 100} autoCapitalize={step === 'linkedin' ? 'none' : 'words'} placeholder={ask.placeholder} value={vals[step] || ''} onChange={e => { const x = e.target.value; setVals(p => ({ ...p, [step]: x })); setErr(''); }} aria-invalid={!!err} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 text-gray-900" style={{ fontSize: 16 }} />
+            {err && <p role="alert" className="text-red-600 text-xs mt-2">{err}</p>}
+            <button type="submit" disabled={busy} className="w-full mt-4 py-3 rounded-full font-semibold text-sm text-white border-none cursor-pointer disabled:opacity-50" style={{ background: '#0a66c2' }}>{busy ? 'Saving…' : i + 1 < steps.length ? 'Next' : 'Run my roast'}</button>
+            <button type="button" onClick={() => { setErr(''); if (i > 0) setI(i - 1); else onBack(); }} className="mt-4 text-sm font-semibold text-gray-400 hover:text-gray-700 bg-transparent border-none cursor-pointer">&larr; Back</button>
+          </form>
+        </div>
+      );
+    };
+
     const validateLinkedIn = (url) => {
       if (!url) return { valid: false, error: 'LinkedIn URL is required' };
       // Must be an actual linkedin.com/in/<profile> URL. Allows optional locale
@@ -4259,6 +4338,7 @@
       const [landingGate, setLandingGate] = useState(null); // { status:'unreadable'|'missing', url } when the roast stopped to ask for a readable landing
       const [icpGate, setIcpGate] = useState(null); // { reason:'weak'|'missing', website, icp } when the roast stopped because the buyer couldn't be read accurately
       const [icpGateInput, setIcpGateInput] = useState('');
+      const [roasterGate, setRoasterGate] = useState(null); // { company, name, linkedin } already on the account, when the roast stopped to ask who is roasting
       const pendingRoastRef = React.useRef(null); // the exact payload of the in-flight roast, so the landing gate can resubmit it (preserving the creative) with a fixed landing / copy / ad-only opt-in
       const [icpTags, setIcpTags] = useState([]);
       // isValidUrl now lives at module scope (shared with AdLibraryView's sidebar search).
@@ -5368,9 +5448,10 @@
         const adScore = (data.overall_score != null ? data.overall_score : 'N/A');
         const lpScore = data.landing_page_roast?.overall_score || 'N/A';
         const matchScore = data.ad_landing_mismatch?.alignment_score || 'N/A';
-        const roastedBy = data._entitlement?.email || '-'; // account that ran it; only goes in Marina's email
-        // The EmailJS template HTML-escapes the subject ("/" arrives as "&#x2F;"), so no slashes there.
-        const subjScore = (v) => (v === 'N/A' ? '-' : `${v} of 10`);
+        /* What was roasted comes from the payload that was sent, not from the form's state. A board roast and a
+           roast resumed after sign-in start inside the page-load effect, whose copy of the state is still empty:
+           that is why those alerts said "-" for platform, offer, landing and ICP (29 Dec 2026, report 866bc87e). */
+        const sent = pendingRoastRef.current || { platform, offerType, offerDetail, icpDescription: icp, landingUrl: inputs && inputs.url, adCopy: inputs && inputs.copy, company: companyName, website: siteUrl };
 
         // Every roast is persisted server-side (Redis) with a stable _reportId, so the
         // heads-up carries a viewable link with no Notion round-trip. Fall back to the
@@ -5381,7 +5462,7 @@
           if (!reportId) {
             reportId = await saveToNotion({
               email: 'auto-capture@adroast.in', linkedin: linkedin || 'auto-roast',
-              platform, adScore, lpScore, matchScore, roastData: data, icp
+              platform: sent.platform, adScore, lpScore, matchScore, roastData: data, icp: sent.icpDescription
             });
           }
           if (reportId) shareLink = `${window.location.origin}/report/${reportId}`;
@@ -5394,8 +5475,7 @@
               service_id: EMAIL_CONFIG.service_id, template_id: EMAIL_CONFIG.template_id, user_id: EMAIL_CONFIG.public_key,
               template_params: {
                 to_email: EMAIL_CONFIG.notify_email,
-                subject: `🔥 New roast by ${roastedBy} | Ad: ${subjScore(adScore)} | LP: ${subjScore(lpScore)} | ${platform || '-'}`,
-                message: `Someone just ran a roast.\n\n👤 ROASTED BY: ${roastedBy}\n\n${shareLink ? `🔗 VIEW FULL REPORT\n${shareLink}\n\n` : ''}📱 PLATFORM: ${platform || '-'}\n🎯 OFFER: ${offerType || '-'}\n🌐 LANDING URL: ${(inputs && inputs.url) || '-'}\n\n📊 SCORES\n• Ad: ${adScore}/10\n• LP: ${lpScore}/10\n• Match: ${matchScore}/10\n\n👥 ICP\n${icp || '-'}\n\n🎯 AD VERDICT\n${data.icp_mismatch || '-'}\n\n🔗 AD-LANDING MISMATCH\n${data.ad_landing_mismatch?.verdict || 'N/A'}\n${data.ad_landing_mismatch?.disconnects?.map(d => '• ' + d.problem).join('\n') || ''}\n\n🌐 LANDING PAGE ISSUES\n${data.landing_page_roast?.top_issues?.join('\n') || 'N/A'}\n\n✏️ FIX KIT\nHeadlines:\n${(data.fix_kit?.headlines || []).join('\n')}\n\nBody: ${data.fix_kit?.body || '-'}\nCTAs: ${(data.fix_kit?.ctas || []).join(', ')}`
+...roastAlertEmail(data, sent, shareLink)
               }
             })
           });
@@ -5413,6 +5493,14 @@
         if (data && data.needsLanding) {
           setLandingGate({ status: data.landingStatus || 'missing', url: data.landingUrl || '' });
           setView('landing-gate');
+          setLoading(false);
+          return;
+        }
+        /* Who is roasting: the account has not answered company, name and LinkedIn yet. One question per
+           screen, then the same roast runs. Every website roast path funnels through here. */
+        if (data && data.needsProfile) {
+          setRoasterGate(data.profile || {});
+          setView('roaster-profile');
           setLoading(false);
           return;
         }
@@ -6400,6 +6488,13 @@
       /* ICP gate: the roast stopped because we couldn't read the site well enough to detect the
          buyer. Rather than score the ad against a guess (which would falsely rank a good-fit brand
          as off-target), ask for the buyer, then roast against it. Only fires on a real gap. */
+      if (view === 'roaster-profile' && roasterGate) {
+        const _rp = pendingRoastRef.current || {};
+        return <RoasterSteps have={roasterGate}
+          onDone={() => { setRoasterGate(null); resubmitRoast({ allowNoLanding: _rp.allowNoLanding, allowWeakIcp: _rp.allowWeakIcp }); }}
+          onBack={() => { setRoasterGate(null); setView(_rp.source === 'ad-library' ? 'ad-library' : 'guided'); }} />;
+      }
+
       if (view === 'icp-gate' && icpGate) {
         const _igHost = (u) => { try { return new URL(/^https?:\/\//i.test(u) ? u : 'https://' + u).hostname.replace(/^www\./, ''); } catch (e) { return (u || '').trim(); } };
         const _igSite = _igHost(icpGate.website) || 'your site';
@@ -7853,15 +7948,17 @@
               const _gHasPreview = !!(companyName || _gd || _gAdSnippet || _gCreative || _gIcpSnippet || _gScore != null);
               return (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 px-4" style={{ backdropFilter: 'blur(3px)' }} onClick={() => setShowSignupGate(false)}>
-                <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6" onClick={e => e.stopPropagation()}>
+                <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6" style={{ maxHeight: '94vh', overflowY: 'auto' }} onClick={e => e.stopPropagation()}>
+                  <RoasterBar step="email" />
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="text-lg font-semibold text-gray-900">Your roast is ready</h3>
+                    <h3 className="text-lg font-semibold text-gray-900">{signup.sent ? 'Confirm your email' : "What's your email?"}</h3>
                     <button onClick={() => setShowSignupGate(false)} className="text-gray-400 hover:text-gray-600 bg-transparent border-none cursor-pointer"><Icon name="x" className="w-5 h-5" /></button>
                   </div>
-                  <p className="text-sm text-gray-500 mb-4">Create a free account to see the full breakdown. One free report, no card required.</p>
+                  <p className="text-sm text-gray-500 mb-4">Your ad is ready to roast. One free report, no card required.</p>
 
+                  {/* On a phone the preview pushed the email field and Next off the screen: one question per screen there. */}
                   {_gHasPreview && (
-                    <div className="rounded-xl border border-gray-200 overflow-hidden mb-5" style={{ background: '#fbfcfe' }}>
+                    <div className="hidden sm:block rounded-xl border border-gray-200 overflow-hidden mb-5" style={{ background: '#fbfcfe' }}>
                       {(companyName || _gd) && (
                         <div className="flex items-center gap-2.5 px-3.5 py-2.5 border-b border-gray-100">
                           {_gd && <BrandLogo domain={_gd} name={companyName} initial={String(companyName || _gd || '?').charAt(0).toUpperCase()} color="#94a3b8" size={26} radius={6} />}
@@ -7905,7 +8002,7 @@
                     <div className="text-center py-4">
                       <div className="w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center" style={{ background: '#dcfce7' }}><Icon name="check" className="w-6 h-6 text-green-600" /></div>
                       <p className="text-sm text-gray-800 font-medium mb-1">Check your inbox</p>
-                      <p className="text-xs text-gray-500">We sent a sign-in link to {signupEmail}. Click it and your roast runs automatically.</p>
+                      <p className="text-xs text-gray-500">We sent a sign-in link to {signupEmail}. Click it to answer the last questions and run your roast.</p>
                     </div>
                   ) : (
                     <div>
@@ -7926,9 +8023,9 @@
                           else setSignup({ loading: false, sent: false, err: data.error || 'Could not send the link. Try Google instead.' });
                         } catch (e) { setSignup({ loading: false, sent: false, err: 'Something went wrong. Try again.' }); }
                       }} disabled={signup.loading} style={{ backgroundColor: '#0a66c2', color: 'white' }} className="w-full py-2.5 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50">
-                        {signup.loading ? 'Sending…' : 'Email me a sign-in link'}
+                        {signup.loading ? 'Sending…' : 'Next'}
                       </button>
-                      <p className="text-gray-400 text-xs mt-3 text-center">Your roast is saved. It runs the moment you sign in.</p>
+                      <p className="text-gray-400 text-xs mt-3 text-center">We email you a sign-in link to confirm it's you. Your roast is saved.</p>
                     </div>
                   )}
                 </div>

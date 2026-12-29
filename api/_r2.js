@@ -225,7 +225,7 @@ export async function r2Clean(redis, { modo = 'huerfanas', token = null, hasta =
    screenshots, caches and sessions are left out: they are big and come back by themselves. Written to
    R2 as respaldo/<YYYY-MM-DD>.json.gz, keeping the last 7. Values are read in batches by one Lua script
    per 20 keys, so a night costs a few hundred Upstash commands, not one per key. */
-export const RESPALDO_PREFIJOS = ['roast:acct:', 'roast:accounts', 'roast:apikey:', 'roast:apikeyfor:', 'roast:report:',
+export const RESPALDO_PREFIJOS = ['roast:acct:', 'roast:accounts', 'roast:profile:', 'roast:apikey:', 'roast:apikeyfor:', 'roast:report:',
   'roast:index', 'roast:companies:', 'roast:cos:', 'roast:aliases:', 'roast:granted:', 'roast:welcomed:',
   'oauth:client:', 'news:optin', 'watch:optin', 'bi:'];
 const LEER_LOTE = `local out = {}
