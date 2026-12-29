@@ -1,4 +1,6 @@
 import { isValidEmail, checkRealEmail } from './_email.js';
+import { sweepWelcomes } from './_welcome.js';
+import { link, SIGNATURE, sendMail, sendAlert, MARINA_LINKEDIN } from './_mail.js';
 import { LI_PLACEHOLDER_SLUGS } from './_roaster.js';
 import { Redis } from '@upstash/redis';
 import { storeNewsletterOptIn as _storeNews, NEWS_OPTIN_KEY, NEWS_OPTIN_PENDING, NEWS_ASK_KEY, NEWS_CONSENT, NEWS_CONSENT_REPORT, NEWS_CONSENT_CARD } from './_newsletter.js';
@@ -21,26 +23,6 @@ const BI_PENDING = 'bi:pending';
 const FOLLOWUP_DELAY_MS = 1000 * 60 * 60 * 20; // nudge non-bookers ~20h after they filled the form
 const RECORD_TTL = 60 * 60 * 24 * 30;          // keep lead records 30 days
 const CALENDLY_URL = 'https://calendly.com/marina-kogan-adroast/30min';
-const EMAILJS = {
-  service_id: 'service_ywioabe',
-  notify_template: 'template_gtqow85',                  // generic {{to_email}}/{{subject}}/{{message}} template
-  public_key: '964Wa83HevoEa5KnS',
-  private_key: process.env.EMAILJS_PRIVATE_KEY || null, // already set in Vercel (magic-link/welcome emails use it)
-  notify_email: 'marina.kogan@adroast.in'
-};
-
-async function sendEmailJS(template_id, template_params) {
-  if (!template_id) return false;
-  const body = { service_id: EMAILJS.service_id, template_id, user_id: EMAILJS.public_key, template_params };
-  if (EMAILJS.private_key) body.accessToken = EMAILJS.private_key;
-  try {
-    const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-    });
-    if (!r.ok) console.error('[Lead API] EmailJS send failed:', r.status, await r.text().catch(() => ''));
-    return r.ok;
-  } catch (e) { console.error('[Lead API] EmailJS error:', e.message); return false; }
-}
 
 
 /* ---- Newsletter opt-in (Substack) ----------------------------------------
@@ -168,7 +150,7 @@ export default async function handler(req, res) {
       const gate = await redis.set('watch:vsent:' + m, 1, { nx: true, ex: 600 });
       if (!gate) return res.status(200).json({ ok: true, already: !fresh, confirm: 'recent' });
       const mail = watchConfirmMail(company, watchConfirmUrl(email, slug), watchUnsubUrl(email, slug));
-      const sent = await sendEmailJS(EMAILJS.notify_template, { to_email: email, subject: mail.subject, message: mail.message });
+      const sent = await sendMail(email, mail.subject, mail.message);
       if (!sent) {
         await redis.del('watch:vsent:' + m);
         return res.status(502).json({ ok: false, error: 'mail not sent', message: "We couldn't send the confirmation email. Try again in a minute." });
@@ -299,13 +281,11 @@ export default async function handler(req, res) {
       const k = 'bookclick:' + day + ':' + rid + ':' + (em || req.headers['x-forwarded-for'] || 'anon');
       if (redis) { const first = await redis.set(k, 1, { nx: true, ex: 60 * 60 * 36 }); if (!first) return res.status(200).json({ ok: true, dup: true }); }
     } catch (e) {}
-    const link = rid ? 'https://www.adroast.in/report/' + rid : '-';
+    const roastUrl = rid ? 'https://www.adroast.in/report/' + rid : '-';
     const co = String((req.body && req.body.company) || '').slice(0, 80);
-    await sendEmailJS(EMAILJS.notify_template, {
-      to_email: EMAILJS.notify_email,
-      subject: '📞 AdRoast: ' + who + ' tapped Book a call' + (co ? ' (' + co + ')' : ''),
-      message: who + ' tapped "Book a call" at the end of a roast.\n\n🏢 Company: ' + (co || '-') + '\n📱 Platform: ' + String((req.body && req.body.platform) || '-').slice(0, 20) + '\n📊 Ad ' + (req.body && req.body.adScore) + '/10 · LP ' + (req.body && req.body.lpScore) + '/10\n\n🔗 Roast they came from\n' + link
-    });
+    await sendAlert('📞 AdRoast: ' + who + ' tapped Book a call' + (co ? ' (' + co + ')' : ''),
+      who + ' tapped "Book a call" at the end of a roast.\n\n🏢 Company: ' + (co || '-') + '\n📱 Platform: ' + String((req.body && req.body.platform) || '-').slice(0, 20) + '\n📊 Ad ' + (req.body && req.body.adScore) + '/10 · LP ' + (req.body && req.body.lpScore) + '/10\n\n🔗 Roast they came from\n' + roastUrl
+    );
     return res.status(200).json({ ok: true });
   }
 
@@ -356,8 +336,35 @@ export default async function handler(req, res) {
     }
   }
 
+  /* Emails the site used to send straight from the browser. They come through here so the links can sit on a phrase
+     (the HTML template's id never reaches the page). The browser falls back to its old direct send on any failure. */
+  if (action === 'mail-alert' || action === 'report-mail') {
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+    const b = req.body || {};
+    try {
+      if (!redis) return res.status(503).json({ ok: false });
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
+      const rk = 'mail:rl:' + action + ':' + ip + ':' + Math.floor(Date.now() / 3600000);
+      const n = await redis.incr(rk); if (n === 1) await redis.expire(rk, 7200);
+      if (n > 40) return res.status(429).json({ ok: false });
+      if (action === 'mail-alert') {
+        const subject = String(b.subject || '').replace(/\s+/g, ' ').trim().slice(0, 250), message = String(b.message || '').slice(0, 20000);
+        if (!subject || !message) return res.status(400).json({ ok: false });
+        return res.status(200).json({ ok: await sendAlert(subject, message) });
+      }
+      const to = String(b.email || '').trim().toLowerCase(), id = String(b.reportId || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60);
+      if (!isValidEmail(to) || !id) return res.status(400).json({ ok: false });
+      const sc = (v) => (Number(v) > 0 && Number(v) <= 10 ? Number(v) + '/10' : 'N/A');
+      const url = 'https://www.adroast.in/report/' + id + (b.portal === true ? '?portal=1' : '');
+      const text = `Here's your personalized ad roast report:\n\n${link('Open my roast report', url)}\n\nYour Scores:\n• Ad Score: ${sc(b.adScore)}\n• Landing Page: ${sc(b.lpScore)}\n• Ad-LP Match: ${sc(b.matchScore)}\n\nBookmark this link to access your report anytime.\n\nWant help fixing your ads?\n${link('Connect with me on LinkedIn', MARINA_LINKEDIN)}`;
+      return res.status(200).json({ ok: await sendMail(to, '🔥 Your AdRoast Report is Ready!', text) });
+    } catch (e) { console.error('[Lead API] mail error:', e.message); return res.status(500).json({ ok: false }); }
+  }
+
   if (action === 'followup-sweep') {
     if (!redis) return res.status(200).json({ ok: true, swept: 0 });
+    let welcomes = null;
+    try { welcomes = await sweepWelcomes(redis); } catch (e) { console.error('[Lead API] welcome sweep error:', e.message); }
     try {
       const emails = (await redis.smembers(BI_PENDING)) || [];
       let emailed = 0, cleared = 0;
@@ -367,24 +374,19 @@ export default async function handler(req, res) {
         if (Date.now() - (rec.ts || 0) < FOLLOWUP_DELAY_MS) continue; // still in the grace window
         const hrs = Math.round((Date.now() - (rec.ts || 0)) / 3600000);
         // Auto-nudge the lead — same server-side EmailJS path magic-link/welcome emails use.
-        const leadMsg = `Hey,\n\nYou started booking a call with us but didn't finish, no stress, life happens.\n\nIf you're putting real budget into ads and aren't sure they're converting the right buyer, that call is where we tell you straight what's working and what's leaking. About 20 minutes, no pitch.\n\nGrab a time whenever it suits: ${CALENDLY_URL}\n\nOr just reply to this email with your ad + landing page and I'll take a look.\n\nMarina\nAdRoast`;
-        const sent = await sendEmailJS(EMAILJS.notify_template, {
-          to_email: email,
-          subject: 'You checked out the roast. Want the fix?',
-          message: leadMsg
-        });
+        const leadMsg = `Hey,\n\nYou started booking a call with us but didn't finish, no stress, life happens.\n\nIf you're putting real budget into ads and aren't sure they're converting the right buyer, that call is where we tell you straight what's working and what's leaking. About 20 minutes, no pitch.\n\n${link('Grab a time whenever it suits', CALENDLY_URL)}\n\nOr just reply to this email with your ad + landing page and I'll take a look.\n\n${SIGNATURE}\nAdRoast`;
+        const sent = await sendMail(email, 'You checked out the roast. Want the fix?', leadMsg);
         // Heads-up to Marina either way, with the LinkedIn for a direct reach-out.
-        await sendEmailJS(EMAILJS.notify_template, {
-          to_email: EMAILJS.notify_email,
-          subject: `⏰ AdRoast: ${sent ? 'nudged' : 'COULD NOT nudge'} ${email} (form ${hrs}h ago, no booking)`,
-          message: `${email} opened the calendar ~${hrs}h ago and hadn't booked, so we ${sent ? 'sent them a follow-up email' : 'FAILED to email them, follow up manually'}.\n\n🔗 LinkedIn: ${rec.linkedin || '-'}\n\nReach out on LinkedIn while it's warm.`
-        });
+        await sendAlert(
+          `⏰ AdRoast: ${sent ? 'nudged' : 'COULD NOT nudge'} ${email} (form ${hrs}h ago, no booking)`,
+          `${email} opened the calendar ~${hrs}h ago and hadn't booked, so we ${sent ? 'sent them a follow-up email' : 'FAILED to email them, follow up manually'}.\n\n🔗 LinkedIn: ${rec.linkedin || '-'}\n\nReach out on LinkedIn while it's warm.`
+        );
         rec.followedUp = true;
         await redis.set(BI_PREFIX + email, rec, { ex: RECORD_TTL });
         await redis.srem(BI_PENDING, email);
         emailed++;
       }
-      return res.status(200).json({ ok: true, emailed, cleared, pending: emails.length });
+      return res.status(200).json({ ok: true, emailed, cleared, pending: emails.length, welcomes });
     } catch (e) {
       console.error('[Lead API] sweep error:', e.message);
       return res.status(200).json({ ok: false, error: e.message });
