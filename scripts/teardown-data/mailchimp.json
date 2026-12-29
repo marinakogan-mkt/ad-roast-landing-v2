@@ -102,6 +102,33 @@
     "q": "What would you change first?",
     "a": "The top of the page. Repeat the ad’s promise and show the report it refers to, then offer the trial."
    }
+  ],
+  "scorecard": [
+   {
+    "label": "Headline Clarity",
+    "score": 6,
+    "note": "“Understand what’s driving revenue. Do more of it.” is clear but generic. It could be any analytics tool."
+   },
+   {
+    "label": "CTA Friction",
+    "score": 5,
+    "note": "“Sign Up” fits a self-serve buyer, but the ad never mentions the 14-day trial waiting on the page."
+   },
+   {
+    "label": "Visual-Copy Match",
+    "score": 7,
+    "note": "A person at a laptop with a real product chip, “Analyzing previous campaigns,” makes the headline concrete."
+   },
+   {
+    "label": "Benefit Specificity",
+    "score": 4,
+    "note": "No number and no named feature. The page has a “27x ROI” claim the ad never uses."
+   },
+   {
+    "label": "Trust Signals",
+    "score": 6,
+    "note": "The Intuit Mailchimp logo lends credibility. No customer count, rating or proof point in the ad."
+   }
   ]
  },
  "roast": {

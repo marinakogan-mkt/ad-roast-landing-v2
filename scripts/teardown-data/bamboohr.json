@@ -110,6 +110,33 @@
     "q": "What would you change first?",
     "a": "The headline. Replace the category line with one HR task that gets easier, then add the customer count the page already uses."
    }
+  ],
+  "scorecard": [
+   {
+    "label": "Headline Clarity",
+    "score": 4,
+    "note": "“One Platform for Your Workforce” and “No more bad HR days” are category claims any HR platform could make."
+   },
+   {
+    "label": "CTA Friction",
+    "score": 5,
+    "note": "“Learn More” fits a first touch, but the ad never says what is behind the click: a demo, a trial or pricing."
+   },
+   {
+    "label": "Visual-Copy Match",
+    "score": 6,
+    "note": "The panda and the product screens (time off, hiring, community feed) do connect to HR work."
+   },
+   {
+    "label": "Benefit Specificity",
+    "score": 3,
+    "note": "“Less admin. More impact.” gives no hours saved and no number an HR director can act on."
+   },
+   {
+    "label": "Trust Signals",
+    "score": 3,
+    "note": "No customer name, logo or stat in the ad. Only the brand and the panda carry credibility."
+   }
   ]
  },
  "roast": {
