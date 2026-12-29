@@ -732,7 +732,7 @@
       const STEPS = [
         { t: "Am I targeting the right buyer?", chip: "AD SCORE 6/10", color: '#0a66c2', detail: "We read your ICP straight off your site, then score how sharply your ad speaks to that exact buyer, not a generic best-practice checklist." },
         { t: "Why aren't demos converting?", chip: "5 ISSUES", color: '#dc2626', detail: "Every issue scored against your buyer, worst first, each with the exact line from your copy that's costing you the click." },
-        { t: "Where do I lose them?", chip: "LANDING 4/10", color: '#d97706', detail: "We compare your ad's promise to your landing page and score the message drift, so you see exactly where the spend leaks." },
+        { t: "Where do I lose them?", chip: "LANDING 5/10", color: '#d97706', detail: "We compare your ad's promise to your landing page and score the message drift, so you see exactly where the spend leaks." },
         { t: "What do I fix first?", chip: "FIX KIT", color: '#16a34a', detail: "A ready-to-ship rewrite of the ad, the landing hero and the CTA, plus headline options you can copy straight into the platform." }
       ];
       const Gauge = ({ shown }) => (
@@ -884,58 +884,180 @@
           </div>
         );
       };
-      // Lazy embed of the actual roast report (not a mockup): same product, pixel-exact, interactive,
-      // with the tool's own animations. Loads only when scrolled near, so it stays light. Absolute URL
-      // so it works in local preview too.
       const SECTIONS = ['scores', 'issues', 'landing', 'fixes'];
-      // The four questions a roast answers, each wired to the part of the real report that answers
-      // it: click a card and the embedded roast jumps there (?section=...) and the card highlights.
-      // We swap the iframe src rather than scroll same-origin because the homepage and the embed can
-      // sit on different origins (adroast.in vs www.adroast.in); ?section opens + scrolls on load. Lazy.
+      /* INTERACTIVE PRODUCT DEMO (preview 29 Dec, rebuilt on the live page from the 28 Dec artifact): plays by itself,
+         the visitor takes over on the first touch. Every word and score comes from the saved Klaviyo roast be382b2b.
+         No API, no iframe. No closing pitch screen (Marina, 28 Dec: "just a product demo, not a product pitch"). */
+      const KD = {
+        ad: '/demo/klaviyo-ad.jpg',
+        lp: '/demo/klaviyo-lp.jpg',
+        issues: [
+          ['Benefit specificity', 3, "Zero specifics: no mention of retention lift, unified data, or channels. 'A more a-peeling CRM' is style with no substance behind it."],
+          ['Trust signals', 3, 'No customer names, numbers, or proof points anywhere in the ad text or creative, just wordplay and a logo.'],
+          ['CTA friction', 5, "No written CTA on the creative beyond 'Switch to Klaviyo,' which is a brand statement not an action; this looks like a demo offer but never asks for the click."],
+          ['Headline clarity', 6, "The pun 'Is your CRM ripe for an upgrade' works once you get the banana, but it delays the actual message by a beat on a cold feed."],
+          ['Visual-copy match', 7, "Banana peel plus 'ripe for an upgrade' is a tight, memorable visual pun that actually lands the metaphor instead of just decorating it."]
+        ],
+        breaks: [
+          ['CRM vs AI framing', "Add a dedicated 'switch to Klaviyo' landing page matching the ad's CRM-upgrade angle instead of routing to the generic homepage."],
+          ['No switching proof', 'Insert a migration-focused section (competitor comparison, switch-cost calculator, or case study) right under the hero to match ad intent.']
+        ],
+        heads: ['Switching CRMs is easier than you think', 'Put marketing and support on one customer profile', 'Send email and SMS from the profile support sees'],
+        sub: 'See how retail, DTC, and subscription brands move from siloed tools to one unified profile across email, SMS, and support in under 90 days.',
+        plan: [
+          ['Add a written CTA to the creative', "The ad currently has no action verb beyond 'Switch to Klaviyo'; add 'See how in 2 minutes' or similar so cold viewers know what clicking does."],
+          ['Build a switch-specific landing page', 'Route this ad to a page about migrating from legacy CRMs, not the general homepage, so the CRM-upgrade promise carries through to conversion.'],
+          ['Inject one proof point into the ad', 'Add a customer count, retention stat, or named brand logo to the creative so cold LinkedIn traffic has a reason to trust the claim before clicking.'],
+          ['Simplify the landing page H1', 'Cut the run-on H1 to one clear sentence about retention or unification; a 30-word headline kills comprehension on first scroll.']
+        ]
+      };
+      const TABS = [['score', 'Ad score', '6', '/10', '#d97706'], ['issues', 'Ad issues', '5', ' to fix', '#d97706'], ['landing', 'Landing page', '5', '/10', '#d97706'], ['fixes', 'Fixes', '3', ' rewrites', '#0a66c2'], ['plan', 'Action plan', '4', ' steps', '#0a66c2']];
+      const SITE = 'klaviyo.com';
+      const Bar = ({ v, c }) => <div style={{ height: 5, borderRadius: 9, background: '#eef1f6', overflow: 'hidden' }}><div className="kd-grow" style={{ width: v * 10 + '%', height: '100%', borderRadius: 9, background: c }} /></div>;
+      const KBox = ({ title, note, children }) => (
+        <div className="kd-in" style={{ border: '1px solid #e5e7eb', borderRadius: 16, background: '#fff', overflow: 'hidden' }}>
+          <div className="flex flex-wrap items-center justify-between" style={{ gap: 8, padding: '14px 18px', borderBottom: '1px solid #eef1f6' }}><b style={{ fontSize: 16, color: '#111827', fontWeight: 600 }}>{title}</b>{note && <span style={{ fontSize: 13, color: '#6b7280' }}>{note}</span>}</div>
+          <div style={{ padding: 18 }}>{children}</div>
+        </div>);
       const RoastEmbed = () => {
-        const wrapRef = React.useRef(null);
-        const frameRef = React.useRef(null);
-        const [load, setLoad] = useState(true); // loads with the page: the roast is already rendered when the visitor arrives
-        const [ready, setReady] = useState(false);
-        const [active, setActive] = useState(-1); // -1 = embed opens at the top (the ad + landing-page showcase), no question pre-selected
-        const [swapping, setSwapping] = useState(false);
-        const pick = (n) => {
-          if (n === active) return;
-          setActive(n);
-          setSwapping(true);
-          const f = frameRef.current;
-          if (f) { try { f.src = 'https://www.adroast.in/report/c90f1f39?section=' + SECTIONS[n]; } catch (e) {} }
+        const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const box = React.useRef(null), scr = React.useRef(null), pane = React.useRef(null), tabsRef = React.useRef(null);
+        const [auto, setAuto] = useState(false);
+        const [mine, setMine] = useState(false);          // the visitor took over
+        const [view, setView] = useState('home');          // home | loading | report
+        const [typed, setTyped] = useState(reduce ? SITE : '');
+        const [tab, setTab] = useState('score');
+        const [open, setOpen] = useState(0);
+        const [copied, setCopied] = useState(-1);
+        const [done, setDone] = useState({});
+        const [cur, setCur] = useState(null);
+        const [press, setPress] = useState(false);
+        const timers = React.useRef([]);
+        const later = (ms, f) => { timers.current.push(setTimeout(f, ms)); };
+        const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+        const slide = (k) => { const t = tabsRef.current, e = t && t.querySelector('[data-kd="' + k + '"]'); if (e && t.scrollWidth > t.clientWidth) t.scrollTo({ left: e.offsetLeft - (t.clientWidth - e.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); };
+        const toPane = () => { const s = scr.current, p = pane.current, t = tabsRef.current; if (s && p && t) s.scrollTo({ top: p.offsetTop - t.offsetHeight - 14, behavior: reduce ? 'auto' : 'smooth' }); };
+        const show = (k, jump) => { setTab(k); setView('report'); if (k === 'issues') setOpen(0); if (jump) setTimeout(() => { toPane(); slide(k); }, 60); };
+        const take = () => { if (mine) return; clear(); setAuto(false); setMine(true); setCur(null); setTyped(SITE); if (view === 'loading') setView('report'); };
+        const run = () => { setView('loading'); setTimeout(() => { setTab('score'); setView('report'); if (scr.current) scr.current.scrollTop = 0; }, reduce ? 0 : 900); };
+        const restart = () => { clear(); setMine(false); setDone({}); setCopied(-1); setView('home'); setTab('score'); setTyped(''); if (reduce) { setTyped(SITE); return; } setAuto(false); setTimeout(() => setAuto(true), 30); };
+        // start when it scrolls into view, pause when it leaves
+        useEffect(() => {
+          if (reduce || mine || !box.current || typeof IntersectionObserver === 'undefined') return;
+          const io = new IntersectionObserver((es) => es.forEach((e) => setAuto(e.isIntersecting)), { threshold: 0.35 });
+          io.observe(box.current); return () => io.disconnect();
+        }, [mine]);
+        // the self-playing tour
+        useEffect(() => {
+          if (!auto || mine) return;
+          const point = (id) => { slide(id); later(id === 'go' ? 0 : 320, () => aim(id)); };
+          const aim = (id) => { const b = box.current, e = b && b.querySelector('[data-kd="' + id + '"]'); if (!e) return; const B = b.getBoundingClientRect(), r = e.getBoundingClientRect(); setCur([r.left - B.left + r.width * .6, r.top - B.top + r.height * .6]); };
+          const click = (t, f) => { later(t, () => setPress(true)); later(t + 180, () => { setPress(false); f(); }); };
+          const loop = () => {
+            clear(); setView('home'); setTyped(''); setTab('score'); setCur([420, 470]);
+            for (let i = 1; i <= SITE.length; i++) later(500 + i * 95, () => setTyped(SITE.slice(0, i)));
+            later(1800, () => point('go')); click(2600, run);
+            later(6000, () => point('issues')); click(6800, () => show('issues', true));
+            later(10600, () => point('landing')); click(11300, () => show('landing', true));
+            later(15000, () => point('fixes')); click(15700, () => show('fixes', true));
+            later(20500, loop);
+          };
+          loop(); return clear;
+        }, [auto, mine]);
+        const pick = (n) => { take(); show(SECTIONS[n] === 'scores' ? 'score' : SECTIONS[n], true); };
+        const active = view === 'report' ? ['score', 'issues', 'landing', 'fixes'].indexOf(tab) : -1;
+        const col = (v) => v >= 7 ? '#0a66c2' : v >= 5 ? '#d97706' : '#dc2626';
+        const copy = (t, i) => { try { const p = navigator.clipboard && navigator.clipboard.writeText(t); if (p && p.catch) p.catch(() => {}); } catch (e) {} setCopied(i); setTimeout(() => setCopied(-1), 1600); };
+        const nDone = Object.values(done).filter(Boolean).length;
+        const Pane = () => {
+          if (tab === 'score') return (
+            <KBox title="How this ad scores" note="Klaviyo · LinkedIn">
+              <div className="grid grid-cols-1 sm:grid-cols-3" style={{ gap: 14 }}>
+                {[['The ad', 6], ['Landing page', 5], ['Ad and page match', 5]].map(([l, v]) => (
+                  <div key={l} style={{ border: '1px solid #f3e3c3', borderRadius: 12, padding: 16 }}><div style={{ fontSize: 14, color: '#374151', fontWeight: 600 }}>{l}</div><div style={{ margin: '6px 0 10px', color: col(v), fontSize: 34, fontWeight: 700, lineHeight: 1 }}>{v}<span style={{ fontSize: 15, color: '#9ca3af' }}>/10</span></div><Bar v={v} c={col(v)} /></div>))}
+              </div>
+              <p style={{ margin: '16px 0 0', fontSize: 15, lineHeight: 1.55, color: '#374151' }}><b style={{ color: '#111827' }}>Right buyer?</b> On-target: B2C CRM switchers, clearly named.</p>
+            </KBox>);
+          if (tab === 'issues') return (
+            <KBox title="What's holding the ad back" note="Worst first. Click one.">
+              {KD.issues.map(([l, v, d], i) => (
+                <button key={l} onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="kd-row" style={{ width: '100%', textAlign: 'left', background: open === i ? '#fafbfd' : '#fff', border: '1px solid ' + (open === i ? col(v) : '#e5e7eb'), borderRadius: 12, padding: '13px 16px', marginBottom: 10, cursor: 'pointer', display: 'block' }}>
+                  <span className="flex items-center" style={{ gap: 12 }}><b style={{ width: 46, flex: 'none', color: col(v), fontSize: 22, lineHeight: 1 }}>{v}<span style={{ fontSize: 12, color: '#9ca3af' }}>/10</span></b><span style={{ flex: 1, fontSize: 16, fontWeight: 600, color: '#111827' }}>{l}</span><span aria-hidden="true" style={{ color: '#6b7280', fontSize: 20, lineHeight: 1 }}>{open === i ? '\u2212' : '+'}</span></span>
+                  {open === i && <span className="kd-in" style={{ display: 'block', marginTop: 10, fontSize: 15, lineHeight: 1.55, color: '#374151' }}>{d}</span>}
+                </button>))}
+            </KBox>);
+          if (tab === 'landing') return (
+            <KBox title="Ad and landing page mismatch" note="5/10 aligned">
+              <Bar v={5} c="#d97706" />
+              <p style={{ margin: '14px 0 16px', fontSize: 15, lineHeight: 1.55, color: '#111827' }}>Ad promises a CRM upgrade/switch story; landing page immediately reframes Klaviyo as an 'AI marketing and service platform,' losing the CRM hook.</p>
+              {KD.breaks.map(([p, f]) => (
+                <div key={p} style={{ border: '1px solid #e5e7eb', borderRadius: 12, overflow: 'hidden', marginBottom: 12, fontSize: 15, lineHeight: 1.5 }}><div style={{ background: '#fef2f2', padding: '11px 16px', color: '#374151' }}><b style={{ color: '#dc2626', fontSize: 13 }}>What breaks</b><br />{p}</div><div style={{ background: '#eff6ff', padding: '11px 16px', color: '#374151' }}><b style={{ color: '#0a66c2', fontSize: 13 }}>The fix</b><br />{f}</div></div>))}
+            </KBox>);
+          if (tab === 'fixes') return (
+            <KBox title="New landing page headline" note="Click a line to copy it">
+              <div style={{ border: '1px solid #dbe3ee', borderRadius: 12, overflow: 'hidden', marginBottom: 16 }}><div className="flex" style={{ gap: 5, padding: '10px 12px', background: '#f3f4f6' }}>{['#f87171', '#fbbf24', '#34d399'].map(c => <i key={c} style={{ width: 8, height: 8, borderRadius: 9, background: c }} />)}</div><div style={{ padding: '26px 20px', textAlign: 'center', background: '#f8fafc' }}><div style={{ fontSize: 'clamp(20px, 4vw, 26px)', fontWeight: 700, lineHeight: 1.2, color: '#111827' }}>{KD.heads[0]}</div><p style={{ margin: '10px auto 0', maxWidth: 520, fontSize: 15, lineHeight: 1.5, color: '#4b5563' }}>{KD.sub}</p></div></div>
+              {KD.heads.map((h, i) => (
+                <button key={h} onClick={() => copy(h, i)} className="kd-row flex items-center justify-between" style={{ width: '100%', gap: 12, textAlign: 'left', background: '#fff', border: '1px solid ' + (copied === i ? '#0a66c2' : '#e5e7eb'), borderRadius: 10, padding: '12px 14px', marginBottom: 8, cursor: 'pointer', fontSize: 15, color: '#111827' }}><span>{h}</span><b style={{ flex: 'none', fontSize: 13, color: '#0a66c2' }}>{copied === i ? 'Copied' : 'Copy'}</b></button>))}
+            </KBox>);
+          return (
+            <KBox title="Your action plan" note={nDone + ' of 4 done'}>
+              <Bar v={nDone * 2.5} c="#0a66c2" />
+              <div style={{ height: 14 }} />
+              {KD.plan.map(([t, d], i) => (
+                <button key={t} onClick={() => setDone({ ...done, [i]: !done[i] })} aria-pressed={!!done[i]} className="kd-row flex" style={{ width: '100%', gap: 14, textAlign: 'left', background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, padding: '13px 16px', marginBottom: 10, cursor: 'pointer' }}><span style={{ flex: 'none', width: 28, height: 28, borderRadius: 99, display: 'grid', placeItems: 'center', fontSize: 14, fontWeight: 700, border: '2px solid #0a66c2', background: done[i] ? '#0a66c2' : '#fff', color: done[i] ? '#fff' : '#0a66c2' }}>{done[i] ? '\u2713' : i + 1}</span><span style={{ fontSize: 15, lineHeight: 1.5, color: '#4b5563' }}><b style={{ display: 'block', color: '#111827', fontWeight: 600, textDecoration: done[i] ? 'line-through' : 'none' }}>{t}</b>{d}</span></button>))}
+            </KBox>);
         };
         return (
-          <div ref={wrapRef} className="reveal max-w-4xl mx-auto">
-            {/* The four questions a roast answers. Click one to jump the live roast to its answer. */}
+          <div className="reveal max-w-4xl mx-auto">
+            <style>{`.kd-in{animation:kdin .35s ease both}@keyframes kdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.kd-grow{animation:kdg .8s cubic-bezier(.2,.75,.25,1) both;transform-origin:left}@keyframes kdg{from{transform:scaleX(0)}to{transform:none}}.kd-row{transition:border-color .15s,box-shadow .15s}.kd-row:hover,.kd-tab:hover{border-color:#0a66c2!important;box-shadow:0 6px 16px -8px rgba(10,102,194,.4)}.kd button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.kd-spin{width:44px;height:44px;border-radius:99px;border:4px solid #dbe8f7;border-top-color:#0a66c2;animation:kds .8s linear infinite}@keyframes kds{to{transform:rotate(360deg)}}.kd-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:640px){.kd-tabs{display:flex;overflow-x:auto;margin:0 -14px;padding-left:14px!important;padding-right:14px!important}.kd-tab{flex:0 0 118px}}@media(prefers-reduced-motion:reduce){.kd-in,.kd-grow,.kd-spin{animation:none}}`}</style>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
               {STEPS.map((s, n) => {
                 const on = active === n;
                 return (
-                  <button key={n} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(n)} aria-pressed={on} className="text-left rounded-2xl p-4 cursor-pointer transition-all flex flex-col" style={{ border: '2px solid ' + (on ? s.color : '#e8ecf3'), background: on ? s.color : '#fff', boxShadow: on ? '0 14px 30px -14px ' + s.color + 'aa' : '0 1px 2px rgba(15,23,42,.05)', transform: on ? 'translateY(-2px)' : 'none' }}>
-                    <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="inline-flex items-center justify-center rounded-full font-extrabold" style={{ width: 28, height: 28, fontSize: 12, background: on ? 'rgba(255,255,255,.22)' : s.color + '14', color: on ? '#fff' : s.color }}>{'Q' + (n + 1)}</span>
-                      <span className="inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full" style={{ background: on ? 'rgba(255,255,255,.22)' : s.color + '14', color: on ? '#fff' : s.color }}>{s.chip}</span>
+                  <button key={n} onClick={() => pick(n)} className="text-left rounded-xl border bg-white p-4 cursor-pointer transition-all flex flex-col" style={{ borderColor: on ? s.color : '#eceef2', boxShadow: on ? '0 12px 28px -14px ' + s.color + '99' : '0 1px 2px rgba(16,24,40,.04)', transform: on ? 'translateY(-2px)' : 'none' }}>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-[11px] font-extrabold tracking-wide" style={{ color: s.color }}>{'Q' + (n + 1)}</span>
+                      <span className="inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full" style={{ background: s.color + '14', color: s.color }}>{s.chip}</span>
                     </div>
-                    <div className="font-semibold leading-snug" style={{ fontSize: 15, color: on ? '#fff' : '#0f172a' }}>{s.t}</div>
-                    <div className="mt-1.5 flex-1" style={{ fontSize: 11.5, lineHeight: 1.45, color: on ? 'rgba(255,255,255,.9)' : '#64748b' }}>{s.detail}</div>
-                    <div className="mt-2.5 text-[11px] font-bold inline-flex items-center gap-1" style={{ color: on ? '#fff' : s.color }}>{on ? 'Showing in the roast \u2193' : 'See the answer \u2192'}</div>
-                  </button>
-                );
+                    <div className="text-gray-900 font-semibold leading-snug" style={{ fontSize: 14 }}>{s.t}</div>
+                    <div className="mt-1.5 text-gray-500 flex-1" style={{ fontSize: 11.5, lineHeight: 1.45 }}>{s.detail}</div>
+                    <div className="mt-2.5 text-[11px] font-bold inline-flex items-center gap-1" style={{ color: on ? s.color : '#94a3b8' }}>{on ? 'Showing in the roast \u2193' : 'See the answer \u2192'}</div>
+                  </button>);
               })}
             </div>
-            <div className="rounded-2xl overflow-hidden border border-gray-200 bg-white" style={{ boxShadow: '0 28px 70px -28px rgba(11,15,26,.36)' }}>
-              <div className="flex items-center gap-1.5 px-3.5 flex-none border-b border-gray-100 bg-gray-50" style={{ height: 36 }}>
+            <div ref={box} id="klaviyo-demo" className="kd rounded-2xl overflow-hidden border border-gray-200 bg-white" style={{ position: 'relative', boxShadow: '0 28px 70px -28px rgba(11,15,26,.36)' }} onPointerDown={take} onKeyDown={take} onWheel={take}>
+              <div className="flex items-center gap-1.5 px-3.5 border-b border-gray-100 bg-gray-50" style={{ height: 40 }}>
                 <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#f87171' }} /><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#fbbf24' }} /><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#34d399' }} />
-                <span className="ml-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider rounded-full px-2 py-0.5 flex-none" style={{ background: '#dcfce7', color: '#15803d' }}>Live demo</span><span className="ml-3 text-[11px] text-gray-400 truncate">adroast.in/report &middot; Webflow {active >= 0 ? <React.Fragment>&middot; <span style={{ color: STEPS[active].color, fontWeight: 700 }}>{STEPS[active].chip}</span></React.Fragment> : <React.Fragment>&middot; the ad &amp; landing page</React.Fragment>}</span>
+                <span className="ml-3 truncate" style={{ fontSize: 13, color: '#6b7280', flex: 1 }}>{view === 'report' ? 'adroast.in/report · Klaviyo' : 'adroast.in'}</span>
+                {mine && <button onClick={(e) => { e.stopPropagation(); restart(); }} onPointerDown={(e) => e.stopPropagation()} style={{ fontSize: 13, fontWeight: 600, color: '#0a66c2', background: 'none', border: 0, cursor: 'pointer', padding: '8px 4px' }}>Start over</button>}
               </div>
-              <div className="relative" style={{ height: 'min(66vh, 560px)' }}>
-                <iframe ref={frameRef} src={'https://www.adroast.in/report/c90f1f39'} title="A real AdRoast roast of Webflow" onLoad={() => { setSwapping(false); setReady(true); }} style={{ width: '100%', height: '100%', border: 0, display: 'block', opacity: ready ? 1 : 0, transition: 'opacity .25s' }} />
-                {(!ready || swapping) && <div className="absolute left-0 right-0 top-0 overflow-hidden" style={{ height: 3, background: '#e2e8f0' }}><div style={{ width: '40%', height: '100%', background: '#0a66c2', animation: 'wwuslide 1s ease-in-out infinite' }} /></div>}
+              <div ref={scr} style={{ height: 'min(74vh, 600px)', overflowY: 'auto', position: 'relative', overscrollBehavior: 'auto' }}>
+                {view === 'home' && <div className="flex flex-col items-center justify-center text-center" style={{ height: '100%', padding: '0 20px' }}>
+                  <div style={{ fontSize: 'clamp(28px, 6vw, 46px)', fontWeight: 300, letterSpacing: '-0.5px', lineHeight: 1.12, color: '#111827', marginBottom: 28 }}>Find out where your ad<br /><span style={{ color: '#0a66c2', fontWeight: 600 }}>loses the buyer.</span></div>
+                  <div className="flex flex-col sm:flex-row" style={{ gap: 10, width: '100%', maxWidth: 560 }}>
+                    <div style={{ flex: 1, textAlign: 'left', border: '1px solid #d5dbe6', borderRadius: 99, padding: '13px 22px', fontSize: 17, lineHeight: '24px', minHeight: 52, color: typed ? '#111827' : '#9ca3af' }}>{typed || 'Your website'}</div>
+                    <button data-kd="go" onClick={run} style={{ background: '#0a66c2', color: '#fff', border: 0, borderRadius: 99, padding: '14px 26px', fontSize: 16, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>Roast this ad &rarr;</button>
+                  </div>
+                </div>}
+                {view === 'loading' && <div className="flex flex-col items-center justify-center" style={{ height: '100%', gap: 18, color: '#4b5563', fontSize: 16 }}><div className="kd-spin" />Reading Klaviyo's ad and landing page</div>}
+                {view === 'report' && <div style={{ padding: 14 }}>
+                  <div className="kd-in" style={{ border: '1px solid #e5e7eb', borderRadius: 16, padding: 16 }}>
+                    <div style={{ fontSize: 15, color: '#6b7280', marginBottom: 12 }}><b style={{ color: '#111827' }}>Klaviyo</b> · LinkedIn</div>
+                    <div className="grid grid-cols-2" style={{ gap: 12 }}>
+                      {[['The ad', KD.ad, "Klaviyo's LinkedIn ad: Is your CRM ripe for an upgrade"], ['www.klaviyo.com', KD.lp, "Klaviyo's landing page: Real relationships. Real growth. Built autonomously."]].map(([l, src, alt]) => (
+                        <div key={l} style={{ border: '1px solid #e5e7eb', borderRadius: 12, overflow: 'hidden', background: '#f8fafc', minWidth: 0 }}><div className="truncate" style={{ fontSize: 13, fontWeight: 600, color: '#6b7280', padding: '8px 12px', borderBottom: '1px solid #eef1f6' }}>{l}</div><div style={{ padding: 10, height: 'clamp(150px, 34vw, 286px)' }}><img src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'contain', minHeight: 0, display: 'block' }} /></div></div>))}
+                    </div>
+                  </div>
+                  <div ref={tabsRef} className="kd-tabs" style={{ position: 'sticky', top: 0, zIndex: 3, background: '#fff', paddingTop: 12, paddingBottom: 12 }}>
+                    {TABS.map(([k, l, n, u, c]) => (
+                      <button key={k} data-kd={k} className="kd-tab" aria-pressed={tab === k} onClick={() => show(k, true)} style={{ textAlign: 'left', background: tab === k ? '#f0f6fd' : '#fff', border: '1px solid ' + (tab === k ? '#0a66c2' : '#e5e7eb'), borderRadius: 12, padding: '9px 12px', cursor: 'pointer', minWidth: 0 }}><span style={{ display: 'block', fontSize: 13, color: '#4b5563', whiteSpace: 'nowrap' }}>{l}</span><b style={{ fontSize: 24, lineHeight: 1.15, color: c }}>{n}</b><span style={{ fontSize: 13, color: '#6b7280', whiteSpace: 'nowrap' }}>{u}</span></button>))}
+                  </div>
+                  <div ref={pane} key={tab} style={{ minHeight: 'min(60vh, 480px)' }}>{Pane()}</div>
+                </div>}
               </div>
+              {cur && !mine && <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" style={{ position: 'absolute', left: cur[0], top: cur[1], zIndex: 6, pointerEvents: 'none', transition: 'left .7s cubic-bezier(.5,0,.2,1), top .7s cubic-bezier(.5,0,.2,1), transform .15s', transform: press ? 'scale(.8)' : 'none' }}><path d="M4 2l15 11.5-6.6.9 3.8 7-3 1.6-3.7-7.1L4 20.5z" fill="#111827" stroke="#fff" strokeWidth="1.6" /></svg>}
             </div>
-            <p className="text-center text-xs text-gray-400 mt-3">A real roast of Webflow&rsquo;s ad. Click a question above, scroll inside to explore, or <a href="/report/c90f1f39" target="_blank" rel="noopener" className="font-semibold no-underline" style={{ color: '#0a66c2' }}>open it full-size &rarr;</a></p>
+            <p className="text-center mt-3" style={{ fontSize: 14, color: '#6b7280' }}>{mine ? "You're in the demo. Click any tab, issue or headline." : 'Klaviyo is a real roast. Click anywhere to try it yourself.'}</p>
           </div>
         );
       };
@@ -944,7 +1066,7 @@
           <div className="text-center mb-8 sm:mb-10">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}><span className="w-1.5 h-1.5 rounded-full mr-1.5" style={{ background: '#16a34a' }} />Interactive demo</div>
             <h2 className="mt-4 text-gray-900" style={{ fontSize: 'clamp(28px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.4px' }}>Try a real roast, right here.</h2>
-            <p className="mt-3 text-gray-500 max-w-xl mx-auto" style={{ fontSize: 15, lineHeight: 1.55 }}>This is a live demo, not a video: a real roast of Webflow&rsquo;s ad. Click one of the four questions below, then scroll and click inside the report just like you would in the product.</p>
+            <p className="mt-3 text-gray-500 max-w-xl mx-auto" style={{ fontSize: 15, lineHeight: 1.55 }}>This is a live demo, not a video: a real roast of Klaviyo&rsquo;s ad. It plays by itself; click anywhere and you drive it, just like in the product.</p>
           </div>
           <RoastEmbed />
         </section>
