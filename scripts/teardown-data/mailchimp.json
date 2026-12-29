@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "slug": "mailchimp",
+  "name": "Mailchimp",
+  "domain": "mailchimp.com",
+  "initial": "M",
+  "badge_color": "#b8860b",
+  "platform": "meta",
+  "platform_label": "Meta",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "170f6a07",
+  "ad_img": "roast",
+  "lp_url": "https://mailchimp.com/landers/omnichannel-marketing-platform/",
+  "logo_url": "https://www.adroast.in/api/icp?logo=mailchimp.com",
+  "title": "Mailchimp ad teardown: an insight ad that lands on a plan",
+  "meta_desc": "A teardown of Mailchimp’s live Meta ad: it promises to show what drives revenue, and the page opens on a plan and a free trial. Ad 6/10, match 4/10.",
+  "og_desc": "The ad sells insight. The page sells a plan.",
+  "keywords": "mailchimp ads, mailchimp ad teardown, email marketing ads, landing page message match, meta ads teardown",
+  "card_desc": "The ad promises to show what drives revenue. The page opens on a plan, a contact count and a trial button.",
+  "related": [
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "Meta’s Ad Library does not show where the click goes. The page shown is the one saved with this roast, captured December 30, 2026.",
+  "ad_detail_url": "https://www.facebook.com/ads/library/?id=1679267310289757"
+ },
+ "voice": {
+  "hook": [
+   "Why Mailchimp’s revenue-insight ad",
+   "lands on a pricing plan"
+  ],
+  "lede": {
+   "works": "One clear idea: see what drives revenue, then do more of it.",
+   "leaks": "The page opens on a plan and a trial, not on that idea."
+  },
+  "findings": [
+   {
+    "tag": "ad",
+    "good": true,
+    "score": 7,
+    "title": "The product is in the picture",
+    "what": "A woman at a laptop and a small “Analyzing previous campaigns” chip. One detail turns an abstract promise into something the product does.",
+    "fix": "Keep the chip. It is the most specific thing in the ad."
+   },
+   {
+    "tag": "ad",
+    "good": true,
+    "score": 6,
+    "title": "A clear line that is not only theirs",
+    "what": "“Understand what’s driving revenue. Do more of it.” is easy to understand. Any analytics tool could say it too.",
+    "fix": "Tie it to campaigns: see which email brought in the sale."
+   },
+   {
+    "tag": "ad",
+    "good": false,
+    "score": 4,
+    "title": "No number and no named feature",
+    "what": "The ad says insight and stops. It never says what you will see.",
+    "fix": "Name the report the reader gets."
+   },
+   {
+    "tag": "page",
+    "good": false,
+    "score": 4,
+    "title": "The insight disappears after the click",
+    "what": "The page headline is “Try our Standard plan for free!” next to a contact selector and a price. Insights show up as one bullet in the feature list.",
+    "fix": "Repeat the ad’s line at the top and show the report, then the plan."
+   },
+   {
+    "tag": "page",
+    "good": false,
+    "score": 4,
+    "title": "It answers how much before why",
+    "what": "A reader who clicked to learn what drives revenue is asked to choose a plan and a contact count first.",
+    "fix": "Put one screen of the feature before the plan box."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is Mailchimp’s ad good?",
+    "a": "The idea is clear and the visual shows the product at work. AdRoast scores it 6/10. It loses points for a benefit with no number and no named feature."
+   },
+   {
+    "q": "What is wrong with the landing page?",
+    "a": "It is a clear trial page that answers a different question. The ad is about learning what drives revenue, the page is about choosing a plan. The match scores 4/10."
+   },
+   {
+    "q": "What would you change first?",
+    "a": "The top of the page. Repeat the ad’s promise and show the report it refers to, then offer the trial."
+   }
+  ]
+ },
+ "roast": {
+  "report_id": "170f6a07",
+  "overall_score": 6,
+  "landing_page_score": 5,
+  "alignment_score": 4,
+  "issues": [
+   {
+    "title": "Headline Clarity",
+    "score": 6,
+    "explanation": "'Understand what's driving revenue. Do more of it.' is clear but generic, could be any analytics tool, not specifically Mailchimp's automation strength."
+   },
+   {
+    "title": "CTA Friction",
+    "score": 5,
+    "explanation": "Sign Up CTA fits self-serve intent, but the ad never previews the 14-day trial or Standard plan ROI stat that's actually waiting on the page."
+   },
+   {
+    "title": "Visual-Copy Match",
+    "score": 7,
+    "explanation": "Relatable small-business owner at a laptop with a real UI chip ('Analyzing previous campaigns') grounds the abstract headline in something concrete."
+   },
+   {
+    "title": "Benefit Specificity",
+    "score": 4,
+    "explanation": "No number, no named feature beyond a vague insight claim; compare to the LP's own '27x ROI' stat that's never surfaced in the ad."
+   },
+   {
+    "title": "Trust Signals",
+    "score": 6,
+    "explanation": "Intuit Mailchimp logo lends brand credibility, but no customer count, rating, or proof point appears in the creative itself."
+   }
+  ]
+ }
+}

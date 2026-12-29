@@ -1,0 +1,148 @@
+{
+ "meta": {
+  "slug": "bamboohr",
+  "name": "BambooHR",
+  "domain": "bamboohr.com",
+  "initial": "B",
+  "badge_color": "#2e7d0e",
+  "platform": "meta",
+  "platform_label": "Meta",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "62f566ac",
+  "ad_img": "roast",
+  "lp_url": "https://www.bamboohr.com/pl-pages/powerfully-easy-hr",
+  "logo_url": "https://www.adroast.in/api/icp?logo=bamboohr.com",
+  "title": "BambooHR ad teardown: a charming panda, no HR problem",
+  "meta_desc": "A teardown of BambooHR’s live Meta ad: a memorable mascot and a made-up word, with no HR pain, number or customer in the ad. Scored 4/10, with fixes.",
+  "og_desc": "The panda is memorable. The problem is missing.",
+  "keywords": "bamboohr ads, bamboohr ad teardown, HR software ads, HRIS advertising, meta ads teardown",
+  "card_desc": "A panda and a made-up word carry the ad. The HR buyer’s problem never shows up, before or after the click.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "clickup",
+    "name": "ClickUp",
+    "q": "The headline named the pain. The creative changed the subject."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "Meta’s Ad Library does not show where the click goes. The page shown is the one saved with this roast, captured December 30, 2026.",
+  "ad_detail_url": "https://www.facebook.com/ads/library/?id=2308628956609138"
+ },
+ "voice": {
+  "hook": [
+   "Why BambooHR’s panda wins a smile",
+   "and never names the HR problem"
+  ],
+  "lede": {
+   "works": "The panda and product screens carry over from ad to page.",
+   "leaks": "Neither one names a problem an HR team has this week."
+  },
+  "findings": [
+   {
+    "tag": "ad",
+    "good": true,
+    "score": 6,
+    "title": "The mascot sits on the product",
+    "what": "The panda is next to real product screens: time off, hiring, employee community. A cold viewer can tell this is HR software.",
+    "fix": "Keep it. It is recognizable and it shows the product."
+   },
+   {
+    "tag": "ad",
+    "good": false,
+    "score": 4,
+    "title": "A headline any HR tool could run",
+    "what": "“One Platform for Your Workforce” and “No more bad HR days” describe the whole category. Cover the logo and the ad could belong to a competitor.",
+    "fix": "Name one job: payroll without entering the same data twice."
+   },
+   {
+    "tag": "ad",
+    "good": false,
+    "score": 3,
+    "title": "A benefit with nothing to hold",
+    "what": "“Less admin. More impact.” gives no hours, no task and no number an HR director can take to a budget meeting.",
+    "fix": "Say which admin work goes away."
+   },
+   {
+    "tag": "ad",
+    "good": false,
+    "score": 3,
+    "title": "The proof stayed on the page",
+    "what": "The ad has no customer or number. The page says 30,000+ businesses use it and quotes named HR leaders.",
+    "fix": "Move one of those into the ad."
+   },
+   {
+    "tag": "page",
+    "good": false,
+    "score": 5,
+    "title": "The page opens on the slogan",
+    "what": "The first headline is “That’s bambooable.” The line under it says all-in-one and easy, and still does not say which HR work it covers.",
+    "fix": "Lead with payroll, benefits and performance in one login. Keep the slogan as the sign-off."
+   },
+   {
+    "tag": "page",
+    "good": true,
+    "score": 6,
+    "title": "Same voice on both sides",
+    "what": "The mascot, the color and the word all carry over. The tone matches. The reason to care is missing on both.",
+    "fix": "Add the same concrete problem to the ad and the page."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is BambooHR’s ad good?",
+    "a": "It is memorable and on brand. AdRoast scores it 4/10 because the headline fits any HR platform and the ad gives no specific benefit or proof."
+   },
+   {
+    "q": "Does the landing page match the ad?",
+    "a": "In tone, yes: the match scores 6/10. In substance, both leave out the problem the HR buyer is trying to solve."
+   },
+   {
+    "q": "What would you change first?",
+    "a": "The headline. Replace the category line with one HR task that gets easier, then add the customer count the page already uses."
+   }
+  ]
+ },
+ "roast": {
+  "report_id": "62f566ac",
+  "overall_score": 4,
+  "landing_page_score": 4,
+  "alignment_score": 6,
+  "issues": [
+   {
+    "title": "Headline Clarity",
+    "score": 4,
+    "explanation": "'One Platform for Your Workforce' and creative's 'No more bad HR days' are both category-level claims any HRIS could say, no actual differentiation."
+   },
+   {
+    "title": "CTA Friction",
+    "score": 5,
+    "explanation": "Learn More fits top-of-funnel browsing, but the ad never states what happens after the click, demo, trial, or pricing page is unclear."
+   },
+   {
+    "title": "Visual-Copy Match",
+    "score": 6,
+    "explanation": "Panda mascot and screenshot (time off, hiring, community feed) do connect to HR work, grounding the otherwise vague 'bambooable' wordplay."
+   },
+   {
+    "title": "Benefit Specificity",
+    "score": 3,
+    "explanation": "'Less admin. More impact.' and the Utah trail line say nothing concrete: no hours saved, no compliance angle, no number an HR Director can act on."
+   },
+   {
+    "title": "Trust Signals",
+    "score": 3,
+    "explanation": "No customer name, logo, or stat in the ad itself; only the BambooHR brand name and panda mascot carry any credibility here."
+   }
+  ]
+ }
+}

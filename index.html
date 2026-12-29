@@ -9082,6 +9082,34 @@
                 </div>
               )}
 
+              {/* SHARE LOOP (30 dic 2026, ped-1230): el que abre un reporte compartido puede pasarlo, comparar con otra empresa
+                  o roastear lo suyo. El link sale con utm_source=report_share para medirlo en /visits. En el reporte propio no se
+                  muestra "Copy link": ese link se sigue pidiendo en "Save Your Report". */}
+              {(isSharedView || showFull) && !isPortalView && (() => {
+                const shareUrl = window.location.origin + '/report/' + encodeURIComponent(currentReportId || '') + '?utm_source=report_share&utm_medium=link';
+                const canShare = isSharedView && !!currentReportId;
+                return (
+                  <div data-share-loop="1" className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 sm:p-6">
+                    <div className="flex items-center gap-2 mb-3"><img src={ADROAST_LOGO} alt="" className="w-6 h-6 rounded" /><span className="text-sm font-semibold text-gray-700">Roasted with AdRoast</span></div>
+                    <h2 className="text-xl font-semibold text-gray-900">{roastedName || 'This ad'} scored {result.overall_score}/10. How does another company compare?</h2>
+                    <p className="text-sm text-gray-600 mt-1 mb-4">Paste a competitor's website, or your own, and see its live ads scored the same way.</p>
+                    <form action="/board" method="get" className="flex flex-col sm:flex-row gap-2">
+                      <input type="hidden" name="utm_source" value="report_share" />
+                      <input type="hidden" name="utm_medium" value="compare" />
+                      <input type="text" name="site" required placeholder="competitor.com" aria-label="Company website to compare" inputMode="url" className="flex-1 min-w-0 px-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+                      <button type="submit" style={{ backgroundColor: '#0a66c2', color: 'white' }} className="px-5 py-2.5 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity">Compare</button>
+                    </form>
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-sm font-semibold">
+                      {canShare && <button type="button" onClick={() => copy(shareUrl, 'reportShare')} className="hover:underline bg-transparent border-none p-0 cursor-pointer" style={{ color: '#0a66c2' }}>{copied.reportShare ? 'Link copied' : 'Copy link to this report'}</button>}
+                      {canShare && <a href={'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl)} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: '#0a66c2' }}>Share on LinkedIn</a>}
+                      {isSharedView
+                        ? <a href="/?library=1&utm_source=report_share&utm_medium=roast_yours" className="hover:underline" style={{ color: '#0a66c2' }}>Roast your own ad free</a>
+                        : <button type="button" onClick={() => { setReroastLink(''); setReroastErr(''); setShowReroast(true); }} className="hover:underline bg-transparent border-none p-0 cursor-pointer" style={{ color: '#0a66c2' }}>Roast another ad</button>}
+                    </div>
+                  </div>
+                );
+              })()}
+
             {/* SUBSCRIBE: weekly teardown newsletter */}
             <div className="max-w-5xl mx-auto px-4 pb-12">
               <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:flex sm:items-center sm:gap-6">

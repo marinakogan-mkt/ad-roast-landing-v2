@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free LinkedIn ad analyzer: score any live ad | AdRoast</title>
+<meta name="description" content="Paste a website and get its live LinkedIn ads scored 0 to 10. Open one for headline, CTA, visual, benefit and trust scores. No Campaign Manager access.">
+<link rel="canonical" href="https://www.adroast.in/tools/linkedin-ad-analyzer">
+<meta name="author" content="Marina Kogan">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdRoast">
+<meta property="og:title" content="Free LinkedIn ad analyzer: score any live ad">
+<meta property="og:description" content="Paste a website and get its live LinkedIn ads scored 0 to 10. Open one for headline, CTA, visual, benefit and trust scores. No Campaign Manager access.">
+<meta property="og:url" content="https://www.adroast.in/tools/linkedin-ad-analyzer">
+<meta property="og:image" content="https://www.adroast.in/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/teardowns/roast.css">
+<style>
+.audit-form{display:flex;gap:10px;margin-top:22px;max-width:560px}
+.audit-form input[type=text]{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.audit-form input[type=text]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.audit-form .btn{border:none;cursor:pointer;font:inherit;font-weight:700;white-space:nowrap}
+.audit-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.logos{display:flex;flex-wrap:wrap;gap:10px}
+.logo-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 9px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.logo-chip:hover{text-decoration:none;border-color:var(--blue-line);color:var(--blue-ink)}
+.logo-chip img{width:24px;height:24px;object-fit:contain;border-radius:6px;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.stat span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:5px}
+.stats-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top}
+.tbl th{font-weight:700}
+.tblwrap{overflow-x:auto}
+.note-q{display:block;margin-top:5px;font-size:13.5px;color:var(--muted);font-style:italic}
+@media (max-width:640px){.audit-form{flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<style>.h2s{margin:0 0 12px}@media (max-width:640px){.tbl{min-width:560px}.audit-form .btn{justify-content:center;padding:14px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AdRoast", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://www.adroast.in/tools/linkedin-ad-analyzer", "description": "Paste a website and get its live LinkedIn ads scored 0 to 10. Open one for headline, CTA, visual, benefit and trust scores. No Campaign Manager access.", "offers": {"@type": "Offer", "name": "First roast free", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "name": "Marina Kogan", "url": "https://www.adroast.in/about"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a LinkedIn ad analyzer do?", "acceptedAnswer": {"@type": "Answer", "text": "It scores the parts of an ad a buyer reacts to. AdRoast scores headline, call to action, image, benefit and proof from 0 to 10, says why, and writes the fix."}}, {"@type": "Question", "name": "Does it need access to my ad account?", "acceptedAnswer": {"@type": "Answer", "text": "No. AdRoast reads the public ad libraries, so there is nothing to connect. The tradeoff: it never sees spend, click-through rate, cost per lead or pipeline."}}, {"@type": "Question", "name": "Can I analyze a competitor’s LinkedIn ads?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The ads are public, so pasting a competitor’s website works the same as pasting your own."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "The first roast is free with a free account and needs no card. After that, Starter is $29 a month for one company and Pro is $79 a month for up to five companies."}}]}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt="AdRoast" width="24" height="24">AdRoast<span class="slash">/</span><span class="sub">Ad analyzer</span></a><a class="btn btn-primary cta" href="/?library=1">Roast your ads free</a></div></header>
+<main>
+<div class="wrap hero">
+<span class="eyebrow">Free tool</span>
+<h1>Free LinkedIn ad analyzer</h1>
+<p class="lede">A LinkedIn ad analyzer reads an ad and tells you what is weak in it. Paste a website and AdRoast scores the live ads behind it. Open one and you get five scores, the reason for each, and the rewrite.</p>
+<form class="audit-form" action="/board" method="get">
+<input type="text" name="site" placeholder="yourcompany.com" aria-label="Company website" autocomplete="url" inputmode="url" required>
+<button class="btn btn-primary" type="submit">Analyze my ads</button>
+</form>
+<p class="audit-note">First roast free. No card, nothing to connect.</p>
+</div>
+<div class="wrap section">
+<h2 class="h2s">The five things a report scores</h2>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Score</th><th>What it asks</th><th>Average in our teardowns</th></tr></thead><tbody><tr><td>Headline clarity</td><td>Can a cold reader say what this is after one line?</td><td>6.5/10</td></tr><tr><td>CTA friction</td><td>Is the next step clear, and the right size for a stranger?</td><td>5.6/10</td></tr><tr><td>Visual-copy match</td><td>Do the image and the text sell the same idea?</td><td>6.5/10</td></tr><tr><td>Benefit specificity</td><td>Is there an outcome the buyer can repeat to their boss?</td><td>5.5/10</td></tr><tr><td>Trust signals</td><td>Is there a customer, a number or a source?</td><td>4.5/10</td></tr></tbody></table></div><p class="stats-note">Counted from 11 saved AdRoast roasts behind our public teardowns. A small sample of known brands, not a benchmark. Scores measure message, not spend or results.</p>
+</div>
+<div class="wrap section">
+<h2 class="h2s">One ad, analyzed</h2>
+<div class="prose"><p><a href="/teardowns/clickup">ClickUp</a>’s ad opens on a pain ops leads recognize: the team’s best AI workflows live in one person’s head. Headline clarity scores 7. Then the screenshot pitches a different feature, so visual-copy match drops to 4. A demo workspace stands where a customer could be, so trust scores 3.</p><p>The ad scores 6/10 overall. The headline can stay. The image and the proof are the work. You can open the full <a href="/report/445928fa">report</a>.</p></div>
+</div>
+<div class="wrap section">
+<h2 class="h2s">How to use it</h2>
+<div class="fixes"><div class="fix"><div class="n">1</div><p><strong>Paste a website.</strong> Yours or a competitor’s. The ads come from the public library.</p></div><div class="fix"><div class="n">2</div><p><strong>Open the lowest-scoring ad.</strong> Inside it, find the weakest of the five scores.</p></div><div class="fix"><div class="n">3</div><p><strong>Change one thing.</strong> Take the rewrite for that part and leave what already works.</p></div><div class="fix"><div class="n">4</div><p><strong>Read the page score too.</strong> A strong ad on the wrong page still loses the buyer.</p></div></div>
+</div>
+<div class="wrap section">
+<h2 class="h2s">What it cannot tell you</h2>
+<div class="prose"><p>It does not know which ad made money. For that you need Campaign Manager and your CRM. To judge the whole account against your buyer, use the <a href="/tools/free-linkedin-ad-audit">free LinkedIn ad audit</a>.</p></div>
+</div>
+<div class="wrap section"><h2 class="h2s">Questions</h2><div class="prose"><p><strong>What does a LinkedIn ad analyzer do?</strong> It scores the parts of an ad a buyer reacts to. AdRoast scores headline, call to action, image, benefit and proof from 0 to 10, says why, and writes the fix.</p><p><strong>Does it need access to my ad account?</strong> No. AdRoast reads the public ad libraries, so there is nothing to connect. The tradeoff: it never sees spend, click-through rate, cost per lead or pipeline.</p><p><strong>Can I analyze a competitor’s LinkedIn ads?</strong> Yes. The ads are public, so pasting a competitor’s website works the same as pasting your own.</p><p><strong>Is it free?</strong> The first roast is free with a free account and needs no card. After that, Starter is $29 a month for one company and Pro is $79 a month for up to five companies.</p></div></div>
+<div class="wrap section"><h2 class="h2s">Keep going</h2><div class="grid"><a class="tcard" href="/tools/linkedin-ad-copy-analyzer"><h3 style="margin-top:0">LinkedIn ad copy analyzer</h3><p>See which line of your LinkedIn ad copy loses the buyer, why, and what to write instead. Real B2B examples with scores. First roast free, no card.</p><div class="foot">Open<span class="go">&rarr;</span></div></a><a class="tcard" href="/tools/free-linkedin-ad-audit"><h3 style="margin-top:0">Free LinkedIn ad audit for B2B teams</h3><p>Your live ads scored against your ideal buyer, with the landing page checked.</p><div class="foot">Open<span class="go">&rarr;</span></div></a></div></div>
+<div class="wrap"><div class="band"><h2>See where your own ads lose the buyer</h2><p>Paste your website and get your live ads scored, with the landing page checked.</p><a class="btn btn-red" href="/?library=1">Roast your ads free &rarr;</a></div></div>
+</main>
+<footer class="foot-bar"><div class="wrap"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)"><img src="/apple-touch-icon.png" alt="AdRoast" width="18" height="18" style="border-radius:5px;display:block">AdRoast</span><span class="sep">/</span><span>Ad audits for B2B teams by Marina Kogan</span><span class="foot-links"><a href="/guides">All guides</a><a href="/teardowns">Teardowns</a><a href="/boards">Live ad boards</a><a href="/?library=1">Roast your ads</a></span></div></footer>
+</body>
+</html>

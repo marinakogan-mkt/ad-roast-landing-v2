@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "slug": "intercom",
+  "name": "Intercom",
+  "domain": "intercom.com",
+  "initial": "I",
+  "badge_color": "#111827",
+  "platform": "google",
+  "platform_label": "Google",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "1a914f21",
+  "ad_img": "roast",
+  "lp_url": "https://www.intercom.com/live-chat",
+  "logo_url": "https://www.adroast.in/api/icp?logo=intercom.com",
+  "title": "Intercom ad teardown: the best number never makes the ad",
+  "meta_desc": "A teardown of Intercom’s Google ad for live chat: the page leads with a 76% average resolution rate, the ad only says it is easy to add. Scored 5/10.",
+  "og_desc": "The page has the number. The ad does not.",
+  "keywords": "intercom ads, intercom google ads, intercom ad teardown, live chat ads, customer support software ads",
+  "card_desc": "The page leads with a 76% average resolution rate. The ad says live chat is easy to integrate.",
+  "related": [
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "clickup",
+    "name": "ClickUp",
+    "q": "The headline named the pain. The creative changed the subject."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "Google’s ad archive does not show where the click goes. The page shown is the one saved with this roast, captured December 30, 2026."
+ },
+ "voice": {
+  "hook": [
+   "Why Intercom’s live chat ad",
+   "leaves its best number on the page"
+  ],
+  "lede": {
+   "works": "The ad says live chat in plain words.",
+   "leaks": "The 76% resolution rate only shows up after the click."
+  },
+  "scorecard": [
+   {
+    "label": "Headline Clarity",
+    "score": 5,
+    "note": "“Live Chat for Websites” is clear, and it describes a basic chat widget. Nothing about AI or resolution."
+   },
+   {
+    "label": "CTA Friction",
+    "score": 6,
+    "note": "The ad shows no button and the copy does not hint at the next step. Acceptable for a search ad."
+   },
+   {
+    "label": "Visual-Copy Match",
+    "score": 7,
+    "note": "A text-only ad, normal for search. It fits someone looking for live chat."
+   },
+   {
+    "label": "Benefit Specificity",
+    "score": 3,
+    "note": "“Easy” and “never miss a customer inquiry” could come from any chat tool."
+   },
+   {
+    "label": "Trust Signals",
+    "score": 3,
+    "note": "No number, customer or rating in the ad, while the page opens with one."
+   }
+  ],
+  "findings": [
+   {
+    "tag": "ad",
+    "good": true,
+    "score": 7,
+    "title": "It fits the search",
+    "what": "“Live Chat for Websites” is a plain answer for someone looking for exactly that.",
+    "fix": "Keep the phrase. Use the rest of the ad to say why Intercom."
+   },
+   {
+    "tag": "ad",
+    "good": false,
+    "score": 3,
+    "title": "The benefit is ease",
+    "what": "“Intercom makes live chat website integration easy so you never miss a customer inquiry.” Setup is a small part of what the page sells.",
+    "fix": "Lead with what happens to the conversations: 76% resolved on average, according to the page."
+   },
+   {
+    "tag": "ad",
+    "good": false,
+    "score": 3,
+    "title": "No proof in the ad",
+    "what": "The ad has no number and no customer. The page has a resolution rate in its first paragraph.",
+    "fix": "Put the number in the description line."
+   },
+   {
+    "tag": "page",
+    "good": true,
+    "score": 8,
+    "title": "The page is stronger than the ad",
+    "what": "“AI Live Chat for Your Website and App,” a 76% average resolution rate, and a handoff to the team with full context. A support leader can tell what this does.",
+    "fix": "Keep the page. Bring its first paragraph into the ad."
+   },
+   {
+    "tag": "page",
+    "good": false,
+    "score": 4,
+    "title": "Two different products",
+    "what": "The ad sells a chat widget. The page sells an AI agent. Someone who wanted basic chat may leave, and the support leader it is built for may never click.",
+    "fix": "Say AI in the ad, so the right person clicks."
+   },
+   {
+    "tag": "page",
+    "good": true,
+    "score": 6,
+    "title": "Two buttons side by side",
+    "what": "“Start free trial” and “View demo” ask the visitor to pick a path on the first screen.",
+    "fix": "Make one the main action."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is Intercom’s live chat ad good?",
+    "a": "It is clear and it fits the search. AdRoast scores it 5/10 because it describes a basic widget and leaves out the AI and the resolution rate the page leads with."
+   },
+   {
+    "q": "Does the landing page work?",
+    "a": "Yes. It scores 8/10, higher than the ad. The gap is between them: the match scores 4/10."
+   },
+   {
+    "q": "What would you change first?",
+    "a": "The ad’s description line. Swap the line about easy integration for the resolution rate the page already states."
+   }
+  ]
+ },
+ "roast": {
+  "report_id": "1a914f21",
+  "overall_score": 5,
+  "landing_page_score": 8,
+  "alignment_score": 4,
+  "issues": [
+   {
+    "title": "Headline Clarity",
+    "score": 5,
+    "explanation": "\"Live Chat for Websites\" reads like 2015 widget software. No mention of AI, resolution rate, or deflection, the exact trigger this ICP searches for."
+   },
+   {
+    "title": "CTA Friction",
+    "score": 6,
+    "explanation": "No CTA button shown in the text ad itself, just headline and description. For a high-intent search query this is acceptable but leaves no stage signal."
+   },
+   {
+    "title": "Visual-Copy Match",
+    "score": 7,
+    "explanation": "Text-only Google ad, consistent with platform norms. Query match works fine for someone literally searching 'live chat for websites'."
+   },
+   {
+    "title": "Benefit Specificity",
+    "score": 3,
+    "explanation": "Scored on substance: hook, clarity, proof and CTA for this ad's own market."
+   },
+   {
+    "title": "Trust Signals",
+    "score": 3,
+    "explanation": "No numeric proof, named customers, or ratings in the ad text itself, like \"30,000+ businesses\" or \"76% resolution\" that the landing page already has."
+   }
+  ]
+ }
+}
