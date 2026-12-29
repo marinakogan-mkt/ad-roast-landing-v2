@@ -18,6 +18,7 @@ import { marcarLead } from '../../_firsttouch.js';
 import { NEWS_OPTIN_KEY, NEWS_ASK_KEY } from '../../_newsletter.js';
 import { safeNext } from '../../_oauth.js';
 import { saveEntryLead } from '../../_email.js';
+import { rememberGoogleName } from '../../_roaster.js';
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
@@ -147,6 +148,7 @@ export default async function handler(req, res) {
       await marcarLead(redis, email, 'cuenta', req);
       // Entry page lead: Google already verified this email, so it is saved here (Marina, 18 dic 2026).
       await saveEntryLead(redis, email, oauthNext, 'google');
+      try { await rememberGoogleName(redis, email, claims.name); } catch (e) {}
       /* Onboarding for brand-new roast accounts (once ever, fail-open). Routes
          to Loops when configured, else a single EmailJS welcome. */
       /* Cuenta nueva por Google: no hubo formulario donde poner la casilla del newsletter, asi que

@@ -1,4 +1,5 @@
 import { isValidEmail, checkRealEmail } from './_email.js';
+import { LI_PLACEHOLDER_SLUGS } from './_roaster.js';
 import { Redis } from '@upstash/redis';
 import { storeNewsletterOptIn as _storeNews, NEWS_OPTIN_KEY, NEWS_OPTIN_PENDING, NEWS_ASK_KEY, NEWS_CONSENT, NEWS_CONSENT_REPORT, NEWS_CONSENT_CARD } from './_newsletter.js';
 import { readSessionCookie, PORTAL_ROLES } from './auth/_allowlist.js';
@@ -92,12 +93,6 @@ const generateId = () => {
    zero-friction first gate (format + disposable domains + obvious placeholders);
    they do NOT prove the mailbox exists (that is the verify step on booking). */
 /* The email rules now live in api/_email.js (Marina, 18 dic 2026): one validator shared with the sign-in link. */
-// Placeholder LinkedIn slugs people type to get past a required field.
-const LI_PLACEHOLDER_SLUGS = new Set([
-  'yourname', 'your-name', 'yourprofile', 'your-profile', 'username', 'user-name', 'name',
-  'fullname', 'full-name', 'firstname-lastname', 'profile', 'me', 'in', 'example', 'test',
-  'johndoe', 'john-doe', 'janedoe', 'jane-doe', 'user', 'company', 'yourcompany', 'your-company'
-]);
 /* Normalize a LinkedIn URL. '' => blank (LinkedIn is OPTIONAL). null => junk/placeholder
    the caller should reject. Otherwise a clean canonical linkedin.com URL. */
 function cleanLinkedIn(raw) {

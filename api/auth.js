@@ -367,7 +367,7 @@ async function handleRoasterProfile(req, res) {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   try {
     const r = await saveRoaster(redis, email, body && typeof body === 'object' ? body : {});
-    if (!r.ok) return res.status(400).json({ error: r.error, field: r.field || null });
+    if (!r.ok) return res.status(400).json({ error: r.error, field: r.field || null, soft: !!r.soft });
     return res.status(200).json({ success: true, complete: r.complete });
   } catch (e) {
     return res.status(500).json({ error: 'Could not save that. Please try again.' });

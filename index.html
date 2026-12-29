@@ -4192,11 +4192,12 @@
     /* Marina's new-roast email: who roasted (account + the who-is-roasting answers), every input the roast had,
        and the result. The answers and the account email only ever go here, never in the saved report. */
     const roastAlertEmail = (data, sent, shareLink) => {
-      const p = sent || {}, ent = data._entitlement || {}, who = ent.profile || {};
+      const p = sent || {}, ent = data._entitlement || {}, who = ent.profile || {}, chk = who.checks || {};
       const adScore = (data.overall_score != null ? data.overall_score : 'N/A');
       const lpScore = data.landing_page_roast?.overall_score || 'N/A';
       const matchScore = data.ad_landing_mismatch?.alignment_score || 'N/A';
       const v = (x) => String(x == null ? '' : x).trim() || '-';
+      const mark = (f) => (who[f] ? ` [${chk[f] || 'unconfirmed'}]` : '');
       const cut = (x, n) => { const t = v(x); return t.length > n ? t.slice(0, n) + '…' : t; };
       // The EmailJS template HTML-escapes the subject ("/" arrives as "&#x2F;"), so none of those characters there.
       const subj = (x) => String(x || '').replace(/[&<>"'`=/]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -4209,7 +4210,7 @@
       const creative = p.adImageUrl || (p.adScreenshot ? 'uploaded (see the report)' : '');
       return {
         subject: `🔥 New roast by ${roastedBy} | Ad: ${subjScore(adScore)} | LP: ${subjScore(lpScore)} | ${subj(p.platform) || '-'}`,
-        message: `Someone just ran a roast.\n\n👤 ROASTED BY: ${roastedBy}\nEmail: ${v(ent.email)}\nName: ${v(who.name)}\nCompany: ${v(who.company)}\nLinkedIn: ${v(who.linkedin)}\nPlan: ${plan}\n\n${shareLink ? `🔗 VIEW FULL REPORT\n${shareLink}\n\n` : ''}🏢 COMPANY ROASTED: ${v(p.company)}\n🔎 WEBSITE: ${v(p.website)}\n📱 PLATFORM: ${v(p.platform)}\n🎯 OFFER: ${offerLine}\n🌐 LANDING URL: ${v(p.landingUrl)}\n📣 AD LINK: ${v(p.adUrl)}\n🖼 CREATIVE: ${v(creative)}${p.isVideo ? ' (video ad)' : ''}\n🧭 STARTED FROM: ${board ? 'live ads board' : 'the roast form'}\n\n📊 SCORES\n• Ad: ${adScore}/10\n• LP: ${lpScore}/10\n• Match: ${matchScore}/10\n\n👥 ICP\n${v(p.icpDescription)}\n\n📝 AD COPY\n${cut(p.adCopy, 2000)}${String(p.visualDescription || '').trim() ? `\n\n👁 VISUAL DESCRIPTION\n${cut(p.visualDescription, 1000)}` : ''}${String(p.landingCopy || '').trim() ? `\n\n📄 LANDING COPY THEY PASTED\n${cut(p.landingCopy, 2000)}` : ''}\n\n🎯 AD VERDICT\n${data.icp_mismatch || '-'}\n\n🔗 AD-LANDING MISMATCH\n${data.ad_landing_mismatch?.verdict || 'N/A'}\n${data.ad_landing_mismatch?.disconnects?.map(d => '• ' + d.problem).join('\n') || ''}\n\n🌐 LANDING PAGE ISSUES\n${data.landing_page_roast?.top_issues?.join('\n') || 'N/A'}\n\n✏️ FIX KIT\nHeadlines:\n${(data.fix_kit?.headlines || []).join('\n')}\n\nBody: ${data.fix_kit?.body || '-'}\nCTAs: ${(data.fix_kit?.ctas || []).join(', ')}`
+        message: `Someone just ran a roast.\n\n👤 ROASTED BY: ${roastedBy}\nEmail: ${v(ent.email)}${ent.email ? ' [confirmed by sign-in]' : ''}\nName: ${v(who.name)}${mark('name')}\nCompany: ${v(who.company)}${mark('company')}\nLinkedIn: ${v(who.linkedin)}${mark('linkedin')}\nPlan: ${plan}\n\n${shareLink ? `🔗 VIEW FULL REPORT\n${shareLink}\n\n` : ''}🏢 COMPANY ROASTED: ${v(p.company)}\n🔎 WEBSITE: ${v(p.website)}\n📱 PLATFORM: ${v(p.platform)}\n🎯 OFFER: ${offerLine}\n🌐 LANDING URL: ${v(p.landingUrl)}\n📣 AD LINK: ${v(p.adUrl)}\n🖼 CREATIVE: ${v(creative)}${p.isVideo ? ' (video ad)' : ''}\n🧭 STARTED FROM: ${board ? 'live ads board' : 'the roast form'}\n\n📊 SCORES\n• Ad: ${adScore}/10\n• LP: ${lpScore}/10\n• Match: ${matchScore}/10\n\n👥 ICP\n${v(p.icpDescription)}\n\n📝 AD COPY\n${cut(p.adCopy, 2000)}${String(p.visualDescription || '').trim() ? `\n\n👁 VISUAL DESCRIPTION\n${cut(p.visualDescription, 1000)}` : ''}${String(p.landingCopy || '').trim() ? `\n\n📄 LANDING COPY THEY PASTED\n${cut(p.landingCopy, 2000)}` : ''}\n\n🎯 AD VERDICT\n${data.icp_mismatch || '-'}\n\n🔗 AD-LANDING MISMATCH\n${data.ad_landing_mismatch?.verdict || 'N/A'}\n${data.ad_landing_mismatch?.disconnects?.map(d => '• ' + d.problem).join('\n') || ''}\n\n🌐 LANDING PAGE ISSUES\n${data.landing_page_roast?.top_issues?.join('\n') || 'N/A'}\n\n✏️ FIX KIT\nHeadlines:\n${(data.fix_kit?.headlines || []).join('\n')}\n\nBody: ${data.fix_kit?.body || '-'}\nCTAs: ${(data.fix_kit?.ctas || []).join(', ')}`
       };
     };
 
@@ -4235,7 +4236,8 @@
     const RoasterSteps = ({ have, onDone, onBack }) => {
       const [steps] = useState(() => ROASTER_STEPS.filter(s => s !== 'email' && !(have && have[s])));
       const [i, setI] = useState(0);
-      const [vals, setVals] = useState({});
+      const [vals, setVals] = useState(() => ({ ...((have && have.suggest) || {}) })); // the name Google sign-in gave us, editable
+      const [asked, setAsked] = useState(''); // an answer we questioned once: pressing the button again on it accepts it
       const [busy, setBusy] = useState(false);
       const [err, setErr] = useState('');
       const step = steps[i], ask = ROASTER_ASK[step];
@@ -4245,9 +4247,9 @@
         if (busy) return;
         setErr(''); setBusy(true);
         try {
-          const r = await fetch('/api/auth?action=roaster-profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ [step]: vals[step] || '' }) });
+          const r = await fetch('/api/auth?action=roaster-profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ [step]: vals[step] || '', ...(asked && asked === step + ':' + vals[step] ? { confirm: true } : {}) }) });
           const d = await r.json().catch(() => ({}));
-          if (!r.ok || !d.success) { setErr(d.error || 'Could not save that. Please try again.'); setBusy(false); return; }
+          if (!r.ok || !d.success) { setAsked(d.soft ? step + ':' + vals[step] : ''); setErr(d.error || 'Could not save that. Please try again.'); setBusy(false); return; }
           setBusy(false);
           if (i + 1 < steps.length) setI(i + 1); else onDone();
         } catch (e2) { setErr('Could not save that. Please try again.'); setBusy(false); }

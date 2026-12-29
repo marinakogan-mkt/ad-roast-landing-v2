@@ -19,7 +19,7 @@ export const DISPOSABLE_EMAIL_DOMAINS = new Set([
 ]);
 
 // Local-parts that are obvious placeholders / test junk, not a real person.
-const PLACEHOLDER_LOCALPARTS = new Set([
+export const PLACEHOLDER_LOCALPARTS = new Set([
   'test', 'tests', 'testing', 'abc', 'abcd', 'asdf', 'asd', 'qwe', 'qwerty', 'example',
   'sample', 'noreply', 'no-reply', 'donotreply', 'none', 'null', 'na', 'xxx', 'aaa', 'fake',
   'foo', 'bar', 'baz', 'user', 'username', 'email', 'mail', 'name', 'yourname', 'your', 'me',
