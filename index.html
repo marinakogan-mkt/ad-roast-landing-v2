@@ -6290,8 +6290,8 @@
 
       const ServiceOffer = () => (
             <div className="mt-2">
-              <p className="text-center text-sm font-semibold text-gray-500 mb-3">Pick how we work together</p>
-              <div className="flex justify-center mb-5">
+              <p className="text-sm font-semibold text-gray-500 mb-3">Pick how we work together</p>
+              <div className="flex mb-5">
                 <span className="inline-flex rounded-full p-1" style={{ background: '#f1f5f9' }}>
                   {[['roadmap', 'Conversion Roadmap'], ['dfy', 'Done-For-You Rebuild']].map(([k, l]) => (
                     <button key={k} onClick={() => setTier(k)} className="text-[13.5px] sm:text-[14px] font-semibold rounded-full px-4 sm:px-5 py-2 border-none cursor-pointer" style={{ background: tier === k ? '#0a66c2' : 'transparent', color: tier === k ? '#fff' : '#475569', transition: 'all .25s' }}>{l}</button>
@@ -6303,7 +6303,7 @@
                   ? { tag: 'Audit + plan', sub: 'One time \u00b7 10 days', who: 'We put it live for you', cta: 'Book a call', items: ['Where demos leak', 'One message for the right buyer', '3-5 angles, ranked by upside', 'Messaging put live on your current ads and pages', 'A fix list ranked by revenue impact'] }
                   : { tag: 'End-to-end', sub: '3-month sprint', who: 'We implement it', cta: 'Talk to us', items: ['Everything in the Conversion Roadmap', 'New ad creatives built and shipped', 'Landing page rebuilt to match the ad', 'Campaign launch and ad management', 'Weekly optimization and testing'] };
                 return (
-                  <div key={tier} className="step-in max-w-2xl mx-auto rounded-2xl border-2 bg-white p-6 sm:p-7" style={{ borderColor: '#0a66c2' }}>
+                  <div key={tier} className="step-in max-w-2xl rounded-2xl border-2 bg-white p-6 sm:p-7" style={{ borderColor: '#0a66c2' }}>
                     <div className="flex flex-wrap items-center gap-2 mb-4">
                       <span className="text-[11px] font-bold uppercase tracking-wider rounded-full px-2.5 py-1" style={{ background: '#eaf1fb', color: '#0a66c2' }}>{T.tag}</span>
                       <span className="text-[13px] font-medium text-gray-500">{T.sub}</span>
