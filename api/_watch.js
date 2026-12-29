@@ -9,6 +9,7 @@
 //   watch:optins               set con todos los "<mail>|<slug>" (el indice para leer todo)
 // El respaldo nocturno (_r2.js RESPALDO_PREFIJOS) cubre las dos con el prefijo 'watch:optin'.
 import crypto from 'node:crypto';
+import { link } from './_mail.js';
 
 export const WATCH_KEY = 'watch:optin:';
 export const WATCH_INDEX = 'watch:optins';
@@ -108,6 +109,7 @@ export function watchConfirmVerify(token) {
   return { email: m.slice(0, bar), slug: m.slice(bar + 1) };
 }
 // El unico mail que sale solo: pedir que confirme. No promete frecuencia.
+// link() keeps the address behind a phrase (api/_mail.js).
 export function watchConfirmMail(company, url, unsubUrl) {
   return {
     subject: 'Confirm your email for ' + company + ' ad alerts',
@@ -116,10 +118,10 @@ export function watchConfirmMail(company, url, unsubUrl) {
 
 Confirm your email to turn it on:
 
-${url}
+${link('Confirm my email', url)}
 
 Until you confirm, we won't send you anything. If it wasn't you, ignore this email and nothing happens.
-${unsubUrl ? '\nChanged your mind later? Unsubscribe: ' + unsubUrl + '\n' : ''}
+${unsubUrl ? '\nChanged your mind later? ' + link('Unsubscribe', unsubUrl) + '\n' : ''}
 AdRoast`
   };
 }

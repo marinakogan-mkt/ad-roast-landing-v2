@@ -24,6 +24,7 @@ import {
 } from './auth/_allowlist.js';
 import { peekAccount } from './_tokens.js';
 import { onNewSignup } from './_welcome.js';
+import { link, sendMail } from './_mail.js';
 import { marcarLead } from './_firsttouch.js';
 import { newsChoice, newsletterAtSignup } from './_newsletter.js';
 import { reportTtl } from './_retention.js';
@@ -35,10 +36,6 @@ const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
   token: process.env.UPSTASH_REDIS_REST_TOKEN
 });
-
-const EMAILJS_SERVICE_ID = 'service_ywioabe';
-const EMAILJS_TEMPLATE_ID = 'template_gtqow85';
-const EMAILJS_PUBLIC_KEY = '964Wa83HevoEa5KnS';
 
 /* Email checks (format, temporary domains, placeholders, MX) live in api/_email.js, shared with api/lead.js. */
 import { checkRealEmail, saveEntryLead } from './_email.js';
@@ -275,20 +272,13 @@ async function handleChangeEmailRequest(req, res) {
 
 Click the link below to confirm the change. It expires in 15 minutes and can only be used once. Your plan and roast history move with you.
 
-${magicLink}
+${link('Confirm my new email', magicLink)}
 
 If you didn't request this, you can ignore this email and nothing changes.
 
 AdRoast`;
-    const emailPayload = {
-      service_id: EMAILJS_SERVICE_ID,
-      template_id: EMAILJS_TEMPLATE_ID,
-      user_id: EMAILJS_PUBLIC_KEY,
-      template_params: { to_email: newEmail, subject: 'Confirm your new AdRoast email', message }
-    };
-    if (process.env.EMAILJS_PRIVATE_KEY) emailPayload.accessToken = process.env.EMAILJS_PRIVATE_KEY;
-    const emailRes = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(emailPayload) });
-    if (!emailRes.ok) return res.status(500).json({ error: 'Could not send the confirmation email. Please try again.' });
+    const sent = await sendMail(newEmail, 'Confirm your new AdRoast email', message);
+    if (!sent) return res.status(500).json({ error: 'Could not send the confirmation email. Please try again.' });
   } catch (e) { return res.status(500).json({ error: 'Could not send the confirmation email. Please try again.' }); }
   return res.status(200).json({ success: true, message: `Check ${newEmail} for a link to confirm the change.` });
 }
@@ -577,30 +567,13 @@ async function handleRequestLink(req, res) {
 
 Click the link below to sign in. The link expires in 15 minutes and can only be used once.
 
-${magicLink}
+${link('Sign in to the partner portal', magicLink)}
 
 If you didn't request this, you can ignore this email. The link won't grant access without your password too.
 
 AdRoast`;
-    /* EmailJS blocks non-browser (server-side) calls unless the Private Key is
-       passed as accessToken. Include it when the env var is set. */
-    const emailPayload = {
-      service_id: EMAILJS_SERVICE_ID,
-      template_id: EMAILJS_TEMPLATE_ID,
-      user_id: EMAILJS_PUBLIC_KEY,
-      template_params: { to_email: role.email, subject: 'Your AdRoast portal sign-in link', message }
-    };
-    if (process.env.EMAILJS_PRIVATE_KEY) {
-      emailPayload.accessToken = process.env.EMAILJS_PRIVATE_KEY;
-    }
-    const emailRes = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(emailPayload)
-    });
-    if (!emailRes.ok) {
-      const text = await emailRes.text();
-      console.error('[auth request-link] EmailJS error:', emailRes.status, text);
+    const sent = await sendMail(role.email, 'Your AdRoast portal sign-in link', message);
+    if (!sent) {
       return res.status(500).json({ error: 'Could not send sign-in email. Please try again or contact support.' });
     }
   } catch (e) {
@@ -748,17 +721,9 @@ async function handleRoastLink(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host;
   const magicLink = `${proto}://${host}/api/auth?action=verify&token=${encodeURIComponent(token)}`;
   try {
-    const message = `Click to sign in to AdRoast and get your free roast. This link expires in 15 minutes and can only be used once.\n\n${magicLink}\n\nIf you didn't request this, you can ignore this email.\n\nAdRoast`;
-    const emailPayload = {
-      service_id: EMAILJS_SERVICE_ID, template_id: EMAILJS_TEMPLATE_ID, user_id: EMAILJS_PUBLIC_KEY,
-      template_params: { to_email: email, subject: 'Your AdRoast sign-in link', message }
-    };
-    if (process.env.EMAILJS_PRIVATE_KEY) emailPayload.accessToken = process.env.EMAILJS_PRIVATE_KEY;
-    const emailRes = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(emailPayload)
-    });
-    if (!emailRes.ok) {
-      console.error('[auth roast-link] EmailJS error:', emailRes.status, await emailRes.text());
+    const message = `Click to sign in to AdRoast and get your free roast. This link expires in 15 minutes and can only be used once.\n\n${link('Sign in to AdRoast', magicLink)}\n\nIf you didn't request this, you can ignore this email.\n\nAdRoast`;
+    const sent = await sendMail(email, 'Your AdRoast sign-in link', message);
+    if (!sent) {
       return res.status(502).json({ code: 'email_delivery', error: 'Email delivery is having issues right now. Use Continue with Google instead.' });
     }
   } catch (e) {

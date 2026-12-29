@@ -17,6 +17,7 @@ import { fillFields, FIELDS_FILL_VERSION, FIELDS_FILL_MODEL } from './_fields-fi
 import { r2PutShot, r2Ready } from './_r2.js';
 import { reportTtl } from './_retention.js';
 import { readRoaster, roasterComplete } from './_roaster.js';
+import { sendRoastResultEmail } from './_welcome.js';
 
 const _redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,
@@ -1537,6 +1538,10 @@ Return the JSON object defined in the output contract. All fields required.`;
             await _redis.lpush('roast:index', JSON.stringify(summary));
             await _redis.ltrim('roast:index', 0, 999); // keep the most recent 1000
             if (acctEmail) await marcarLead(_redis, acctEmail, 'roast', req);
+            // Their roast by email (Marina, 29 Dec 2026). Not for API keys, MCP or Apify: nobody is reading there.
+            if (!req._viaApiKey && parsed._entitlement && parsed._entitlement.full) {
+              try { await sendRoastResultEmail(_redis, acctEmail, cleanResult, { reportId, company: company || _companyKey }); } catch (e) {}
+            }
             /* Per-account company roster (powers the sidebar + logged-in landing): one hash field
                per brand, keyed by domain, with the display name + latest timestamp. */
             try {

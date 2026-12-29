@@ -1806,22 +1806,25 @@
     const EMAIL_CONFIG = { service_id: 'service_ywioabe', template_id: 'template_gtqow85', public_key: '964Wa83HevoEa5KnS', notify_email: 'marina.kogan@adroast.in' };
     const PAYMENT_URL = 'https://wise.com/pay/r/Xo-phJ5xD_25pN0';
 
+    /* Every email goes through the server first, where links sit on a phrase (api/_mail.js). If that fails, the
+       old direct send still delivers the plain version. */
+    const viaServer = async (body) => {
+      try {
+        const r = await fetch('/api/lead?action=' + body.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const d = await r.json().catch(() => ({}));
+        return !!(r.ok && d.ok);
+      } catch (e) { return false; }
+    };
+    const sendDirect = (to_email, subject, message) => fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ service_id: EMAIL_CONFIG.service_id, template_id: EMAIL_CONFIG.template_id, user_id: EMAIL_CONFIG.public_key, template_params: { to_email, subject, message } })
+    });
+    const alertMarina = async ({ subject, message }) => { if (!(await viaServer({ action: 'mail-alert', subject, message }))) await sendDirect(EMAIL_CONFIG.notify_email, subject, message); };
+
     const notifyCtaClick = async (leadLinkedIn, section, auditLink) => {
       try {
-        await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service_id: EMAIL_CONFIG.service_id,
-            template_id: EMAIL_CONFIG.template_id,
-            user_id: EMAIL_CONFIG.public_key,
-            template_params: {
-              to_email: EMAIL_CONFIG.notify_email,
-              subject: '💰 AdRoast: Someone clicked to buy Full Report!',
-              message: `A lead clicked "Get Full Report" on the ${section} section.\n\nTheir LinkedIn: ${leadLinkedIn || 'Unknown'}\n\nAudit link: ${auditLink || 'N/A'}\n\nThey were redirected to Wise payment - check if payment comes through!`
-            }
-          })
-        });
+        await alertMarina({ subject: '💰 AdRoast: Someone clicked to buy Full Report!',
+              message: `A lead clicked "Get Full Report" on the ${section} section.\n\nTheir LinkedIn: ${leadLinkedIn || 'Unknown'}\n\nAudit link: ${auditLink || 'N/A'}\n\nThey were redirected to Wise payment - check if payment comes through!` });
       } catch (e) { console.error('CTA notification error:', e); }
     };
 
@@ -1898,19 +1901,10 @@
     // Instant heads-up to Marina - fires when they reach Calendly, and again if they book.
     const notifyBookingLead = async ({ email, linkedin, booked }) => {
       try {
-        await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service_id: EMAIL_CONFIG.service_id, template_id: EMAIL_CONFIG.template_id, user_id: EMAIL_CONFIG.public_key,
-            template_params: {
-              to_email: EMAIL_CONFIG.notify_email,
-              subject: booked ? `✅ AdRoast: ${email} BOOKED a call` : `📥 AdRoast: ${email} opened the calendar`,
+        await alertMarina({ subject: booked ? `✅ AdRoast: ${email} BOOKED a call` : `📥 AdRoast: ${email} opened the calendar`,
               message: booked
                 ? `${email} completed the form AND booked a call.\n\n🔗 LinkedIn: ${linkedin || '-'}`
-                : `${email} gave their details and was sent to Calendly.\n\n🔗 LinkedIn: ${linkedin || '-'}\n\nIf they don't book, they'll get an automatic follow-up email (and you a reminder).`
-            }
-          })
-        });
+                : `${email} gave their details and was sent to Calendly.\n\n🔗 LinkedIn: ${linkedin || '-'}\n\nIf they don't book, they'll get an automatic follow-up email (and you a reminder).` });
       } catch (e) { console.error('booking notify error:', e); }
     };
 
@@ -5336,17 +5330,7 @@
         // Send link to user (skip in admin mode)
         if (!adminMode) {
         try {
-          await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              service_id: EMAIL_CONFIG.service_id, template_id: EMAIL_CONFIG.template_id, user_id: EMAIL_CONFIG.public_key,
-              template_params: { 
-                to_email: reportEmail, 
-                subject: '🔥 Your AdRoast Report is Ready!', 
-                message: `Here's your personalized ad roast report:\n\n${shareLink}\n\nYour Scores:\n• Ad Score: ${adScore}/10\n• Landing Page: ${lpScore}/10\n• Ad-LP Match: ${matchScore}/10\n\nBookmark this link to access your report anytime.\n\nWant help fixing your ads? Connect with me on LinkedIn:\nhttps://www.linkedin.com/in/koganmarinamkt`
-              }
-            })
-          });
+          if (!(reportId && await viaServer({ action: 'report-mail', email: reportEmail, reportId, portal: !!isPortalView, adScore, lpScore, matchScore }))) await sendDirect(reportEmail, '🔥 Your AdRoast Report is Ready!', `Here's your personalized ad roast report:\n\n${shareLink}\n\nYour Scores:\n• Ad Score: ${adScore}/10\n• Landing Page: ${lpScore}/10\n• Ad-LP Match: ${matchScore}/10\n\nBookmark this link to access your report anytime.\n\nWant help fixing your ads? Connect with me on LinkedIn:\nhttps://www.linkedin.com/in/koganmarinamkt`);
         } catch (e) { console.error('Email to user error:', e); }
         }
         
@@ -5393,17 +5377,8 @@
         // review and handed over their LinkedIn - so we don't repeat the roast.
         const handle = linkedin.split('/in/')[1]?.replace(/\/$/, '').split('?')[0] || 'New';
         try {
-          await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              service_id: EMAIL_CONFIG.service_id, template_id: EMAIL_CONFIG.template_id, user_id: EMAIL_CONFIG.public_key,
-              template_params: {
-                to_email: EMAIL_CONFIG.notify_email,
-                subject: `🔗 AdRoast: ${handle} wants a team review | Ad:${adScore}/10 | LP:${lpScore}/10`,
-                message: `${handle} asked for a team review on the roast you already received.\n\n🔗 LINKEDIN: ${linkedin}\n✉️ EMAIL: ${leadEmail || '-'} ${emailNote}\n📱 PLATFORM: ${platform}\n🌐 LANDING URL: ${(inputs && inputs.url) || '-'}\n\n📊 Ad:${adScore}/10 · LP:${lpScore}/10 · Match:${matchScore}/10\n\n🔗 FULL REPORT\n${shareLink}`
-              }
-            })
-          });
+          await alertMarina({ subject: `🔗 AdRoast: ${handle} wants a team review | Ad:${adScore}/10 | LP:${lpScore}/10`,
+                message: `${handle} asked for a team review on the roast you already received.\n\n🔗 LINKEDIN: ${linkedin}\n✉️ EMAIL: ${leadEmail || '-'} ${emailNote}\n📱 PLATFORM: ${platform}\n🌐 LANDING URL: ${(inputs && inputs.url) || '-'}\n\n📊 Ad:${adScore}/10 · LP:${lpScore}/10 · Match:${matchScore}/10\n\n🔗 FULL REPORT\n${shareLink}` });
         } catch (e) { console.error('LinkedIn notify error:', e); }
 
         setSending(false); setView('results');
@@ -5480,16 +5455,7 @@
         } catch (e) { console.error('roast link build error:', e); }
 
         try {
-          await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              service_id: EMAIL_CONFIG.service_id, template_id: EMAIL_CONFIG.template_id, user_id: EMAIL_CONFIG.public_key,
-              template_params: {
-                to_email: EMAIL_CONFIG.notify_email,
-...roastAlertEmail(data, sent, shareLink)
-              }
-            })
-          });
+          await alertMarina({ ...roastAlertEmail(data, sent, shareLink) });
         } catch (e) { console.error('roast notify error:', e); }
       };
 
