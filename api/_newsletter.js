@@ -23,3 +23,30 @@ export async function storeNewsletterOptIn(redis, email, source, consent) {
     return true;
   } catch (e) { console.error('[newsletter] opt-in store error:', e.message); return false; }
 }
+
+/* The box at account creation (Marina, 29 Dec 2026, ped-1229-casilla-newsletter-al-crear-cuenta): ticked when it
+   appears, the person can untick it. It replaces the one-time card, which stays only for accounts created
+   somewhere the box was not shown. The answer travels with the sign-in (magic token or Google state) and is
+   stored only once the email is confirmed and only for a NEW account:
+     yes -> stored like every other opt-in and queued for Substack; the record says the box came pre-ticked.
+     no  -> stored as a no, and taken off the queue if some other form had put it there. */
+export const NEWS_CHOICE_KEY = 'news:choice:';
+// '1' / true -> true, '0' / false -> false, anything else -> undefined (the box was not shown)
+export function newsChoice(v) {
+  if (v === true || v === '1') return true;
+  if (v === false || v === '0') return false;
+  return undefined;
+}
+export async function newsletterAtSignup(redis, email, choice, via) {
+  const em = String(email || '').trim().toLowerCase();
+  if (!redis || !em) return;
+  try {
+    if (choice === undefined) {
+      if (!(await redis.get(NEWS_OPTIN_KEY + em))) await redis.set(NEWS_ASK_KEY + em, 1, { ex: 60 * 60 * 24 * 30 });
+      return;
+    }
+    await redis.set(NEWS_CHOICE_KEY + em, { email: em, subscribed: choice, ts: Date.now(), source: 'signup-' + via, consent: NEWS_CONSENT, pre_ticked: true });
+    if (!choice) { await redis.srem(NEWS_OPTIN_PENDING, em); return; }
+    if (!(await redis.get(NEWS_OPTIN_KEY + em))) await storeNewsletterOptIn(redis, em, 'signup-' + via, NEWS_CONSENT + ' (box at account creation, shown already ticked)');
+  } catch (e) { console.error('[newsletter] signup choice error:', e.message); }
+}

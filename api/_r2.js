@@ -227,7 +227,7 @@ export async function r2Clean(redis, { modo = 'huerfanas', token = null, hasta =
    per 20 keys, so a night costs a few hundred Upstash commands, not one per key. */
 export const RESPALDO_PREFIJOS = ['roast:acct:', 'roast:accounts', 'roast:profile:', 'roast:apikey:', 'roast:apikeyfor:', 'roast:report:',
   'roast:index', 'roast:companies:', 'roast:cos:', 'roast:aliases:', 'roast:granted:', 'roast:welcomed:',
-  'oauth:client:', 'news:optin', 'watch:optin', 'bi:'];
+  'oauth:client:', 'news:optin', 'news:choice', 'watch:optin', 'bi:'];
 const LEER_LOTE = `local out = {}
 for i, k in ipairs(KEYS) do
   local t = redis.call('TYPE', k)['ok']

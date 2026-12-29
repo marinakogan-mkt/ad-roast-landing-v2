@@ -214,12 +214,14 @@ export async function handleAuthorize(req, res) {
     return sendPage(res, 200, 'Sign in to AdRoast', `
 <h1>Sign in to AdRoast</h1>
 <p><strong>${esc(pending.client_name)}</strong> wants to use your AdRoast account. Sign in first.</p>
-<a class="btn pri" href="/api/auth?action=google-start&mode=roast&next=${encodeURIComponent(next)}">Continue with Google</a>
+<label style="display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12.5px;line-height:1.4;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="news" data-newsletter-optin checked style="width:16px;height:16px;margin:1px 0 0;flex:none"><span>Send me Message Drift, Marina's weekly newsletter on B2B ads. Unsubscribe anytime.</span></label>
+<a class="btn pri" id="gs" href="/api/auth?action=google-start&mode=roast&news=1&next=${encodeURIComponent(next)}">Continue with Google</a>
 <form id="f"><input type="email" id="em" placeholder="Work email" required>
 <button class="btn sec" type="submit">Email me a sign-in link</button></form>
 <p id="msg" class="muted"></p>
-<script>document.getElementById('f').onsubmit=async function(e){e.preventDefault();var m=document.getElementById('msg');m.textContent='Sending...';
-try{var r=await fetch('/api/auth?action=roast-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('em').value,next:${JSON.stringify(next)}})});
+<script>var nb=document.getElementById('news'),gs=document.getElementById('gs');nb.onchange=function(){gs.href=gs.getAttribute('href').replace(/news=[01]/,'news='+(nb.checked?1:0));};
+document.getElementById('f').onsubmit=async function(e){e.preventDefault();var m=document.getElementById('msg');m.textContent='Sending...';
+try{var r=await fetch('/api/auth?action=roast-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('em').value,news:nb.checked,next:${JSON.stringify(next)}})});
 var d=await r.json();m.textContent=r.ok?'Check your inbox. The link brings you back here to finish connecting.':(d.error||'Could not send the link.');}catch(err){m.textContent='Could not send the link.';}};</script>`);
   }
 

@@ -270,8 +270,8 @@ const seenKey='lp-seen-'+slug();let seen=[];try{seen=JSON.parse(sessionStorage.g
 window.VM={};const VMP=fetch('/video-map.json').then(x=>x.ok?x.json():{}).then(m=>{Object.keys(m).forEach(k=>{const v=m[k];if(v&&v.mp4&&v.poster)VM[String(v.poster).split('?')[0]]=v.mp4})}).catch(()=>{});
 let D,TD=[],step='verdict',sel=0,ME,ALERT=false;
 let MPL=null;
-function bindGate(root,pl){const f=root.querySelector('#f');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const g=root.querySelector('#msg');g.className='msg';g.textContent='Sending…';
-    try{const x=await fetch('/api/auth?action=roast-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,next:boardUrl(pl)})});const j=await x.json().catch(()=>({}));
+function bindGate(root,pl){const f=root.querySelector('#f');if(!f)return;const nb=root.querySelector('#news'),gs=root.querySelector('[data-gs]');if(nb&&gs)nb.onchange=()=>{gs.href=gs.getAttribute('href').replace(/news=[01]/,'news='+(nb.checked?1:0))};f.onsubmit=async e=>{e.preventDefault();const g=root.querySelector('#msg');g.className='msg';g.textContent='Sending…';
+    try{const x=await fetch('/api/auth?action=roast-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value,next:boardUrl(pl),news:nb?nb.checked:undefined})});const j=await x.json().catch(()=>({}));
       if(!x.ok){g.textContent=j.error||'Please check the email and try again.';if(j.code==='email_delivery'){const a=root.querySelector('.alt');if(a){a.style.fontWeight='700';a.style.fontSize='15px'}}return}
       /* El lead se guarda recien cuando hace clic en el link del mail (api/auth.js verify), no aca (Marina, 18 dic 2026). */
       g.className='msg ok';g.textContent='Check your inbox: click the link and your board opens (expires in 15 min).';f.style.display='none'}catch(err){g.textContent='Something failed. Try again in a minute.'}}}
@@ -336,7 +336,7 @@ const strip=(selIdx,clickable)=>`<div class="strip" style="--n:${Math.min(D.show
 const gateHtml=(pl)=>{const em=ME&&ME.session&&ME.session.email;
   if(ME==='loading'||ME===undefined)return `<div class="gate"><h2>Your board is ready</h2><p>Checking your account…</p></div>`;
   if(em)return `<div class="gate"><h2>Your board is ready</h2><p>You are signed in as ${esc(em)}. Open it with one click.</p><a class="btn" href="${boardUrl(pl)}" data-open>Open your full board →</a></div>`;
-  return `<div class="gate"><h2>${GC.h}</h2><p>${GC.p}</p><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">${GC.b}</button></form><div class="msg" id="msg"></div><p class="alt">Or <a href="/api/auth?action=google-start&mode=roast&next=${encodeURIComponent(boardUrl(pl))}">continue with Google</a>.</p></div>`};
+  return `<div class="gate"><h2>${GC.h}</h2><p>${GC.p}</p><label style="display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12.5px;line-height:1.4;margin:0 0 10px;cursor:pointer"><input type="checkbox" id="news" data-newsletter-optin checked style="width:16px;height:16px;margin:1px 0 0;flex:none"><span>Send me Message Drift, Marina's weekly newsletter on B2B ads. Unsubscribe anytime.</span></label><form id="f"><input type="email" name="email" placeholder="you@${esc(D.domain)}" required autocomplete="email"><button class="btn">${GC.b}</button></form><div class="msg" id="msg"></div><p class="alt">Or <a data-gs href="/api/auth?action=google-start&mode=roast&news=1&next=${encodeURIComponent(boardUrl(pl))}">continue with Google</a>.</p></div>`};
 // Nombre para el titulo: sin el parentesis largo (ICONICS (Mitsubishi Electric ...) -> ICONICS).
 const shortCo=n=>String(n||'').replace(/\s*\([^)]*\)\s*/g,' ').trim()||String(n||'');
 // Titulo en UNA linea en escritorio (Marina, 9 dic): se achica la letra hasta que entre, piso 22 px. En celular puede partirse.

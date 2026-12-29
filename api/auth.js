@@ -25,7 +25,7 @@ import {
 import { peekAccount } from './_tokens.js';
 import { onNewSignup } from './_welcome.js';
 import { marcarLead } from './_firsttouch.js';
-import { NEWS_OPTIN_KEY, NEWS_ASK_KEY } from './_newsletter.js';
+import { newsChoice, newsletterAtSignup } from './_newsletter.js';
 import { reportTtl } from './_retention.js';
 import { saveRoaster, moveRoaster } from './_roaster.js';
 import { fetchLinkedInAds } from './_adlibrary.js';
@@ -665,10 +665,9 @@ async function handleVerify(req, res) {
       if (isRoast) await saveEntryLead(redis, magicData.email, magicData.next, 'signin-link');
       /* Onboarding for brand-new roast accounts (once ever, fail-open). Only on
          the real click, not the prefetch grace path. Routes to Loops when set. */
-      /* Cuenta nueva por mail: igual que por Google, se deja una marca para que el sitio pregunte UNA vez
-         por el newsletter con la tarjeta (Marina, 2 dic, "Solo la tarjeta": nada de casillas en formularios). */
+      /* New account: the newsletter box they saw when typing their email (api/_newsletter.js). */
       if (isRoast && (await onNewSignup(redis, magicData.email)) && !fromGrace) {
-        try { if (!(await redis.get(NEWS_OPTIN_KEY + magicData.email))) await redis.set(NEWS_ASK_KEY + magicData.email, 1, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
+        await newsletterAtSignup(redis, magicData.email, newsChoice(magicData.news), 'link');
       }
     }
   } catch (e) {
@@ -696,8 +695,10 @@ async function handleGoogleStart(req, res) {
   /* An MCP connector sign-in passes next=/oauth/authorize?rid=... so Google brings the user back
      to the consent screen. Stored as 'roast|<next>'; the callback splits it. */
   const next = mode === 'roast' ? safeNext(req.query?.next) : '';
+  // The newsletter box next to the button: 'roast|<next>|1' ticked, '|0' unticked, absent when it was not shown.
+  const news = mode === 'roast' ? newsChoice(req.query?.news) : undefined;
   try {
-    await redis.set(`auth:oauth_state:${state}`, next ? `roast|${next}` : mode, { ex: 600 });
+    await redis.set(`auth:oauth_state:${state}`, (next || news !== undefined) ? `roast|${next}${news === undefined ? '' : news ? '|1' : '|0'}` : mode, { ex: 600 });
   } catch (e) {
     return res.status(500).send('Could not start Google sign-in. Please try again.');
   }
@@ -735,7 +736,8 @@ async function handleRoastLink(req, res) {
   const token = randomToken(24);
   try {
     const next = safeNext(body.next);
-    await redis.set(`auth:magic:${token}`, JSON.stringify({ email, mode: 'roast', createdAt: Date.now(), ...(next ? { next } : {}) }), { ex: 15 * 60 });
+    const news = newsChoice(body.news);
+    await redis.set(`auth:magic:${token}`, JSON.stringify({ email, mode: 'roast', createdAt: Date.now(), ...(next ? { next } : {}), ...(news === undefined ? {} : { news }) }), { ex: 15 * 60 });
   } catch (e) {
     return res.status(500).json({ error: 'Could not generate a sign-in link. Please try again.' });
   }

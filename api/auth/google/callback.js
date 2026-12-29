@@ -15,7 +15,7 @@ import { Redis } from '@upstash/redis';
 import { findRoleByEmail, buildSessionCookie, SESSION_TTL_SECONDS } from '../_allowlist.js';
 import { onNewSignup } from '../../_welcome.js';
 import { marcarLead } from '../../_firsttouch.js';
-import { NEWS_OPTIN_KEY, NEWS_ASK_KEY } from '../../_newsletter.js';
+import { newsChoice, newsletterAtSignup } from '../../_newsletter.js';
 import { safeNext } from '../../_oauth.js';
 import { saveEntryLead } from '../../_email.js';
 import { rememberGoogleName } from '../../_roaster.js';
@@ -70,11 +70,13 @@ export default async function handler(req, res) {
   /* Verify CSRF state (value encodes the flow: 'roast' = public roast sign-up, else portal) */
   let oauthMode = 'portal';
   let oauthNext = '';
+  let oauthNews;
   try {
     const stateVal = await redis.get(`auth:oauth_state:${state}`);
     if (!stateVal) return res.redirect(302, '/?auth=error#portal');
     oauthMode = (stateVal === 'roast' || String(stateVal).startsWith('roast|')) ? 'roast' : 'portal';
     oauthNext = safeNext(String(stateVal).split('|')[1]);
+    oauthNews = newsChoice(String(stateVal).split('|')[2]);
     await redis.del(`auth:oauth_state:${state}`);
   } catch (e) {
     console.error('[auth/google/callback] state check error:', e.message);
@@ -151,10 +153,9 @@ export default async function handler(req, res) {
       try { await rememberGoogleName(redis, email, claims.name); } catch (e) {}
       /* Onboarding for brand-new roast accounts (once ever, fail-open). Routes
          to Loops when configured, else a single EmailJS welcome. */
-      /* Cuenta nueva por Google: no hubo formulario donde poner la casilla del newsletter, asi que
-         se deja una marca para que el sitio pregunte una sola vez (NewsAskCard en index.html). */
+      /* New account: the newsletter box shown next to the Google button (api/_newsletter.js). */
       if (await onNewSignup(redis, email)) {
-        try { if (!(await redis.get(NEWS_OPTIN_KEY + email))) await redis.set(NEWS_ASK_KEY + email, 1, { ex: 60 * 60 * 24 * 30 }); } catch (e) {}
+        await newsletterAtSignup(redis, email, oauthNews, 'google');
       }
     } catch (e) {
       console.error('[auth/google/callback] roast session store error:', e.message);
