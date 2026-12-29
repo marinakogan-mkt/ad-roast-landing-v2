@@ -1,0 +1,174 @@
+{
+ "slug": "appcues.com",
+ "company": "Appcues",
+ "domain": "appcues.com",
+ "buyer": "Primary buyers are Product Managers, Directors of Product Marketing, Growth Managers, and Customer Success leaders at B2B SaaS companies that have a web-based product and need to improve new user activation, feature adoption, and expansion ",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "What Agentcues Does Every Conversation",
+   "head": "What Agentcues does with every conversation",
+   "score": 5,
+   "verdict": "Functional explanation but no hook, no proof, and no urgency to act.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGsidOkUpNawA/image-shrink_1080_1080/B4EaI30mvfHQAk-/0/1796232867018?e=1799013600&v=beta&t=Bf8v2-eL6HYT02peLGwlDDj5hDbK_Ict2OFcMQI0z7A"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Your Agent Heard It Next Steps",
+   "head": "Here’s what happens next",
+   "score": 5,
+   "verdict": "Teaser creative with no value delivered, 'swipe for use cases' defers all substance to later cards.",
+   "tags": [
+    "Teaser Only",
+    "No Value Delivered",
+    "Weak Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQGlJcPvLzCtrg/image-shrink_1280/B4EaI31Ax7LEAM-/0/1796232973683?e=1799013600&v=beta&t=HVYxXU5gRzwsOYatpOt3FG1by9RdJzH5SnqdrrbdV_c"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "What Happens After Agent Answers",
+   "head": "How Agentcues works",
+   "score": 5,
+   "verdict": "Question hook is decent but the ad delivers no answer, no proof, and no reason to click now.",
+   "tags": [
+    "Generic Hook",
+    "No Answer Given",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQE0o6W2jjLJ-w/image-shrink_1280/B4EaI31f01GsAI-/0/1796233100842?e=1799013600&v=beta&t=5vM9VpqhKp4Jk_QZ4oBr5ogcLpLqSZYTzJwMtGwc7NU"
+  },
+  {
+   "plat": "Google",
+   "title": "Appcues Can Help",
+   "head": "Appcues",
+   "score": 2,
+   "verdict": "Purely categorical claim with no value, no proof, and no CTA beyond the brand name.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1110069479705166755"
+  },
+  {
+   "plat": "Google",
+   "title": "Product Analytics Platform",
+   "head": "Product Analytics Platform - Understand Product Behavior",
+   "score": 5,
+   "verdict": "Category headline matches query but outcome is generic and proof is absent.",
+   "tags": [
+    "On Query",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13792836388308068341"
+  },
+  {
+   "plat": "Google",
+   "title": "Appcues Official Site",
+   "head": "Appcues Official Site - Built for Marketing + Product",
+   "score": 5,
+   "verdict": "Brand-query catch-all with a decent differentiator but no specific outcome or CTA.",
+   "tags": [
+    "On Query",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/6977614515600079150"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 10,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 8,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "On Query",
+   "n": 3
+  },
+  {
+   "t": "Feature Description",
+   "n": 1
+  }
+ ],
+ "board_created": "2026-12-29T00:03:30",
+ "known": [
+  "0774eecd",
+  "3b2eb916",
+  "4515635d",
+  "456aa935",
+  "77e9b33e",
+  "79bf64bd",
+  "845b8e30",
+  "8ab8b3ad",
+  "8b4e6ae9",
+  "8f597d51",
+  "ab649257",
+  "aef089a1",
+  "b4082e67",
+  "bd2ad094",
+  "c9932f4d",
+  "df077b38",
+  "f79df2bc",
+  "f95eae1a"
+ ],
+ "sig": "ef841b0f00126076",
+ "gen": "2026-12-29T02:00:46Z"
+}

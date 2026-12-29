@@ -1,0 +1,174 @@
+{
+ "slug": "wunderkind.co",
+ "company": "Wunderkind",
+ "domain": "wunderkind.co",
+ "buyer": "The core buyers are VP or Director of Ecommerce, VP or Director of Digital Marketing, Head of CRM or Retention, and Performance Marketing leads at brands with meaningful direct-to-consumer digital traffic, typically mid-market to enterprise",
+ "to_fix": 9,
+ "scored": 18,
+ "avg": 6.4,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Klaviyo + Wunderkind Integration",
+   "head": "Wunderkind is now live in the Klaviyo App Marketplace.",
+   "score": 5,
+   "verdict": "Launch is clear but 'more personalization, more revenue' stays at category-claim level with no concrete outcome.",
+   "tags": [
+    "Clear Launch",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGhw859cz4BTQ/image-shrink_1280/B4DZx25s.6H4Ac-/0/1771521364308/WunderkindxKlayvio_A_1200x628png?e=2147483647&v=beta&t=AkwdEp4pIfqK2H4e5EfFvK5oJFC6YXRfAjrAONFoh1Y"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Maximize Your SFMC Investment",
+   "head": "Wunderkind is now directly integrated with Salesforce Marketing Cloud.",
+   "score": 6,
+   "verdict": "Integration hook is clear but value stays generic; no proof or outcome number to earn the click.",
+   "tags": [
+    "Clear Integration",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFKrncNFbx9fg/image-shrink_1280/B4DZzABZnDG0Ag-/0/1772748118741/1200x1200_Apng?e=2147483647&v=beta&t=cdcxRAL6AexaPeL7wVDiiN8IpaYgWbCXa6oCvJgyyI8"
+  },
+  {
+   "plat": "Google",
+   "title": "Retention Marketing Strategies Get Started",
+   "head": "Retention Marketing Strategies - Get Started with Wunderkind",
+   "score": 5,
+   "verdict": "Broad retention framing with no specific outcome or proof; body copy nearly identical to ad 3, wasting the slot.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/11928565205635945762"
+  },
+  {
+   "plat": "Google",
+   "title": "Strategies to Retain Customers",
+   "head": "Strategies to Retain Customers - Proven Customer Retention",
+   "score": 5,
+   "verdict": "Generic retention headline with no specific outcome or differentiator to earn the click over any competitor.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2665126067560535745"
+  },
+  {
+   "plat": "Google",
+   "title": "Get Emails from Site Traffic",
+   "head": "Get Emails from Site Traffic - Collect More Emails Onsite",
+   "score": 5,
+   "verdict": "Headline matches the search query well but the body is generic and no outcome, proof, or CTA differentiates it from any email tool.",
+   "tags": [
+    "Good Query Match",
+    "Vague Offer",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7166558518311002721"
+  },
+  {
+   "plat": "Google",
+   "title": "Performance Marketing Get Started",
+   "head": "Wunderkind - Performance Marketing - Get Started",
+   "score": 6,
+   "verdict": "Guaranteed ROAS and anonymous traffic hook are on-point.",
+   "tags": [
+    "Thin Outcome",
+    "Weak Sitelinks",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/10253423513549485983"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 3,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 15,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-29T00:04:27",
+ "known": [
+  "01fa851b",
+  "11c8d2e1",
+  "1db336f9",
+  "3272a80d",
+  "34a29c7b",
+  "50255b9b",
+  "5c22da14",
+  "5e220bc1",
+  "6868fc68",
+  "6be41b90",
+  "6d8c547c",
+  "7a85428a",
+  "939d9eb8",
+  "a4c49849",
+  "b09d864f",
+  "bdd6fbb6",
+  "c46298b0",
+  "d37adde7"
+ ],
+ "sig": "f8180770162b72fd",
+ "gen": "2026-12-29T02:00:46Z"
+}

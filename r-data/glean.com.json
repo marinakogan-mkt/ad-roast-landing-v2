@@ -1,0 +1,194 @@
+{
+ "slug": "glean.com",
+ "company": "Glean",
+ "domain": "glean.com",
+ "buyer": "The core buyers are CIOs, CTOs, Chief Transformation Officers, VPs of IT, Heads of Engineering, and enterprise AI or digital transformation leaders at large and mid-to-large enterprises (typically 1,000+ employees) that run complex, multi-t",
+ "to_fix": 13,
+ "scored": 18,
+ "avg": 5.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Turn Data Context Into Action",
+   "head": "From data insight to confident action",
+   "score": 5,
+   "verdict": "Resonant pain point but no proof, no CTA, and no reason to click now.",
+   "tags": [
+    "No CTA",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQHRfYSD-ArGfA/image-shrink_1280/B56aI9I4_WKYAc-/0/1796322070904/CHSpng?e=2147483647&v=beta&t=6LQu5u53SC5eUFq9H9jCmFzr3g6FFyWwWAUaKNlKEJk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Make AI Useful in the Flow",
+   "head": "Move from AI answers to work getting done",
+   "score": 5,
+   "verdict": "Good product visualization but headline and body stay at category claim with no proof or CTA.",
+   "tags": [
+    "No Proof",
+    "Weak CTA",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFtM6eOR78cZQ/image-shrink_1280/B56aI9IPPKG4AY-/0/1796321899704/Dayforcepng?e=2147483647&v=beta&t=xSiyLDdpxypizWRDBnlccbEErKibpmyxZxDA5X5-kgM"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Give Enterprise AI the Context",
+   "head": "Put company knowledge to work with AI",
+   "score": 5,
+   "verdict": "Headline nails the ICP pain but stops at brand positioning with no proof or next step.",
+   "tags": [
+    "No Proof",
+    "No CTA",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQEvJxoHEknBFw/image-shrink_1280/B56aI9G9SvJQAc-/0/1796321564079/LandofLakespng?e=2147483647&v=beta&t=A3vsvMcNX6K3EJrb5B_FDQ6tozAzRR2FfCf6Jxu4KAI"
+  },
+  {
+   "plat": "Google",
+   "title": "Glean.com 公式サイト",
+   "head": "Glean.com 公式サイト",
+   "score": 3,
+   "verdict": "Single body line with no value, no CTA, and no reason to click over any competitor.",
+   "tags": [
+    "Vague Offer",
+    "No Differentiator",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1563257796944963005"
+  },
+  {
+   "plat": "Google",
+   "title": "Glean.com Official Site",
+   "head": "Glean.com | Official Site ®",
+   "score": 4,
+   "verdict": "Homepage brand-name ad with no hook, no outcome, and no CTA, wasting high-intent search clicks.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4978429144228813264"
+  },
+  {
+   "plat": "Google",
+   "title": "#1 Work AI Platform",
+   "head": "Glean: Work AI For All - #1 Work AI Platform - AI For Everyone at Work",
+   "score": 5,
+   "verdict": "Self-declared '#1' claim with no backing and body copy too generic to move a skeptical enterprise buyer.",
+   "tags": [
+    "Unbacked Claim",
+    "Generic Hook",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7675949573044994173"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 4,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 12,
+   "fix": 9,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Offer",
+   "n": 9
+  },
+  {
+   "t": "Generic Hook",
+   "n": 6
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "No Differentiator",
+   "n": 3
+  },
+  {
+   "t": "No CTA",
+   "n": 3
+  }
+ ],
+ "board_created": "2026-12-28T23:59:21",
+ "known": [
+  "0090e643",
+  "08b1ee87",
+  "12bf319f",
+  "1906b727",
+  "216ce64c",
+  "381b40f8",
+  "40f8471a",
+  "49c6c33a",
+  "53952822",
+  "8b2a21cb",
+  "8e895241",
+  "9787b902",
+  "a24d59bb",
+  "a362438a",
+  "ca0ae20b",
+  "cee4fc62",
+  "e9a32550",
+  "f63a7c2b"
+ ],
+ "sig": "9b34b7bcf22962f3",
+ "gen": "2026-12-29T02:00:46Z"
+}

@@ -1,0 +1,186 @@
+{
+ "slug": "tracegains.com",
+ "company": "TraceGains",
+ "domain": "tracegains.com",
+ "buyer": "Buyer roles include R&D and Formulation Scientists, Regulatory Affairs Managers, Quality Assurance and Food Safety Managers, Supplier Quality Managers, and Procurement or Sourcing leads at food and beverage manufacturers, co-manufacturers, ",
+ "to_fix": 11,
+ "scored": 18,
+ "avg": 6.1,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Give R&D a Modern Workbench",
+   "head": "Spend less time reviewing supplier certificates",
+   "score": 5,
+   "verdict": "Creative headline diverges from text line, blurring which pain this solves.",
+   "tags": [
+    "Split Promise",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQHE12LsEY-igQ/image-shrink_1280/B4EaJVMiCsGgAY-/0/1796725678546/1080x10802png?e=2147483647&v=beta&t=EQWgEnjzTgeqJ1hc_71Tiy8FfAlbyPzwt24JPEvKuWU"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Easiest Way to Shorten Timelines",
+   "head": "Explore the Easiest Way to Shorten Product Development Timelines",
+   "score": 5,
+   "verdict": "Superlative headline makes a claim no proof or specific outcome backs up.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEN5198X5a5GA/image-shrink_1280/B4EaGjWOjnKkAc-/0/1793741875663/RAD-4B-ai-formulation-launch-faster-reformulation-1200x1200png?e=2147483647&v=beta&t=O-PKP5BVytYijD7pPabFoW6aGrrmAPXyNmvyIUjKMLc"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Gain Supply Chain Visibility",
+   "head": "Compare suppliers before you switch",
+   "score": 5,
+   "verdict": "'Visibility without the busywork' is on-pain but too generic to separate TraceGains from any supply-chain tool.",
+   "tags": [
+    "Vague Value",
+    "No Differentiator",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQFHF-JFJpPyng/image-shrink_1280/B4EaJVOqz5HgAc-/0/1796726238749/1080x10804png?e=2147483647&v=beta&t=zAM0cBVa3AWlOBHOElkx1gdO1rb4_ojliF0hV7jNvxg"
+  },
+  {
+   "plat": "Google",
+   "title": "TraceGains Rezeptur-Mgmt",
+   "head": "TraceGains Rezeptur-Mgmt",
+   "score": 5,
+   "verdict": "Central recipe management promise is relevant but 'at the push of a button' is generic with no outcome proof.",
+   "tags": [
+    "On Query",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5985935654855631131"
+  },
+  {
+   "plat": "Google",
+   "title": "TraceGains Lieferanten-Mgmt",
+   "head": "TraceGains Lieferanten-Mgmt - F&B Lieferantenbeziehungs Mgmt",
+   "score": 6,
+   "verdict": "Query-matched headline covers key supplier management functions but no outcome or differentiator.",
+   "tags": [
+    "On Query",
+    "Thin Outcome",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13262127071542273175"
+  },
+  {
+   "plat": "Google",
+   "title": "Lebensmittel&Getränke Rezeptur",
+   "head": "Lebensmittel&Getränke Rezeptur - Rezepturentwicklung Lebensm.",
+   "score": 6,
+   "verdict": "Solid query match for formulation search, but no differentiator or outcome.",
+   "tags": [
+    "Query Match",
+    "Vague Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5805359736477228162"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 13,
+   "fix": 8,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Vague Value",
+   "n": 6
+  },
+  {
+   "t": "No Proof",
+   "n": 5
+  },
+  {
+   "t": "Generic Hook",
+   "n": 3
+  },
+  {
+   "t": "Weak CTA",
+   "n": 2
+  },
+  {
+   "t": "On Query",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-29T00:04:14",
+ "known": [
+  "1eb37a71",
+  "22bfb775",
+  "2312f33f",
+  "40e76110",
+  "44502cc1",
+  "4acd4a71",
+  "52b0eece",
+  "6639edf3",
+  "7ac041d7",
+  "7c01064f",
+  "8343c208",
+  "bb9fea18",
+  "bdaf729e",
+  "c16c9318",
+  "d16a3dd0",
+  "d9336a25",
+  "d967a9f7",
+  "f9f995ec"
+ ],
+ "sig": "64b707a214152a82",
+ "gen": "2026-12-29T02:00:46Z"
+}

@@ -1,0 +1,198 @@
+{
+ "slug": "solutionreach.com",
+ "company": "Solutionreach",
+ "domain": "solutionreach.com",
+ "buyer": "Practice administrators, office managers, front office directors, and operations leaders at independent healthcare practices and multi-location groups, including dental practices and DSOs, optometry and vision groups, and medical practices ",
+ "to_fix": 14,
+ "scored": 19,
+ "avg": 5.5,
+ "shown": [
+  {
+   "plat": "Google",
+   "title": "Patient Engagement Solutions Platform",
+   "head": "Patient Engagement Solutions Platform | Solutionreach",
+   "score": 4,
+   "verdict": "Category-level headline and vague body miss any specific outcome or proof.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15958506244714498397"
+  },
+  {
+   "plat": "Google",
+   "title": "Patient Education Templates Solutions",
+   "head": "Patient Education Templates - Patient Education Solutions",
+   "score": 4,
+   "verdict": "Feature description without a pain hook or clear outcome for the buyer.",
+   "tags": [
+    "Vague Offer",
+    "No Pain Hook",
+    "Generic Hook"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2775609278119421539"
+  },
+  {
+   "plat": "Google",
+   "title": "Dental, vision, and medical practices",
+   "head": "Dental, vision, and medical practices",
+   "score": 5,
+   "verdict": "Headline is a segment label, not a hook; body names Stella but explains nothing distinct.",
+   "tags": [
+    "Weak Hook",
+    "Vague Offer",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/7017158705805101477"
+  },
+  {
+   "plat": "Meta",
+   "title": "Avon Dental Group Since 1972",
+   "head": "Avon Dental Group, Avon CT. Family, Implant and Cosmetic Dentistry.",
+   "score": 3,
+   "verdict": "History-first copy with no hook, no offer, and no reason to click now.",
+   "tags": [
+    "Generic Hook",
+    "No Offer",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent-mia3-2.xx.fbcdn.net/v/t39.35426-6/587042776_1387759602795841_4659234620770369944_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=-V55SsAQeaoQ7kNvwEMLZEf&_nc_oc=AdpFUkV7YOuJZ_DFIFq6KFvyoeNr7tvOxpArv3RENAi5TzwRIUg0kLw0XLTXXFSiF3T0LTpbaSwi-8aZns0vO_Sn&_nc_zt=14&_nc_ht=scontent-mia3-2.xx&_nc_gid=2nSnDwr_W7fA8IiB1F7YZA&_nc_ss=70389&oh=00_AQYn4yRHFiSMwecwWzMsSO0cQx-moW3NC98kU9ssf6gTog&oe=6B37454D"
+  },
+  {
+   "plat": "Meta",
+   "title": "Book Your Exam Today",
+   "head": "Book Your Exam Today",
+   "score": 4,
+   "verdict": "Generic reassurance copy with no differentiator or reason to choose this practice over any other.",
+   "tags": [
+    "No Differentiator",
+    "Generic Hook",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://scontent-mia3-2.xx.fbcdn.net/v/t39.35426-6/762903861_1400114101989293_5666371384795989972_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=RYg7BFohx4kQ7kNvwHifjz-&_nc_oc=AdosJVFlqkxDt3iar2EPT8usfIhF3v3GzumxcB8lXi6EWyTh3WZ4Bkv9zk0dJIGbAb3suXIO1htus9WoNvvShYUA&_nc_zt=14&_nc_ht=scontent-mia3-2.xx&_nc_gid=2nSnDwr_W7fA8IiB1F7YZA&_nc_ss=70389&oh=00_AQaD2R1gADWLVvG360-ej1RdN6eelx0wbT1Y08-qXkswzA&oe=6B376393"
+  },
+  {
+   "plat": "Meta",
+   "title": "Book Your Exam Today",
+   "head": "Book Your Exam Today",
+   "score": 5,
+   "verdict": "Generic team photo and soft benefit, no urgency or differentiator to stop the scroll.",
+   "tags": [
+    "Generic Hook",
+    "Weak Differentiator",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://scontent-mia5-2.xx.fbcdn.net/v/t39.35426-6/770501389_2069453110350934_1885734926631347297_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=vfWGhYJS1QYQ7kNvwFz3Epd&_nc_oc=AdowQ_BGdD45LaxPIaueoa-RqBEpQ6w_5O2e-GyRiSokxlzyAfYWJeH4VvnSWMGk7nrDWvhQT3CTAhr_jfudFFtr&_nc_zt=14&_nc_ht=scontent-mia5-2.xx&_nc_gid=2nSnDwr_W7fA8IiB1F7YZA&_nc_ss=70389&oh=00_AQbwmNxcXnQIIncnkRfE_egFV6LFrD-MC1aDsGcY1Rf11w&oe=6B372D65"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "Meta",
+   "score": 5
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  },
+  {
+   "plat": "Meta",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  },
+  {
+   "plat": "Google",
+   "scored": 14,
+   "fix": 9,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 5,
+   "fix": 5,
+   "best": 6
+  }
+ ],
+ "tags": [
+  {
+   "t": "Generic Hook",
+   "n": 5
+  },
+  {
+   "t": "No Differentiator",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-29T00:03:50",
+ "known": [
+  "058b53cb",
+  "0f46f03e",
+  "16d7b1ba",
+  "1a026894",
+  "331bcc86",
+  "33e7b586",
+  "37e1f270",
+  "4b2e132f",
+  "6ebf6354",
+  "77209a11",
+  "77bd5a03",
+  "7cc76a3b",
+  "8c6bce18",
+  "98c16f57",
+  "9e460381",
+  "afe55104",
+  "bfa227bd",
+  "fdd72019"
+ ],
+ "sig": "8cb5fedfe57e4695",
+ "gen": "2026-12-29T02:00:46Z"
+}

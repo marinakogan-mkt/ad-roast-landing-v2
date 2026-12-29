@@ -3,9 +3,9 @@
  "company": "Kahua",
  "domain": "kahua.com",
  "buyer": "Capital Program Leaders, Program and Project Managers, Real Estate and Facilities Executives, General Contractors, Specialty Contractors, Defense Contractors, and IT, Finance, and Compliance teams at organizations that own, fund, or deliver",
- "to_fix": 17,
- "scored": 24,
- "avg": 5.9,
+ "to_fix": 19,
+ "scored": 25,
+ "avg": 6.0,
  "shown": [
   {
    "plat": "LinkedIn",
@@ -37,31 +37,33 @@
   },
   {
    "plat": "Google",
-   "title": "Project Management Platform Build Smarter",
-   "head": "Project Management Platfrom - Build Smarter With Kahua - Learn The",
-   "score": 4,
-   "verdict": "Typo in headline and generic 'easy-to-implement' copy undercut credibility with capital program buyers.",
+   "title": "Principal Contractor Platform",
+   "head": "Principal Contractor Platform - Kahua For Main Contractors - Learn The…",
+   "score": 5,
+   "verdict": "Role signal is clear but outcome stays vague and generic.",
    "tags": [
-    "Typo",
-    "Generic Hook",
-    "Vague Offer"
+    "Thin Outcome",
+    "Weak CTA",
+    "No Differentiator"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/8509842949705936880"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4717535214844359457",
+   "fresh": true
   },
   {
    "plat": "Google",
-   "title": "Kahua Smart Construction Management",
-   "head": "Kahua - Smart Construction Management",
+   "title": "Contact Kahua Construction Software",
+   "head": "Contact Kahua - Kahua Construction Software - Kahua",
    "score": 5,
-   "verdict": "Covers costs, documents, and risks but stays at category level with no differentiating hook.",
+   "verdict": "Generic efficiency claim with no specific value; sitelinks add breadth but headline is weak.",
    "tags": [
     "Vague Offer",
     "Generic Hook",
-    "Weak Sitelinks"
+    "Weak CTA"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/6556256172630113373"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3374196104955599763",
+   "fresh": true
   },
   {
    "plat": "Meta",
@@ -75,8 +77,7 @@
     "Generic Hook"
    ],
    "fix": "",
-   "img": "https://scontent-cdg4-3.xx.fbcdn.net/v/t39.35426-6/915320240_2131875850868205_3261221407401769885_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=BtXApkdA8icQ7kNvwFUFsQ1&_nc_oc=Adpk6DFp4bJwc_HgpO3Xkj4yPwz_7In9RRPKruvgVpsQzSTQwr7G9LfAuDwuIexxu_Y&_nc_zt=14&_nc_ht=scontent-cdg4-3.xx&_nc_gid=QoBw3Viu9cArWlCNv0lRzg&_nc_ss=70389&oh=00_AQVl8YjKOoV2PUEFA1ZvecLUB8FDqQ6f4M2NrxPppyxg1A&oe=6B320A8E",
-   "fresh": true
+   "img": "https://scontent-cdg4-3.xx.fbcdn.net/v/t39.35426-6/915320240_2131875850868205_3261221407401769885_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=BtXApkdA8icQ7kNvwFUFsQ1&_nc_oc=Adpk6DFp4bJwc_HgpO3Xkj4yPwz_7In9RRPKruvgVpsQzSTQwr7G9LfAuDwuIexxu_Y&_nc_zt=14&_nc_ht=scontent-cdg4-3.xx&_nc_gid=QoBw3Viu9cArWlCNv0lRzg&_nc_ss=70389&oh=00_AQVl8YjKOoV2PUEFA1ZvecLUB8FDqQ6f4M2NrxPppyxg1A&oe=6B320A8E"
   },
   {
    "plat": "Meta",
@@ -90,8 +91,7 @@
     "Generic Hook"
    ],
    "fix": "",
-   "img": "https://scontent-cdg4-3.xx.fbcdn.net/v/t39.35426-6/758964556_1213087941891211_6714680198622554016_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ns1s_a8_jhYQ7kNvwFASHay&_nc_oc=AdpolDHps_0g77LQI_lNdJ1poaGJN_RtWScEesOe1vtOt__YUEqD0LeecykzTwt4joQ&_nc_zt=14&_nc_ht=scontent-cdg4-3.xx&_nc_gid=6U6SumQ3R09H8aCbB08ZVw&_nc_ss=70389&oh=00_AQW7EKGNy8WAKvueubunKT3CMKDDbLc1AgV8dFekqcF9NA&oe=6B3210E6",
-   "fresh": true
+   "img": "https://scontent-cdg4-3.xx.fbcdn.net/v/t39.35426-6/758964556_1213087941891211_6714680198622554016_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=ns1s_a8_jhYQ7kNvwFASHay&_nc_oc=AdpolDHps_0g77LQI_lNdJ1poaGJN_RtWScEesOe1vtOt__YUEqD0LeecykzTwt4joQ&_nc_zt=14&_nc_ht=scontent-cdg4-3.xx&_nc_gid=6U6SumQ3R09H8aCbB08ZVw&_nc_ss=70389&oh=00_AQW7EKGNy8WAKvueubunKT3CMKDDbLc1AgV8dFekqcF9NA&oe=6B3210E6"
   }
  ],
  "hidden": [
@@ -104,23 +104,31 @@
    "score": 5
   },
   {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
    "plat": "Google",
-   "score": 5
-  },
-  {
-   "plat": "LinkedIn",
    "score": 6
   },
   {
-   "plat": "LinkedIn",
+   "plat": "Google",
    "score": 6
   },
   {
-   "plat": "LinkedIn",
-   "score": 6
-  },
-  {
-   "plat": "LinkedIn",
+   "plat": "Google",
    "score": 6
   },
   {
@@ -145,9 +153,9 @@
   },
   {
    "plat": "Google",
-   "scored": 5,
-   "fix": 4,
-   "best": 7
+   "scored": 6,
+   "fix": 6,
+   "best": 6
   },
   {
    "plat": "Meta",
@@ -159,34 +167,34 @@
  "tags": [
   {
    "t": "No Proof",
-   "n": 12
+   "n": 13
   },
   {
    "t": "Weak CTA",
-   "n": 8
-  },
-  {
-   "t": "Generic Hook",
-   "n": 7
+   "n": 12
   },
   {
    "t": "Vague Value",
    "n": 6
   },
   {
-   "t": "Vague Offer",
+   "t": "Segment Fit",
    "n": 5
   },
   {
-   "t": "Segment Fit",
+   "t": "Generic Hook",
    "n": 5
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
   }
  ],
- "board_created": "2026-12-25T00:06:46",
+ "board_created": "2026-12-29T00:02:45",
  "known": [
   "05a1b921",
+  "206f2b57",
   "248bc9d4",
-  "26dd3e43",
   "286c4079",
   "4253e46b",
   "44447d76",
@@ -195,20 +203,21 @@
   "4b354e3b",
   "4f23df07",
   "54cf9ca6",
+  "610bcd41",
   "9193f300",
+  "962c7e70",
   "9fcf89f7",
   "a4852b69",
   "a838286c",
+  "ba2def59",
   "c83d5d7b",
+  "cc79ffce",
   "d622c263",
-  "d763a8a3",
   "d81e81a6",
-  "d8dc569a",
   "de0928c9",
-  "ecca975a",
   "f1a64a94",
   "fe34668e"
  ],
- "sig": "0446603fc4c0e74d",
- "gen": "2026-12-25T02:00:51Z"
+ "sig": "e877a88bda97422e",
+ "gen": "2026-12-29T02:00:46Z"
 }

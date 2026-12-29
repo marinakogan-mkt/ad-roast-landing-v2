@@ -1,0 +1,162 @@
+{
+ "slug": "redsailtechnologies.com",
+ "company": "RedSail Technologies",
+ "domain": "redsailtechnologies.com",
+ "buyer": "Pharmacy owners, operators, and directors of pharmacy (independent community pharmacists, LTC pharmacy directors, outpatient and hospital pharmacy managers, grocery and large chain pharmacy operations leads) running dispensing operations th",
+ "to_fix": 7,
+ "scored": 10,
+ "avg": 5.8,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Connect 2027 Annual Conference",
+   "head": "Your PMS User Conference",
+   "score": 5,
+   "verdict": "Testimonial hook lands but no date, location, or agenda to drive registration.",
+   "tags": [
+    "Social Proof Hook",
+    "No Logistics",
+    "No Agenda"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQF0llupfYFuKQ/image-shrink_1280/B4DaIOuXFjJYAg-/0/1795543364217/LinkedInAd-ConnectTier1-Graphic22png?e=2147483647&v=beta&t=cIWi5DxsWLhcSt9NOANrMWyHSoZrxK7-xD42umAiFro"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Find Your Perfect System",
+   "head": "Find your perfect system.",
+   "score": 5,
+   "verdict": "Pain hook is clear but no outcome, proof, or reason to pick RedSail over any rival.",
+   "tags": [
+    "Decent Hook",
+    "No Differentiator",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQGioJc3vcUO9A/image-pad_1200_1200/B56aDQQqBMI4AI-/0/1790200422953?e=1799013600&v=beta&t=vrK-a-nSpXb38GAm16hw3uG9Bd5Pa85nm--wJd59h9o"
+  },
+  {
+   "plat": "Google",
+   "title": "Power Up Your Switch PowerLine",
+   "head": "Power Up Your Switch PowerLine",
+   "score": 5,
+   "verdict": "Vague 'pharmacies love PowerLine' claim with no reason to believe or specific outcome.",
+   "tags": [
+    "Vague Offer",
+    "Unbacked Claim",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17047504883198165307"
+  },
+  {
+   "plat": "Google",
+   "title": "Secondary Switch Option PowerLine",
+   "head": "Secondary Switch Option PowerLine",
+   "score": 6,
+   "verdict": "Query-matched headline and sitelinks are solid but 'better' claim is unbacked.",
+   "tags": [
+    "Query Match",
+    "Unbacked Claim",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/1074334445168759272"
+  },
+  {
+   "plat": "Meta",
+   "title": "Find Your Fit Quiz",
+   "head": "RedSail Technologies",
+   "score": 5,
+   "verdict": "Pain hook is recognizable but no proof, no outcome, and quiz CTA is low-commitment for Meta cold feed.",
+   "tags": [
+    "Decent Hook",
+    "No Proof",
+    "No Differentiator"
+   ],
+   "fix": "",
+   "img": "https://scontent-bog2-1.xx.fbcdn.net/v/t39.35426-6/825328434_2365180590887752_3570045487668568138_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=Q5eiCo-2c34Q7kNvwE4BUk_&_nc_oc=AdrlMizD84xvN6now2jSalWLQjMCJap_R3KhEDTDovtPk6wqTvop8RYnYNgdvDGJ32Q&_nc_zt=14&_nc_ht=scontent-bog2-1.xx&_nc_gid=f9yr5iXURjyxNOXUGWe6yw&_nc_ss=70389&oh=00_AQatIHXxDQKV-BNJ3graDwKtTRsJR8KAu7JzQMQLeLZX4g&oe=6B3758AE"
+  },
+  {
+   "plat": "Meta",
+   "title": "Find Your Perfect System",
+   "head": "Find your perfect system.",
+   "score": 5,
+   "verdict": "Generic pain question with no proof or specific outcome to earn the click.",
+   "tags": [
+    "Generic Hook",
+    "No Proof",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://scontent-bog2-2.xx.fbcdn.net/v/t39.35426-6/825329911_2939993883004983_5726735427708769565_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=c53f8f&_nc_ohc=cXhoaplJwvMQ7kNvwGvMAPq&_nc_oc=AdqjmeoKECFEr1zsFeNzoESyir-EK2aKLtKId4FwQ5KJsuaMjz-nXTptnNgbjfOvs2Y&_nc_zt=14&_nc_ht=scontent-bog2-2.xx&_nc_gid=f9yr5iXURjyxNOXUGWe6yw&_nc_ss=70389&oh=00_AQbHMkxfqUyL54jgGlehSCK-6SAzThlphhR5Y09ISdpBmA&oe=6B37632A"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 3,
+   "fix": 2,
+   "best": 7
+  },
+  {
+   "plat": "Google",
+   "scored": 4,
+   "fix": 3,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 3,
+   "fix": 2,
+   "best": 7
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 5
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Decent Hook",
+   "n": 2
+  },
+  {
+   "t": "No Differentiator",
+   "n": 2
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Unbacked Claim",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-29T00:03:38",
+ "known": [
+  "025fa941",
+  "0b452fc9",
+  "0ed87400",
+  "4c0d5544",
+  "8e77c7ee",
+  "bb58cddd",
+  "d0eb3de3",
+  "d5f11f92",
+  "f1fa7efe",
+  "fd2386eb"
+ ],
+ "sig": "6ef67a9438e0dd2a",
+ "gen": "2026-12-29T02:00:46Z"
+}

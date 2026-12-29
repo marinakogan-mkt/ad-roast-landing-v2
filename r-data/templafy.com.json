@@ -1,0 +1,181 @@
+{
+ "slug": "templafy.com",
+ "company": "Templafy",
+ "domain": "templafy.com",
+ "buyer": "The core buyers are heads of IT and InfoSec, Chief Marketing Officers and brand managers, Sales Enablement and Revenue Operations leaders, and document or knowledge management owners at enterprises with 500 or more employees that produce la",
+ "to_fix": 10,
+ "scored": 17,
+ "avg": 6.2,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Big League Decks Prompt to PowerPoint",
+   "head": "Hit send with confidence with Templafy. Big league decks from prompt to PowerPoi",
+   "score": 5,
+   "verdict": "Outcome is tangible but 'big league' is generic filler with no ICP pain or proof behind it.",
+   "tags": [
+    "Thin Outcome",
+    "Generic Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFi1W_defWUoQ/videocover-high/B56Z5uhZeZGoBM-/0/1779970711116/TennisCTVmp4?e=2147483647&v=beta&t=LlOYKFdReuD8YBZejdoV723AkzJNjH8ju_QQ7Bkp_hk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Mission-Ready Slides Prompt to PowerPoint",
+   "head": "High-stakes presentations made simple with Templafy. Mission-ready slides from p",
+   "score": 5,
+   "verdict": "Military framing is distinctive but 'mission-ready' is vague and no enterprise pain or proof lands the pitch.",
+   "tags": [
+    "Generic Outcome",
+    "No Pain Hook",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5610AQFUW3gsSSpOuw/videocover-high/B56Z5uhZkCHYBM-/0/1779970711377/SecretAgentCTVmp4?e=2147483647&v=beta&t=JJIvfWHDBNN_HZpF7j5p-RqSQBAFdLDAYYvo9epeBYQ"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Templafy Talks Final Event",
+   "head": "📢 Its the final Templafy Talks of the year, folks. Sign up TODAY 📢 Is AI actua",
+   "score": 6,
+   "verdict": "Meme creative earns attention but event details are buried and the sign-up ask is unclear.",
+   "tags": [
+    "Engaging Hook",
+    "No Logistics",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E22AQGmWIya1bJQpw/feedshare-image-high-res/B4EaHwEVckI0AQ-/0/1795029031052?e=2147483647&v=beta&t=XZBmExq8HKpGZgyvgR5UdFsITJxnOd6DiZA8fDpk-14"
+  },
+  {
+   "plat": "Google",
+   "title": "Best AI Presentation Maker GenAI",
+   "head": "Best AI Presentation Maker GenAI",
+   "score": 5,
+   "verdict": "Broad category claim with no enterprise proof or differentiated outcome beyond generic feature list.",
+   "tags": [
+    "Generic Hook",
+    "Vague Value",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17093552774737608731"
+  },
+  {
+   "plat": "Google",
+   "title": "Built-in Metadata Dynamic Document Creation",
+   "head": "Built-in Metadata Creation - Dynamic Document Creation",
+   "score": 5,
+   "verdict": "Feature label headline with no buyer pain or outcome, weak sitelinks.",
+   "tags": [
+    "Vague Offer",
+    "Thin Outcome",
+    "Off Query"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13569626692323211533"
+  },
+  {
+   "plat": "Google",
+   "title": "AI Presentations Generator #1 PPT",
+   "head": "AI Presentations Generator #1 PPT",
+   "score": 6,
+   "verdict": "Number one claim goes unbacked, but branded templates and prepopulate angle hints at enterprise fit.",
+   "tags": [
+    "Unbacked Claim",
+    "Specific Use Case",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/43002746164983515"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 5,
+   "fix": 4,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "No Proof",
+   "n": 2
+  },
+  {
+   "t": "Vague Value",
+   "n": 2
+  },
+  {
+   "t": "Weak Hook",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-29T00:03:59",
+ "known": [
+  "017fcaf4",
+  "028ce661",
+  "18cd1d0c",
+  "2480f023",
+  "248a9e54",
+  "46e9fa85",
+  "529fe1aa",
+  "560aed2d",
+  "8689cc16",
+  "926d62c1",
+  "a0e1df8e",
+  "a8d5481c",
+  "b2105ed8",
+  "bab6e569",
+  "c0cd5501",
+  "c2cfa271",
+  "d724c9e8"
+ ],
+ "sig": "134d1c9bb8bcf5a8",
+ "gen": "2026-12-29T02:00:46Z"
+}

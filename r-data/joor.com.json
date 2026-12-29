@@ -1,0 +1,169 @@
+{
+ "slug": "joor.com",
+ "company": "JOOR",
+ "domain": "joor.com",
+ "buyer": "On the sell side: wholesale directors, VP of sales, sales operations managers, and showroom owners at fashion and lifestyle brands (apparel, footwear, accessories, swimwear, childrenswear, bridal, home design, sport and outdoor) ranging fro",
+ "to_fix": 7,
+ "scored": 17,
+ "avg": 6.6,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Independent Retailers Are Unstoppable",
+   "head": "Independent retailers are unstoppable right now. They currently account for 62% ",
+   "score": 6,
+   "verdict": "Strong stat hook but no clear next step or product bridge.",
+   "tags": [
+    "Sharp Hook",
+    "No Bridge",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D5622AQEA7dt2iTdhYg/feedshare-shrink_1280/B56aEMC8hiJcAM-/0/1791203461493?e=2147483647&v=beta&t=Gvu1ux5STqIYlGTGb-Ar3cQc_GEA6evFW0D0RJlB3Oo"
+  },
+  {
+   "plat": "Google",
+   "title": "JOOR Digitale Mode-Tools",
+   "head": "JOOR",
+   "score": 4,
+   "verdict": "Generic time-and-revenue claim with no proof, number, or specific outcome for the buyer.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/3358053553265119345"
+  },
+  {
+   "plat": "Google",
+   "title": "Connectez Votre Marque Acheteurs Qualifies",
+   "head": "JOOR",
+   "score": 4,
+   "verdict": "Qualified buyers promise is relevant but no number, no outcome, and no CTA to act on.",
+   "tags": [
+    "Vague Offer",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/15477935253724930165"
+  },
+  {
+   "plat": "Google",
+   "title": "B2B Wholesale Platform",
+   "head": "B2B Wholesale Platform",
+   "score": 5,
+   "verdict": "Category description with no differentiator or proof to compel a click.",
+   "tags": [
+    "Generic hook",
+    "No Proof",
+    "Vague Value"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/5407513769680756989"
+  },
+  {
+   "plat": "Google",
+   "title": "Wholesale Moda per Brand di Moda",
+   "head": "Wholesale Moda per Brand di Moda",
+   "score": 6,
+   "verdict": "Vertically precise and sitelinks add proof, but headline stays categorical with no outcome.",
+   "tags": [
+    "Vertical Fit",
+    "Thin Outcome",
+    "Weak Sitelinks"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/227214612497191902"
+  },
+  {
+   "plat": "Google",
+   "title": "JOOR B2B Wholesale Platform",
+   "head": "JOOR B2B Wholesale Platform",
+   "score": 6,
+   "verdict": "Matches the query well but the description is a feature list with no outcome or proof.",
+   "tags": [
+    "On Query",
+    "Thin Outcome",
+    "Vague Offer"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/4408933968931293168"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 6,
+   "fix": 1,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 11,
+   "fix": 6,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 4
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Generic hook",
+   "n": 1
+  },
+  {
+   "t": "Vague Value",
+   "n": 1
+  }
+ ],
+ "board_created": "2026-12-29T00:16:38",
+ "known": [
+  "0c9fe659",
+  "25c5b423",
+  "34b4d5df",
+  "38d677b2",
+  "3f7932a9",
+  "73cdfa23",
+  "880c0b9a",
+  "a187c6c0",
+  "a3216331",
+  "ade1cfe2",
+  "b0dc8066",
+  "b3998dd7",
+  "b3eeb557",
+  "b85555d8",
+  "e1ad610e",
+  "ede8dfed",
+  "f68a7674"
+ ],
+ "sig": "6a5ff9e68223f76e",
+ "gen": "2026-12-29T02:00:46Z"
+}

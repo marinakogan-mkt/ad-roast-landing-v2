@@ -1,0 +1,174 @@
+{
+ "slug": "spendesk.com",
+ "company": "Spendesk",
+ "domain": "spendesk.com",
+ "buyer": "The buyer is a finance leader, CFO, Finance Director, Finance Manager, AP Manager, or Procurement lead, at a European SME or mid-market company (roughly 50 to 500 employees, sweet spot around 50 to 250) that is scaling fast or managing mult",
+ "to_fix": 8,
+ "scored": 18,
+ "avg": 6.3,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Los equipos financieros hacen más",
+   "head": "Los equipos financieros hacen mucho más que procesar facturas y responder pregun",
+   "score": 5,
+   "verdict": "Broad finance affirmation opens the video but no specific hook or offer anchors the copy.",
+   "tags": [
+    "Generic Hook",
+    "No POV",
+    "Weak Bridge"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4E10AQEX7ztvlHD3oQ/videocover-high/B4EaHzROBsG8As-/0/1795082741636?e=2147483647&v=beta&t=smFW7xkDX7BUQDCqskhMtFuBx9xtNqwZZlWzcLIAVXY"
+  },
+  {
+   "plat": "Google",
+   "title": "Application mobile Institution de paiement",
+   "head": "Application mobile - Institution de paiement agréée",
+   "score": 5,
+   "verdict": "Compliance proof is relevant but outcome for the buyer is thin.",
+   "tags": [
+    "Compliance Signal",
+    "Vague Offer",
+    "Weak Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/455184472125466560"
+  },
+  {
+   "plat": "Google",
+   "title": "Approuvé par 5000+ entreprises",
+   "head": "Spendesk - Approuvé par 5000+ entreprises",
+   "score": 5,
+   "verdict": "Social proof headline is strong but body copy adds no concrete outcome.",
+   "tags": [
+    "Social Proof",
+    "Vague Body",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17292936180804187050"
+  },
+  {
+   "plat": "Google",
+   "title": "Spesenabrechnung in Sekunden erledigt",
+   "head": "Spesenabrechnung in Sekunden erledigt",
+   "score": 5,
+   "verdict": "Benefit is clear but two competing messages weaken the single idea.",
+   "tags": [
+    "Split Message",
+    "Clear Benefit",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16109485195145501997"
+  },
+  {
+   "plat": "Google",
+   "title": "Digitale Rechnungsverarbeitung",
+   "head": "Digitale Rechnungsverarbeitu...",
+   "score": 5,
+   "verdict": "Feature is clear but no outcome or proof to justify a click.",
+   "tags": [
+    "Vague Offer",
+    "No Outcome",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/16975695926686771087"
+  },
+  {
+   "plat": "Google",
+   "title": "Einfach einzurichten: Mehr Transparenz",
+   "head": "Einfach einzurichten - Spendesk: Mehr Transparenz",
+   "score": 5,
+   "verdict": "Transparency angle is relevant but body stays at feature description with no outcome.",
+   "tags": [
+    "Vague Value",
+    "No Proof",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/18064442581934552977"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 9,
+   "fix": 3,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 9,
+   "fix": 5,
+   "best": 8
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "No Proof",
+   "n": 4
+  },
+  {
+   "t": "Weak CTA",
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 2
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 2
+  },
+  {
+   "t": "Generic Hook",
+   "n": 1
+  },
+  {
+   "t": "No POV",
+   "n": 1
+  }
+ ],
+ "board_created": "2026-12-29T00:00:55",
+ "known": [
+  "01dd12fc",
+  "173700e5",
+  "1f2e277c",
+  "287f0408",
+  "32c8e66e",
+  "532c878e",
+  "6b3ddaf4",
+  "72ea5bfb",
+  "73e69e64",
+  "8535e630",
+  "936976bf",
+  "982cb6b9",
+  "9ffa0453",
+  "c7a320c9",
+  "d8c8aeb7",
+  "e67cd519",
+  "e7aba99b",
+  "f74c6f54"
+ ],
+ "sig": "204317ebe6130910",
+ "gen": "2026-12-29T02:00:46Z"
+}

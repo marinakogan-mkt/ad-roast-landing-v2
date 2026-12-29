@@ -1,0 +1,190 @@
+{
+ "slug": "planview.com",
+ "company": "Planview",
+ "domain": "planview.com",
+ "buyer": "Mid-to-large enterprises (typically 1,000+ employees, often global) running complex portfolios of projects, products, and technology investments across multiple business units, where the defining pain is the strategy-to-execution gap: funde",
+ "to_fix": 12,
+ "scored": 18,
+ "avg": 6.0,
+ "shown": [
+  {
+   "plat": "LinkedIn",
+   "title": "Aus Nachfrage wird Richtung",
+   "head": "Reagieren Sie auf Veränderungen, bevor die nächste Überprüfung ansteht.",
+   "score": 5,
+   "verdict": "Headline promise is strong but dashboard shown is generic sales metrics, not portfolio data.",
+   "tags": [
+    "Good Headline",
+    "Wrong Visual",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFMnSE_9oeSYg/image-shrink_1280/B4DaH5T35IKYAY-/0/1795184099119/VersionGCompetitivevelocityangle1?e=2147483647&v=beta&t=tsJwvdxWBGyLoonPS452XcXFEjl6nRGJWt2PPeDAgAE"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Priorisieren Sie, was als Nächstes",
+   "head": "Aus Nachfrage wird Richtung. Priorisieren Sie, was als Nächstes ansteht. Jetzt beschleunigen",
+   "score": 5,
+   "verdict": "Headline promise is solid but dashboard shows sales funnel data, undermining portfolio credibility.",
+   "tags": [
+    "Good Headline",
+    "Wrong Visual",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQG0fp2GNjzqOA/image-shrink_1280/B4DaH5UHDpKIAY-/0/1795184161335/VersionGCompetitivevelocityangle2?e=2147483647&v=beta&t=vNuyiyWr8RQSs_hmYYD_Q8TYBaU9IJKsfmyzID3uLAk"
+  },
+  {
+   "plat": "LinkedIn",
+   "title": "Während andere analysieren, kommen Sie voran",
+   "head": "Priorisierungsentscheidungen faktenbasiert treffen.",
+   "score": 5,
+   "verdict": "Competitive framing is catchy but the value claim stays generic with no proof or specific outcome.",
+   "tags": [
+    "Generic Value",
+    "No Proof",
+    "Weak CTA"
+   ],
+   "fix": "",
+   "img": "https://media.licdn.com/dms/image/v2/D4D10AQHGdk5ZsRfA2Q/image-shrink_1280/B4DaH5SpbPH8Ac-/0/1795183777675/VersionE?e=2147483647&v=beta&t=7aRHSMeBljv7VrzBHZZpvejCXoIzTBwOtmGMrzMKDn0"
+  },
+  {
+   "plat": "Google",
+   "title": "Project Planning Made Simple",
+   "head": "Project Planning Made Simple",
+   "score": 4,
+   "verdict": "'Made Simple' undersells an enterprise PPM tool and the body adds no outcome beyond restating the headline.",
+   "tags": [
+    "Generic Hook",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8654467727909619814"
+  },
+  {
+   "plat": "Google",
+   "title": "Recognized by Gartner Collaboration Work Management",
+   "head": "Recognized by Gartner Collaboration Work Management",
+   "score": 5,
+   "verdict": "Gartner credential is useful proof but the value claim stays vague.",
+   "tags": [
+    "Analyst Proof",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/12901602744396463299"
+  },
+  {
+   "plat": "Google",
+   "title": "Portfolio Management Gartner Leader",
+   "head": "Portfolio Management Gartner Leader",
+   "score": 5,
+   "verdict": "Gartner Magic Quadrant credential is solid proof but the headline is a bare category term with no outcome or CTA.",
+   "tags": [
+    "Analyst Proof",
+    "Generic Hook",
+    "No CTA"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/2206852248169486983"
+  }
+ ],
+ "hidden": [
+  {
+   "plat": "Google",
+   "score": 5
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "LinkedIn",
+   "score": 6
+  },
+  {
+   "plat": "Google",
+   "score": 6
+  }
+ ],
+ "platforms": [
+  {
+   "plat": "LinkedIn",
+   "scored": 12,
+   "fix": 7,
+   "best": 8
+  },
+  {
+   "plat": "Google",
+   "scored": 6,
+   "fix": 5,
+   "best": 7
+  },
+  {
+   "plat": "Meta",
+   "scored": 0,
+   "fix": 0,
+   "best": null
+  }
+ ],
+ "tags": [
+  {
+   "t": "Weak CTA",
+   "n": 6
+  },
+  {
+   "t": "Thin Outcome",
+   "n": 5
+  },
+  {
+   "t": "Vague Offer",
+   "n": 4
+  },
+  {
+   "t": "No Proof",
+   "n": 3
+  },
+  {
+   "t": "Generic Hook",
+   "n": 2
+  },
+  {
+   "t": "Good Headline",
+   "n": 2
+  }
+ ],
+ "board_created": "2026-12-28T23:59:21",
+ "known": [
+  "06763f67",
+  "15c7e1ae",
+  "1bd67ebd",
+  "1c2081af",
+  "227e8be3",
+  "3340f2ec",
+  "3ab42d80",
+  "447a6e20",
+  "56a7bc4f",
+  "5d9571d5",
+  "600775e4",
+  "9087f88d",
+  "91763fea",
+  "973bc731",
+  "a69ed469",
+  "a9098d41",
+  "b68b2313",
+  "f989cc39"
+ ],
+ "sig": "62427731edde7ddc",
+ "gen": "2026-12-29T02:00:46Z"
+}
