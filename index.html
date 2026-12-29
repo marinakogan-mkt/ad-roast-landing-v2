@@ -6781,6 +6781,29 @@
             </div>
             <p className="text-gray-500" style={{ fontSize: '14px' }}>I do the work myself. No juniors, no hand-offs.</p>
 
+            {/* IS THIS FOR YOU: fit cards (neg2027-1217-es-para-mi-y-precio, preview v4 of 28 Dec rebuilt on the live page 29 Dec).
+                Three ticks each side, one line each, cards and arrows move with the cursor. No price (Marina 24 Dec). */}
+            <style>{`.wwu-tile{transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s,border-color .22s}.wwu-tile:hover{transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(10,102,194,.45)}.wwu-arrow{transition:transform .22s}.wwu-tile:hover .wwu-arrow{transform:translateX(5px)}@media(prefers-reduced-motion:reduce){.wwu-tile,.wwu-arrow{transition:none}.wwu-tile:hover{transform:none}.wwu-tile:hover .wwu-arrow{transform:none}}`}</style>
+            <div id="fit" className="mt-10 grid md:grid-cols-2 gap-4">
+              {[
+                { yes: true, title: 'This is for you if', items: ['You sell B2B software.', 'You run LinkedIn, Google or Meta ads.', 'You get clicks, but too few demos.'], foot: 'Sounds like you?', link: 'Book a call', href: CALENDLY_URL },
+                { yes: false, title: "It's not for you if", items: ['You sell to consumers.', "You don't run ads yet.", 'You only need a campaign manager.'], foot: 'Not there yet?', link: 'Roast an ad for free', href: 'https://www.adroast.in/' }
+              ].map((c) => (
+                <div key={c.title} className="wwu-tile rounded-2xl border bg-white flex flex-col" style={{ borderColor: c.yes ? '#cfe0f5' : '#e8ecf3', background: c.yes ? '#f0f6fd' : '#fff', padding: '26px clamp(18px, 4vw, 30px) 22px' }}>
+                  <h3 className="text-gray-900" style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.3px', lineHeight: 1.25, margin: '0 0 10px' }}>{c.title}</h3>
+                  <ul className="flex-1" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                    {c.items.map((t, i) => (
+                      <li key={t} className="flex items-center gap-3" style={{ padding: '13px 0', borderTop: i ? '1px solid ' + (c.yes ? '#d9e7f7' : '#eef1f6') : 'none', fontSize: 'clamp(14.5px, 3.85vw, 17px)', lineHeight: 1.4, color: c.yes ? '#111827' : '#4b5563' }}>
+                        <span aria-hidden="true" className="flex-shrink-0 inline-flex items-center justify-center rounded-full" style={{ width: 28, height: 28, background: c.yes ? '#0a66c2' : '#eef1f6' }}>
+                          <svg width="16" height="16" viewBox="0 0 20 20"><path d={c.yes ? 'M4 10.5l4 4 8-9' : 'M5 5l10 10M15 5L5 15'} fill="none" stroke={c.yes ? '#fff' : '#64748b'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        </span>
+                        <span>{t}</span>
+                      </li>))}
+                  </ul>
+                  <p style={{ margin: '12px 0 0', paddingTop: 16, borderTop: '1px solid ' + (c.yes ? '#cfe0f5' : '#e8ecf3'), fontSize: 15, color: '#4b5563' }}>{c.foot} <a href={c.href} target="_blank" rel="noopener" onClick={c.yes ? bookingClick : undefined} className="font-semibold no-underline hover:underline" style={{ color: '#0a66c2', whiteSpace: 'nowrap' }}>{c.link} <span className="wwu-arrow inline-block" aria-hidden="true">&rarr;</span></a></p>
+                </div>))}
+            </div>
+
           </section>
 
           {/* TABS: one screen at a time, like the entry page */}
