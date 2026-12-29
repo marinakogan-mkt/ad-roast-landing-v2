@@ -4174,6 +4174,11 @@
 
     const saveToNotion = async (data) => {
       try {
+        // The report is public by link: never store who ran it (_entitlement carries the account email).
+        if (data && data.roastData && data.roastData._entitlement) {
+          const { _entitlement, ...cleanRoast } = data.roastData;
+          data = { ...data, roastData: cleanRoast };
+        }
         const res = await fetch('/api/lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -5363,6 +5368,9 @@
         const adScore = (data.overall_score != null ? data.overall_score : 'N/A');
         const lpScore = data.landing_page_roast?.overall_score || 'N/A';
         const matchScore = data.ad_landing_mismatch?.alignment_score || 'N/A';
+        const roastedBy = data._entitlement?.email || '-'; // account that ran it; only goes in Marina's email
+        // The EmailJS template HTML-escapes the subject ("/" arrives as "&#x2F;"), so no slashes there.
+        const subjScore = (v) => (v === 'N/A' ? '-' : `${v} of 10`);
 
         // Every roast is persisted server-side (Redis) with a stable _reportId, so the
         // heads-up carries a viewable link with no Notion round-trip. Fall back to the
@@ -5386,8 +5394,8 @@
               service_id: EMAIL_CONFIG.service_id, template_id: EMAIL_CONFIG.template_id, user_id: EMAIL_CONFIG.public_key,
               template_params: {
                 to_email: EMAIL_CONFIG.notify_email,
-                subject: `🔥 New roast | Ad:${adScore}/10 | LP:${lpScore}/10 | ${platform || '-'}`,
-                message: `Someone just ran a roast.\n\n${shareLink ? `🔗 VIEW FULL REPORT\n${shareLink}\n\n` : ''}📱 PLATFORM: ${platform || '-'}\n🎯 OFFER: ${offerType || '-'}\n🌐 LANDING URL: ${(inputs && inputs.url) || '-'}\n\n📊 SCORES\n• Ad: ${adScore}/10\n• LP: ${lpScore}/10\n• Match: ${matchScore}/10\n\n👥 ICP\n${icp || '-'}\n\n🎯 AD VERDICT\n${data.icp_mismatch || '-'}\n\n🔗 AD-LANDING MISMATCH\n${data.ad_landing_mismatch?.verdict || 'N/A'}\n${data.ad_landing_mismatch?.disconnects?.map(d => '• ' + d.problem).join('\n') || ''}\n\n🌐 LANDING PAGE ISSUES\n${data.landing_page_roast?.top_issues?.join('\n') || 'N/A'}\n\n✏️ FIX KIT\nHeadlines:\n${(data.fix_kit?.headlines || []).join('\n')}\n\nBody: ${data.fix_kit?.body || '-'}\nCTAs: ${(data.fix_kit?.ctas || []).join(', ')}`
+                subject: `🔥 New roast by ${roastedBy} | Ad: ${subjScore(adScore)} | LP: ${subjScore(lpScore)} | ${platform || '-'}`,
+                message: `Someone just ran a roast.\n\n👤 ROASTED BY: ${roastedBy}\n\n${shareLink ? `🔗 VIEW FULL REPORT\n${shareLink}\n\n` : ''}📱 PLATFORM: ${platform || '-'}\n🎯 OFFER: ${offerType || '-'}\n🌐 LANDING URL: ${(inputs && inputs.url) || '-'}\n\n📊 SCORES\n• Ad: ${adScore}/10\n• LP: ${lpScore}/10\n• Match: ${matchScore}/10\n\n👥 ICP\n${icp || '-'}\n\n🎯 AD VERDICT\n${data.icp_mismatch || '-'}\n\n🔗 AD-LANDING MISMATCH\n${data.ad_landing_mismatch?.verdict || 'N/A'}\n${data.ad_landing_mismatch?.disconnects?.map(d => '• ' + d.problem).join('\n') || ''}\n\n🌐 LANDING PAGE ISSUES\n${data.landing_page_roast?.top_issues?.join('\n') || 'N/A'}\n\n✏️ FIX KIT\nHeadlines:\n${(data.fix_kit?.headlines || []).join('\n')}\n\nBody: ${data.fix_kit?.body || '-'}\nCTAs: ${(data.fix_kit?.ctas || []).join(', ')}`
               }
             })
           });
