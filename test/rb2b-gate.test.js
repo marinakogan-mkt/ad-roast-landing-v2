@@ -51,6 +51,7 @@ assert.equal(run({ choose: 'Opt out' }).loaded, 0);
 assert.equal(run({ search: '?verifyge=true&ec_b2b=x', tz: 'Asia/Ho_Chi_Minh', interact: false }).loaded, 1); // RB2B verifier
 assert.equal(run({ search: '?verifyge=true', ua: 'Googlebot', interact: false }).loaded, 0);
 assert.equal(run({ opened: 'https://www.adroast.in/?verifyge=true&ec_b2b=x', tz: 'Asia/Ho_Chi_Minh', interact: false }).loaded, 1);
+assert.equal(run({ search: '?verifyge=true', cookie: 'ar_notrack=1', store: { ar_rb2b: 'self' }, interact: false }).loaded, 1); // her own browser can verify
 const human = run();
 assert.equal(human.loaded, 1);
 assert.equal(run({ store: human.store }).loaded, 0);           // once per browser
