@@ -22,6 +22,9 @@ import { createHash } from 'node:crypto';
 import { transformSync } from '@babel/core';
 import presetReact from '@babel/preset-react';
 
+// RB2B visitor ID: empty unless the env var is set, and the gate stays off without it.
+writeFileSync('rb2b-gate.js', readFileSync('rb2b-gate.js', 'utf8').replace("'__RB2B_ID__'", JSON.stringify((process.env.RB2B_ID || '').trim()).replace(/"/g, "'")));
+
 const FILE = 'index.html';
 let html = readFileSync(FILE, 'utf8');
 
