@@ -4,7 +4,7 @@ assert.equal = (a, b, m) => assert(a === b, (m || '') + ' expected ' + b + ' got
 const src = readFile('rb2b-gate.js');
 const CHROME = 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 
-function run({ ua = CHROME, id = 'ABCDEF123456', tz = 'America/Chicago', webdriver = false, cookie = '', interact = true, store = {}, search = '', host = 'www.adroast.in', choose = null, gpc = false } = {}) {
+function run({ ua = CHROME, id = 'ABCDEF123456', tz = 'America/Chicago', webdriver = false, cookie = '', interact = true, store = {}, search = '', host = 'www.adroast.in', choose = null, gpc = false, referrer = '' } = {}) {
   const loaded = [], timers = [], listeners = [], buttons = [];
   let box = null;
   const el = (tag) => ({ tag, style: {}, setAttribute() {}, appendChild(c) { if (c.tag === 'button') buttons.push(c); }, remove() {} });
@@ -12,7 +12,7 @@ function run({ ua = CHROME, id = 'ABCDEF123456', tz = 'America/Chicago', webdriv
     location: { hostname: host, search },
     navigator: { userAgent: ua, webdriver, globalPrivacyControl: gpc },
     localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; } },
-    document: { cookie, visibilityState: 'visible', createElement: el, head: { appendChild: (s) => loaded.push(s.src) }, body: { appendChild: (b) => { box = b; } } },
+    document: { referrer, cookie, visibilityState: 'visible', createElement: el, head: { appendChild: (s) => loaded.push(s.src) }, body: { appendChild: (b) => { box = b; } } },
     addEventListener: (n, f) => listeners.push(f),
     setTimeout: (f, ms) => timers.push({ f, ms }) && timers.length,
     clearTimeout: (i) => { if (timers[i - 1]) timers[i - 1].f = () => {}; },
@@ -47,6 +47,8 @@ assert.equal(run({ id: '__RB2B_ID__' }).loaded, 0);
 assert.equal(run({ tz: 'Europe/Paris' }).loaded, 0);           // waits for consent
 assert.equal(run({ tz: 'Europe/Paris', choose: 'Accept' }).loaded, 1);
 assert.equal(run({ choose: 'Opt out' }).loaded, 0);
+assert.equal(run({ referrer: 'https://app.rb2b.com/', tz: 'Asia/Ho_Chi_Minh', interact: false }).loaded, 1); // RB2B verifier
+assert.equal(run({ referrer: 'https://app.rb2b.com.evil.com/', interact: false }).loaded, 0);
 const human = run();
 assert.equal(human.loaded, 1);
 assert.equal(run({ store: human.store }).loaded, 0);           // once per browser
