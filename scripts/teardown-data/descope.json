@@ -36,10 +36,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=descope.com"
  },
  "voice": {
-  "hook": [
-   "Six pillars promised.",
-   "None of them named."
-  ],
+  "hook": ["Descope promises a score on six pillars, and never names them in the ad or on the page"],
   "lede": "Descope picked a pain every engineering lead selling upmarket has lived: enterprise deals stall when identity gaps show up late. The ad and the page match almost word for word, which is rarer than it should be. The gap is what both of them hold back. Six pillars are promised twice and never named, and a gated checklist asks for four fields with no logo, number or customer beside the form.",
   "findings": [
    {

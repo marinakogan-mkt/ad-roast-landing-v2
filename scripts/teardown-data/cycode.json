@@ -38,10 +38,7 @@
   "roast_id": "aea4ce48"
  },
  "voice": {
-  "hook": [
-   "Four analysts sold the click.",
-   "The landing page hid them."
-  ],
+  "hook": ["Four analyst firms back Cycode in the LinkedIn ad, and none of them are at the top of the page"],
   "lede": "The ad wins the click with credible analyst proof, Gartner, IDC, GigaOm and Frost & Sullivan, aimed straight at CISO and AppSec buyers. Then the landing page walks away from that exact argument and swaps it for internal jargon like ADLC and Software Supply Chain Security. The message that earned attention gets replaced by the message the company wants to explain, and that is where the momentum dies.",
   "findings": [
    {

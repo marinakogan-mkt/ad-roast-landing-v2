@@ -38,10 +38,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=databricks.com"
  },
  "voice": {
-  "hook": [
-   "This ad and page match almost perfectly.",
-   "Then the playbook just ends."
-  ],
+  "hook": ["The Databricks ad and page match almost perfectly, and then the article gives you nowhere to go"],
   "lede": "This is what a clean handoff looks like. The ad promises how Databricks manages AI coding costs, the infographic shows four levers with their savings, and the blog opens on the same promise with the same numbers. The score is high because of it. The one real miss is the last screen: after a useful playbook, the article gives the reader nothing to do next.",
   "findings": [
    {

@@ -38,10 +38,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=kanopysecurity.com"
  },
  "voice": {
-  "hook": [
-   "The ad offers a free assessment.",
-   "The page only offers a demo."
-  ],
+  "hook": ["The Kanopy Security ad on LinkedIn offers a free assessment, and the page only offers a demo"],
   "lede": "“Overprivileged Agents Are Your Next Breach” is a hook built for the buyer, and a free 90-day Shadow AI assessment is a real reason to click. Then the offer disappears. The landing page says “Book a demo” everywhere, swaps the breach fear for “Smart AI Governance. Zero Friction.”, and shows no customer logos to a security buyer about to take a meeting.",
   "findings": [
    {

@@ -36,10 +36,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=semgrep.dev"
  },
  "voice": {
-  "hook": [
-   "“AI writes your code?” stops the scroll.",
-   "“Learn how” gives it nowhere to go."
-  ],
+  "hook": ["Semgrep asks the question AppSec teams worry about, and the LinkedIn image only answers “Learn how”"],
   "lede": "Semgrep’s webinar ad opens with the question AppSec teams are already asking. Then the promise goes soft: learn how to keep it secure, on a stock billboard, with no hint of what the session teaches. The page knows the better answer. It talks about real, reachable vulnerabilities without the noise, and that line never made it into the ad. The webinar ran on September 24 and the page now serves it on demand.",
   "findings": [
    {

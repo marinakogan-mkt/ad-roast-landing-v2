@@ -39,10 +39,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=silverfort.com"
  },
  "voice": {
-  "hook": [
-   "The message was right.",
-   "The order was wrong."
-  ],
+  "hook": ["Security buyers worry about rip-and-replace, and Silverfort answers it in an FAQ far down the page"],
   "lede": "Silverfort has solid raw material arranged in the wrong order. The ad body does one smart thing: it names Mythos and runtime enforcement in the same beat, a frame a CISO recognizes. Then the image throws it away with vague superlatives, and the page keeps its most convincing copy farthest from first read. This is not a copy-quality problem, it is a sequencing problem. When the strongest message shows up first, the buyer leans in.",
   "findings": [
    {

@@ -13,7 +13,7 @@
   "ad_img": "roast",
   "lp_url": "https://www.deel.com/",
   "logo_url": "https://www.adroast.in/api/icp?logo=deel.com",
-  "title": "Deel ad teardown: a live Meta ad and its landing page",
+  "title": "Deel ad teardown: strong proof the ad leaves out",
   "meta_desc": "A teardown of a Deel Meta ad and the page behind it. Ad 6/10, landing page 7/10. Weakest point: trust signals.",
   "og_desc": "Weakest point: trust signals.",
   "keywords": "deel ads, deel ad teardown, meta ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Deel’s Meta ad",
-   "loses on trust signals"
-  ],
+  "hook": ["Deel’s page shows 40,000+ companies and a 4.7 rating. The Meta ad shows a woman by a pool"],
   "lede": {
    "works": "Strongest: headline clarity, 6/10.",
    "leaks": "Weakest: trust signals, 3/10."

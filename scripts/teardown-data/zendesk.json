@@ -13,7 +13,7 @@
   "ad_img": "roast",
   "lp_url": "https://www.zendesk.com/",
   "logo_url": "https://www.adroast.in/api/icp?logo=zendesk.com",
-  "title": "Zendesk ad teardown: a live Google ad and its landing page",
+  "title": "Zendesk ad teardown: a headline spent on \u201cOfficial Site\u201d",
   "meta_desc": "A teardown of a Zendesk Google ad and the page behind it. Ad 6/10, landing page 6/10. Weakest point: benefit specificity.",
   "og_desc": "Weakest point: benefit specificity.",
   "keywords": "zendesk ads, zendesk ad teardown, google ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Zendesk’s Google ad",
-   "loses on benefit specificity"
-  ],
+  "hook": ["Zendesk spends its Google ad headline on the words “Official Site”"],
   "lede": {
    "works": "Strongest: visual-copy match, 7/10.",
    "leaks": "Weakest: benefit specificity, 4/10."

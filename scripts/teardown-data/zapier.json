@@ -13,7 +13,7 @@
   "ad_img": "roast",
   "lp_url": "https://zapier.com/",
   "logo_url": "https://www.adroast.in/api/icp?logo=zapier.com",
-  "title": "Zapier ad teardown: a live Meta ad and its landing page",
+  "title": "Zapier ad teardown: busywork in the ad, agents on the page",
   "meta_desc": "A teardown of a Zapier Meta ad and the page behind it. Ad 5/10, landing page 6/10. Weakest point: benefit specificity.",
   "og_desc": "Weakest point: benefit specificity.",
   "keywords": "zapier ads, zapier ad teardown, meta ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Zapier’s Meta ad",
-   "loses on benefit specificity"
-  ],
+  "hook": ["The Zapier ad on Meta promises less busywork, and the page welcomes you to “the agentic era”"],
   "lede": {
    "works": "Strongest: cta friction, 7/10.",
    "leaks": "Weakest: benefit specificity, 3/10."

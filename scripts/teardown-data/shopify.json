@@ -13,7 +13,7 @@
   "ad_img": "roast",
   "lp_url": "https://www.shopify.com/",
   "logo_url": "https://www.adroast.in/api/icp?logo=shopify.com",
-  "title": "Shopify ad teardown: a live Meta ad and its landing page",
+  "title": "Shopify ad teardown: a conversion stat the ad never uses",
   "meta_desc": "A teardown of a Shopify Meta ad and the page behind it. Ad 4/10, landing page 6/10. Weakest point: benefit specificity.",
   "og_desc": "Weakest point: benefit specificity.",
   "keywords": "shopify ads, shopify ad teardown, meta ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Shopify’s Meta ad",
-   "loses on benefit specificity"
-  ],
+  "hook": ["Shopify’s page claims 15% higher checkout conversion. The Meta ad says “Get going and keep growing”"],
   "lede": {
    "works": "Strongest: cta friction, 7/10.",
    "leaks": "Weakest: benefit specificity, 2/10."

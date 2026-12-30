@@ -38,10 +38,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=cyberhaven.com"
  },
  "voice": {
-  "hook": [
-   "The best line is buried in the ad.",
-   "The page has nowhere to go next."
-  ],
+  "hook": ["Cyberhaven’s LinkedIn ad leads to a 1,000-word article that gives you no next step"],
   "lede": "“What your DLP can’t see” is the sharpest thing Cyberhaven says here, and it sits under a vaguer headline. The topic carries over well, since the ad and the page both talk about agentic AI outpacing legacy tools. But the click lands on a long thought-leadership essay with no CTA in the article itself, so a reader who agrees has nowhere to go but the navigation.",
   "findings": [
    {

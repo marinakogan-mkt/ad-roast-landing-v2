@@ -38,10 +38,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=drata.com"
  },
  "voice": {
-  "hook": [
-   "Three strong logos earned the click.",
-   "Six fields stand in front of the replay."
-  ],
+  "hook": ["Drata’s webinar is on demand, and the page still asks for six fields before you can watch"],
   "lede": "This is a well-built ad. A-LIGN, AWS and Drata on one creative give a GRC buyer a real reason to care, and the page keeps the same speakers and the same topic. The friction arrives at the end: the sharp creative headline turns into a clunky page title, and an on-demand webinar sits behind six required fields and a 190-country dropdown.",
   "findings": [
    {

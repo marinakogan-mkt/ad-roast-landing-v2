@@ -13,7 +13,7 @@
   "ad_img": "roast",
   "lp_url": "https://www.neuron7.ai/",
   "logo_url": "https://www.adroast.in/api/icp?logo=neuron7.ai",
-  "title": "Neuron7.ai ad teardown: a live LinkedIn ad and its landing page",
+  "title": "Neuron7.ai ad teardown: the copy and the image tell two stories",
   "meta_desc": "A teardown of a Neuron7.ai LinkedIn ad and the page behind it. Ad 3/10, landing page 7/10. Weakest point: visual-copy match.",
   "og_desc": "Weakest point: visual-copy match.",
   "keywords": "neuron7.ai ads, neuron7.ai ad teardown, linkedin ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Neuron7.ai’s LinkedIn ad",
-   "loses on visual-copy match"
-  ],
+  "hook": ["The Neuron7.ai ad on LinkedIn talks about case notes, and its image talks about data quality metrics"],
   "lede": {
    "works": "Strongest: benefit specificity, 4/10.",
    "leaks": "Weakest: visual-copy match, 1/10."

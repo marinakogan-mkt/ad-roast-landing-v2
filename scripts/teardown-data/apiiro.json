@@ -40,10 +40,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=apiiro.com"
  },
  "voice": {
-  "hook": [
-   "A sharp hook.",
-   "A click that dies on a blog post."
-  ],
+  "hook": ["Apiiro has a sharp LinkedIn hook, and the product shows up in paragraph seven of a CEO blog post"],
   "lede": "The hook is sharp and the click promise dies on impact. The ad announces three brand layers, Shift Left Is Dead, Continuous Threat Modeling, Guardian Agent, with zero numbers, zero proof and no product shown. Then the click lands on a 1,000-word CEO blog post with the product buried in paragraph seven. The strongest capability never appears in the ad: the Guardian Agent is named four times and shown only as a cartoon mascot.",
   "findings": [
    {

@@ -13,7 +13,7 @@
   "ad_img": "roast",
   "lp_url": "https://www.atlassian.com/software/jira",
   "logo_url": "https://www.adroast.in/api/icp?logo=atlassian.com",
-  "title": "Jira ad teardown: a live Meta ad and its landing page",
+  "title": "Jira ad teardown: the old Jira in the ad, the new one on the page",
   "meta_desc": "A teardown of a Jira Meta ad and the page behind it. Ad 4/10, landing page 7/10. Weakest point: benefit specificity.",
   "og_desc": "Weakest point: benefit specificity.",
   "keywords": "jira ads, jira ad teardown, meta ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Jira’s Meta ad",
-   "loses on benefit specificity"
-  ],
+  "hook": ["The Jira ad on Meta sells the old Jira, and the landing page sells the new one"],
   "lede": {
    "works": "Strongest: cta friction, 6/10.",
    "leaks": "Weakest: benefit specificity, 3/10."

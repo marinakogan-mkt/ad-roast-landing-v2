@@ -39,10 +39,7 @@
   "ad_detail_url": "https://www.facebook.com/ads/library/?id=2308628956609138"
  },
  "voice": {
-  "hook": [
-   "Why BambooHR’s panda wins a smile",
-   "and never names the HR problem"
-  ],
+  "hook": ["BambooHR has one of the warmest brands in HR, and its ads leave the pain unnamed"],
   "lede": {
    "works": "The panda and product screens carry over from ad to page.",
    "leaks": "Neither one names a problem an HR team has this week."

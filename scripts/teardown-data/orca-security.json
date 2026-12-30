@@ -39,10 +39,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=orca.security"
  },
  "voice": {
-  "hook": [
-   "99.9% earned the click.",
-   "The page changed the subject."
-  ],
+  "hook": ["Orca Security’s LinkedIn ad has a 99.9% stat, and the page opens on the report title"],
   "lede": "Orca has a rare asset: “99.9% of fixable AI vulnerabilities remain unpatched.” It is specific, it creates urgency, and it gives a security leader a clear reason to care. But the ad leads with a broad headline, and the landing page resets the conversation with a report title. The funnel does not lack proof. It delays it.",
   "findings": [
    {

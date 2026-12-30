@@ -13,7 +13,7 @@
   "ad_img": "roast",
   "lp_url": "https://www.semrush.com/blog/buyer-persona/",
   "logo_url": "https://www.adroast.in/api/icp?logo=semrush.com",
-  "title": "Semrush ad teardown: a live Google ad and its landing page",
+  "title": "Semrush ad teardown: keyword data in the ad, an article after the click",
   "meta_desc": "A teardown of a Semrush Google ad and the page behind it. Ad 4/10, landing page 4/10. Weakest point: benefit specificity.",
   "og_desc": "Weakest point: benefit specificity.",
   "keywords": "semrush ads, semrush ad teardown, google ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Semrush’s Google ad",
-   "loses on benefit specificity"
-  ],
+  "hook": ["The Semrush ad on Google sells keyword data, and the click opens a long article on buyer personas"],
   "lede": {
    "works": "Strongest: headline clarity, 6/10.",
    "leaks": "Weakest: benefit specificity, 4/10."

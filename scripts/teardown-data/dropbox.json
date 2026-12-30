@@ -13,7 +13,7 @@
   "ad_img": "/private/tmp/claude-501/s/983304075772/scratchpad/r/2597ba0b.img",
   "lp_url": "https://www.dropbox.com/campaigns/ai-integrations",
   "logo_url": "https://www.adroast.in/api/icp?logo=dropbox.com",
-  "title": "Dropbox ad teardown: a live Meta ad and its landing page",
+  "title": "Dropbox ad teardown: a clear demo, then a pricing table",
   "meta_desc": "A teardown of a Dropbox Meta ad and the page behind it. Ad 6/10, landing page 6/10. Weakest point: cta friction.",
   "og_desc": "Weakest point: cta friction.",
   "keywords": "dropbox ads, dropbox ad teardown, meta ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Dropbox’s Meta ad",
-   "loses on cta friction"
-  ],
+  "hook": ["Dropbox shows its AI feature at work in the Meta ad, then the page gets to pricing before explaining it"],
   "lede": {
    "works": "Strongest: visual-copy match, 8/10.",
    "leaks": "Weakest: cta friction, 5/10."

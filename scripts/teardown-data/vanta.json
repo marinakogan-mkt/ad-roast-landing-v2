@@ -13,7 +13,7 @@
   "ad_img": "roast",
   "lp_url": "https://www.vanta.com/products/soc-2",
   "logo_url": "https://www.adroast.in/api/icp?logo=vanta.com",
-  "title": "Vanta ad teardown: a live Google ad and its landing page",
+  "title": "Vanta ad teardown: the audit-time stat stays on the page",
   "meta_desc": "A teardown of a Vanta Google ad and the page behind it. Ad 7/10, landing page 7/10. Weakest point: visual-copy match.",
   "og_desc": "Weakest point: visual-copy match.",
   "keywords": "vanta ads, vanta ad teardown, google ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Vanta’s Google ad",
-   "loses on visual-copy match"
-  ],
+  "hook": ["Vanta’s Google ad says “Fast & Easy” SOC 2, and the 50% cut in audit time stays on the page"],
   "lede": {
    "works": "Strongest: headline clarity, 8/10.",
    "leaks": "Weakest: visual-copy match, 5/10."

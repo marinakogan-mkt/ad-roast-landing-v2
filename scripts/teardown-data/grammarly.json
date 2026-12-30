@@ -13,7 +13,7 @@
   "ad_img": "roast",
   "lp_url": "https://www.grammarly.com/",
   "logo_url": "https://www.adroast.in/api/icp?logo=grammarly.com",
-  "title": "Grammarly ad teardown: a live Meta ad and its landing page",
+  "title": "Grammarly ad teardown: 40 million users the ad never mentions",
   "meta_desc": "A teardown of a Grammarly Meta ad and the page behind it. Ad 5/10, landing page 6/10. Weakest point: trust signals.",
   "og_desc": "Weakest point: trust signals.",
   "keywords": "grammarly ads, grammarly ad teardown, meta ads teardown, landing page message match",
@@ -38,10 +38,7 @@
   "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
  },
  "voice": {
-  "hook": [
-   "What Grammarly’s Meta ad",
-   "loses on trust signals"
-  ],
+  "hook": ["40 million people use Grammarly, and the ad on Meta never says so"],
   "lede": {
    "works": "Strongest: cta friction, 7/10.",
    "leaks": "Weakest: trust signals, 3/10."

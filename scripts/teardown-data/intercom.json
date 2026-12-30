@@ -38,10 +38,7 @@
   "stage_note": "Google’s ad archive does not show where the click goes. The page shown is the one saved with this roast, captured December 30, 2026."
  },
  "voice": {
-  "hook": [
-   "Why Intercom’s live chat ad",
-   "leaves its best number on the page"
-  ],
+  "hook": ["Intercom’s page says its AI resolves 76% of chats. The Google ad never mentions AI"],
   "lede": {
    "works": "The ad says live chat in plain words.",
    "leaks": "The 76% resolution rate only shows up after the click."
