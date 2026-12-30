@@ -37,10 +37,7 @@
   "ad_detail_url": "https://www.linkedin.com/ad-library/detail/1665374516"
  },
  "voice": {
-  "hook": [
-   "The ad promised a runtime incident.",
-   "The page offers a box."
-  ],
+  "hook": ["The OX Security ad on LinkedIn promises a 2 a.m. incident, and the page opens on a Halloween giveaway"],
   "lede": "OX Security’s Halloween ad has a line a security engineer feels: a runtime incident at 2 a.m., and how long until the team knows what happened. The button says “See a runtime incident.” The click lands on a Halloween page with a video to play and a box to claim, US only, while supplies last. Runtime incident response shows up later, third in a list of ten capabilities. Seasonal is fine. The problem is that the promise got left behind.",
   "findings": [
    {

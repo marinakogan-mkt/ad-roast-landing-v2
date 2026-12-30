@@ -39,10 +39,7 @@
   "platform": "LinkedIn"
  },
  "voice": {
-  "hook": [
-   "Two people tell three stories.",
-   "The page answers one."
-  ],
+  "hook": ["Typeform’s LinkedIn ads tell three different stories, and all three land on the same page"],
   "lede": "Typeform runs two companies in paid. LinkedIn sells the new platform with Research Flow and Growth Flow, while Google still sells the old product in the old words. And inside LinkedIn, a thought leader program writes from three different problems, then sends all three to one page. The variety is exactly why the program works in the feed. It is also what breaks the handoff.",
   "findings": [
    {

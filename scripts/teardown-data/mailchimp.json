@@ -39,10 +39,7 @@
   "ad_detail_url": "https://www.facebook.com/ads/library/?id=1679267310289757"
  },
  "voice": {
-  "hook": [
-   "Why Mailchimp’s revenue-insight ad",
-   "lands on a pricing plan"
-  ],
+  "hook": ["Mailchimp’s page claims up to 27x ROI, and the Meta ad never mentions it"],
   "lede": {
    "works": "One clear idea: see what drives revenue, then do more of it.",
    "leaks": "The page opens on a plan and a trial, not on that idea."

@@ -38,10 +38,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=catonetworks.com"
  },
  "voice": {
-  "hook": [
-   "The ad and the blog agree.",
-   "Neither one mentions what Cato sells."
-  ],
+  "hook": ["Cato Networks has a real point of view on AI agents, and neither the ad nor the blog says what Cato sells"],
   "lede": "“AI Agents Prove Zero Trust Doesn’t Stop at Login” is a real point of view for a security leader, and the blog delivers on it with a solid framework. The handoff works. The problem is what comes after: both stay in educational mode, so the reader finishes the article informed and with no reason to think about Cato.",
   "findings": [
    {

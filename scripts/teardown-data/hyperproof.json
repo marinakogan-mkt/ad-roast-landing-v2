@@ -37,10 +37,7 @@
   "ad_detail_url": "https://www.linkedin.com/ad-library/detail/1618052914"
  },
  "voice": {
-  "hook": [
-   "Two hooks in one ad.",
-   "The page picks the right one."
-  ],
+  "hook": ["Hyperproof built a game for CISOs, and the LinkedIn image leads with a slogan about the platform"],
   "lede": "Hyperproof turned a 15-question maturity quiz into a game, and that is a real offer. “CISO for a Day” is a stronger idea than almost anything else in GRC advertising. The ad just does not commit to it: the creative shouts “The Proof Is In the Platform,” the headline says something else, and the button under both says “Learn more.” The page knows what it is, and it is the best part of this funnel.",
   "findings": [
    {

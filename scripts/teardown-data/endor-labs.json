@@ -38,10 +38,7 @@
   "platform": "LinkedIn"
  },
  "voice": {
-  "hook": [
-   "The best AppSec story of the quarter.",
-   "Told in the wrong order."
-  ],
+  "hook": ["Rubrik cleared 187 compromised packages in 30 minutes, and Endor Labs left that out of the ad"],
   "lede": "One of the strongest B2B AppSec case studies this quarter, arranged in the wrong order. The Rubrik story has a named company, a named executive and real numbers, a 24-hour SLA and 187 compromised npm packages cleared in 30 minutes. The ad body mentions none of it and turns every hard number into a soft adjective, so “tight SLAs” replaces “24-hour SLA.” The operator quote that would stop the scroll sits unused.",
   "findings": [
    {
