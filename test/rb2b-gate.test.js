@@ -47,8 +47,8 @@ assert.equal(run({ id: '__RB2B_ID__' }).loaded, 0);
 assert.equal(run({ tz: 'Europe/Paris' }).loaded, 0);           // waits for consent
 assert.equal(run({ tz: 'Europe/Paris', choose: 'Accept' }).loaded, 1);
 assert.equal(run({ choose: 'Opt out' }).loaded, 0);
-assert.equal(run({ referrer: 'https://app.rb2b.com/', tz: 'Asia/Ho_Chi_Minh', interact: false }).loaded, 1); // RB2B verifier
-assert.equal(run({ referrer: 'https://app.rb2b.com.evil.com/', interact: false }).loaded, 0);
+assert.equal(run({ search: '?verifyge=true&ec_b2b=x', tz: 'Asia/Ho_Chi_Minh', interact: false }).loaded, 1); // RB2B verifier
+assert.equal(run({ search: '?verifyge=true', ua: 'Googlebot', interact: false }).loaded, 0);
 const human = run();
 assert.equal(human.loaded, 1);
 assert.equal(run({ store: human.store }).loaded, 0);           // once per browser

@@ -8,15 +8,6 @@
     if (!/^[A-Za-z0-9]{6,32}$/.test(ID)) return;
     var w = window, d = document, n = navigator, ls = w.localStorage;
     if (!/^(www\.)?adroast\.in$/.test(location.hostname)) return;
-    // RB2B's own "Test script on website" button opens the site from app.rb2b.com: load at once so it can verify.
-    if (/^https:\/\/app\.rb2b\.com\//.test(d.referrer || '') && !n.webdriver) {
-      var v = d.createElement('script');
-      v.async = true;
-      v.src = 'https://ddwl4m2hdecbv.cloudfront.net/b/' + ID + '/' + ID + '.js.gz';
-      w.reb2b = { loaded: true };
-      d.head.appendChild(v);
-      return;
-    }
     // ?norb2b=1 marks this browser as ours, forever.
     if (/[?&]norb2b=1\b/.test(location.search)) ls.setItem('ar_rb2b', 'self');
     if (ls.getItem('ar_rb2b')) return; // loaded once already, said no, or ours
@@ -25,6 +16,15 @@
     var BOT = /bot|crawl|spider|slurp|headless|Claude\/|Electron\/|python|curl|wget|lighthouse|facebookexternalhit|embedly|preview|gtm-flywheel|playwright|puppeteer|selenium/i;
     var ua = n.userAgent || '';
     if (!ua || BOT.test(ua) || n.webdriver) return;
+    // RB2B's "Test script on website" button opens adroast.in?verifyge=true: load at once so it can verify.
+    if (/[?&]verifyge=true(&|$)/.test(location.search)) {
+      var v = d.createElement('script');
+      v.async = true;
+      v.src = 'https://ddwl4m2hdecbv.cloudfront.net/b/' + ID + '/' + ID + '.js.gz';
+      w.reb2b = { loaded: true };
+      d.head.appendChild(v);
+      return;
+    }
     if (n.globalPrivacyControl === true || n.doNotTrack === '1') return;
     var tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
