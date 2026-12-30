@@ -917,7 +917,20 @@
           ['Simplify the landing page H1', 'Cut the run-on H1 to one clear sentence about retention or unification; a 30-word headline kills comprehension on first scroll.']
         ]
       };
-      const TABS = [['score', 'Ad score', '6', '/10', '#d97706'], ['fixes', 'Fix Kit', '9', ' rewrites', '#0a66c2'], ['issues', 'Ad issues', '4', ' to fix', '#d97706'], ['landing', 'Landing page', '5', '/10', '#d97706'], ['plan', 'Action plan', '4', ' steps', '#0a66c2']];
+      /* The board: Klaviyo's real live ads as AdRoast saved them on 12 Dec 2026 (9 LinkedIn, 23 Google; 8 shown). Only one Klaviyo ad
+         has a roast (be382b2b), so only that card carries a score. The rest say "Not scored yet": never give them an invented one. */
+      const LIVE = [
+        ['LinkedIn', '/demo/klaviyo-li-cost.jpg', 'Your martech platform is creating more cost than value', 'Most enterprises use less than half the martech they pay for. Read why adding more to the stack keeps making it slower…'],
+        ['LinkedIn', '/demo/klaviyo-li-stack.jpg', 'More AI on a complex stack means more tools, not less friction', 'Layering AI to a complex stack just adds another tool. The friction stays, and no one has time to act on what the AI…'],
+        ['Google', '/demo/klaviyo-g-dm.jpg', 'Trigger Journeys from a DM', 'The B2C CRM that connects your social engagement to email, SMS and paid ads.'],
+        ['LinkedIn', '/demo/klaviyo-li-deliver.jpg', 'Your martech platform should help marketers deliver more', 'Read our latest blog on how disruptive innovation is shaping martech and why simpler, faster platforms help leaders…'],
+        ['Google', '/demo/klaviyo-g-search.jpg', 'Combine AI Marketing & Service - The CRM for Consumer Brands', 'Your Data, Marketing, Service, and Analytics - all in one place.'],
+        ['LinkedIn', '/demo/klaviyo-li-lornajane.jpg', 'Personalisation at scale. For real.', 'Lorna Jane moved from campaign-led to customer-led marketing. Across 1M+ profiles and 100+ stores, every message…'],
+        ['Google', '/demo/klaviyo-g-tickets.jpg', 'Too Many Tickets to Handle?', 'Power smarter segmentation and campaigns with real-time service data.'],
+        ['LinkedIn', '/demo/klaviyo-li-opportunities.jpg', "Opportunities don't wait for your platform", "The best marketing opportunities don't wait for an IT ticket. When data is locked behind specialists, the moment passes…"]
+      ];
+      const BUYER = 'Marketing leaders, CRM managers, ecommerce directors, and customer retention owners at B2C brands';
+      const TABS = [['fixes', 'Fix Kit', '9', ' rewrites', '#0a66c2'], ['score', 'Ad score', '6', '/10', '#d97706'], ['issues', 'Ad issues', '4', ' to fix', '#d97706'], ['landing', 'Landing page', '5', '/10', '#d97706'], ['plan', 'Action plan', '4', ' steps', '#0a66c2']];
       const SITE = 'klaviyo.com';
       const Bar = ({ v, c }) => <div style={{ height: 5, borderRadius: 9, background: '#eef1f6', overflow: 'hidden' }}><div className="kd-grow" style={{ width: v * 10 + '%', height: '100%', borderRadius: 9, background: c }} /></div>;
       const KBox = ({ title, note, children }) => (
@@ -946,9 +959,11 @@
         const box = React.useRef(null), scr = React.useRef(null), pane = React.useRef(null), tabsRef = React.useRef(null);
         const [auto, setAuto] = useState(false);
         const [mine, setMine] = useState(false);          // the visitor took over
-        const [view, setView] = useState(calm ? 'report' : 'home');          // home | loading | report
+        const [view, setView] = useState(calm ? 'board' : 'home');          // home | loading | board | report
         const [typed, setTyped] = useState(reduce ? SITE : '');
-        const [tab, setTab] = useState(calm ? 'fixes' : 'score');
+        const [tab, setTab] = useState('fixes');
+        const [plat, setPlat] = useState('All');          // board filter
+        const [peek, setPeek] = useState(null);           // an unscored ad, opened large
         const [open, setOpen] = useState(0);
         const [copied, setCopied] = useState(-1);
         const [done, setDone] = useState({});
@@ -965,15 +980,16 @@
         const later = (ms, f) => { timers.current.push(setTimeout(f, ms)); };
         const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
         const slide = (k) => { const t = tabsRef.current, e = t && t.querySelector('[data-kd="' + k + '"]'); if (e && t.scrollWidth > t.clientWidth) t.scrollTo({ left: e.offsetLeft - (t.clientWidth - e.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); };
-        const toPane = () => { const s = scr.current, p = pane.current, t = tabsRef.current; if (s && p && t) s.scrollTo({ top: p.offsetTop - t.offsetHeight - 14, behavior: reduce ? 'auto' : 'smooth' }); };
+        const toPane = () => { const s = scr.current, p = pane.current, t = tabsRef.current; if (s && p && t) s.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+        const roll = (id) => { const s = scr.current, e = s && s.querySelector('[data-kd="' + id + '"]'); if (e) s.scrollTo({ top: s.scrollTop + e.getBoundingClientRect().top - s.getBoundingClientRect().top - 16, behavior: reduce ? 'auto' : 'smooth' }); };
+        const board = () => { setPeek(null); setView('board'); if (scr.current) scr.current.scrollTop = 0; };
         const sweep = (p) => { setPiece(p); if (reduce) { setCut(4); return; } setAnim(false); setCut(100); later(900, () => { setAnim(true); setCut(4); }); };
         const swap = (set, i) => { set(i); setAnim(!reduce); setCut(4); };
         const show = (k, jump) => { if (k === 'fixes') { setIm(0); setTi(0); setLh(0); sweep('ad'); } setTab(k); setView('report'); if (k === 'issues') setOpen(0); if (jump) setTimeout(() => { toPane(); slide(k); }, 60); };
-        const take = () => { if (mine) return; clear(); setAuto(false); setMine(true); setCur(null); if (!reduce) { setAnim(true); setCut(4); } setTyped(SITE); if (view === 'loading') setView('report'); };
-        const run = () => { setView('loading'); setTimeout(() => { setTab('score'); setView('report'); if (scr.current) scr.current.scrollTop = 0; later(1300, () => { toPane(); setTick((n) => n + 1); }); }, reduce ? 0 : 900); };
-        const restart = () => { clear(); setMine(false); setDone({}); setCopied(-1); setView('home'); setTab('score'); setTyped(''); if (reduce) { setTyped(SITE); setView('report'); setTab('fixes'); setPiece('ad'); setIm(0); setTi(0); setLh(0); setCut(4); return; } setAuto(false); setTimeout(() => setAuto(true), 30); };
-        const play = () => { clear(); setOpted(true); setMine(false); setCut(4); setAuto(true); };
-        useEffect(() => { if (calm && scr.current && pane.current && tabsRef.current) scr.current.scrollTop = pane.current.offsetTop - tabsRef.current.offsetHeight - 14; }, []);
+        const take = () => { if (mine) return; clear(); setAuto(false); setMine(true); setCur(null); if (!reduce) { setAnim(true); setCut(4); } setTyped(SITE); if (view === 'loading') setView('board'); };
+        const run = () => { setView('loading'); setTimeout(board, reduce ? 0 : 900); };
+        const restart = () => { clear(); setMine(false); setDone({}); setCopied(-1); setPlat('All'); setPeek(null); setView('home'); setTab('fixes'); setTyped(''); if (reduce) { setTyped(SITE); board(); return; } setAuto(false); setTimeout(() => setAuto(true), 30); };
+        const play = () => { clear(); setOpted(true); setMine(false); setPlat('All'); setPeek(null); setCut(4); setAuto(true); };
         // start when it scrolls into view, pause when it leaves
         useEffect(() => {
           if (reduce || mine || !box.current || typeof IntersectionObserver === 'undefined') return;
@@ -987,20 +1003,22 @@
           const aim = (id) => { const b = box.current, e = b && [...b.querySelectorAll('[data-kd="' + id + '"]')].find((x) => x.offsetParent); if (!e) return; const B = b.getBoundingClientRect(), r = e.getBoundingClientRect(); if (r.bottom > B.bottom - 4 || r.top < B.top) { setCur(null); return; } setCur([r.left - B.left + r.width * .6, r.top - B.top + r.height * .6]); };
           const click = (t, f) => { later(t, () => setPress(true)); later(t + 180, () => { setPress(false); f(); }); };
           const loop = () => {
-            clear(); setView('home'); setTyped(''); setTab('score'); setCur([420, 470]);
+            clear(); setPlat('All'); setPeek(null); setView('home'); setTyped(''); setTab('fixes'); setCur([420, 470]);
             for (let i = 1; i <= SITE.length; i++) later(500 + i * 95, () => setTyped(SITE.slice(0, i)));
             later(1800, () => point('go')); click(2600, run);
-            // The Fix Kit is the star: second stop, and 20 of the 36 seconds.
-            later(7600, () => point('fixes')); click(8300, () => show('fixes', true));
-            later(11900, () => point('im1')); click(12600, () => swap(setIm, 1));
-            later(14300, () => point('im2')); click(15000, () => swap(setIm, 2));
-            later(16700, () => point('ti1')); click(17400, () => swap(setTi, 1));
-            later(18900, () => point('lp')); click(19600, () => sweep('lp'));
-            later(23200, () => point('lh1')); click(23900, () => swap(setLh, 1));
-            later(25500, () => point('lh2')); click(26200, () => swap(setLh, 2));
-            later(27900, () => point('issues')); click(28600, () => show('issues', true));
-            later(31800, () => point('landing')); click(32500, () => show('landing', true));
-            later(36000, loop);
+            // The board first, then the roasted ad: its Fix Kit gets about half of the tour.
+            later(5600, () => roll('grid'));
+            later(7600, () => point('card')); click(8600, () => show('fixes', true));
+            later(12200, () => point('im1')); click(12900, () => swap(setIm, 1));
+            later(14600, () => point('im2')); click(15300, () => swap(setIm, 2));
+            later(17000, () => point('ti1')); click(17700, () => swap(setTi, 1));
+            later(19200, () => point('lp')); click(19900, () => sweep('lp'));
+            later(23500, () => point('lh1')); click(24200, () => swap(setLh, 1));
+            later(25800, () => point('lh2')); click(26500, () => swap(setLh, 2));
+            later(28200, () => point('score')); click(28900, () => show('score', true));
+            later(32300, () => point('issues')); click(33000, () => show('issues', true));
+            later(35800, () => point('back')); click(36500, board);
+            later(39800, loop);
           };
           loop(); return clear;
         }, [auto, mine, opted]);
@@ -1009,6 +1027,50 @@
         const col = (v) => v >= 7 ? '#0a66c2' : v >= 5 ? '#d97706' : '#dc2626';
         const copy = (t, i) => { try { const p = navigator.clipboard && navigator.clipboard.writeText(t); if (p && p.catch) p.catch(() => {}); } catch (e) {} setCopied(i); setTimeout(() => setCopied(-1), 1600); };
         const nDone = Object.values(done).filter(Boolean).length;
+        const Board = () => {
+          const shown = LIVE.filter((x) => plat === 'All' || x[0] === plat);
+          const amber = { color: '#b45309', background: '#fff8ed', border: '1px solid #fde3bd' };
+          const open1 = () => show('fixes', true);
+          const mini = (l, c, kid) => <span style={{ display: 'block', minWidth: 0 }}><span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: c, marginBottom: 5 }}>{l}</span><span className="kd-sq" style={{ display: 'block', position: 'relative', borderRadius: 10, overflow: 'hidden', border: '1px solid #e5e7eb', containerType: 'inline-size' }}>{kid}</span></span>;
+          return (
+            <div style={{ padding: 16 }}>
+              <div className="flex flex-wrap items-center" style={{ gap: 12, marginBottom: 14 }}>
+                <img src="/wwu/logos/klaviyo.com.png" alt="" width="44" height="44" style={{ borderRadius: 11, objectFit: 'contain', background: '#fff', border: '1px solid #e5e7eb' }} />
+                <span style={{ fontSize: 21, lineHeight: 1.15, fontWeight: 600, color: '#111827' }}>Klaviyo<span style={{ display: 'block', fontSize: 13, fontWeight: 400, color: '#6b7280' }}>klaviyo.com</span></span>
+                <span className="flex" style={{ minWidth: 0, flex: '1 1 300px', gap: 6, border: '1px solid #e2e8f0', background: '#fff', borderRadius: 10, padding: '9px 12px', fontSize: 13, lineHeight: 1.4, color: '#4b5563' }}><b style={{ fontWeight: 600, color: '#111827' }}>Buyer:</b><span className="kd-clamp">{BUYER}</span></span>
+              </div>
+              <div className="kd-in flex flex-wrap items-center" style={{ gap: 18, background: '#fff', border: '1px solid #bcd6f2', borderRadius: 16, padding: 16, marginBottom: 18, boxShadow: '0 14px 34px -24px rgba(10,102,194,.55)' }}>
+                <button type="button" data-kd="strip" onClick={open1} aria-label="Open the Fix Kit for the roasted ad" className="kd-pair" style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', textAlign: 'left' }}>
+                  {mini('Before', '#dc2626', <img src={KD.ad} alt="Klaviyo's ad as it ran" className="kd-fill" />)}
+                  {mini('After', '#0a66c2', <React.Fragment><img src={KD.clean} alt="" className="kd-fill" /><span className="kd-shade" /><span className="kd-adtxt" style={{ display: 'block' }}><span style={{ margin: 0, fontSize: 'inherit' }}>{KD.img[0][1]}</span><span>{KD.cta}</span></span></React.Fragment>)}
+                </button>
+                <div style={{ flex: '1 1 240px', minWidth: 0 }}>
+                  <div className="flex flex-wrap items-center" style={{ gap: 7, marginBottom: 9 }}><span className="kd-chip" style={{ background: '#fff', border: '1px solid #e5e7eb', color: '#374151' }}><PlatLogo plat="LinkedIn" size={13} />LinkedIn</span><span className="kd-chip" style={amber}>Needs work, 6/10</span></div>
+                  <div style={{ fontSize: 19, lineHeight: 1.25, fontWeight: 600, color: '#111827' }}>Is your CRM ripe for an upgrade</div>
+                  <p style={{ margin: '7px 0 14px', fontSize: 14.5, lineHeight: 1.5, color: '#4b5563' }}>{KD.issues[0][2].split('. ')[0]}.</p>
+                  <button type="button" onClick={open1} style={{ background: '#0a66c2', color: '#fff', border: 0, borderRadius: 10, padding: '12px 20px', fontSize: 14.5, fontWeight: 600, cursor: 'pointer' }}>Open the Fix Kit, 9 rewrites &rarr;</button>
+                </div>
+              </div>
+              <div data-kd="grid" className="flex flex-wrap items-center justify-between" style={{ gap: 10, marginBottom: 12 }}>
+                <b style={{ fontSize: 16, fontWeight: 600, color: '#111827' }}>32 live ads</b>
+                <span className="flex" style={{ gap: 6 }}>{[['All', 32], ['LinkedIn', 9], ['Google', 23]].map(([k, n]) => <button key={k} type="button" data-kd={'p' + k} onClick={() => setPlat(k)} aria-pressed={plat === k} className="flex items-center" style={{ gap: 6, minHeight: 38, border: '1px solid ' + (plat === k ? '#0a66c2' : '#e2e8f0'), background: plat === k ? '#eef4fb' : '#fff', color: plat === k ? '#0a66c2' : '#4b5563', borderRadius: 10, padding: '0 12px', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>{k !== 'All' && <PlatLogo plat={k} size={14} />}{k} {n}</button>)}</span>
+              </div>
+              <div className="kd-cards">
+                {plat !== 'Google' && <button type="button" data-kd="card" onClick={open1} className="kd-card kd-main kd-in" style={{ borderColor: '#0a66c2' }}>
+                  <span className="flex items-center" style={{ width: '100%', gap: 7, padding: '12px 12px 9px' }}><PlatLogo plat="LinkedIn" size={16} /><span className="kd-chip" style={amber}>Needs work</span><span className="kd-chip" style={{ marginLeft: 'auto', background: '#d97706', color: '#fff' }}>6/10</span></span>
+                  <span className="kd-art" style={{ width: '100%' }}><img src={KD.ad} alt="Klaviyo's LinkedIn ad: Is your CRM ripe for an upgrade" /></span>
+                  <span style={{ display: 'block', padding: '12px 14px 14px', width: '100%', marginTop: 'auto' }}><span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#b45309', marginBottom: 4 }}>What's holding it back</span><span style={{ display: 'block', fontSize: 13.5, lineHeight: 1.4, color: '#374151' }}>Benefit specificity 3/10, trust signals 3/10</span><span style={{ display: 'block', textAlign: 'center', background: '#0a66c2', color: '#fff', borderRadius: 10, padding: '10px 8px', fontSize: 14, fontWeight: 600, marginTop: 12 }}>Open the Fix Kit &rarr;</span></span>
+                </button>}
+                {shown.map((x, i) => (
+                  <button key={x[1]} type="button" onClick={() => setPeek(x)} className="kd-card kd-in" style={{ animationDelay: (i + 1) * 60 + 'ms' }}>
+                    <span className="flex items-center" style={{ width: '100%', gap: 7, padding: '12px 12px 9px' }}><PlatLogo plat={x[0]} size={16} /><span style={{ marginLeft: 'auto', fontSize: 12.5, fontWeight: 600, color: '#6b7280', lineHeight: '24px' }}>Not scored yet</span></span>
+                    <span className="kd-art" style={{ width: '100%' }}><img src={x[1]} alt={'Klaviyo ' + x[0] + ' ad: ' + x[2]} /></span>
+                    <span style={{ display: 'block', padding: '12px 14px 14px', fontSize: 13.5, lineHeight: 1.4, color: '#4b5563' }}><span className="kd-clamp kd-c4">{x[3]}</span></span>
+                  </button>))}
+              </div>
+              <p style={{ margin: '16px 2px 0', fontSize: 12.5, lineHeight: 1.5, color: '#6b7280' }}>Klaviyo's real live ads from the LinkedIn Ad Library and the Google Ads Transparency Center, saved 12 Dec 2026. {plat === 'All' ? '8 of 32' : plat === 'LinkedIn' ? '5 of 9' : '3 of 23'} shown here, plus the ad we roasted. The after is an AdRoast mockup, not a Klaviyo asset.</p>
+            </div>);
+        };
         const Pane = () => {
           if (tab === 'score') return (
             <KBox title="How this ad scores" note="Klaviyo · LinkedIn">
@@ -1097,8 +1159,8 @@
             </KBox>);
         };
         return (
-          <div className="reveal max-w-4xl mx-auto">
-            <style>{`.kd-in{animation:kdin .35s ease both}@keyframes kdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.kd-grow{animation:kdg .8s cubic-bezier(.2,.75,.25,1) both;transform-origin:left}@keyframes kdg{from{transform:scaleX(0)}to{transform:none}}.kd-row{transition:border-color .15s,box-shadow .15s}.kd-row:hover,.kd-tab:hover{border-color:#0a66c2!important;box-shadow:0 6px 16px -8px rgba(10,102,194,.4)}.kd button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.kd-spin{width:44px;height:44px;border-radius:99px;border:4px solid #dbe8f7;border-top-color:#0a66c2;animation:kds .8s linear infinite}@keyframes kds{to{transform:rotate(360deg)}}.kd-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:640px){.kd-tabs{display:flex;overflow-x:auto;margin:0 -14px;padding-left:14px!important;padding-right:14px!important}.kd-tab{flex:0 0 118px}}.kd-lay{position:absolute;inset:0}.kd-lay,.kd-zoom{container-type:inline-size}.kd-fill{width:100%;height:100%;object-fit:cover;display:block}.kd-sq{aspect-ratio:1/1}.kd-page{aspect-ratio:100/80}.kd-page .kd-edge i{top:76%}.kd-zoom{position:absolute;left:0;top:0;width:138%;transform:translateY(-6.3%)}.kd-zoom img{width:100%;height:auto;display:block;max-width:none}.kd-shade{position:absolute;left:0;right:6.7%;top:42%;height:42%;background:linear-gradient(180deg,rgba(24,18,14,0),rgba(24,18,14,.5) 35%,rgba(24,18,14,.35) 80%,rgba(24,18,14,0))}.kd-adtxt{position:absolute;left:7%;width:60%;bottom:18%;color:#fff;font-size:6.1cqw;line-height:1.14;letter-spacing:-.01em}.kd-adtxt span{display:block;margin-top:2.6cqw;font-size:4.3cqw}.kd-lptxt{position:absolute;left:3.6cqw;top:19.6cqw;width:33.8cqw;height:28.6cqw;background:#fff;padding-left:.8cqw;color:#111827}.kd-lptxt div div{font-size:3.3cqw;line-height:1.16;letter-spacing:-.02em}.kd-lptxt p{margin:1.3cqw 0 0;font-size:1.42cqw;line-height:1.5;width:30cqw}.kd-ba{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:99px;background:#eef2f7}.kd-ba button{border:0;font-size:12px;font-weight:700;border-radius:99px;padding:5px 11px;cursor:pointer;transition:background .3s}.kd-edge{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(10,102,194,.35),0 0 22px 5px rgba(10,102,194,.5);z-index:2;pointer-events:none}.kd-edge i{position:absolute;top:32%;left:50%;width:30px;height:30px;margin:-15px;border-radius:99px;background:#0a66c2;color:#fff;font-style:normal;font-size:15px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}.kd-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}.kd-wipe:focus-within{outline:3px solid #93c5fd;outline-offset:-3px}.kd-kit{display:grid;gap:16px;padding:14px;align-items:start}.kd-kit-ad{grid-template-columns:minmax(0,310px) minmax(0,1fr)}.kd-kit-lp{grid-template-columns:minmax(0,1fr) minmax(0,236px)}@media(max-width:640px){.kd-kit-ad,.kd-kit-lp{grid-template-columns:minmax(0,1fr)}.kd-page{aspect-ratio:1/1}.kd-zoom{width:215%}}.kd-still .kd-in,.kd-still .kd-grow,.kd-still .kd-spin{animation:none}`}</style>
+          <div className="reveal mx-auto">
+            <style>{`.kd-body{display:flex;height:min(84vh,740px)}.kd-rail{width:178px;flex:none;border-right:1px solid #e8ecf1;background:#fff;padding:16px 10px;display:none}@media(min-width:900px){.kd-rail{display:block}}.kd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:760px){.kd-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kd-main{grid-column:1/-1}}.kd-card{display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;padding:0;cursor:pointer;box-shadow:0 1px 2px rgba(11,15,26,.04),0 8px 24px rgba(11,15,26,.05);transition:transform .2s,box-shadow .2s}.kd-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -12px rgba(11,15,26,.22)}.kd-art{display:grid;place-items:center;background:#f8fafc;height:214px;padding:10px;overflow:hidden}.kd-art img{max-width:100%;max-height:194px;border-radius:8px;box-shadow:0 1px 4px rgba(11,15,26,.12);display:block}.kd-main .kd-art img{max-height:none;height:194px}@media(max-width:760px){.kd-art{height:164px}.kd-art img{max-height:144px}.kd-main .kd-art{height:270px}.kd-main .kd-art img{height:250px}}.kd-chip{display:inline-flex;align-items:center;gap:6px;height:24px;border-radius:7px;font-size:11.5px;font-weight:700;padding:0 9px;white-space:nowrap}@media(max-width:760px){.kd-wide{display:none}}.kd-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.kd-c4{-webkit-line-clamp:4}.kd-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,430px)}@media(max-width:760px){.kd-pair{width:100%}}.kd-in{animation:kdin .35s ease both}@keyframes kdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.kd-grow{animation:kdg .8s cubic-bezier(.2,.75,.25,1) both;transform-origin:left}@keyframes kdg{from{transform:scaleX(0)}to{transform:none}}.kd-row{transition:border-color .15s,box-shadow .15s}.kd-row:hover,.kd-tab:hover{border-color:#0a66c2!important;box-shadow:0 6px 16px -8px rgba(10,102,194,.4)}.kd button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.kd-spin{width:44px;height:44px;border-radius:99px;border:4px solid #dbe8f7;border-top-color:#0a66c2;animation:kds .8s linear infinite}@keyframes kds{to{transform:rotate(360deg)}}.kd-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:640px){.kd-tabs{display:flex;overflow-x:auto;margin:0 -14px;padding-left:14px!important;padding-right:14px!important}.kd-tab{flex:0 0 118px}}.kd-lay{position:absolute;inset:0}.kd-lay,.kd-zoom{container-type:inline-size}.kd-fill{width:100%;height:100%;object-fit:cover;display:block}.kd-sq{aspect-ratio:1/1}.kd-page{aspect-ratio:100/80}.kd-page .kd-edge i{top:76%}.kd-zoom{position:absolute;left:0;top:0;width:138%;transform:translateY(-6.3%)}.kd-zoom img{width:100%;height:auto;display:block;max-width:none}.kd-shade{position:absolute;left:0;right:6.7%;top:42%;height:42%;background:linear-gradient(180deg,rgba(24,18,14,0),rgba(24,18,14,.5) 35%,rgba(24,18,14,.35) 80%,rgba(24,18,14,0))}.kd-adtxt{position:absolute;left:7%;width:60%;bottom:18%;color:#fff;font-size:6.1cqw;line-height:1.14;letter-spacing:-.01em}.kd-adtxt span{display:block;margin-top:2.6cqw;font-size:4.3cqw}.kd-lptxt{position:absolute;left:3.6cqw;top:19.6cqw;width:33.8cqw;height:28.6cqw;background:#fff;padding-left:.8cqw;color:#111827}.kd-lptxt div div{font-size:3.3cqw;line-height:1.16;letter-spacing:-.02em}.kd-lptxt p{margin:1.3cqw 0 0;font-size:1.42cqw;line-height:1.5;width:30cqw}.kd-ba{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:99px;background:#eef2f7}.kd-ba button{border:0;font-size:12px;font-weight:700;border-radius:99px;padding:5px 11px;cursor:pointer;transition:background .3s}.kd-edge{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(10,102,194,.35),0 0 22px 5px rgba(10,102,194,.5);z-index:2;pointer-events:none}.kd-edge i{position:absolute;top:32%;left:50%;width:30px;height:30px;margin:-15px;border-radius:99px;background:#0a66c2;color:#fff;font-style:normal;font-size:15px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}.kd-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}.kd-wipe:focus-within{outline:3px solid #93c5fd;outline-offset:-3px}.kd-kit{display:grid;gap:16px;padding:14px;align-items:start}.kd-kit-ad{grid-template-columns:minmax(0,340px) minmax(0,1fr)}.kd-kit-lp{grid-template-columns:minmax(0,1fr) minmax(0,236px)}@media(max-width:640px){.kd-kit-ad,.kd-kit-lp{grid-template-columns:minmax(0,1fr)}.kd-page{aspect-ratio:1/1}.kd-zoom{width:215%}}.kd-still .kd-in,.kd-still .kd-grow,.kd-still .kd-spin{animation:none}`}</style>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
               {STEPS.map((s, n) => {
                 const on = active === n;
@@ -1110,44 +1172,59 @@
                     </div>
                     <div className="text-gray-900 font-semibold leading-snug" style={{ fontSize: 14 }}>{s.t}</div>
                     <div className="mt-1.5 text-gray-500 flex-1" style={{ fontSize: 11.5, lineHeight: 1.45 }}>{s.detail}</div>
-                    <div className="mt-2.5 text-[11px] font-bold inline-flex items-center gap-1" style={{ color: on ? s.color : '#94a3b8' }}>{on ? 'Showing in the roast \u2193' : 'See the answer \u2192'}</div>
+                    <div className="mt-2.5 text-[11px] font-bold inline-flex items-center gap-1" style={{ color: on ? s.color : '#94a3b8' }}>{on ? 'Showing on the board \u2193' : 'See the answer \u2192'}</div>
                   </button>);
               })}
             </div>
             <div ref={box} id="klaviyo-demo" className={"kd " + (reduce ? "kd-still " : "") + "rounded-2xl overflow-hidden border border-gray-200 bg-white"} style={{ position: 'relative', boxShadow: '0 28px 70px -28px rgba(11,15,26,.36)' }} onPointerDown={take} onKeyDown={take} onWheel={take}>
               <div className="flex items-center gap-1.5 px-3.5 border-b border-gray-100 bg-gray-50" style={{ height: 40 }}>
                 <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#f87171' }} /><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#fbbf24' }} /><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#34d399' }} />
-                <span className="ml-3 truncate" style={{ fontSize: 13, color: '#6b7280', flex: 1 }}>{view === 'report' ? 'adroast.in/report · Klaviyo' : 'adroast.in'}</span>
+                <span className="ml-3 truncate" style={{ fontSize: 13, color: '#6b7280', flex: 1 }}>{view === 'report' ? 'adroast.in/report · Klaviyo' : view === 'board' ? 'adroast.in/b/klaviyo.com' : 'adroast.in'}</span>
                 {reduce && <button onClick={(e) => { e.stopPropagation(); play(); }} onPointerDown={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()} style={{ fontSize: 13, fontWeight: 600, color: '#fff', background: '#0a66c2', border: 0, borderRadius: 99, cursor: 'pointer', padding: '6px 14px', whiteSpace: 'nowrap' }}>{'\u25B6'} Play the demo</button>}
                 {mine && !reduce && <button onClick={(e) => { e.stopPropagation(); restart(); }} onPointerDown={(e) => e.stopPropagation()} style={{ fontSize: 13, fontWeight: 600, color: '#0a66c2', background: 'none', border: 0, cursor: 'pointer', padding: '8px 4px' }}>Start over</button>}
               </div>
-              <div ref={scr} style={{ height: 'min(80vh, 680px)', overflowY: 'auto', position: 'relative', overscrollBehavior: 'auto' }}>
+              <div className="kd-body" style={{ background: view === 'home' || view === 'loading' ? '#fff' : '#f6f8fb' }}>
+              {(view === 'board' || view === 'report') && <div className="kd-rail">
+                <div className="flex items-center" style={{ gap: 8, padding: '0 6px 16px' }}><img src={ADROAST_LOGO} alt="" width="24" height="24" style={{ borderRadius: 5 }} /><b style={{ fontSize: 15, fontWeight: 600, color: '#1f2937' }}>AdRoast</b></div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', padding: '0 6px 8px' }}>Your companies</div>
+                <button type="button" onClick={board} className="flex items-center" style={{ width: '100%', gap: 9, border: 0, borderRadius: 10, background: '#eef4fb', padding: '9px 8px', cursor: 'pointer', textAlign: 'left' }}><img src="/wwu/logos/klaviyo.com.png" alt="" width="22" height="22" style={{ borderRadius: 5, objectFit: 'contain' }} /><span style={{ fontSize: 13.5, fontWeight: 600, color: '#0a66c2' }}>Klaviyo</span></button>
+              </div>}
+              <div ref={scr} className="kd-scr" style={{ flex: 1, minWidth: 0, height: '100%', overflowY: 'auto', position: 'relative', overscrollBehavior: 'auto' }}>
                 {view === 'home' && <div className="flex flex-col items-center justify-center text-center" style={{ height: '100%', padding: '0 20px' }}>
                   <div style={{ fontSize: 'clamp(28px, 6vw, 46px)', fontWeight: 300, letterSpacing: '-0.5px', lineHeight: 1.12, color: '#111827', marginBottom: 28 }}>Find out where your ad<br /><span style={{ color: '#0a66c2', fontWeight: 600 }}>loses the buyer.</span></div>
                   <div className="flex flex-col sm:flex-row" style={{ gap: 10, width: '100%', maxWidth: 560 }}>
                     <div style={{ flex: 1, textAlign: 'left', border: '1px solid #d5dbe6', borderRadius: 99, padding: '13px 22px', fontSize: 17, lineHeight: '24px', minHeight: 52, color: typed ? '#111827' : '#9ca3af' }}>{typed || 'Your website'}</div>
-                    <button data-kd="go" onClick={run} style={{ background: '#0a66c2', color: '#fff', border: 0, borderRadius: 99, padding: '14px 26px', fontSize: 16, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>Roast this ad &rarr;</button>
+                    <button data-kd="go" onClick={run} style={{ background: '#0a66c2', color: '#fff', border: 0, borderRadius: 99, padding: '14px 26px', fontSize: 16, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>See the live ads &rarr;</button>
                   </div>
                 </div>}
-                {view === 'loading' && <div className="flex flex-col items-center justify-center" style={{ height: '100%', gap: 18, color: '#4b5563', fontSize: 16 }}><div className="kd-spin" />Reading Klaviyo's ad and landing page</div>}
+                {view === 'loading' && <div className="flex flex-col items-center justify-center" style={{ height: '100%', gap: 18, color: '#4b5563', fontSize: 16 }}><div className="kd-spin" />Pulling Klaviyo's live ads</div>}
+                {view === 'board' && Board()}
                 {view === 'report' && <div style={{ padding: 14 }}>
-                  <div className="kd-in" style={{ border: '1px solid #e5e7eb', borderRadius: 16, padding: 16 }}>
-                    <div style={{ fontSize: 15, color: '#6b7280', marginBottom: 12 }}><b style={{ color: '#111827' }}>Klaviyo</b> · LinkedIn</div>
-                    <div className="grid grid-cols-2" style={{ gap: 12 }}>
-                      {[['The ad', KD.ad, "Klaviyo's LinkedIn ad: Is your CRM ripe for an upgrade"], ['www.klaviyo.com', KD.lp, "Klaviyo's landing page: Real relationships. Real growth. Built autonomously."]].map(([l, src, alt]) => (
-                        <div key={l} style={{ border: '1px solid #e5e7eb', borderRadius: 12, overflow: 'hidden', background: '#f8fafc', minWidth: 0 }}><div className="truncate" style={{ fontSize: 13, fontWeight: 600, color: '#6b7280', padding: '8px 12px', borderBottom: '1px solid #eef1f6' }}>{l}</div><div style={{ padding: 10, height: 'clamp(150px, 34vw, 286px)' }}><img src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'contain', minHeight: 0, display: 'block' }} /></div></div>))}
-                    </div>
+                  <div className="flex items-center" style={{ gap: 12 }}>
+                    <button type="button" data-kd="back" onClick={board} style={{ flex: 'none', background: '#fff', border: '1px solid #d5dbe6', borderRadius: 99, padding: '9px 15px', fontSize: 13.5, fontWeight: 600, color: '#374151', cursor: 'pointer', whiteSpace: 'nowrap' }}>&larr; All ads</button>
+                    <img src={KD.ad} alt="" width="40" height="40" style={{ borderRadius: 8, objectFit: 'cover', flex: 'none' }} />
+                    <span className="truncate" style={{ minWidth: 0, fontSize: 14.5, fontWeight: 600, color: '#111827' }}>Is your CRM ripe for an upgrade<span className="flex items-center" style={{ gap: 5, fontSize: 12.5, fontWeight: 400, color: '#6b7280' }}><PlatLogo plat="LinkedIn" size={12} />Klaviyo, LinkedIn</span></span>
+                    <span className="kd-chip kd-wide" style={{ marginLeft: 'auto', color: '#b45309', background: '#fff8ed', border: '1px solid #fde3bd' }}>Needs work</span>
                   </div>
-                  <div ref={tabsRef} className="kd-tabs" style={{ position: 'sticky', top: 0, zIndex: 3, background: '#fff', paddingTop: 12, paddingBottom: 12 }}>
+                  <div ref={tabsRef} className="kd-tabs" style={{ position: 'sticky', top: 0, zIndex: 4, background: '#f6f8fb', paddingTop: 12, paddingBottom: 12 }}>
                     {TABS.map(([k, l, n, u, c]) => (
                       <button key={k} data-kd={k} className="kd-tab" aria-pressed={tab === k} onClick={() => show(k, true)} style={{ textAlign: 'left', background: tab === k ? '#f0f6fd' : '#fff', border: '1px solid ' + (tab === k ? '#0a66c2' : '#e5e7eb'), borderRadius: 12, padding: '9px 12px', cursor: 'pointer', minWidth: 0 }}><span style={{ display: 'block', fontSize: 13, color: '#4b5563', whiteSpace: 'nowrap' }}>{l}</span><b style={{ fontSize: 24, lineHeight: 1.15, color: c }}>{n}</b><span style={{ fontSize: 13, color: '#6b7280', whiteSpace: 'nowrap' }}>{u}</span></button>))}
                   </div>
                   <div ref={pane} key={tab + tick} style={{ minHeight: 'min(60vh, 480px)' }}>{Pane()}</div>
                 </div>}
               </div>
+              </div>
+              {peek && <div className="kd-in" onClick={(e) => { if (e.target === e.currentTarget) setPeek(null); }} style={{ position: 'absolute', inset: 0, zIndex: 5, background: 'rgba(6,9,15,.55)', display: 'grid', placeItems: 'center', padding: 16 }}>
+                <div role="dialog" aria-label={peek[2]} style={{ background: '#fff', borderRadius: 16, width: 'min(100%, 400px)', maxHeight: '100%', overflowY: 'auto', padding: 18 }}>
+                  <div style={{ display: 'grid', placeItems: 'center', background: '#f8fafc', borderRadius: 12, padding: 10 }}><img src={peek[1]} alt={peek[2]} style={{ maxWidth: '100%', maxHeight: 'min(46vh, 330px)', borderRadius: 8, display: 'block' }} /></div>
+                  <div className="flex items-center" style={{ gap: 7, margin: '14px 0 6px', fontSize: 13, color: '#6b7280' }}><PlatLogo plat={peek[0]} size={14} />{peek[0]}<span style={{ marginLeft: 'auto' }}>Not scored yet</span></div>
+                  <div style={{ fontSize: 14.5, lineHeight: 1.5, color: '#111827' }}>{peek[3]}</div>
+                  <div className="flex" style={{ gap: 8, marginTop: 16 }}><button type="button" onClick={() => { setPeek(null); show('fixes', true); }} style={{ flex: 1, background: '#0a66c2', color: '#fff', border: 0, borderRadius: 10, padding: '11px 12px', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>Open the roasted ad</button><button type="button" onClick={() => setPeek(null)} style={{ background: '#fff', color: '#374151', border: '1px solid #d5dbe6', borderRadius: 10, padding: '11px 16px', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}>Close</button></div>
+                </div>
+              </div>}
               {cur && !mine && <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" style={{ position: 'absolute', left: cur[0], top: cur[1], zIndex: 6, pointerEvents: 'none', transition: 'left .7s cubic-bezier(.5,0,.2,1), top .7s cubic-bezier(.5,0,.2,1), transform .15s', transform: press ? 'scale(.8)' : 'none' }}><path d="M4 2l15 11.5-6.6.9 3.8 7-3 1.6-3.7-7.1L4 20.5z" fill="#111827" stroke="#fff" strokeWidth="1.6" /></svg>}
             </div>
-            <p className="text-center mt-3" style={{ fontSize: 14, color: '#6b7280' }}>{mine ? "You're in the demo. Drag the before and after, or click any rewrite." : 'Klaviyo is a real roast. Click anywhere to try it yourself.'}</p>
+            <p className="text-center mt-3" style={{ fontSize: 14, color: '#6b7280' }}>{mine ? "You're on the board. Open an ad, drag the before and after, or click any rewrite." : 'Real Klaviyo ads, one real roast. Click anywhere to try it yourself.'}</p>
           </div>
         );
       };
@@ -1155,8 +1232,8 @@
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16 w-full">
           <div className="text-center mb-8 sm:mb-10">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}><span className="w-1.5 h-1.5 rounded-full mr-1.5" style={{ background: '#16a34a' }} />Interactive demo</div>
-            <h2 className="mt-4 text-gray-900" style={{ fontSize: 'clamp(28px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.4px' }}>Try a real roast, right here.</h2>
-            <p className="mt-3 text-gray-500 max-w-xl mx-auto" style={{ fontSize: 15, lineHeight: 1.55 }}>This is a live demo, not a video: a real roast of Klaviyo&rsquo;s ad. It plays by itself; click anywhere and you drive it, just like in the product.</p>
+            <h2 className="mt-4 text-gray-900" style={{ fontSize: 'clamp(28px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.4px' }}>Try the board, right here.</h2>
+            <p className="mt-3 text-gray-500 max-w-xl mx-auto" style={{ fontSize: 15, lineHeight: 1.55 }}>A working board with Klaviyo&rsquo;s real ads. It plays by itself; click anywhere and you drive it, just like in the product.</p>
           </div>
           <RoastEmbed />
         </section>
