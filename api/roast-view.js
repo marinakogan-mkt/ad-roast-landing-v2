@@ -284,7 +284,7 @@ export default async function handler(req, res) {
     if (!(await isAdmin(req)) && !(await isAdminKey(req))) return res.status(401).json({ error: 'Admin only' });
     const day = new Date().toISOString().slice(0, 10);
     const defs = [['bodypass', 'FIXKIT_BODY_CAP', 60], ['titlefix', 'FIXKIT_FILL_CAP', 60], ['titlerepair', 'FIXKIT_TITLE_CAP', 60], ['lazyfix', 'FIXKIT_LAZY_CAP', 300],
-      ['creativelazy', 'FIXKIT_CREATIVE_CAP', 150], ['creativepass', 'FIXKIT_CPASS_CAP', 60], ['fieldsfill', 'FIXKIT_FIELDS_CAP', 300], ['barfix', 'FIXKIT_BARFIX_CAP', 150]];
+      ['creativelazy', 'FIXKIT_CREATIVE_CAP', 150], ['creativepass', 'FIXKIT_CPASS_CAP', 20], ['fieldsfill', 'FIXKIT_FIELDS_CAP', 300], ['barfix', 'FIXKIT_BARFIX_CAP', 150]];
     const out = {};
     for (const [k, env, d] of defs) {
       let used = null; try { used = parseInt((await redis.get('usage:' + k + ':' + day)) || '0', 10) || 0; } catch (e) {}
@@ -816,7 +816,7 @@ export default async function handler(req, res) {
           && rec.result && owesCreativePass(rec)) {
           // Own daily counter and cap (the shared lazy counter was exhausted on 23 Dec 2026).
           const dk = 'usage:creativepass:' + new Date().toISOString().slice(0, 10);
-          const cp = parseInt(process.env.FIXKIT_CPASS_CAP || '60', 10) || 60;
+          const cp = parseInt(process.env.FIXKIT_CPASS_CAP || '20', 10) || 20;
           let u = 0; try { u = parseInt((await redis.get(dk)) || '0', 10) || 0; } catch (e) {}
           const lk = 'roast:creativepass:' + id; let got = false;
           try { got = (await redis.set(lk, '1', { nx: true, ex: 90 })) === 'OK'; } catch (e) {}

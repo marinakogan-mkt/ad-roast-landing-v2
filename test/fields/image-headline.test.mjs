@@ -2,7 +2,7 @@
 // PRUEBA=1 node --test test/fields/image-headline.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { creativePass, IMAGE_HEADLINE_MODEL, CREATIVE_PASS_VERSION, owesCreativePass } from '../../api/_creative-lazy.js';
+import { creativePass, wholeRoast, IMAGE_HEADLINE_MODEL, CREATIVE_PASS_VERSION, owesCreativePass } from '../../api/_creative-lazy.js';
 import { fixAcronyms } from '../../api/_copy-pass.js';
 import { landingPlain, fetchLandingText } from '../../api/_copy-rules.js';
 
@@ -43,4 +43,19 @@ test('a number must be in the inputs as a whole number', async () => {
   const r = rec(); r.landingText = 'Founded in 2018. Email, SMS and support on one customer profile.';
   const { out } = await run([opt('Proof', 'One brand cut tech costs by 18 points after switching', 'Email, SMS and support on one customer profile')], r);
   assert.equal(out.ok, false);
+});
+test('the whole roast reaches the writer, not the old image headlines', () => {
+  const t = wholeRoast({ result: { overall_score: 6, issues: [{ title: 'Visual', score: 7, explanation: 'good pun' }, { title: 'Benefit', score: 3, explanation: 'zero specifics' }], landing_page_roast: { overall_score: 5, cta_score: 6, cta_feedback: 'no switching offer', trust_score: 4, trust_feedback: 'no logos', top_issues: ['No switch narrative'], quick_wins: ['Add hero'] }, ad_landing_mismatch: { alignment_score: 5, verdict: 'loses the hook', disconnects: [{ problem: 'CRM vs AI', fix: 'switch page' }] }, fix_case: { note: 'Solid ad' }, next_steps: [{ step: 'Add proof', detail: 'one stat' }], experiments: [{ title: 'Pain hook', description: 'test it' }], fix_kit: { rationale: 'leads with pain', creative_headlines: [{ text: 'OLD LINE' }] } } });
+  for (const x of ['ad 6/10, landing 5/10, ad-landing match 5/10', 'zero specifics', 'no switching offer', 'no logos', 'No switch narrative', 'Add hero', 'CRM vs AI. Fix: switch page', 'Solid ad', 'one stat', 'test it', 'leads with pain']) assert.ok(t.includes(x), x);
+  assert.ok(t.indexOf('zero specifics') < t.indexOf('good pun')); assert.ok(!t.includes('OLD LINE'));
+  assert.ok(wholeRoast({}).length < 200);
+});
+test('a headline that copies the proposed post text is dropped', async () => {
+  const r = rec(); r.result.fix_kit.body = 'An agent built only to summarize may also send email with your enterprise data.';
+  const { out } = await run([opt('Pain', 'An agent built to summarize may also send email with your data', 'Email, SMS and support on one customer profile')], r);
+  assert.equal(out.ok, false);
+});
+test('a bare question is dropped, a question with its answer stays', async () => {
+  const { out } = await run([opt('Pain', 'Still slipping on scattered customer data?', 'batch-and-blast campaigns'), opt('Outcome', 'Email here, helpdesk there? Switch to one CRM', 'Email, SMS and support on one customer profile')]);
+  assert.deepEqual(out.options.map((o) => o.angle), ['Outcome']);
 });

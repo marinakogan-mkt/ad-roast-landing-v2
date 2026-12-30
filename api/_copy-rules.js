@@ -50,7 +50,7 @@ export const IMAGE_HEADLINE_STYLE = (angles = []) => `HOW AN IMAGE HEADLINE IS W
 ${IMAGE_HEADLINE_EXAMPLES.map(([a, b]) => `- "${a}" became "${b}"`).join('\n')}
 What they share:
 1. ONE idea the buyer gets in a second: the job they want done, the thing that goes wrong today, or what the offer contains. Plain spoken words, active verbs, "you" and "your" when it fits.
-2. Concrete nouns from the buyer's day and the landing page (tickets, invoices, account opening), not abstractions (data, efficiency, growth, solutions, "one more thing").
+2. Concrete nouns from the buyer's day and the landing page (tickets, invoices, account opening), not abstractions (scattered or siloed data, efficiency, growth, solutions, "one more thing").
 3. When it names a pain, it names the exact moment it hurts and, if there is room, what the product does about it. Two short sentences are fine: the problem, then the mechanism.
 4. It keeps the ad's own subject and offer. An ad about switching stays about switching; a guide says it is a guide and what is inside. When the picture carries an idea (a pun, an object, a scene), the headline still makes sense next to that picture. The other lines printed on the image (tagline, sub-line, button) stay as they are and are read right after the headline: never repeat their words.
 5. Every claim is on the landing page, in the ad or in the roast. One customer's number is told as that one customer's result ("One brand..."), never as what every buyer gets, and it is never the first option. No invented numbers, customers, speed or "your competitors already did". Never name another company.
