@@ -237,7 +237,7 @@ LABEL.update({
 
 
 def card(path, title, desc):
-    return ('<a class="tcard" href="/%s"><h3 style="margin-top:0">%s</h3><p>%s</p><div class="foot">Open<span class="go">&rarr;</span></div></a>' % (path, title, desc))
+    return ('<a class="tcard" href="/%s"><h3 style="margin-top:20px">%s</h3><p>%s</p><div class="foot">Open<span class="go">&rarr;</span></div></a>' % (path, title, desc))
 
 
 def strip(t):
@@ -281,7 +281,7 @@ def render(p, style, foot):
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/teardowns/roast.css">
 {style}
-<style>.h2s{{margin:0 0 12px}}@media (max-width:640px){{.tbl{{min-width:560px}}.audit-form .btn{{justify-content:center;padding:14px}}}}</style>
+<style>.h2s{{margin:0 0 12px}}@media (max-width:1010px){{.wrap.hero,.wrap.section{{padding-left:22px;padding-right:22px}}}}@media (max-width:640px){{.tbl{{min-width:560px}}.audit-form .btn{{justify-content:center;padding:14px}}}}</style>
 {ld}
 </head>
 <body>
