@@ -28,7 +28,8 @@ import { link, sendMail } from './_mail.js';
 import { marcarLead } from './_firsttouch.js';
 import { newsChoice, newsletterAtSignup } from './_newsletter.js';
 import { reportTtl } from './_retention.js';
-import { saveRoaster, moveRoaster } from './_roaster.js';
+import { saveRoaster, moveRoaster, readRoaster, roasterComplete } from './_roaster.js';
+import { searchPeople } from './_people.js';
 import { fetchLinkedInAds } from './_adlibrary.js';
 import { handleProtectedResource, handleAuthServerMetadata, handleRegister, handleAuthorize, handleToken, safeNext } from './_oauth.js';
 
@@ -362,6 +363,18 @@ async function handleRoasterProfile(req, res) {
   } catch (e) {
     return res.status(500).json({ error: 'Could not save that. Please try again.' });
   }
+}
+/* The list under the name and company boxes. Only a signed-in (email verified) account that has not finished its answers. */
+async function handleRoasterSearch(req, res) {
+  const email = await sessionRoastEmail(req);
+  if (!email) return res.status(401).json({ error: 'Please sign in again.' });
+  let body = req.body;
+  if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    if (roasterComplete(await readRoaster(redis, email))) return res.status(200).json({ available: false, results: [] });
+    return res.status(200).json(await searchPeople(redis, email, body && body.kind === 'company' ? 'company' : 'person', body && body.q));
+  } catch (e) { return res.status(200).json({ available: false, results: [] }); }
 }
 async function handleApiKey(req, res) {
   const email = await sessionRoastEmail(req);
@@ -928,6 +941,9 @@ export default async function handler(req, res) {
       case 'roaster-profile':
         if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
         return await handleRoasterProfile(req, res);
+      case 'roaster-search':
+        if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+        return await handleRoasterSearch(req, res);
       case 'my-companies':
         if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
         return await handleMyCompanies(req, res);

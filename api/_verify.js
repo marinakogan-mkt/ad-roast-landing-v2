@@ -1,5 +1,5 @@
 /* Is what they typed real? (Marina, 30 Dec 2026: "all that is verified, so it's not a fake.")
-   Opens the public LinkedIn page and the company website from our server. No LinkedIn account, no Unipile, no paid
+   Opens the public LinkedIn page and the company website from our server. No LinkedIn account, no paid
    service (Marina, 30 Dec: "No, there is no need to do that"). Each check answers true (seen), false (the site itself
    says it does not exist) or null (could not tell). LinkedIn often refuses servers with a 999: that is null, never a no.
    Real is not the same as theirs: a public page cannot prove who is typing.

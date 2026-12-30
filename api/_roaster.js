@@ -7,6 +7,7 @@
 import { promises as dns } from 'dns';
 import { PLACEHOLDER_LOCALPARTS } from './_email.js';
 import { verify } from './_verify.js';
+import { seenInSearch } from './_people.js';
 
 // Placeholder LinkedIn slugs people type to get past a required field.
 export const LI_PLACEHOLDER_SLUGS = new Set([
@@ -162,6 +163,7 @@ export async function readRoaster(redis, email) {
   const out = {};
   for (const f of ROASTER_FIELDS) out[f] = p[f] || '';
   out.checks = roasterChecks(p, email);
+  if (p.companyPage) out.companyPage = p.companyPage;
   if (p.verified) out.verified = { linkedin: p.verified.linkedin === true && nameOnProfile(p.name, p.verified.linkedinName), website: p.verified.site === true ? p.site : '' };
   if (!out.name && p.google) out.suggest = { name: p.google };
   return out;
@@ -190,6 +192,8 @@ export async function saveRoaster(redis, email, answers, { resolver } = {}) {
       let found = { site: '', known: false };
       try { found = await findSite(c.value, email, resolver); } catch (e) {}
       next.site = found.site;
+      const page = answers.companyPage ? await seenInSearch(redis, 'company', answers.companyPage) : null;
+      next.companyPage = page && page.name === c.value ? page.url : '';
       // A site we only guessed from the name says nothing about them, so it is not opened and never counts.
       const own = found.site && (asDomain(c.value) || found.site === workDomain(email));
       next.verified = { ...next.verified, site: own ? (await verify(redis, norm(email), 'site', found.site)).ok : null };
@@ -198,7 +202,8 @@ export async function saveRoaster(redis, email, answers, { resolver } = {}) {
     if (f === 'linkedin') {
       const known = next.linkedin === c.value && next.verified && next.verified.linkedin === true;
       if (!known) {
-        const li = await verify(redis, norm(email), 'linkedin', c.value);
+        const pick = await seenInSearch(redis, 'person', c.value);
+        const li = pick ? { ok: true, name: pick.name } : await verify(redis, norm(email), 'linkedin', c.value);
         if (li.ok === false) return { ok: false, field: f, error: "LinkedIn says that profile doesn't exist. Open your profile and copy the address again." };
         next.verified = { ...next.verified, linkedin: li.ok, linkedinName: li.name || '' };
       }

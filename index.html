@@ -4212,7 +4212,7 @@
       const creative = p.adImageUrl || (p.adScreenshot ? 'uploaded (see the report)' : '');
       return {
         subject: `🔥 New roast by ${roastedBy} | Ad: ${subjScore(adScore)} | LP: ${subjScore(lpScore)} | ${subj(p.platform) || '-'}`,
-        message: `Someone just ran a roast.\n\n👤 ROASTED BY: ${roastedBy}\nEmail: ${v(ent.email)}${ent.email ? ' [confirmed by sign-in]' : ''}\nName: ${v(who.name)}${mark('name')}\nCompany: ${v(who.company)}${mark('company')}\nLinkedIn: ${v(who.linkedin)}${mark('linkedin')}\n✅ VERIFIED: Email ${ent.email ? 'yes' : 'no'} | LinkedIn profile ${seen.linkedin ? 'yes' : 'no'} | Website ${seen.website ? 'yes (' + seen.website + ' opens)' : 'no'}\nPlan: ${plan}\n\n${shareLink ? `🔗 VIEW FULL REPORT\n${shareLink}\n\n` : ''}🏢 COMPANY ROASTED: ${v(p.company)}\n🔎 WEBSITE: ${v(p.website)}\n📱 PLATFORM: ${v(p.platform)}\n🎯 OFFER: ${offerLine}\n🌐 LANDING URL: ${v(p.landingUrl)}\n📣 AD LINK: ${v(p.adUrl)}\n🖼 CREATIVE: ${v(creative)}${p.isVideo ? ' (video ad)' : ''}\n🧭 STARTED FROM: ${board ? 'live ads board' : 'the roast form'}\n\n📊 SCORES\n• Ad: ${adScore}/10\n• LP: ${lpScore}/10\n• Match: ${matchScore}/10\n\n👥 ICP\n${v(p.icpDescription)}\n\n📝 AD COPY\n${cut(p.adCopy, 2000)}${String(p.visualDescription || '').trim() ? `\n\n👁 VISUAL DESCRIPTION\n${cut(p.visualDescription, 1000)}` : ''}${String(p.landingCopy || '').trim() ? `\n\n📄 LANDING COPY THEY PASTED\n${cut(p.landingCopy, 2000)}` : ''}\n\n🎯 AD VERDICT\n${data.icp_mismatch || '-'}\n\n🔗 AD-LANDING MISMATCH\n${data.ad_landing_mismatch?.verdict || 'N/A'}\n${data.ad_landing_mismatch?.disconnects?.map(d => '• ' + d.problem).join('\n') || ''}\n\n🌐 LANDING PAGE ISSUES\n${data.landing_page_roast?.top_issues?.join('\n') || 'N/A'}\n\n✏️ FIX KIT\nHeadlines:\n${(data.fix_kit?.headlines || []).join('\n')}\n\nBody: ${data.fix_kit?.body || '-'}\nCTAs: ${(data.fix_kit?.ctas || []).join(', ')}`
+        message: `Someone just ran a roast.\n\n👤 ROASTED BY: ${roastedBy}\nEmail: ${v(ent.email)}${ent.email ? ' [confirmed by sign-in]' : ''}\nName: ${v(who.name)}${mark('name')}\nCompany: ${v(who.company)}${mark('company')}${who.companyPage ? `\nCompany page: ${who.companyPage}` : ''}\nLinkedIn: ${v(who.linkedin)}${mark('linkedin')}\n✅ VERIFIED: Email ${ent.email ? 'yes' : 'no'} | LinkedIn profile ${seen.linkedin ? 'yes' : 'no'} | Website ${seen.website ? 'yes (' + seen.website + ' opens)' : 'no'}\nPlan: ${plan}\n\n${shareLink ? `🔗 VIEW FULL REPORT\n${shareLink}\n\n` : ''}🏢 COMPANY ROASTED: ${v(p.company)}\n🔎 WEBSITE: ${v(p.website)}\n📱 PLATFORM: ${v(p.platform)}\n🎯 OFFER: ${offerLine}\n🌐 LANDING URL: ${v(p.landingUrl)}\n📣 AD LINK: ${v(p.adUrl)}\n🖼 CREATIVE: ${v(creative)}${p.isVideo ? ' (video ad)' : ''}\n🧭 STARTED FROM: ${board ? 'live ads board' : 'the roast form'}\n\n📊 SCORES\n• Ad: ${adScore}/10\n• LP: ${lpScore}/10\n• Match: ${matchScore}/10\n\n👥 ICP\n${v(p.icpDescription)}\n\n📝 AD COPY\n${cut(p.adCopy, 2000)}${String(p.visualDescription || '').trim() ? `\n\n👁 VISUAL DESCRIPTION\n${cut(p.visualDescription, 1000)}` : ''}${String(p.landingCopy || '').trim() ? `\n\n📄 LANDING COPY THEY PASTED\n${cut(p.landingCopy, 2000)}` : ''}\n\n🎯 AD VERDICT\n${data.icp_mismatch || '-'}\n\n🔗 AD-LANDING MISMATCH\n${data.ad_landing_mismatch?.verdict || 'N/A'}\n${data.ad_landing_mismatch?.disconnects?.map(d => '• ' + d.problem).join('\n') || ''}\n\n🌐 LANDING PAGE ISSUES\n${data.landing_page_roast?.top_issues?.join('\n') || 'N/A'}\n\n✏️ FIX KIT\nHeadlines:\n${(data.fix_kit?.headlines || []).join('\n')}\n\nBody: ${data.fix_kit?.body || '-'}\nCTAs: ${(data.fix_kit?.ctas || []).join(', ')}`
       };
     };
 
@@ -4242,18 +4242,47 @@
       const [asked, setAsked] = useState(''); // an answer we questioned once: pressing the button again on it accepts it
       const [busy, setBusy] = useState(false);
       const [err, setErr] = useState('');
+      const [found, setFound] = useState([]); // people or companies with the typed name, to pick from
+      const [picked, setPicked] = useState({}); // step -> { text, url } chosen from that list
+      const searchRef = React.useRef({ off: false, cache: {} });
       const step = steps[i], ask = ROASTER_ASK[step];
+      const typed = String(vals[step] || '').trim();
+      const kind = step === 'name' ? 'person' : step === 'company' ? 'company' : '';
+      const pickedNow = picked[step] && picked[step].text === typed ? picked[step] : null;
+      /* Asks the server 700 ms after the last key, from 3 letters on. No list (no key, over the daily limit,
+         or a failure) means the person just types and pastes their link on the next screen. */
+      useEffect(() => {
+        setFound([]);
+        if (!kind || pickedNow || typed.length < 3 || searchRef.current.off) return;
+        let live = true;
+        const id = kind + ':' + typed.toLowerCase();
+        const t = setTimeout(async () => {
+          let list = searchRef.current.cache[id];
+          if (!list) {
+            try {
+              const r = await fetch('/api/auth?action=roaster-search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ kind, q: typed }) });
+              const d = await r.json();
+              if (!d.available) searchRef.current.off = true;
+              list = d.results || [];
+              searchRef.current.cache[id] = list;
+            } catch (e) { list = []; }
+          }
+          if (live) setFound(list);
+        }, 700);
+        return () => { live = false; clearTimeout(t); };
+      }, [kind, typed, !!pickedNow]);
       if (!ask) return null;
       const next = async (e) => {
         e.preventDefault();
         if (busy) return;
         setErr(''); setBusy(true);
         try {
-          const r = await fetch('/api/auth?action=roaster-profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ [step]: vals[step] || '', ...(asked && asked === step + ':' + vals[step] ? { confirm: true } : {}) }) });
+          const r = await fetch('/api/auth?action=roaster-profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ [step]: vals[step] || '', ...(pickedNow ? (step === 'name' ? { linkedin: pickedNow.url } : { companyPage: pickedNow.url }) : {}), ...(asked && asked === step + ':' + vals[step] ? { confirm: true } : {}) }) });
           const d = await r.json().catch(() => ({}));
           if (!r.ok || !d.success) { setAsked(d.soft ? step + ':' + vals[step] : ''); setErr(d.error || 'Could not save that. Please try again.'); setBusy(false); return; }
           setBusy(false);
-          if (i + 1 < steps.length) setI(i + 1); else onDone();
+          const to = pickedNow && step === 'name' && steps[i + 1] === 'linkedin' ? i + 2 : i + 1; // picking yourself already gave the link
+          if (to < steps.length) setI(to); else onDone();
         } catch (e2) { setErr('Could not save that. Please try again.'); setBusy(false); }
       };
       return (
@@ -4264,6 +4293,17 @@
             <p className="text-sm text-gray-500 mb-4">We ask once. It never appears on your report.</p>
             <label htmlFor="roaster-input" className="block text-xs font-semibold text-gray-500 mb-1">{ask.label}</label>
             <input key={step} id="roaster-input" name={step} type={ask.type} autoComplete={ask.auto} autoFocus maxLength={step === 'linkedin' ? 600 : 100} autoCapitalize={step === 'linkedin' ? 'none' : 'words'} placeholder={ask.placeholder} value={vals[step] || ''} onChange={e => { const x = e.target.value; setVals(p => ({ ...p, [step]: x })); setErr(''); }} aria-invalid={!!err} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 text-gray-900" style={{ fontSize: 16 }} />
+            {found.length > 0 && (
+              <div className="mt-2 border border-gray-200 rounded-xl overflow-hidden">
+                <p className="text-xs font-semibold text-gray-500 px-3 pt-2 pb-1" aria-live="polite">{step === 'name' ? 'Is one of these you?' : 'Is it one of these?'}</p>
+                {found.map(p => (
+                  <button key={p.url} type="button" onClick={() => { setVals(o => ({ ...o, [step]: p.name })); setPicked(o => ({ ...o, [step]: { text: p.name, url: p.url } })); setErr(''); }} className="w-full flex items-center gap-3 px-3 py-2 text-left bg-white hover:bg-gray-50 border-none cursor-pointer">
+                    <span aria-hidden="true" className="relative flex-none grid place-items-center overflow-hidden text-sm font-bold" style={{ width: 36, height: 36, borderRadius: step === 'name' ? 99 : 8, background: '#e8f1fb', color: '#0a66c2' }}>{p.name.charAt(0)}{p.photo && <img src={p.photo} alt="" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none'; }} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />}</span>
+                    <span className="min-w-0"><span className="block text-sm font-semibold text-gray-900 truncate">{p.name}</span><span className="block text-xs text-gray-500 truncate">{p.headline}</span></span>
+                  </button>))}
+                <p className="text-xs text-gray-500 px-3 pt-1 pb-2">{step === 'name' ? 'Not here? Press Next and paste your link.' : 'Not here? Just press Next.'}</p>
+              </div>)}
+            {pickedNow && <p className="text-xs text-gray-500 mt-2">Selected: <a href={pickedNow.url} target="_blank" rel="noopener noreferrer" className="font-semibold" style={{ color: '#0a66c2' }}>LinkedIn {step === 'name' ? 'profile' : 'page'}</a></p>}
             {step === 'linkedin' && <p className="text-xs text-gray-500 mt-2"><a href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener noreferrer" className="font-semibold" style={{ color: '#0a66c2' }}>Open my LinkedIn profile</a>, then copy its address and paste it here.</p>}
             {err && <p role="alert" className="text-red-600 text-xs mt-2">{err}</p>}
             <button type="submit" disabled={busy} className="w-full mt-4 py-3 rounded-full font-semibold text-sm text-white border-none cursor-pointer disabled:opacity-50" style={{ background: '#0a66c2' }}>{busy ? 'Checking…' : i + 1 < steps.length ? 'Next' : 'Run my roast'}</button>

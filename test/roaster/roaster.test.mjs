@@ -11,8 +11,10 @@ const DNS = { names: new Set(['acme.com', 'corp.com']), timeout: false };
 const answer = async (d) => { if (DNS.timeout) throw Object.assign(new Error('x'), { code: 'ESERVFAIL' }); if (DNS.names.has(d)) return ['1.2.3.4']; throw Object.assign(new Error('x'), { code: 'ENOTFOUND' }); };
 dns.promises.resolve4 = answer; dns.promises.resolve6 = answer;
 const calls = [];
-globalThis.fetch = async (url) => {
+const EXA = { reply: null };
+globalThis.fetch = async (url, opts) => {
   calls.push(String(url));
+  if (String(url) === 'https://api.exa.ai/search') return EXA.reply(JSON.parse(opts.body));
   if (!String(url).startsWith('https://api.anthropic.com/')) throw new Error('no network in tests: ' + url);
   return { ok: true, status: 200, json: async () => ({ stop_reason: 'end_turn', usage: {}, content: [{ type: 'text', text: JSON.stringify(MODEL) }] }) };
 };
@@ -26,6 +28,7 @@ const roast = (await import('../../api/roast.js')).default;
 const auth = (await import('../../api/auth.js')).default;
 const { cleanRoasterField, moveRoaster, rememberGoogleName, readRoaster } = await import('../../api/_roaster.js');
 const { probes, checkLinkedIn, checkSite, isPublicIp, CAPS } = await import('../../api/_verify.js');
+const { SEARCH_CAPS } = await import('../../api/_people.js');
 const { Redis } = await import('./redis-mem.mjs');
 const cookieName = (await import('../../api/auth/_allowlist.js')).buildSessionCookie('T').split('=')[0];
 
@@ -198,5 +201,56 @@ test('reading the pages: 999 is unknown, 404 is no, redirects stay on LinkedIn, 
 test('the alert says what is verified, and no LinkedIn account or Unipile is used', () => {
   const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   assert.ok(html.includes("VERIFIED: Email ${ent.email ? 'yes' : 'no'} | LinkedIn profile ${seen.linkedin ? 'yes' : 'no'} | Website"));
-  assert.doesNotMatch(readFileSync(new URL('../../api/_verify.js', import.meta.url), 'utf8'), /UNIPILE_|unipile\.com|process\.env/);
+  assert.doesNotMatch(readFileSync(new URL('../../api/_verify.js', import.meta.url), 'utf8'), /unipile|process\.env/i);
+});
+
+const search = (body, headers = asUser) => call(auth, { body, headers, query: { action: 'roaster-search' } });
+const exaOk = { ok: true, status: 200, json: async () => ({ results: [
+  { title: 'Maya Lindgren - CMO at Acme | LinkedIn', url: 'https://se.linkedin.com/in/maya-lindgren-1', image: 'https://media.licdn.com/a.jpg' },
+  { title: 'Bob Stone - CEO | LinkedIn', url: 'https://www.linkedin.com/in/bobstone' },
+  { title: 'Maya Lindgren', url: 'https://www.linkedin.com/posts/maya-lindgren' }] }) };
+
+test('name list: off without a key, then real people; picking one fills a verified link', async () => {
+  delete process.env.EXA_API_KEY; EXA.reply = () => exaOk;
+  assert.deepEqual((await search({ q: 'Maya Lindgren' })).body, { available: false, results: [] });
+  assert.equal(calls.length, 0);
+  process.env.EXA_API_KEY = 'secret-key';
+  assert.equal((await search({ q: 'Maya Lindgren' }, {})).code, 401);
+  assert.deepEqual((await search({ q: 'Ma' })).body.results, []);
+  assert.equal(calls.length, 0);
+  const r = await search({ q: 'Maya Lindgren' });
+  assert.deepEqual(r.body.results, [{ name: 'Maya Lindgren', headline: 'CMO at Acme', photo: 'https://media.licdn.com/a.jpg', url: 'https://www.linkedin.com/in/maya-lindgren-1' }]);
+  assert.doesNotMatch(JSON.stringify(r.body), /secret-key/);
+  await search({ q: 'maya  lindgren' });
+  assert.equal(calls.length, 1); // cached
+  assert.equal((await save({ company: 'Acme' })).code, 200);
+  assert.equal((await save({ name: 'Maya Lindgren', linkedin: r.body.results[0].url })).body.complete, true);
+  assert.equal((await readRoaster(new Redis(), EMAIL)).verified.linkedin, true);
+  assert.equal((await search({ q: 'Someone Else' })).body.available, false); // answers done: no more searching
+});
+
+test('company list: a picked page is kept only when our own search returned it', async () => {
+  process.env.EXA_API_KEY = 'k';
+  EXA.reply = (b) => { assert.deepEqual(b.includeDomains, ['linkedin.com/company']); return { ok: true, status: 200, json: async () => ({ results: [{ title: 'Acme | LinkedIn', url: 'https://www.linkedin.com/company/acme' }] }) }; };
+  await save({ company: 'Acme', companyPage: 'https://www.linkedin.com/company/acme' });
+  assert.equal((await readRoaster(new Redis(), EMAIL)).companyPage, undefined);
+  const p = (await search({ kind: 'company', q: 'Acme' })).body.results[0];
+  await save({ company: p.name, companyPage: p.url });
+  assert.equal((await readRoaster(new Redis(), EMAIL)).companyPage, 'https://www.linkedin.com/company/acme');
+});
+
+test('name list limits: per user, everyone, and a pause when the provider refuses', async () => {
+  process.env.EXA_API_KEY = 'k'; EXA.reply = () => exaOk;
+  for (let i = 0; i < SEARCH_CAPS.user; i++) assert.equal((await search({ q: 'Maya ' + 'abcdefghijklm'[i] })).body.available, true);
+  assert.equal((await search({ q: 'Maya z' })).body.available, false);
+  assert.equal(calls.length, SEARCH_CAPS.user);
+  STORE.clear(); STORE.set('auth:session:tok', { email: EMAIL, mode: 'roast' });
+  STORE.set('people:all:' + new Date().toISOString().slice(0, 10), SEARCH_CAPS.all);
+  assert.equal((await search({ q: 'Maya' })).body.available, false);
+  assert.equal(calls.length, SEARCH_CAPS.user);
+  STORE.clear(); STORE.set('auth:session:tok', { email: EMAIL, mode: 'roast' });
+  EXA.reply = () => ({ ok: false, status: 402 });
+  await search({ q: 'Maya' }); await search({ q: 'Mayb' });
+  assert.equal(calls.length, SEARCH_CAPS.user + 1);
+  assert.doesNotMatch(readFileSync(new URL('../../api/_people.js', import.meta.url), 'utf8'), /unipile|voyager/i);
 });
