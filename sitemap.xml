@@ -136,11 +136,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.adroast.in/tools/ad-landing-page-match-checker</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.adroast.in/tools/ad-roast-tool</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -17,39 +17,6 @@ HANDOFF_TABLE = """<div class="tblwrap"><table class="tbl">
 
 PAGES = [
 {
- "path": "tools/ad-landing-page-match-checker",
- "sub": "Match checker",
- "eyebrow": "&#128279; Ad to page match",
- "title": "AI tool to check if your ad matches your landing page",
- "desc": "Check whether your landing page keeps the promise your ad made. AdRoast follows the click from each live LinkedIn, Google or Meta ad, scores the match for your B2B buyer, and writes the fix. First audit free.",
- "h1": "AI tool to check if your ad matches your landing page",
- "lede": "AdRoast reads the ad, follows the click, reads the page behind it, and tells you whether the promise survived. It is built for B2B teams running LinkedIn, Google and Meta ads. Paste your website to start. The first audit is free.",
- "form": ("yourcompany.com", "Check my ads", "No card and no ad account access. The ads come from the public ad libraries."),
- "sections": [
-  ("The short answer", """<div class="prose"><p>An ad matches its landing page when the first screen repeats the same promise, to the same buyer, with the same next step. You can check that by hand in a few minutes per ad. AdRoast does it across every live ad it finds, scores each one from 0 to 10 against your buyer, and rewrites the side that breaks the promise.</p></div>"""),
-  ("What a match looks like, and what a miss looks like", HANDOFF_TABLE),
-  ("The four things to compare", """<div class="fixes">
-<div class="fix"><div class="n">1</div><p><strong>The promise.</strong> Put the ad headline next to the page headline. If a stranger could not tell they belong together, the page has changed the subject.</p></div>
-<div class="fix"><div class="n">2</div><p><strong>The offer.</strong> A guide should land on that guide. An assessment should land on that assessment. Swapping in a demo asks for more than the click agreed to.</p></div>
-<div class="fix"><div class="n">3</div><p><strong>The proof.</strong> If a number or an analyst logo earned the click, it belongs on the first screen. <a href="/teardowns/cycode">Cycode's ad</a> named four analyst firms, and the page opened on internal jargon.</p></div>
-<div class="fix"><div class="n">4</div><p><strong>The buyer.</strong> An ad written for a head of AppSec should not land on a page written for everyone. The person has to recognize themselves twice.</p></div>
-</div>"""),
-  ("A B2B ad and landing page audit tool, not two separate audits", """<div class="prose"><p>Most tools look at one side. Ad platforms and reporting tools tell you about clicks. Page tools tell you about scrolling and speed. The gap between the two belongs to nobody, and it is where a good ad gets wasted.</p>
-<p>AdRoast scores the ad and the page as one journey:</p>
-<ul><li>It works out who you sell to from your own website, and you can correct it.</li><li>It pulls your live ads from the public libraries, so there is no ad account to connect.</li><li>It follows each click to the real destination.</li><li>It shows what breaks, on which side, and gives you replacement copy.</li></ul></div>"""),
-  ("What it will not tell you", """<div class="prose"><p>AdRoast does not see spend, click rates or pipeline, so it cannot say which ad made money. It does not record visitors or run A/B tests either. For behavior on the page, pair it with session recordings such as <a href="https://clarity.microsoft.com" rel="noopener">Microsoft Clarity</a>. If it cannot read your landing page, it says so instead of guessing.</p></div>"""),
- ],
- "faq": [
-  ("How do I check if my ad matches my landing page?", "Read the ad, open the page it links to, and look only at the first screen. Check four things: the same promise, the same offer, the same proof and the same buyer. If any of them changes, the match is broken. AdRoast runs this check on your live ads from your website URL."),
-  ("What is message match?", "Message match means the landing page continues what the ad started. The visitor sees the promise they clicked on, in roughly the same words, before anything else."),
-  ("Should I fix the ad or the landing page?", "Fix the side that says less to your buyer. If the ad is specific and the page is generic, bring the ad's promise to the page. If the page is sharper than the ad, move the page's line into the ad."),
-  ("Does it work for LinkedIn ads?", "Yes. It covers LinkedIn, Google and Meta ads found in the public ad libraries."),
-  ("How much does it cost?", PRICE),
- ],
- "band": ("See which of your ads lose the buyer after the click", "Paste your website. AdRoast follows every click and shows what to change. First audit free, no card."),
- "related": [("/guides/what-is-an-ad-teardown","Definition","What is an ad teardown, and how to do one","The same check done by hand, in four moves."),("/guides/clicks-no-pipeline","Diagnosis","Clicks but no pipeline","The four places a B2B funnel leaks after the click.")],
-},
-{
  "path": "tools/ad-roast-tool",
  "sub": "Ad roast tool",
  "eyebrow": "&#128293; Ad roast",
@@ -88,7 +55,7 @@ PAGES = [
   ("How much does it cost after the first one?", PRICE),
  ],
  "band": ("Get your ads roasted", "Paste your website and see which ads your buyer would scroll past. First roast free, no card."),
- "related": [("/teardowns","Examples","Read the full roasts","Real B2B ads and landing pages, scored with the fixes."),("/tools/ad-landing-page-match-checker","Tool","Check if your ad matches your landing page","The check most ad reviews skip.")],
+ "related": [("/teardowns","Examples","Read the full roasts","Real B2B ads and landing pages, scored with the fixes."),("/guides/clicks-no-pipeline","Diagnosis","Clicks but no pipeline","The four places a B2B funnel leaks after the click.")],
 },
 {
  "path": "tools/hey-digital-linkedin-ads-roaster-alternative",
