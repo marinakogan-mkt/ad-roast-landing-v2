@@ -1,5 +1,5 @@
 /* RB2B visitor identification, behind a human gate (30 Dec 2026, Marina: "avoid bots", 150 lookups a month are for people).
-   OFF until the Vercel env var RB2B_ID is set: build.js writes it below. Loads at most once per browser, only on adroast.in,
+   The ID below is written by build.js (RB2B_ID env var, else her public script ID). Loads at most once per browser, only on adroast.in,
    only after a real interaction plus 5 visible seconds. Outside US time zones it needs "Accept" first; in the US it shows a
    notice with "Opt out". Global Privacy Control / Do Not Track = never. Test: test/rb2b-gate.test.js (run with jsc) */
 (function () {
@@ -29,7 +29,7 @@
       w.reb2b = { loaded: true };
       var s = d.createElement('script');
       s.async = true;
-      // RB2B's snippet URL as of our knowledge: compare with the snippet in the RB2B account before turning on.
+      // Same URL and window.reb2b guard as the snippet in her RB2B account (30 Dec 2026).
       s.src = 'https://ddwl4m2hdecbv.cloudfront.net/b/' + ID + '/' + ID + '.js.gz';
       d.head.appendChild(s);
     };
