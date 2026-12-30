@@ -6852,11 +6852,11 @@
             <h2 className="text-gray-900 mb-3" style={{ fontSize: 'clamp(34px, min(7vw, 7.4vh), 60px)', fontWeight: 300, letterSpacing: '-0.5px', lineHeight: 1.06, textWrap: 'balance' }}>Your ads get clicks. <span style={{ color: '#0a66c2' }}>The right buyers aren't booking.</span></h2>
             <p className="text-gray-400 mb-1 max-w-3xl" style={{ fontSize: '16px', lineHeight: 1.6 }}>I find where your campaign loses the right buyer, then reposition it around them.</p>
             <p className="text-gray-500 mb-3 font-medium" style={{ fontSize: '14px' }}>For B2B software teams running paid campaigns.</p>
-            <div className="hidden sm:flex flex-wrap gap-2 mb-4">
-              {["Meta, LinkedIn and Google ads", "Ad and landing page, read as one", "Positioning first, then the words"].map((t) => (
-                <span key={t} className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-gray-200 rounded-full text-gray-600" style={{ background: '#fff', fontSize: '13px' }}><span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: '#0a66c2' }}></span>{t}</span>
+            <ul className="hidden sm:flex flex-wrap items-center gap-x-6 gap-y-2 mb-4" style={{ listStyle: 'none', padding: 0, margin: '0 0 16px' }}>
+              {[["Meta, LinkedIn and Google ads", "M4 12l14-7v14L4 12zM4 12v0M8 14v4h3v-3"], ["Ad and landing page, read as one", "M3 5h8v14H3zM13 5h8v14h-8z"], ["Positioning first, then the words", "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z"]].map(([t, d]) => (
+                <li key={t} className="inline-flex items-center gap-2 font-medium text-gray-700" style={{ fontSize: '13.5px' }}><span aria-hidden="true" className="inline-flex items-center justify-center flex-shrink-0" style={{ width: 28, height: 28, borderRadius: 8, background: '#e8f1fc' }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a66c2" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg></span>{t}</li>
               ))}
-            </div>
+            </ul>
 
             <div className="mb-2">
               <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} style={{ backgroundColor: '#0a66c2', color: '#fff' }} className="inline-block px-6 py-2.5 rounded-full font-semibold text-base no-underline hover:opacity-90 transition-opacity">Book a call &rarr;</a>
