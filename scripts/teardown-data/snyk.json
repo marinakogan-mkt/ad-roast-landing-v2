@@ -39,10 +39,7 @@
   "logo_url": "https://www.adroast.in/api/icp?logo=snyk.io"
  },
  "voice": {
-  "hook": [
-   "The ad promised a six-step guide.",
-   "The click got a homepage."
-  ],
+  "hook": ["The Snyk ad on LinkedIn offers a six-step guide, and the click opens a homepage without it"],
   "lede": "The ad picks a timely pain, developers shipping AI-generated code faster than security can review it, and offers a sensible next step: a six-step guide. Then the funnel breaks. The click lands on Snyk’s general homepage, with no reference to the guide, and the visitor is asked to sign up, explore the platform or book a demo. That pause to reorient is where qualified traffic leaks out.",
   "findings": [
    {
