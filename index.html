@@ -6847,7 +6847,7 @@
           {isServicesPage() && !AGENCIES_PAGE && (<>
           {/* SERVICE PRICING - the paid offers live on the main page; the roast-token
               upgrade ($24 / $482) only appears after a roast, in the unlock modal. */}
-          <section id="work-with-us" className="max-w-5xl mx-auto px-4 pt-5 sm:pt-6 pb-10 sm:pb-20 w-full scroll-mt-20">
+          <section id="work-with-us" className="max-w-5xl mx-auto px-4 pt-5 sm:pt-6 pb-4 sm:pb-5 w-full scroll-mt-20">
             <p className="mb-3" style={{ color: '#0a66c2' }}><span className="inline-flex items-center gap-2 px-3.5 py-1.5 border border-gray-200 rounded-full" style={{ background: '#fff' }}><span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: '#0a66c2' }}></span><span style={{ fontSize: '14px' }}>Positioning for paid media</span></span></p>
             <h2 className="text-gray-900 mb-3" style={{ fontSize: 'clamp(34px, min(7vw, 7.4vh), 60px)', fontWeight: 300, letterSpacing: '-0.5px', lineHeight: 1.06, textWrap: 'balance' }}>Your ads get clicks. <span style={{ color: '#0a66c2' }}>The right buyers aren't booking.</span></h2>
             <p className="text-gray-400 mb-1 max-w-3xl" style={{ fontSize: '16px', lineHeight: 1.6 }}>I find where your campaign loses the right buyer, then reposition it around them.</p>
@@ -6865,8 +6865,8 @@
 
             {/* IS THIS FOR YOU: fit cards (neg2027-1217-es-para-mi-y-precio, preview v4 of 28 Dec rebuilt on the live page 29 Dec).
                 Three ticks each side, one line each, cards and arrows move with the cursor. No price (Marina 24 Dec). */}
-            <style>{`.wwu-tile{transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s,border-color .22s}.wwu-tile:hover{transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(10,102,194,.45)}.wwu-arrow{transition:transform .22s}.wwu-tile:hover .wwu-arrow{transform:translateX(5px)}@media(prefers-reduced-motion:reduce){.wwu-tile,.wwu-arrow{transition:none}.wwu-tile:hover{transform:none}.wwu-tile:hover .wwu-arrow{transform:none}}`}</style>
-            <div id="fit" className="mt-4 grid md:grid-cols-2 gap-3 max-w-3xl">
+            <style>{`.wwu-tile{transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s,border-color .22s}.wwu-tile:hover{transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(10,102,194,.45)}.wwu-arrow{transition:transform .22s}.wwu-line{transition:background-color .2s,transform .2s cubic-bezier(.2,.75,.25,1),box-shadow .2s;cursor:default;outline:none;-webkit-tap-highlight-color:transparent}.wwu-line>span{transition:transform .2s}.wwu-line:hover,.wwu-line:active,.wwu-line:focus{background:#dbeafc;transform:translateX(5px);box-shadow:inset 3px 0 0 #0a66c2;border-radius:6px}.wwu-no:hover,.wwu-no:active,.wwu-no:focus{background:#eef1f6;box-shadow:inset 3px 0 0 #64748b}.wwu-line:hover>span:first-child,.wwu-line:active>span:first-child,.wwu-line:focus>span:first-child{transform:scale(1.25)}.wwu-tile:hover .wwu-arrow{transform:translateX(5px)}@media(prefers-reduced-motion:reduce){.wwu-tile,.wwu-arrow,.wwu-line,.wwu-line>span{transition:none}.wwu-line:hover,.wwu-line:active,.wwu-line:focus{transform:none}.wwu-line:hover>span:first-child,.wwu-line:active>span:first-child,.wwu-line:focus>span:first-child{transform:none}.wwu-tile:hover{transform:none}.wwu-tile:hover .wwu-arrow{transform:none}}`}</style>
+            <div id="fit" className="grid md:grid-cols-2 gap-3 max-w-3xl" style={{ marginTop: 'clamp(24px, 6vh, 56px)' }}>
               {[
                 { yes: true, title: 'This is for you if', items: ['You sell B2B software.', 'You run LinkedIn, Google or Meta ads.', 'You get clicks, but too few demos.'], foot: 'Sounds like you?', link: 'Book a call', href: CALENDLY_URL },
                 { yes: false, title: "It's not for you if", items: ['You sell to consumers.', "You don't run ads yet.", 'You only need a campaign manager.'], foot: 'Not there yet?', link: 'Roast an ad for free', href: 'https://www.adroast.in/' }
@@ -6875,7 +6875,7 @@
                   <h3 className="text-gray-900" style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.2px', lineHeight: 1.25, margin: '0 0 4px' }}>{c.title}</h3>
                   <ul className="flex-1" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                     {c.items.map((t, i) => (
-                      <li key={t} className="flex items-center gap-2.5" style={{ padding: '5px 0', borderTop: i ? '1px solid ' + (c.yes ? '#d9e7f7' : '#eef1f6') : 'none', fontSize: 14, lineHeight: 1.4, color: c.yes ? '#111827' : '#4b5563' }}>
+                      <li key={t} tabIndex={0} className={'wwu-line flex items-center gap-2.5' + (c.yes ? '' : ' wwu-no')} style={{ margin: '0 -8px', padding: '5px 8px', borderTop: i ? '1px solid ' + (c.yes ? '#d9e7f7' : '#eef1f6') : 'none', fontSize: 14, lineHeight: 1.4, color: c.yes ? '#111827' : '#4b5563' }}>
                         <span aria-hidden="true" className="flex-shrink-0 inline-flex items-center justify-center rounded-full" style={{ width: 20, height: 20, background: c.yes ? '#0a66c2' : '#eef1f6' }}>
                           <svg width="11" height="11" viewBox="0 0 20 20"><path d={c.yes ? 'M4 10.5l4 4 8-9' : 'M5 5l10 10M15 5L5 15'} fill="none" stroke={c.yes ? '#fff' : '#64748b'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         </span>
