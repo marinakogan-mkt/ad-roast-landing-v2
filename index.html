@@ -887,7 +887,7 @@
       const SECTIONS = ['scores', 'issues', 'landing', 'fixes'];
       /* PRODUCT TOUR (Marina, 30 Dec 2026): a short silent video with a play button; captions inside it say what each part does.
          Nothing else to click. Real Klaviyo ads and roast be382b2b, with the headline of the live Klaviyo case study.
-         A real <video> also plays with Reduce Motion on. Filmed from the board built in 74f3dc0. */
+         A real <video> also plays with Reduce Motion on. Same design as the first AdRoast video (adroast-demo.mp4). */
       const TourVideo = () => {
         const vid = React.useRef(null);
         const [on, setOn] = useState(false);
@@ -904,8 +904,8 @@
                   <div className="mt-1.5 text-gray-500" style={{ fontSize: 12.5, lineHeight: 1.45 }}>{s.detail}</div>
                 </div>))}
             </div>
-            <div id="klaviyo-tour" className="rounded-2xl overflow-hidden border border-gray-200 bg-white" style={{ position: 'relative', aspectRatio: phone ? '716 / 1502' : '1656 / 1294', width: 'min(100%, calc((100vh - 100px) * ' + (phone ? .4767 : 1.2798) + '))', margin: '0 auto', boxShadow: '0 28px 70px -28px rgba(11,15,26,.36)' }}>
-              <video ref={vid} src={'/demo/klaviyo-tour-' + v + '.mp4'} poster={'/demo/klaviyo-tour-' + v + '.jpg'} muted playsInline preload="metadata" onPlaying={() => setOn(true)} onEnded={() => { setOn(false); setSeen(true); }} aria-label="A silent captioned tour of an AdRoast board for Klaviyo: the board, the buyer, the live ads, the score, the Fix Kit for the ad and the landing page, the ad issues and the action plan." style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }} />
+            <div id="klaviyo-tour" className="rounded-2xl overflow-hidden border border-gray-200 bg-white" style={{ position: 'relative', aspectRatio: phone ? '4 / 5' : '16 / 9', width: 'min(100%, calc((100vh - 100px) * ' + (phone ? .8 : 1.7778) + '))', margin: '0 auto', boxShadow: '0 28px 70px -28px rgba(11,15,26,.36)' }}>
+              <video ref={vid} src={'/demo/klaviyo-tour-' + v + '.mp4'} poster={'/demo/klaviyo-tour-' + v + '.jpg'} muted playsInline preload="metadata" onPlaying={() => setOn(true)} onEnded={() => { setOn(false); setSeen(true); }} aria-label="A silent captioned tour of AdRoast for Klaviyo: the live ads, the buyer, the score and what hurts the ad, the Fix Kit, the landing page and the action plan." style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }} />
               {!on && <button type="button" onClick={play} aria-label={seen ? 'Play the tour again' : 'Play the tour'} style={{ position: 'absolute', inset: 0, width: '100%', border: 0, cursor: 'pointer', background: 'rgba(11,31,58,.38)', display: 'grid', placeItems: 'center' }}>
                 <span className="flex items-center" style={{ gap: 12, background: '#0a66c2', color: '#fff', borderRadius: 99, padding: '17px 30px 17px 25px', fontSize: 18, fontWeight: 600, boxShadow: '0 14px 34px -8px rgba(0,0,0,.45)' }}><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" /></svg>{seen ? 'Play again' : 'Play the tour'}</span>
               </button>}
@@ -917,7 +917,7 @@
       return (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16 w-full">
           <div className="text-center mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}><span className="w-1.5 h-1.5 rounded-full mr-1.5" style={{ background: '#16a34a' }} />30 second tour</div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}><span className="w-1.5 h-1.5 rounded-full mr-1.5" style={{ background: '#16a34a' }} />50 second tour</div>
             <h2 className="mt-4 text-gray-900" style={{ fontSize: 'clamp(28px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.4px' }}>See what a roast gives you.</h2>
             <p className="mt-3 text-gray-500 max-w-xl mx-auto" style={{ fontSize: 15, lineHeight: 1.55 }}>Press play for a guided look at a real board: what each part is, and what it does for you.</p>
           </div>
