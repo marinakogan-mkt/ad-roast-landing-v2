@@ -17,7 +17,7 @@ import { copyPass, bodyOnlyPass, applyCopyPass, bodyProblem, COPY_PASS_VERSION, 
 import { lazyRepairFixKit } from './_fixkit-lazy.js';
 import { fieldsToFill, fillFields, FIELDS_FILL_VERSION } from './_fields-fill.js';
 import { similar } from './_creative-lazy.js';
-import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, titlesToFix, fixTitles, TITLES_FIX_VERSION, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
+import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, titlesToFix, fixTitles, TITLES_FIX_VERSION, owesCreativePass, creativePass, smallImage, headlineReuseKey, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 import { barTitlesOwed, fixBarTitles } from './_bar-fix.js';
 import { fetchHomeText, fetchLandingText, ctaLabel } from './_copy-rules.js';
@@ -229,6 +229,18 @@ async function keepRoastCreative(id, rec, st) {
   rec.adCreativeUrl = url;
   await redis.set(`roast:report:${id}`, JSON.stringify(rec), { keepTtl: true });
   if (rec.email) { try { await redis.hdel(`roast:meta:v1:${String(rec.email).toLowerCase()}`, id); } catch (e) {} }
+}
+
+/* The headline call takes seconds while the page's other requests may save the same roast (body, titles): read it again and write
+   only the image-headline fields. */
+async function saveHeadlines(redis, id, rec) {
+  try {
+    const key = `roast:report:${id}`; const raw = await redis.get(key); const cur = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : null;
+    const to = cur && cur.result && cur.result.fix_kit ? cur : rec; const a = to.result.fix_kit; const b = rec.result.fix_kit;
+    for (const k of ['creative_headlines', 'creative_fix', 'creative_headlines_generated']) if (b[k] !== undefined) a[k] = b[k];
+    for (const k of ['creative_pass', 'creative_pass_ts', 'creative_pass_tries']) if (rec[k] !== undefined) to[k] = rec[k];
+    await redis.set(key, JSON.stringify(to), { ex: reportTtl(to) });
+  } catch (e) {}
 }
 
 export default async function handler(req, res) {
@@ -812,7 +824,9 @@ export default async function handler(req, res) {
         const _pv = process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.creativepass) === '1';
         /* a preview shares the database with production: there the pass runs only with ?creativepass=1, in memory, so a new
            CREATIVE_PASS_VERSION never rewrites a live roast before it is published */
-        if (((process.env.FIXKIT_LAZY === '1' && process.env.VERCEL_ENV === 'production') || _pv) && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])
+        /* ONLY WHEN SOMEONE OPENS THE FIXES TAB (30 Dec 2026, Marina on the cost): the page asks with ?headlines=1 when that tab is
+           on screen. Opening a report, its scores or its landing tab never pays for headlines nobody looks at. */
+        if (String(req.query && req.query.headlines) === '1' && ((process.env.FIXKIT_LAZY === '1' && process.env.VERCEL_ENV === 'production') || _pv) && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])
           && rec.result && owesCreativePass(rec)) {
           // Own daily counter and cap (the shared lazy counter was exhausted on 23 Dec 2026).
           const dk = 'usage:creativepass:' + new Date().toISOString().slice(0, 10);
@@ -826,10 +840,21 @@ export default async function handler(req, res) {
               if (!b64 && rec.adCreativeKey) {
                 try { const craw = await redis.get(`roast:creative:${id}`); const cc = craw ? (typeof craw === 'string' ? JSON.parse(craw) : craw) : null; if (cc && cc.b64) { b64 = cc.b64; mime = cc.type || mime; } } catch (e) {}
               }
-              const landingText = await fetchLandingText(rec.landingUrl, rec.website); // saved roasts do not keep it; the headline claims rest on it
-              const out = await creativePass({ ...rec, landingText }, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
-              _cp = { ran: true, ok: out.ok, err: out.err || null };
-              if (!_pv) { try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {} }
+              const rk = headlineReuseKey(rec, b64); let out = null;
+              try { const hit = rk ? await redis.get(rk) : null; const h = hit ? (typeof hit === 'string' ? JSON.parse(hit) : hit) : null; if (h && Array.isArray(h.options) && h.options.length) out = { ok: true, ...h, usage: { in: 0, out: 0 }, calls: 0 }; } catch (e) {}
+              if (!out) {
+                const landingText = await fetchLandingText(rec.landingUrl, rec.website); // saved roasts do not keep it; the headline claims rest on it
+                const small = await smallImage(b64, mime);
+                out = await creativePass({ ...rec, landingText }, { apiKey: process.env.ANTHROPIC_API_KEY, b64: small.b64, mime: small.mime });
+                if (out.ok && rk && !_pv) { try { await redis.set(rk, JSON.stringify({ headline_before: out.headline_before, options: out.options }), { ex: 60 * 60 * 24 * 90 }); } catch (e) {} }
+              }
+              _cp = { ran: true, ok: out.ok, err: out.err || null, calls: out.calls, usage: out.usage };
+              /* A roast that fails twice keeps the headlines it was created with: before, every open paid again. */
+              if (!out.ok && out.calls && !_pv) {
+                rec.creative_pass_tries = (rec.creative_pass_tries || 0) + 1; if (rec.creative_pass_tries >= 2) rec.creative_pass = CREATIVE_PASS_VERSION;
+                await saveHeadlines(redis, id, rec);
+              }
+              if (!_pv && out.calls) { try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {} }
               if (out.ok) {
                 const fk = rec.result.fix_kit;
                 /* The vision pass may return fewer than 3 valid options: keep the 3 the roast was created with (the creation
@@ -850,7 +875,7 @@ export default async function handler(req, res) {
                   fk.creative_fix.title_rects_usage = { in: (loc.usage && loc.usage.in) || 0, out: (loc.usage && loc.usage.out) || 0, model: loc.model || '', ...(loc.fellback ? { fellback: String(loc.fellback).slice(0, 80) } : {}) };
                   _cp.rects = loc.ok ? loc.rects.length : ('err:' + loc.err);
                 } catch (e) { fk.creative_fix.title_rects = []; }
-                if (!_pv) { try { await redis.set(`roast:report:${id}`, JSON.stringify(rec), { ex: reportTtl(rec) }); } catch (e) {} }
+                if (!_pv) await saveHeadlines(redis, id, rec);
               }
               console.log(`[AdRoast] creative-pass id=${id} ok=${out.ok} err=${out.err || ''} calls=${out.calls} tok_in=${out.usage && out.usage.in} tok_out=${out.usage && out.usage.out}`);
             } catch (e) { console.error('[AdRoast] creative-pass error', e && e.message); }

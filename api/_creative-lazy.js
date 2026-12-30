@@ -6,6 +6,7 @@
 // so it never runs again. Live product feature => the paid product API (not Max). Scores and every other
 // field stay untouched. Options come from the roast's own findings (ad copy, headline, CTA, the visual
 // description and the roast's visual/headline critique), never from outside facts.
+import crypto from 'crypto';
 import { fixKitLimits, adLen, brandsIn, CREATIVE_WORDS, creativeWordCount } from './_platform-rules.js';
 import { wordTrimTo, isDangling } from './_fixkit-lazy.js';
 import { bodyComplete, fitWholeSentences, fixAcronyms, checkCopy } from './_copy-pass.js';
@@ -227,13 +228,30 @@ export function owesCreativePass(rec) {
 /* THE WHOLE ROAST as text for the image headline (Marina 30 Dec 2026: "you should have into consideration the whole roast").
    Every score, finding, fix, the ad job, the ad-versus-landing gap and the next steps. Left out: the old image headlines
    (they would only be reworded) and internal data (rects, usage, debug). */
+/* 30 Dec 2026 19:16 (Marina on the $0.05: "Please do whatever you can because that's so fucking expensive"): every section stays,
+   each line cut to its first sentences (about half the tokens). */
+export const HEADLINE_COST = { landing: 2400, line: 170, small: 90, edge: 640 };
+const brief = (v, n) => { const t = String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n); const e = Math.max(c.lastIndexOf('. '), c.lastIndexOf('; ')); return e > n * 0.5 ? c.slice(0, e + 1) : c.slice(0, Math.max(c.lastIndexOf(' '), 1)); };
+/* The part of the landing the writer needs: how the page opens, then the sentences with a number or that share words with the ad,
+   the buyer and the roast, in page order. The checks below still read the FULL page. */
+export function landingForHeadline(text, about, max = HEADLINE_COST.landing) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim(); if (t.length <= max) return t;
+  const open = landingExcerpt(t, Math.round(max * 0.4)); const key = new Set(words(about));
+  const parts = (t.slice(open.length).match(/[^.!?]+[.!?]*\s*/g) || []).flatMap((x) => x.match(/.{1,260}(?:\s|$)/g) || []);
+  const scored = parts.map((x, i) => { const w = [...new Set(words(x))]; return { i, x: x.trim(), n: (/\d/.test(x) ? 2.5 : 0) + Math.min(4, w.filter((k) => key.has(k)).length) }; }).filter((x) => x.x.length > 20 && x.n > 0).sort((a, b) => b.n - a.n || a.i - b.i);
+  let left = max - open.length; const keep = [];
+  for (const x of scored) { if (x.x.length + 1 > left) continue; keep.push(x); left -= x.x.length + 1; if (left < 40) break; }
+  return [open, ...keep.sort((a, b) => a.i - b.i).map((x) => x.x)].join(' ');
+}
+
 export function wholeRoast(rec) {
   const r = rec.result || {}; const fk = r.fix_kit || {}; const lp = r.landing_page_roast || {}; const am = r.ad_landing_mismatch || {};
   const fc = r.fix_case || {}; const job = r.ad_job || {};
   const arr = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
-  const s = (v, n = 500) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
-  const line = (label, v) => (s(v) ? `${label}: ${s(v)}` : '');
+  const s = (v, n = HEADLINE_COST.line) => brief(v, n); const S = HEADLINE_COST.small;
+  const line = (label, v, n) => (s(v, n) ? `${label}: ${s(v, n)}` : '');
   const list = (label, a, f) => { const x = arr(a).map(f).filter(Boolean); return x.length ? `${label}:\n${x.map((t) => '- ' + t).join('\n')}` : ''; };
+  const flat = (label, a) => line(label, s(arr(a).map((x) => s(x, S)).join('; '), 320), 320); // short items on one line
   const sc = (v) => (v == null || v === '' ? '' : ` (${v}/10)`);
   return [
     `SCORES: ad ${r.overall_score ?? '?'}/10, landing ${lp.overall_score ?? '?'}/10, ad-landing match ${am.alignment_score ?? '?'}/10`,
@@ -242,18 +260,33 @@ export function wholeRoast(rec) {
     list('AD FINDINGS, weakest first', arr(r.issues).slice().sort((x, y) => (x.score ?? 10) - (y.score ?? 10)), (i) => `${s(i.title)}${sc(i.score)}: ${s(i.explanation)}`),
     list('Policy flags', r.policy_flags, (f) => s(f.detail)),
     'LANDING PAGE ROAST:',
-    ...[['Headline', 'headline'], ['Value prop', 'value_prop'], ['CTA', 'cta'], ['Trust', 'trust']].map(([n, k]) => (lp[k + '_feedback'] ? `- ${n}${sc(lp[k + '_score'])}: ${s(lp[k + '_feedback'])}` : '')),
-    list('Landing top issues', lp.top_issues, (t) => s(t)), list('Landing quick wins', lp.quick_wins, (t) => s(t)),
+    ...[['Headline', 'headline'], ['Value prop', 'value_prop'], ['CTA', 'cta'], ['Trust', 'trust']].map(([n, k]) => (lp[k + '_feedback'] ? `- ${n}${sc(lp[k + '_score'])}: ${s(lp[k + '_feedback'], 120)}` : '')),
+    flat('Landing top issues', lp.top_issues), flat('Landing quick wins', lp.quick_wins),
     line('AD VERSUS LANDING', am.verdict), line('Message match', am.message_match_issues),
-    list('Disconnects', am.disconnects, (d) => (typeof d === 'string' ? s(d) : `${s(d.problem)}. Fix: ${s(d.fix)}`)),
-    line('RECOMMENDED PATH', fc.note), line('Why the fix works', fk.rationale), line('Proposed post text (it will run above this image: never repeat it)', fk.body),
+    list('Disconnects', am.disconnects, (d) => (typeof d === 'string' ? s(d) : `${s(d.problem, S)}. Fix: ${s(d.fix, S)}`)),
+    line('RECOMMENDED PATH', s(fc.note, 100)), line('Why the fix works', fk.rationale), line('Proposed post text (it will run above this image: never repeat it)', fk.body),
     line('Proposed landing headline', fk.landing_page_headline), line('Proposed landing subhead', fk.landing_page_subhead),
-    list('NEXT STEPS', r.next_steps, (n) => `${s(n.step || n)}: ${s(n.detail)}`), list('EXPERIMENTS', r.experiments, (n) => `${s(n.title || n)}: ${s(n.description)}`),
-  ].filter(Boolean).join('\n').slice(0, 12000);
+    flat('NEXT STEPS', arr(r.next_steps).map((n) => n.step || n)), flat('EXPERIMENTS', arr(r.experiments).map((n) => n.title || n)),
+  ].filter(Boolean).join('\n').slice(0, 7000);
+}
+
+/* Vision is billed by pixels: 640 px on the long side reads a headline the same and costs a third. Any failure sends the original. */
+export async function smallImage(b64, mime, edge = HEADLINE_COST.edge) {
+  try {
+    const sharp = (await import('sharp')).default;
+    const out = await sharp(Buffer.from(String(b64 || '').replace(/^data:[^,]+,/, ''), 'base64'), { failOn: 'none' }).resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 88 }).toBuffer();
+    return out && out.length ? { b64: out.toString('base64'), mime: 'image/jpeg' } : { b64, mime };
+  } catch (e) { return { b64, mime }; }
+}
+/* Same ad image + same page + same company = same headlines: a repeat roast reuses the saved answer and pays nothing. */
+export function headlineReuseKey(rec, b64) {
+  const img = String(b64 || '').replace(/^data:[^,]+,/, ''); if (!img) return '';
+  const page = String(rec.landingUrl || rec.website || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/$/, '');
+  return 'cpass:v' + CREATIVE_PASS_VERSION + ':' + crypto.createHash('sha256').update([img, page, String(rec.company || '').toLowerCase(), rec.platform || ''].join('|')).digest('hex').slice(0, 32);
 }
 
 export async function creativePass(rec, { apiKey, model, b64, mime, effort, timeoutMs = 36000, totalMs = 38000 } = {}) {
-  const t0 = Date.now(); effort = effort || process.env.FIXKIT_IMAGE_HEADLINE_EFFORT || 'high'; // same thinking level as the ticket runs
+  const t0 = Date.now(); effort = effort || process.env.FIXKIT_IMAGE_HEADLINE_EFFORT || 'low'; // 30 Dec 2026: thinking was the largest cost; same model, compared on the five roasts
   model = model || process.env.FIXKIT_IMAGE_HEADLINE_MODEL || IMAGE_HEADLINE_MODEL;
   const r = rec.result || {}; const fk = r.fix_kit || {};
   const platform = rec.platform || r.platform || 'meta';
@@ -262,16 +295,18 @@ export async function creativePass(rec, { apiKey, model, b64, mime, effort, time
   if (!img) return { ok: false, err: 'noimage', usage: { in: 0, out: 0 } };
   const titles = (Array.isArray(fk.bar_headlines) ? fk.bar_headlines : []).map((x) => txt(x)).filter(Boolean);
   const roast = wholeRoast(rec);
-  const landing = landingExcerpt(rec.landingText, 5000);
+  const landing = landingExcerpt(rec.landingText, 5000); // what the checks read
+  const landingSent = landingForHeadline(landing, [rec.adCopy, rec.icp, roast].join(' ')); // what the model reads
   const sys = `You are a senior B2B copywriter rewriting the words printed ON an ad image. You see the ad exactly as it runs, its roast and the page it leads to. ${IMAGE_HEADLINE_STYLE(ANGLES)}
 
-Work in this order: (1) read today's headline off the image; (2) read the WHOLE roast (scores, every finding, the landing roast, the ad-landing gap, the recommended path, next steps) and say in one line what the image headline must repair for THIS buyer: weigh the lowest scores that words on the image can fix, keep what the roast says already works, and lead with what the landing page can back up so the click is not a surprise; (3) find in the landing text, the ad or the roast the concrete pain, the mechanism and the outcome; (4) write the 3 headlines, best first; (5) read each one alone, as someone scrolling who has never heard of the company: if they could not say who it helps and with what, or if it sounds like a sentence from a report, rewrite it.
-The roast tells you WHAT to fix, never what is true: its suggested numbers, timeframes and proof are ideas, so a fact or number comes only from the landing page or the ad. Never write the critique itself on the image. The 3 options repair different findings.
+Read today's headline off the image. From the WHOLE roast take what the image headline must repair for THIS buyer: the lowest scores that words on the image can fix, keeping what already works and leading with what the landing page backs up. Write 5 headlines, best first, each repairing a different finding with a concrete pain, mechanism or outcome from the inputs. Someone scrolling who has never heard of the company must be able to say who it helps and with what.
+The roast tells you WHAT to fix, never what is true: a fact or number comes only from the landing page or the ad. Never write the critique itself on the image. A line that shares most of its words with today's image headline, the title lines, the post text or another option is thrown away.
+Go straight to the answer: write the JSON without drafting or listing alternatives first.
 
-Return ONLY JSON: {"headline_before":"the main headline printed on the image, verbatim, or empty when there is none","critique":"<=20 words","options":[{"angle":"one of ${ANGLES.join('|')}","text":"...","source":"the exact phrase of the landing, the ad or the roast it rests on, copied","fixes":"the roast finding it repairs, named with its score","score":1-10,"why":"<=16 words: what it fixes versus today's headline"}]} with 3 options, 3 different angles. "score" is how well it would stop and inform this buyer: be strict, only return lines you would score 7 or more.`;
+Return ONLY JSON, no other text: {"headline_before":"the main headline printed on the image, verbatim, or empty when there is none","options":[{"angle":"one of ${ANGLES.join('|')}","text":"...","source":"4 to 10 words copied exactly from the landing, the ad or the roast","score":1-10,"why":"<=12 words: what it fixes versus today's headline"}]} with 5 options, 5 different angles, none naming another company or tool. "score" is how well it would stop and inform this buyer: be strict, only return lines you would score 7 or more.`;
   const user = `Advertiser: ${rec.company || ''} on ${platform}.
-Buyer (ICP): ${String(rec.icp || '').slice(0, 700)}
-Post text above the image: ${String(rec.adCopy || '').slice(0, 700)}
+Buyer (ICP): ${brief(rec.icp, 420)}
+Post text above the image: ${String(rec.adCopy || '').slice(0, 500)}
 Title lines under the image (do not repeat them): ${titles.join(' | ') || '(none)'}
 Button: ${fk.button_cta || rec.adCta || ''}
 
@@ -279,13 +314,13 @@ THE WHOLE ROAST:
 ${roast || '(none)'}
 
 LANDING PAGE TEXT (the source of claims):
-${landing || '(not readable: use only the ad and the roast, invent nothing)'}`;
+${landingSent || '(not readable: use only the ad and the roast, invent nothing)'}`;
   const call = async (extra) => {
     const left = totalMs - (Date.now() - t0); if (left < 6000) return { err: 'notime' }; // the page has 60 s in all
     const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), Math.min(timeoutMs, left));
     try {
       const resp = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-        body: JSON.stringify({ model, max_tokens: 8000, ...(/-5-[56]|fable/.test(String(model)) ? { output_config: { effort } } : { thinking: { type: 'disabled' } }), system: [{ type: 'text', text: sys }],
+        body: JSON.stringify({ model, max_tokens: 4000, ...(/-5-[56]|fable/.test(String(model)) ? { output_config: { effort } } : { thinking: { type: 'disabled' } }), system: [{ type: 'text', text: sys }],
           messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: mime || rec.adScreenshotType || 'image/jpeg', data: img } }, { type: 'text', text: user + (extra || '') }] }] }), signal: ctrl.signal });
       const data = await resp.json();
       const t = Array.isArray(data && data.content) ? data.content.filter((b) => b && b.type === 'text').map((b) => b.text).join('\n') : '';
@@ -325,7 +360,7 @@ ${landing || '(not readable: use only the ad and the roast, invent nothing)'}`;
       if (!grounded(x.source, before)) continue;
       { const w = words(text); const b = new Set(words(fk.body)); if (w.length && w.filter((x) => b.has(x)).length / w.length >= 0.7) continue; } // the roast's own new post text runs above the image
       if (/[\u2013\u2014]/.test(text) || brandsIn(text, { company, knownBrands: third }).length) continue;
-      opts.push({ angle, text, score, fixes: String(x.fixes || '').replace(/\s+/g, ' ').trim().slice(0, 140), why: String(x.why || '').replace(/\s+/g, ' ').trim().slice(0, 110) });
+      opts.push({ angle, text, score, why: String(x.why || '').replace(/\s+/g, ' ').trim().slice(0, 110) });
     }
     return { before, opts };
   };
@@ -333,20 +368,17 @@ ${landing || '(not readable: use only the ad and the roast, invent nothing)'}`;
   if (res.data && res.data.usage) { usage.in += res.data.usage.input_tokens || 0; usage.out += res.data.usage.output_tokens || 0; }
   if (!res.obj) return { ok: false, err: res.err || (res.data && res.data.error && res.data.error.message) || 'nojson', usage, calls };
   let c = clean(res.obj);
-  if (c.opts.length < 3) {
-    const retry = await call(`\nYour first answer had only ${c.opts.length} valid options. Some were too close to today's image headline ("${c.before}"), the Title lines, the proposed post text or each other, or too short or too long (6 to 12 words, at most 76 characters), or they were only a question, or their source was not in the inputs. Return all 3 again, each clearly different.`); calls++;
+  /* One second try, only when fewer than 2 lines survive the checks (a full second call for one missing line doubled the cost;
+     the empty slot keeps the headline the roast was created with, see roast-view.js). */
+  if (c.opts.length < 2) {
+    const retry = await call(`\nYour first answer had only ${c.opts.length} valid options. The others were too close to today's image headline ("${c.before}"), the Title lines, the proposed post text or each other, or too short or too long (6 to 12 words, at most 76 characters), or only a question, or their source was not in the inputs. Return 5 new ones, each clearly different.`); calls++;
     if (retry.data && retry.data.usage) { usage.in += retry.data.usage.input_tokens || 0; usage.out += retry.data.usage.output_tokens || 0; }
     if (retry.obj) { const c2 = clean(retry.obj); const all = c.opts.slice(); // keep the good ones of the first answer and add the new angles
-      for (const o of c2.opts) if (all.length < 3 && !all.some((k) => k.angle === o.angle || similar(k.text, o.text))) all.push(o);
+      for (const o of c2.opts) if (!all.some((k) => k.angle === o.angle || similar(k.text, o.text))) all.push(o);
       c = { before: c.before || c2.before, opts: all }; }
   }
-  if (c.opts.length < 1) {
-    const retry2 = await call(`\nStill only ${c.opts.length} valid options. Give 3 options with 3 different angles from ${ANGLES.join(', ')}, each different from "${c.before}" and from each other, each scored 6 or more, 6 to 12 words.`); calls++;
-    if (retry2.data && retry2.data.usage) { usage.in += retry2.data.usage.input_tokens || 0; usage.out += retry2.data.usage.output_tokens || 0; }
-    if (retry2.obj) { const c3 = clean(retry2.obj); if (c3.opts.length >= c.opts.length) c = { before: c3.before || c.before, opts: c3.opts }; }
-  }
   if (c.opts.length < 1) return { ok: false, err: 'fewvalid', usage, calls, before: c.before };
-  return { ok: true, headline_before: c.before, options: c.opts, usage, calls };
+  return { ok: true, headline_before: c.before, options: c.opts.slice(0, 3), usage, calls };
 }
 
 
