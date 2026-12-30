@@ -17,7 +17,10 @@
     var ua = n.userAgent || '';
     if (!ua || BOT.test(ua) || n.webdriver) return;
     // RB2B's "Test script on website" button opens adroast.in?verifyge=true: load at once so it can verify.
-    if (/[?&]verifyge=true(&|$)/.test(location.search)) {
+    // The app tidies the address bar before this deferred script runs, so also read the URL the page was opened with.
+    var opened = '';
+    try { opened = w.performance.getEntriesByType('navigation')[0].name; } catch (e) {}
+    if (/[?&]verifyge=true(&|#|$)/.test(location.search) || /[?&]verifyge=true(&|#|$)/.test(opened)) {
       var v = d.createElement('script');
       v.async = true;
       v.src = 'https://ddwl4m2hdecbv.cloudfront.net/b/' + ID + '/' + ID + '.js.gz';

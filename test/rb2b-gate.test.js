@@ -4,7 +4,7 @@ assert.equal = (a, b, m) => assert(a === b, (m || '') + ' expected ' + b + ' got
 const src = readFile('rb2b-gate.js');
 const CHROME = 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 
-function run({ ua = CHROME, id = 'ABCDEF123456', tz = 'America/Chicago', webdriver = false, cookie = '', interact = true, store = {}, search = '', host = 'www.adroast.in', choose = null, gpc = false, referrer = '' } = {}) {
+function run({ ua = CHROME, id = 'ABCDEF123456', tz = 'America/Chicago', webdriver = false, cookie = '', interact = true, store = {}, search = '', host = 'www.adroast.in', choose = null, gpc = false, referrer = '', opened = '' } = {}) {
   const loaded = [], timers = [], listeners = [], buttons = [];
   let box = null;
   const el = (tag) => ({ tag, style: {}, setAttribute() {}, appendChild(c) { if (c.tag === 'button') buttons.push(c); }, remove() {} });
@@ -18,6 +18,7 @@ function run({ ua = CHROME, id = 'ABCDEF123456', tz = 'America/Chicago', webdriv
     clearTimeout: (i) => { if (timers[i - 1]) timers[i - 1].f = () => {}; },
     Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: tz }) }) },
   };
+  win.performance = { getEntriesByType: () => [{ name: opened }] };
   win.window = win;
   const names = ['window', 'location', 'navigator', 'document', 'localStorage', 'setTimeout', 'clearTimeout', 'Intl'];
   new Function(...names, src.replace("'__RB2B_ID__'", `'${id}'`))(win, win.location, win.navigator, win.document, win.localStorage, win.setTimeout, win.clearTimeout, win.Intl);
@@ -49,6 +50,7 @@ assert.equal(run({ tz: 'Europe/Paris', choose: 'Accept' }).loaded, 1);
 assert.equal(run({ choose: 'Opt out' }).loaded, 0);
 assert.equal(run({ search: '?verifyge=true&ec_b2b=x', tz: 'Asia/Ho_Chi_Minh', interact: false }).loaded, 1); // RB2B verifier
 assert.equal(run({ search: '?verifyge=true', ua: 'Googlebot', interact: false }).loaded, 0);
+assert.equal(run({ opened: 'https://www.adroast.in/?verifyge=true&ec_b2b=x', tz: 'Asia/Ho_Chi_Minh', interact: false }).loaded, 1);
 const human = run();
 assert.equal(human.loaded, 1);
 assert.equal(run({ store: human.store }).loaded, 0);           // once per browser
