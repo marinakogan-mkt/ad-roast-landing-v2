@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad roast tool for B2B ads: get your ads roasted</title>
+<meta name="description" content="A free ad roast for B2B teams. AdRoast.in scores your live LinkedIn, Google and Meta ads against your buyer, checks the landing page, and gives you the rewrite. See real roasts first.">
+<link rel="canonical" href="https://www.adroast.in/tools/ad-roast-tool">
+<meta name="author" content="Marina Kogan">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdRoast">
+<meta property="og:title" content="Ad roast tool for B2B ads: get your ads roasted">
+<meta property="og:description" content="A free ad roast for B2B teams. AdRoast.in scores your live LinkedIn, Google and Meta ads against your buyer, checks the landing page, and gives you the rewrite. See real roasts first.">
+<meta property="og:url" content="https://www.adroast.in/tools/ad-roast-tool">
+<meta property="og:image" content="https://www.adroast.in/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/teardowns/roast.css">
+<style>
+.audit-form{display:flex;gap:10px;margin-top:22px;max-width:560px}
+.audit-form input[type=text]{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.audit-form input[type=text]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.audit-form .btn{border:none;cursor:pointer;font:inherit;font-weight:700;white-space:nowrap}
+.audit-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.logos{display:flex;flex-wrap:wrap;gap:10px}
+.logo-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 9px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.logo-chip:hover{text-decoration:none;border-color:var(--blue-line);color:var(--blue-ink)}
+.logo-chip img{width:24px;height:24px;object-fit:contain;border-radius:6px;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.stat span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:5px}
+.stats-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top}
+.tbl th{font-weight:700}
+.tblwrap{overflow-x:auto}
+.note-q{display:block;margin-top:5px;font-size:13.5px;color:var(--muted);font-style:italic}
+@media (max-width:640px){.audit-form{flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}}
+.prose ul{padding-left:20px;margin:10px 0}.prose li{margin:7px 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an ad roast?", "acceptedAnswer": {"@type": "Answer", "text": "An ad roast is direct, specific criticism of a real ad, with the fix for each problem. A useful one judges the ad against the buyer it is meant for, not against the reviewer's taste."}}, {"@type": "Question", "name": "Can I roast my LinkedIn ads for free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The first audit on AdRoast.in is free and needs no card. It covers LinkedIn, Google and Meta ads."}}, {"@type": "Question", "name": "Is AdRoast.in the same as adroast.ai?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are unrelated. AdRoast.in audits live B2B ads and landing pages against the buyer. AdRoast.ai generates Meta ads."}}, {"@type": "Question", "name": "Does the roast include a rewrite?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A full roast includes replacement copy for the ad or for the landing page, depending on which side needs it."}}, {"@type": "Question", "name": "How much does it cost after the first one?", "acceptedAnswer": {"@type": "Answer", "text": "The first audit is free with no card. Starter is $29 a month for one company and 25 roasts. Pro is $79 a month for up to five companies and 100 roasts."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AdRoast","alternateName":["Ad Roast","AdRoast.in"],"url":"https://www.adroast.in/","logo":"https://www.adroast.in/apple-touch-icon.png","disambiguatingDescription":"Not affiliated with adroast.ai, an unrelated AI generator of Meta ads. AdRoast (adroast.in) audits live B2B LinkedIn, Google and Meta ads against the buyer; it does not generate ads.","founder":{"@type":"Person","name":"Marina Kogan","url":"https://www.adroast.in/about"}}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt="AdRoast" width="24" height="24">AdRoast<span class="slash">/</span><span class="sub">Ad roast tool</span></a><a class="btn btn-primary cta" href="/?library=1">Roast your ads free</a></div></header>
+<main>
+<div class="wrap hero">
+<span class="eyebrow">&#128293; Ad roast</span>
+<h1>The ad roast tool for B2B ads</h1>
+<p class="lede">An ad roast is blunt feedback on a real ad: what a buyer would ignore, what they would not believe, and what to write instead. AdRoast.in does it for B2B ads and the landing pages behind them. The first one is free.</p>
+<form class="audit-form" action="/board" method="get">
+<input type="text" name="site" placeholder="yourcompany.com" aria-label="Website" autocomplete="url" inputmode="url" required>
+<button class="btn btn-primary" type="submit">Roast my ads</button>
+</form>
+<p class="audit-note">No card. Works on a competitor's website too.</p>
+</div>
+
+<div class="wrap section">
+<h2 class="stitle">The short answer</h2>
+<div class="prose"><p>Use AdRoast.in if you sell to businesses and want to know whether your ads speak to the person who signs. Paste a website and you get your live ads scored from 0 to 10 against that buyer. Open one and you get the full roast: the weak spots, the landing page check and the rewritten copy.</p>
+<p><strong>AdRoast.in is not adroast.ai.</strong> The names are close and the companies are unrelated. AdRoast.ai generates Meta ads. AdRoast.in judges the B2B ads you already run.</p></div>
+</div>
+
+<div class="wrap section">
+<h2 class="stitle">What a real roast sounds like</h2>
+<div class="prose"><p>These lines come from our published roasts. Each links to the full one.</p></div>
+<div class="fixes">
+<div class="fix"><div class="n">6</div><p><strong><a href="/teardowns/cycode">Cycode</a>, on the headline.</strong> "Reads like a garbled Yoda quote." The fix: name the category the four analysts rank them in.</p></div>
+<div class="fix"><div class="n">5</div><p><strong><a href="/teardowns/monday">monday.com</a>, on the image.</strong> "The image sells panic, not the save." The fix: show the product catching the risk.</p></div>
+<div class="fix"><div class="n">4</div><p><strong><a href="/teardowns/orca-security">Orca Security</a>, on a 99.9% stat.</strong> "A big number with no source." The fix: add the telemetry behind it, which Orca already has.</p></div>
+<div class="fix"><div class="n">3</div><p><strong><a href="/teardowns/snyk">Snyk</a>, on the landing page.</strong> "The guide is not on the page." The fix: send the click to a page built around the guide.</p></div>
+</div>
+<p class="stats-note">The number is the score out of 10 for that finding. Ads and pages are as they were when each roast was run.</p>
+</div>
+
+<div class="wrap section">
+<h2 class="stitle">What gets roasted</h2>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Part</th><th>The question</th></tr></thead><tbody>
+<tr><td>Headline</td><td>Would your buyer know this is for them in one read?</td></tr>
+<tr><td>Visual</td><td>Does the image support the words, or tell a different story?</td></tr>
+<tr><td>Benefit</td><td>What changes for the buyer, in terms they can picture?</td></tr>
+<tr><td>Trust</td><td>Is there a customer, a number or a source behind the claim?</td></tr>
+<tr><td>Call to action</td><td>Is the ask clear and the right size for this moment?</td></tr>
+<tr><td>Landing page</td><td>Does the first screen keep the ad's promise?</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="wrap section">
+<h2 class="stitle">Roast one ad, or all of them</h2>
+<div class="prose"><ul><li><strong>All your live ads:</strong> paste your website and see them ranked, so you know which one to fix first.</li><li><strong>One ad that is not live yet:</strong> give AdRoast the ad and its landing page before you spend on it.</li><li><strong>Inside Claude:</strong> connect <a href="/mcp">AdRoast for Claude</a> and ask for a roast in the chat.</li></ul>
+<p>AdRoast judges the message, not the bidding. It has no access to your spend or results, and it needs a landing page it can read.</p></div>
+</div>
+
+<div class="wrap section">
+<h2 class="stitle">Questions</h2>
+<div class="prose">
+<p><strong>What is an ad roast?</strong> An ad roast is direct, specific criticism of a real ad, with the fix for each problem. A useful one judges the ad against the buyer it is meant for, not against the reviewer's taste.</p>
+<p><strong>Can I roast my LinkedIn ads for free?</strong> Yes. The first audit on AdRoast.in is free and needs no card. It covers LinkedIn, Google and Meta ads.</p>
+<p><strong>Is AdRoast.in the same as adroast.ai?</strong> No. They are unrelated. AdRoast.in audits live B2B ads and landing pages against the buyer. AdRoast.ai generates Meta ads.</p>
+<p><strong>Does the roast include a rewrite?</strong> Yes. A full roast includes replacement copy for the ad or for the landing page, depending on which side needs it.</p>
+<p><strong>How much does it cost after the first one?</strong> The first audit is free with no card. Starter is $29 a month for one company and 25 roasts. Pro is $79 a month for up to five companies and 100 roasts.</p>
+</div>
+</div>
+
+<div class="wrap"><div class="band"><h2>Get your ads roasted</h2><p>Paste your website and see which ads your buyer would scroll past. First roast free, no card.</p><a class="btn btn-red" href="/?library=1">Audit my ads free &rarr;</a></div></div>
+
+<div class="wrap section">
+<h2 class="stitle">Keep reading</h2>
+<div class="grid">
+<a class="tcard" href="/teardowns"><div class="tcard-top"><div class="tcard-badge" style="background:#0a66c2">E</div><div><div class="tcard-co">Examples</div></div></div><h3>Read the full roasts</h3><p>Real B2B ads and landing pages, scored with the fixes.</p><div class="foot">Open<span class="go">&rarr;</span></div></a>
+<a class="tcard" href="/tools/ad-landing-page-match-checker"><div class="tcard-top"><div class="tcard-badge" style="background:#0a66c2">T</div><div><div class="tcard-co">Tool</div></div></div><h3>Check if your ad matches your landing page</h3><p>The check most ad reviews skip.</p><div class="foot">Open<span class="go">&rarr;</span></div></a>
+</div>
+</div>
+</main>
+<footer class="foot-bar"><div class="wrap"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)"><img src="/apple-touch-icon.png" alt="AdRoast" width="18" height="18" style="border-radius:5px;display:block">AdRoast</span><span class="sep">/</span><span>Ad audits for B2B teams by Marina Kogan</span><span class="foot-links"><a href="/guides">All guides</a><a href="/teardowns">Teardowns</a><a href="/boards">Live ad boards</a><a href="/?library=1">Roast your ads</a></span></div></footer>
+</body>
+</html>

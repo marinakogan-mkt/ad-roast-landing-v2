@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AdRoast for Claude: MCP connector</title>
-<meta name="description" content="Connect AdRoast to Claude and roast B2B ads and landing pages from a conversation: score an ad against its buyer, pull a company's live ads, and read saved reports.">
+<title>Claude connector to audit LinkedIn ads and landing pages | AdRoast</title>
+<meta name="description" content="Connect AdRoast to Claude and audit B2B ads in the chat: pull a company's live LinkedIn, Google and Meta ads, score them against the buyer, and check the landing page. Setup, prompts and limits.">
 <link rel="canonical" href="https://www.adroast.in/mcp">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AdRoast">
@@ -16,14 +16,23 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/teardowns/roast.css">
 <style>.prose code{background:rgba(127,127,127,.15);padding:1px 6px;border-radius:4px;font-size:.92em}.prose pre{background:rgba(127,127,127,.12);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Claude audit my LinkedIn ads?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with a connector. With AdRoast connected, give Claude your website and it can pull your live ads, score each one against your buyer and list the weakest first."}}, {"@type": "Question", "name": "How do I audit a competitor's LinkedIn ads with Claude?", "acceptedAnswer": {"@type": "Answer", "text": "Connect AdRoast and give Claude the competitor's website. Ads in the public libraries are visible to anyone, so no access is needed. You see the message and its fit with their buyer, not their results."}}, {"@type": "Question", "name": "Can I ask Claude to roast my ad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Give it the landing page address and the ad copy or image. AdRoast scores both and returns the issues in order, with a link to the full report."}}, {"@type": "Question", "name": "Does the connector read my ad account or CRM?", "acceptedAnswer": {"@type": "Answer", "text": "No. It has no access to Campaign Manager, Google Ads, Meta Ads Manager or your CRM."}}]}</script>
 </head>
 <body>
 <header class="bar"><div class="bar-in"><a class="brand" href="/guides"><img src="/apple-touch-icon.png" alt="AdRoast" width="24" height="24">AdRoast<span class="slash">/</span><span class="sub">Claude connector</span></a><a class="btn btn-primary cta" href="/?library=1">Roast your ads free</a></div></header>
 <main>
 <div class="wrap hero">
 <span class="eyebrow">&#128268; MCP connector</span>
-<h1>AdRoast for Claude</h1>
-<p class="lede">Roast B2B ads and the landing pages behind them without leaving Claude. Ask Claude to score an ad against its buyer, pull a company's live LinkedIn and Google ads worst first, or open a report you already ran.</p>
+<h1>Claude connector to audit your LinkedIn ads and landing pages</h1>
+<p class="lede">Roast B2B ads and the landing pages behind them without leaving Claude. Ask Claude to score an ad against its buyer, pull a company's live LinkedIn, Google and Meta ads worst first, or open a report you already ran.</p>
+</div>
+
+<div class="wrap section">
+<h2 class="stitle">The short answer</h2>
+<div class="prose">
+<p>AdRoast is a connector that lets Claude audit ads it could not otherwise see or score. Claude can pull a company's live ads from the public ad libraries, rank them against that company's buyer, and roast one ad together with its landing page. You do not connect an ad account.</p>
+<p><strong>It is the message half of the job.</strong> It does not read your spend, clicks, conversions or CRM. If you want Claude to report on those, use a connector that links to your ad accounts, and use AdRoast for what the ads say.</p>
+</div>
 </div>
 
 <div class="wrap section">
@@ -50,7 +59,7 @@
 <p class="stitle">Tools</p>
 <div class="prose">
 <p><strong>roast_ad</strong> (writes a report): scores an ad and its landing page against the buyer it should reach. Give it the <code>landing_url</code>, plus the ad image URL and/or ad copy if you have them, and either the <code>icp</code> or the company <code>website</code> so AdRoast can infer the buyer. It returns the overall score, the ICP mismatch, ranked issues, the landing page score, a recommendation, and a link to the full report. If there is no readable landing page, or no buyer can be inferred, it asks for that instead of guessing.</p>
-<p><strong>list_live_ads</strong> (read only): give it a company website and it pulls that company's live LinkedIn and Google ads, scores each one against the inferred buyer, and lists them worst first with the fix for each.</p>
+<p><strong>list_live_ads</strong> (read only): give it a company website and it pulls that company's live LinkedIn, Google and Meta ads, scores each one against the inferred buyer, and lists them worst first with the fix for each.</p>
 <p><strong>get_report</strong> (read only): opens a saved roast by its report id, the id in an <code>adroast.in/?id=...</code> link.</p>
 </div>
 </div>
@@ -58,9 +67,32 @@
 <div class="wrap section">
 <p class="stitle">Try asking</p>
 <div class="prose">
-<p>"Pull semgrep.dev's live ads and tell me which one wastes the most budget."</p>
+<p>"Pull semgrep.dev's live ads and tell me which one misses its buyer the most."</p>
 <p>"Roast this LinkedIn ad. Landing page https://example.com/demo, the copy is: ... It targets heads of AppSec at Series B SaaS."</p>
 <p>"Open report abc123 and turn the fixes into three new headlines."</p>
+</div>
+</div>
+
+<div class="wrap section">
+<h2 class="stitle">Audit a competitor's LinkedIn ads with Claude</h2>
+<div class="prose">
+<ol style="padding-left:20px">
+<li>Ask: "List the live ads for [competitor website] and tell me who they seem to be written for."</li>
+<li>Then: "Which of these make the same promise we do? Here is our positioning: ..."</li>
+<li>Then: "Take the strongest one and roast it with its landing page."</li>
+<li>Finish with: "What does their buyer still not get an answer to? Draft three headlines for us that answer it."</li>
+</ol>
+<p>The first and third steps use AdRoast. The other two are Claude reasoning over what came back, so check them against what you know.</p>
+</div>
+</div>
+
+<div class="wrap section">
+<h2 class="stitle">Questions</h2>
+<div class="prose">
+<p><strong>Can Claude audit my LinkedIn ads?</strong> Yes, with a connector. With AdRoast connected, give Claude your website and it can pull your live ads, score each one against your buyer and list the weakest first.</p>
+<p><strong>How do I audit a competitor's LinkedIn ads with Claude?</strong> Connect AdRoast and give Claude the competitor's website. Ads in the public libraries are visible to anyone, so no access is needed. You see the message and its fit with their buyer, not their results.</p>
+<p><strong>Can I ask Claude to roast my ad?</strong> Yes. Give it the landing page address and the ad copy or image. AdRoast scores both and returns the issues in order, with a link to the full report.</p>
+<p><strong>Does the connector read my ad account or CRM?</strong> No. It has no access to Campaign Manager, Google Ads, Meta Ads Manager or your CRM.</p>
 </div>
 </div>
 
