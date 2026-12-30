@@ -933,20 +933,22 @@
           <div className={'kd-wipe ' + className} style={{ position: 'relative', overflow: 'hidden', background: '#fff' }}>
             <div className="kd-lay">{after}</div>
             <div className="kd-lay" style={{ clipPath: 'inset(0 ' + (100 - cut) + '% 0 0)', WebkitClipPath: 'inset(0 ' + (100 - cut) + '% 0 0)', transition: tr }}>{before}</div>
-            <span className="kd-tag" style={{ left: 10, background: '#dc2626', opacity: cut > 25 ? 1 : 0 }}>Before</span>
-            <span className="kd-tag" style={{ right: 10, background: '#0a66c2', opacity: cut < 75 ? 1 : 0 }}>After</span>
             <div aria-hidden="true" className="kd-edge" style={{ left: cut + '%', transition: anim ? 'left 1.7s cubic-bezier(.6,0,.2,1)' : 'none' }}><i>{'\u2194'}</i></div>
             <input type="range" min="4" max="96" value={Math.max(4, Math.min(96, cut))} onChange={(e) => onCut(+e.target.value)} aria-label={label} className="kd-range" />
+            <span className="kd-ba">{[['Before', 96, '#dc2626', cut >= 50], ['After', 4, '#0a66c2', cut < 50]].map(([l, v, c, on]) => <button key={l} type="button" onClick={() => onCut(v, true)} aria-pressed={on} style={{ background: on ? c : 'transparent' }}>{l}</button>)}</span>
           </div>);
       };
       const RoastEmbed = () => {
-        const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // Reduce Motion on (Marina's own Mac has it): nothing moves by itself. It opens on the Fix Kit, and "Play the demo" runs the full tour on request.
+        const calm = typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const [opted, setOpted] = useState(false);
+        const reduce = calm && !opted;
         const box = React.useRef(null), scr = React.useRef(null), pane = React.useRef(null), tabsRef = React.useRef(null);
         const [auto, setAuto] = useState(false);
         const [mine, setMine] = useState(false);          // the visitor took over
-        const [view, setView] = useState('home');          // home | loading | report
+        const [view, setView] = useState(calm ? 'report' : 'home');          // home | loading | report
         const [typed, setTyped] = useState(reduce ? SITE : '');
-        const [tab, setTab] = useState('score');
+        const [tab, setTab] = useState(calm ? 'fixes' : 'score');
         const [open, setOpen] = useState(0);
         const [copied, setCopied] = useState(-1);
         const [done, setDone] = useState({});
@@ -965,17 +967,19 @@
         const slide = (k) => { const t = tabsRef.current, e = t && t.querySelector('[data-kd="' + k + '"]'); if (e && t.scrollWidth > t.clientWidth) t.scrollTo({ left: e.offsetLeft - (t.clientWidth - e.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); };
         const toPane = () => { const s = scr.current, p = pane.current, t = tabsRef.current; if (s && p && t) s.scrollTo({ top: p.offsetTop - t.offsetHeight - 14, behavior: reduce ? 'auto' : 'smooth' }); };
         const sweep = (p) => { setPiece(p); if (reduce) { setCut(4); return; } setAnim(false); setCut(100); later(900, () => { setAnim(true); setCut(4); }); };
-        const swap = (set, i) => { set(i); setAnim(true); setCut(4); };
+        const swap = (set, i) => { set(i); setAnim(!reduce); setCut(4); };
         const show = (k, jump) => { if (k === 'fixes') { setIm(0); setTi(0); setLh(0); sweep('ad'); } setTab(k); setView('report'); if (k === 'issues') setOpen(0); if (jump) setTimeout(() => { toPane(); slide(k); }, 60); };
-        const take = () => { if (mine) return; clear(); setAuto(false); setMine(true); setCur(null); setAnim(true); setCut(4); setTyped(SITE); if (view === 'loading') setView('report'); };
+        const take = () => { if (mine) return; clear(); setAuto(false); setMine(true); setCur(null); if (!reduce) { setAnim(true); setCut(4); } setTyped(SITE); if (view === 'loading') setView('report'); };
         const run = () => { setView('loading'); setTimeout(() => { setTab('score'); setView('report'); if (scr.current) scr.current.scrollTop = 0; later(1300, () => { toPane(); setTick((n) => n + 1); }); }, reduce ? 0 : 900); };
-        const restart = () => { clear(); setMine(false); setDone({}); setCopied(-1); setView('home'); setTab('score'); setTyped(''); if (reduce) { setTyped(SITE); return; } setAuto(false); setTimeout(() => setAuto(true), 30); };
+        const restart = () => { clear(); setMine(false); setDone({}); setCopied(-1); setView('home'); setTab('score'); setTyped(''); if (reduce) { setTyped(SITE); setView('report'); setTab('fixes'); setPiece('ad'); setIm(0); setTi(0); setLh(0); setCut(4); return; } setAuto(false); setTimeout(() => setAuto(true), 30); };
+        const play = () => { clear(); setOpted(true); setMine(false); setCut(4); setAuto(true); };
+        useEffect(() => { if (calm && scr.current && pane.current && tabsRef.current) scr.current.scrollTop = pane.current.offsetTop - tabsRef.current.offsetHeight - 14; }, []);
         // start when it scrolls into view, pause when it leaves
         useEffect(() => {
           if (reduce || mine || !box.current || typeof IntersectionObserver === 'undefined') return;
           const io = new IntersectionObserver((es) => es.forEach((e) => setAuto(e.isIntersecting)), { threshold: 0.35 });
           io.observe(box.current); return () => io.disconnect();
-        }, [mine]);
+        }, [mine, opted]);
         // the self-playing tour
         useEffect(() => {
           if (!auto || mine) return;
@@ -999,7 +1003,7 @@
             later(36000, loop);
           };
           loop(); return clear;
-        }, [auto, mine]);
+        }, [auto, mine, opted]);
         const pick = (n) => { take(); show(SECTIONS[n] === 'scores' ? 'score' : SECTIONS[n], true); };
         const active = view === 'report' ? ['score', 'issues', 'landing', 'fixes'].indexOf(tab) : -1;
         const col = (v) => v >= 7 ? '#0a66c2' : v >= 5 ? '#d97706' : '#dc2626';
@@ -1037,7 +1041,7 @@
               </button>);
             const head = (s) => <div style={{ fontSize: 13, fontWeight: 600, color: '#6b7280', margin: '0 0 6px' }}>{s}</div>;
             const chips = (id, list, cur, set) => <div className="flex sm:hidden" style={{ gap: 6, marginBottom: 10 }}>{list.map((l, i) => <button key={l} data-kd={id + i} onClick={() => swap(set, i)} aria-pressed={cur === i} style={{ flex: '1 1 auto', minHeight: 40, borderRadius: 10, border: '1px solid ' + (cur === i ? '#0a66c2' : '#e5e7eb'), background: cur === i ? '#f0f6fd' : '#fff', color: cur === i ? '#0a66c2' : '#4b5563', fontSize: 12.5, fontWeight: 600, lineHeight: 1.2, padding: '4px 8px', cursor: 'pointer' }}>{l}</button>)}</div>;
-            const isAfter = cut < 50, drag = (v) => { setAnim(false); setCut(v); };
+            const isAfter = cut < 50, drag = (v, a) => { setAnim(!!a && !reduce); setCut(v); };
             return (
               <div className="kd-in" style={{ border: '1px solid #bcd6f2', borderRadius: 16, background: '#fff', overflow: 'hidden', boxShadow: '0 14px 34px -22px rgba(10,102,194,.55)' }}>
                 <div className="flex flex-wrap items-center justify-between" style={{ gap: 8, padding: '10px 14px', borderBottom: '1px solid #eef1f6' }}>
@@ -1094,7 +1098,7 @@
         };
         return (
           <div className="reveal max-w-4xl mx-auto">
-            <style>{`.kd-in{animation:kdin .35s ease both}@keyframes kdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.kd-grow{animation:kdg .8s cubic-bezier(.2,.75,.25,1) both;transform-origin:left}@keyframes kdg{from{transform:scaleX(0)}to{transform:none}}.kd-row{transition:border-color .15s,box-shadow .15s}.kd-row:hover,.kd-tab:hover{border-color:#0a66c2!important;box-shadow:0 6px 16px -8px rgba(10,102,194,.4)}.kd button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.kd-spin{width:44px;height:44px;border-radius:99px;border:4px solid #dbe8f7;border-top-color:#0a66c2;animation:kds .8s linear infinite}@keyframes kds{to{transform:rotate(360deg)}}.kd-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:640px){.kd-tabs{display:flex;overflow-x:auto;margin:0 -14px;padding-left:14px!important;padding-right:14px!important}.kd-tab{flex:0 0 118px}}.kd-lay{position:absolute;inset:0}.kd-lay,.kd-zoom{container-type:inline-size}.kd-fill{width:100%;height:100%;object-fit:cover;display:block}.kd-sq{aspect-ratio:1/1}.kd-page{aspect-ratio:100/80}.kd-page .kd-edge i{top:76%}.kd-zoom{position:absolute;left:0;top:0;width:138%;transform:translateY(-6.3%)}.kd-zoom img{width:100%;height:auto;display:block;max-width:none}.kd-shade{position:absolute;left:0;right:6.7%;top:42%;height:42%;background:linear-gradient(180deg,rgba(24,18,14,0),rgba(24,18,14,.5) 35%,rgba(24,18,14,.35) 80%,rgba(24,18,14,0))}.kd-adtxt{position:absolute;left:7%;width:60%;bottom:18%;color:#fff;font-size:6.1cqw;line-height:1.14;letter-spacing:-.01em}.kd-adtxt span{display:block;margin-top:2.6cqw;font-size:4.3cqw}.kd-lptxt{position:absolute;left:3.6cqw;top:19.6cqw;width:33.8cqw;height:28.6cqw;background:#fff;padding-left:.8cqw;color:#111827}.kd-lptxt div div{font-size:3.3cqw;line-height:1.16;letter-spacing:-.02em}.kd-lptxt p{margin:1.3cqw 0 0;font-size:1.42cqw;line-height:1.5;width:30cqw}.kd-tag{position:absolute;top:10px;z-index:2;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;transition:opacity .4s;pointer-events:none}.kd-edge{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(10,102,194,.35),0 0 22px 5px rgba(10,102,194,.5);z-index:2;pointer-events:none}.kd-edge i{position:absolute;top:32%;left:50%;width:30px;height:30px;margin:-15px;border-radius:99px;background:#0a66c2;color:#fff;font-style:normal;font-size:15px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}.kd-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}.kd-wipe:focus-within{outline:3px solid #93c5fd;outline-offset:-3px}.kd-kit{display:grid;gap:16px;padding:14px;align-items:start}.kd-kit-ad{grid-template-columns:minmax(0,310px) minmax(0,1fr)}.kd-kit-lp{grid-template-columns:minmax(0,1fr) minmax(0,236px)}@media(max-width:640px){.kd-kit-ad,.kd-kit-lp{grid-template-columns:minmax(0,1fr)}.kd-page{aspect-ratio:1/1}.kd-zoom{width:215%}}@media(prefers-reduced-motion:reduce){.kd-in,.kd-grow,.kd-spin{animation:none}}`}</style>
+            <style>{`.kd-in{animation:kdin .35s ease both}@keyframes kdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.kd-grow{animation:kdg .8s cubic-bezier(.2,.75,.25,1) both;transform-origin:left}@keyframes kdg{from{transform:scaleX(0)}to{transform:none}}.kd-row{transition:border-color .15s,box-shadow .15s}.kd-row:hover,.kd-tab:hover{border-color:#0a66c2!important;box-shadow:0 6px 16px -8px rgba(10,102,194,.4)}.kd button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.kd-spin{width:44px;height:44px;border-radius:99px;border:4px solid #dbe8f7;border-top-color:#0a66c2;animation:kds .8s linear infinite}@keyframes kds{to{transform:rotate(360deg)}}.kd-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:640px){.kd-tabs{display:flex;overflow-x:auto;margin:0 -14px;padding-left:14px!important;padding-right:14px!important}.kd-tab{flex:0 0 118px}}.kd-lay{position:absolute;inset:0}.kd-lay,.kd-zoom{container-type:inline-size}.kd-fill{width:100%;height:100%;object-fit:cover;display:block}.kd-sq{aspect-ratio:1/1}.kd-page{aspect-ratio:100/80}.kd-page .kd-edge i{top:76%}.kd-zoom{position:absolute;left:0;top:0;width:138%;transform:translateY(-6.3%)}.kd-zoom img{width:100%;height:auto;display:block;max-width:none}.kd-shade{position:absolute;left:0;right:6.7%;top:42%;height:42%;background:linear-gradient(180deg,rgba(24,18,14,0),rgba(24,18,14,.5) 35%,rgba(24,18,14,.35) 80%,rgba(24,18,14,0))}.kd-adtxt{position:absolute;left:7%;width:60%;bottom:18%;color:#fff;font-size:6.1cqw;line-height:1.14;letter-spacing:-.01em}.kd-adtxt span{display:block;margin-top:2.6cqw;font-size:4.3cqw}.kd-lptxt{position:absolute;left:3.6cqw;top:19.6cqw;width:33.8cqw;height:28.6cqw;background:#fff;padding-left:.8cqw;color:#111827}.kd-lptxt div div{font-size:3.3cqw;line-height:1.16;letter-spacing:-.02em}.kd-lptxt p{margin:1.3cqw 0 0;font-size:1.42cqw;line-height:1.5;width:30cqw}.kd-ba{position:absolute;top:8px;left:8px;z-index:4;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(17,24,39,.82)}.kd-ba button{border:0;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:5px 11px;cursor:pointer;transition:background .3s}.kd-page .kd-ba{left:auto;right:8px}.kd-edge{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(10,102,194,.35),0 0 22px 5px rgba(10,102,194,.5);z-index:2;pointer-events:none}.kd-edge i{position:absolute;top:32%;left:50%;width:30px;height:30px;margin:-15px;border-radius:99px;background:#0a66c2;color:#fff;font-style:normal;font-size:15px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}.kd-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y}.kd-wipe:focus-within{outline:3px solid #93c5fd;outline-offset:-3px}.kd-kit{display:grid;gap:16px;padding:14px;align-items:start}.kd-kit-ad{grid-template-columns:minmax(0,310px) minmax(0,1fr)}.kd-kit-lp{grid-template-columns:minmax(0,1fr) minmax(0,236px)}@media(max-width:640px){.kd-kit-ad,.kd-kit-lp{grid-template-columns:minmax(0,1fr)}.kd-page{aspect-ratio:1/1}.kd-zoom{width:215%}}.kd-still .kd-in,.kd-still .kd-grow,.kd-still .kd-spin{animation:none}`}</style>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
               {STEPS.map((s, n) => {
                 const on = active === n;
@@ -1110,11 +1114,12 @@
                   </button>);
               })}
             </div>
-            <div ref={box} id="klaviyo-demo" className="kd rounded-2xl overflow-hidden border border-gray-200 bg-white" style={{ position: 'relative', boxShadow: '0 28px 70px -28px rgba(11,15,26,.36)' }} onPointerDown={take} onKeyDown={take} onWheel={take}>
+            <div ref={box} id="klaviyo-demo" className={"kd " + (reduce ? "kd-still " : "") + "rounded-2xl overflow-hidden border border-gray-200 bg-white"} style={{ position: 'relative', boxShadow: '0 28px 70px -28px rgba(11,15,26,.36)' }} onPointerDown={take} onKeyDown={take} onWheel={take}>
               <div className="flex items-center gap-1.5 px-3.5 border-b border-gray-100 bg-gray-50" style={{ height: 40 }}>
                 <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#f87171' }} /><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#fbbf24' }} /><span className="w-2.5 h-2.5 rounded-full" style={{ background: '#34d399' }} />
                 <span className="ml-3 truncate" style={{ fontSize: 13, color: '#6b7280', flex: 1 }}>{view === 'report' ? 'adroast.in/report · Klaviyo' : 'adroast.in'}</span>
-                {mine && <button onClick={(e) => { e.stopPropagation(); restart(); }} onPointerDown={(e) => e.stopPropagation()} style={{ fontSize: 13, fontWeight: 600, color: '#0a66c2', background: 'none', border: 0, cursor: 'pointer', padding: '8px 4px' }}>Start over</button>}
+                {reduce && <button onClick={(e) => { e.stopPropagation(); play(); }} onPointerDown={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()} style={{ fontSize: 13, fontWeight: 600, color: '#fff', background: '#0a66c2', border: 0, borderRadius: 99, cursor: 'pointer', padding: '6px 14px', whiteSpace: 'nowrap' }}>{'\u25B6'} Play the demo</button>}
+                {mine && !reduce && <button onClick={(e) => { e.stopPropagation(); restart(); }} onPointerDown={(e) => e.stopPropagation()} style={{ fontSize: 13, fontWeight: 600, color: '#0a66c2', background: 'none', border: 0, cursor: 'pointer', padding: '8px 4px' }}>Start over</button>}
               </div>
               <div ref={scr} style={{ height: 'min(80vh, 680px)', overflowY: 'auto', position: 'relative', overscrollBehavior: 'auto' }}>
                 {view === 'home' && <div className="flex flex-col items-center justify-center text-center" style={{ height: '100%', padding: '0 20px' }}>
