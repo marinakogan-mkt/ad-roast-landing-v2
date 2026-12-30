@@ -1,0 +1,170 @@
+{
+ "meta": {
+  "slug": "mailchimp-google",
+  "name": "Mailchimp",
+  "domain": "mailchimp.com",
+  "initial": "M",
+  "badge_color": "#b8860b",
+  "platform": "google",
+  "platform_label": "Google",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "116d46f0",
+  "ad_img": "roast",
+  "lp_url": "https://mailchimp.com/resources/best-color-palette-generator-tools-online/",
+  "logo_url": "https://www.adroast.in/api/icp?logo=mailchimp.com",
+  "title": "Mailchimp Google ad teardown: five tools promised, a color lesson first",
+  "meta_desc": "A teardown of a Mailchimp Google Search ad: it promises five color palette tools, and the page opens with an article on color and branding. Ad 6/10, match 4/10.",
+  "og_desc": "The ad promises five tools. They start halfway down the page.",
+  "keywords": "mailchimp google ads, mailchimp ad teardown, google search ads teardown, landing page message match",
+  "card_desc": "The first screen shows none of the five. They start about halfway down the article.",
+  "related": [
+   {
+    "slug": "mailchimp",
+    "name": "Mailchimp on Meta",
+    "q": "An ad about revenue. A page about pricing plans."
+   },
+   {
+    "slug": "semrush",
+    "name": "Semrush",
+    "q": "Keyword data in the ad. An article after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "Google does not show where the click goes. The page shown is the one saved with this roast, captured again on December 30, 2026. Mailchimp updated it on December 14, after the roast."
+ },
+ "voice": {
+  "hook": [
+   "The Mailchimp ad on Google promises five color tools, and the page opens with a lesson on color"
+  ],
+  "lede": {
+   "works": "The ad headline says plainly what you get.",
+   "leaks": "The five tools start about halfway down the page."
+  },
+  "findings": [
+   {
+    "tag": "ad",
+    "good": true,
+    "score": 8,
+    "title": "The headline says what it is",
+    "what": "“Best Color Palette Generator Tools Online” needs no translation for someone looking for a tool.",
+    "fix": "Keep it."
+   },
+   {
+    "tag": "ad",
+    "good": false,
+    "score": 5,
+    "title": "Five tools, none of them named",
+    "what": "The description says “Here are 5 of the best” and stops there.",
+    "fix": "Name two of the tools in the description, so the promise is specific before the click."
+   },
+   {
+    "tag": "page",
+    "good": false,
+    "score": 4,
+    "title": "The first screen has no tools",
+    "what": "It repeats the ad’s line, then the article starts on how colors affect people and brands.",
+    "fix": "Put the five tools on the first screen and move the color theory below them."
+   },
+   {
+    "tag": "page",
+    "good": false,
+    "score": 3,
+    "title": "Nothing shows how the tools were picked",
+    "what": "Each tool gets a short paragraph. We found no ratings and no side by side table.",
+    "fix": "Add a small table: what each tool does best, and a rating."
+   },
+   {
+    "tag": "page",
+    "good": false,
+    "score": 4,
+    "title": "The sign up has no link to the task",
+    "what": "A “Sign up” block sits inside the article and does not say what it gives someone who came for a color palette.",
+    "fix": "Tie the button to the task, or offer something about brand colors."
+   }
+  ],
+  "scorecard": [
+   {
+    "label": "Headline Clarity",
+    "score": 8,
+    "note": "“Best Color Palette Generator Tools Online” is clear and literal, close to what someone searching for a tool would type."
+   },
+   {
+    "label": "CTA Friction",
+    "score": 7,
+    "note": "No button is normal for a Google text ad. For a content offer, a soft click is the right size of ask."
+   },
+   {
+    "label": "Visual-Copy Match",
+    "score": 7,
+    "note": "It is a text result, and the description promises “5 of the best” tools, which fits the headline."
+   },
+   {
+    "label": "Benefit Specificity",
+    "score": 5,
+    "note": "The ad promises five tools and names none of them."
+   },
+   {
+    "label": "Trust Signals",
+    "score": 4,
+    "note": "No ratings and no numbers in the ad text. The Mailchimp name is the only credibility signal."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is Mailchimp’s Google ad good?",
+    "a": "The ad scores 6/10. The headline is clear and literal. It loses points because it promises five tools and names none."
+   },
+   {
+    "q": "What is wrong with the landing page?",
+    "a": "The order. The reader came for five tools and gets an article on color first. The landing page scores 4/10, and so does the match with the ad."
+   },
+   {
+    "q": "What would you change first?",
+    "a": "The first screen. Show the five tools there, then explain color theory for the people who want to keep reading."
+   }
+  ]
+ },
+ "roast": {
+  "report_id": "116d46f0",
+  "overall_score": 6,
+  "landing_page_score": 4,
+  "alignment_score": 4,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 8,
+    "explanation": "Headline matches a plausible search query directly: 'Best Color Palette Generator Tools Online'. Clear and literal, exactly what high-intent searchers expect to click."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 7,
+    "explanation": "No CTA button in a text ad is normal for Google Search. This is a content/lead-magnet offer, so a soft click-through is appropriate, not friction."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 7,
+    "explanation": "Plain text search result with no creative mismatch risk. Description promises '5 of the best' tools, matching the listicle framing searchers expect."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 5,
+    "explanation": "The ad promises 5 specific tools, but the scraped page content shown is generic color theory explainer text, not an actual tool list or comparison."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 4,
+    "explanation": "No named tools, ratings, or numeric proof in the ad text itself. Mailchimp brand name is the only credibility signal present in copy."
+   }
+  ]
+ }
+}
