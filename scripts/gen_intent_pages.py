@@ -48,6 +48,35 @@ def table(head, rows):
             + "".join("<tr>" + "".join("<td>%s</td>" % c for c in r) + "</tr>" for r in rows) + "</tbody></table></div>")
 
 
+SCORE_CSS = """<style>
+.scores{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 26px;margin-top:18px}
+.scores-cap{display:flex;justify-content:space-between;gap:12px;padding:14px 0 12px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.scores ul{list-style:none;margin:0;padding:0}
+.score-row{--tone:var(--blue);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 84px;gap:8px 28px;align-items:center;padding:18px 0;border-top:1px solid var(--line-2)}
+.score-row.mid{--tone:var(--amber)}
+.score-row.low{--tone:var(--red)}
+.score-row b{display:block;font-size:17px;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.score-row .ask{display:block;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.score-track{height:10px;border-radius:999px;background:var(--line-2);overflow:hidden}
+.score-track i{display:block;height:100%;border-radius:999px;background:var(--tone)}
+.score-num{text-align:right;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--tone);white-space:nowrap;font-variant-numeric:tabular-nums}
+.score-num small{font-size:14px;font-weight:700;letter-spacing:0;color:var(--muted)}
+@media (max-width:640px){.scores{padding:4px 18px}.score-row{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}.score-track{grid-column:1/-1;grid-row:2}}
+</style>"""
+
+
+def score_card(items):
+    """The five averages as bars. Blue from 6, amber from 5, red under 5."""
+    rows = "".join(
+        '<li class="score-row%s"><div><b>%s</b><span class="ask">%s</span></div>'
+        '<div class="score-track" aria-hidden="true"><i style="width:%d%%"></i></div>'
+        '<div class="score-num">%s<small>/10</small></div></li>'
+        % ("" if v >= 6 else " mid" if v >= 5 else " low", name, ask, round(v * 10), v)
+        for (name, ask), v in zip(items, AVG))
+    return ('<div class="scores"><div class="scores-cap"><span>What it asks</span><span>Average in our teardowns</span></div>'
+            '<ul>%s</ul></div>' % rows)
+
+
 def match_table(ids):
     return table(["Company", "Ad", "Ad-to-page match", "What happens after the click", "Source"],
                  [(co(i), "%d/10" % EX[i][2], "<strong>%d/10</strong>" % EX[i][4], EX[i][5], rep(i)) for i in ids])
@@ -67,17 +96,17 @@ DATA = ("Does it need access to my ad account?", "No. AdRoast reads the public a
 
 PAGES = [
     dict(
-        path="tools/linkedin-ad-analyzer", sub="Ad analyzer", eye="Free tool", cta="Analyze my ads",
+        path="tools/linkedin-ad-analyzer", uses="score_card", sub="Ad analyzer", eye="Free tool", cta="Analyze my ads",
         title="Free LinkedIn ad analyzer: score any live ad", h1="Free LinkedIn ad analyzer",
         desc="Paste a website and get its live LinkedIn ads scored 0 to 10. Open one for headline, CTA, visual, benefit and trust scores. No Campaign Manager access.",
         lede="A LinkedIn ad analyzer reads an ad and tells you what is weak in it. Paste a website and AdRoast scores the live ads behind it. Open one and you get five scores, the reason for each, and the rewrite.",
         secs=[
-            ("The five things a report scores", table(["Score", "What it asks", "Average in our teardowns"], [
-                ("Headline clarity", "Can a cold reader say what this is after one line?", "%s/10" % AVG[0]),
-                ("CTA friction", "Is the next step clear, and the right size for a stranger?", "%s/10" % AVG[1]),
-                ("Visual-copy match", "Do the image and the text sell the same idea?", "%s/10" % AVG[2]),
-                ("Benefit specificity", "Is there an outcome the buyer can repeat to their boss?", "%s/10" % AVG[3]),
-                ("Trust signals", "Is there a customer, a number or a source?", "%s/10" % AVG[4])]) + NOTE),
+            ("The five things a report scores", score_card([
+                ("Headline clarity", "Can a cold reader say what this is after one line?"),
+                ("CTA friction", "Is the next step clear, and the right size for a stranger?"),
+                ("Visual-copy match", "Do the image and the text sell the same idea?"),
+                ("Benefit specificity", "Is there an outcome the buyer can repeat to their boss?"),
+                ("Trust signals", "Is there a customer, a number or a source?")]) + NOTE),
             ("One ad, analyzed", prose(
                 "%s’s ad opens on a pain ops leads recognize: the team’s best AI workflows live in one person’s head. Headline clarity scores 7. Then the screenshot pitches a different feature, so visual-copy match drops to 4. A demo workspace stands where a customer could be, so trust scores 3." % co("445928fa"),
                 "The ad scores 6/10 overall. The headline can stay. The image and the proof are the work. You can open the full %s." % rep("445928fa"))),
@@ -325,7 +354,7 @@ if __name__ == "__main__":
     foot = re.search(r'<footer class="foot-bar">.*?</footer>', base, re.S).group(0)
     for p in PAGES:
         os.makedirs(p["path"], exist_ok=True)
-        open(p["path"] + "/index.html", "w", encoding="utf-8").write(render(p, style, foot))
+        open(p["path"] + "/index.html", "w", encoding="utf-8").write(render(p, style + (SCORE_CSS if "score_card" in p.get("uses", "") else ""), foot))
         u = "https://www.adroast.in/" + p["path"]
         add("sitemap.xml", u + "<", "  <url>\n    <loc>%s</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n" % u, "</urlset>")
         add("llms.txt", u, "- [%s](%s): %s\n" % (p["h1"], u, p["desc"]), "\n## About")

@@ -37,6 +37,20 @@
 .tblwrap{overflow-x:auto}
 .note-q{display:block;margin-top:5px;font-size:13.5px;color:var(--muted);font-style:italic}
 @media (max-width:640px){.audit-form{flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}}
+</style><style>
+.scores{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 26px;margin-top:18px}
+.scores-cap{display:flex;justify-content:space-between;gap:12px;padding:14px 0 12px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.scores ul{list-style:none;margin:0;padding:0}
+.score-row{--tone:var(--blue);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 84px;gap:8px 28px;align-items:center;padding:18px 0;border-top:1px solid var(--line-2)}
+.score-row.mid{--tone:var(--amber)}
+.score-row.low{--tone:var(--red)}
+.score-row b{display:block;font-size:17px;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.score-row .ask{display:block;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.score-track{height:10px;border-radius:999px;background:var(--line-2);overflow:hidden}
+.score-track i{display:block;height:100%;border-radius:999px;background:var(--tone)}
+.score-num{text-align:right;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--tone);white-space:nowrap;font-variant-numeric:tabular-nums}
+.score-num small{font-size:14px;font-weight:700;letter-spacing:0;color:var(--muted)}
+@media (max-width:640px){.scores{padding:4px 18px}.score-row{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}.score-track{grid-column:1/-1;grid-row:2}}
 </style>
 <style>.h2s{margin:0 0 12px}@media (max-width:1010px){.wrap.hero,.wrap.section{padding-left:22px;padding-right:22px}}@media (max-width:640px){.tbl{min-width:560px}.audit-form .btn{justify-content:center;padding:14px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AdRoast", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://www.adroast.in/tools/linkedin-ad-analyzer", "description": "Paste a website and get its live LinkedIn ads scored 0 to 10. Open one for headline, CTA, visual, benefit and trust scores. No Campaign Manager access.", "offers": {"@type": "Offer", "name": "First roast free", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "name": "Marina Kogan", "url": "https://www.adroast.in/about"}}</script>
@@ -57,7 +71,7 @@
 </div>
 <div class="wrap section">
 <h2 class="h2s">The five things a report scores</h2>
-<div class="tblwrap"><table class="tbl"><thead><tr><th>Score</th><th>What it asks</th><th>Average in our teardowns</th></tr></thead><tbody><tr><td>Headline clarity</td><td>Can a cold reader say what this is after one line?</td><td>6.5/10</td></tr><tr><td>CTA friction</td><td>Is the next step clear, and the right size for a stranger?</td><td>5.6/10</td></tr><tr><td>Visual-copy match</td><td>Do the image and the text sell the same idea?</td><td>6.5/10</td></tr><tr><td>Benefit specificity</td><td>Is there an outcome the buyer can repeat to their boss?</td><td>5.5/10</td></tr><tr><td>Trust signals</td><td>Is there a customer, a number or a source?</td><td>4.5/10</td></tr></tbody></table></div><p class="stats-note">Counted from 11 saved AdRoast roasts behind our public teardowns. A small sample of known brands, not a benchmark. Scores measure message, not spend or results.</p>
+<div class="scores"><div class="scores-cap"><span>What it asks</span><span>Average in our teardowns</span></div><ul><li class="score-row"><div><b>Headline clarity</b><span class="ask">Can a cold reader say what this is after one line?</span></div><div class="score-track" aria-hidden="true"><i style="width:65%"></i></div><div class="score-num">6.5<small>/10</small></div></li><li class="score-row mid"><div><b>CTA friction</b><span class="ask">Is the next step clear, and the right size for a stranger?</span></div><div class="score-track" aria-hidden="true"><i style="width:56%"></i></div><div class="score-num">5.6<small>/10</small></div></li><li class="score-row"><div><b>Visual-copy match</b><span class="ask">Do the image and the text sell the same idea?</span></div><div class="score-track" aria-hidden="true"><i style="width:65%"></i></div><div class="score-num">6.5<small>/10</small></div></li><li class="score-row mid"><div><b>Benefit specificity</b><span class="ask">Is there an outcome the buyer can repeat to their boss?</span></div><div class="score-track" aria-hidden="true"><i style="width:55%"></i></div><div class="score-num">5.5<small>/10</small></div></li><li class="score-row low"><div><b>Trust signals</b><span class="ask">Is there a customer, a number or a source?</span></div><div class="score-track" aria-hidden="true"><i style="width:45%"></i></div><div class="score-num">4.5<small>/10</small></div></li></ul></div><p class="stats-note">Counted from 11 saved AdRoast roasts behind our public teardowns. A small sample of known brands, not a benchmark. Scores measure message, not spend or results.</p>
 </div>
 <div class="wrap section">
 <h2 class="h2s">One ad, analyzed</h2>
