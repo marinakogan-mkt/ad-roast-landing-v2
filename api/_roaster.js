@@ -6,6 +6,7 @@
    Underscore file = not a Vercel function (the Hobby plan is at its function limit). */
 import { promises as dns } from 'dns';
 import { PLACEHOLDER_LOCALPARTS } from './_email.js';
+import { verify } from './_verify.js';
 
 // Placeholder LinkedIn slugs people type to get past a required field.
 export const LI_PLACEHOLDER_SLUGS = new Set([
@@ -25,7 +26,8 @@ const slug = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g,
    Two kinds of answer. A HARD no is only for text nobody would give as the truth (abc, test, asdf, aaaa,
    yourname). Anything that merely could not be confirmed is a SOFT no: we ask once, and pressing Next again
    accepts it, marked "unconfirmed" in Marina's email. A failed or slow lookup never stops anyone.
-   All of it is free: our own lists plus DNS. Nothing is looked up on LinkedIn. */
+   All of it is free: our own lists, DNS, and opening the public profile and website (api/_verify.js). The one
+   lookup that refuses is LinkedIn itself answering that the profile does not exist. */
 const JUNK_WORDS = new Set(['test', 'tests', 'testing', 'abc', 'abcd', 'abcde', 'asdf', 'asd', 'asdfg', 'asdfgh', 'qwe', 'qwer', 'qwerty', 'zxcv', 'xxx', 'xyz', 'aaa', 'null', 'undefined', 'blah', 'lorem', 'ipsum']);
 function junk(word) {
   return JUNK_WORDS.has(word) || /^(.)\1{2,}$/.test(word) || /^(.{2,4})\1{2,}$/.test(word) || /^(abc|test|asdf|qwerty)\d+$/.test(word) || /^(asdf|qwer|zxcv|hjkl)[a-z]*$/.test(word) || /^12345?\d*$/.test(word);
@@ -131,10 +133,19 @@ export function roasterChecks(p, email) {
   }
   if (p.linkedin) {
     let id = p.linkedin.split('/in/')[1] || ''; try { id = decodeURIComponent(id); } catch (e) {}
-    const s = slug(id);
-    out.linkedin = first && last && s.includes(first) && s.includes(last) ? 'matches the name they gave (profile not opened)' : 'unconfirmed (the link does not contain their full name)';
+    const s = slug(id), seen = p.verified && p.verified.linkedin === true && p.verified.linkedinName;
+    if (seen) out.linkedin = nameOnProfile(p.name, seen) ? `verified: the profile exists and the name on it is ${seen}` : `the profile exists but it belongs to ${seen}, not the name they gave`;
+    else out.linkedin = first && last && s.includes(first) && s.includes(last) ? 'matches the name they gave (profile not opened)' : 'unconfirmed (the link does not contain their full name)';
   }
   return out;
+}
+
+// Every word of the shorter name is on the profile: "Maya Lindgren" and "Maya R. Lindgren, MBA" agree.
+function nameOnProfile(given, seen) {
+  const w = (v) => String(v || '').split(/[\s,.-]+/).map(slug).filter((x) => x.length > 1);
+  const a = w(given), b = w(seen);
+  if (!a.length || !b.length) return String(given || '').trim() === String(seen || '').trim();
+  return a.every((x) => b.includes(x)) || b.every((x) => a.includes(x));
 }
 
 export function roasterComplete(p) { return !!p && ROASTER_FIELDS.every((f) => !!p[f]); }
@@ -151,6 +162,7 @@ export async function readRoaster(redis, email) {
   const out = {};
   for (const f of ROASTER_FIELDS) out[f] = p[f] || '';
   out.checks = roasterChecks(p, email);
+  if (p.verified) out.verified = { linkedin: p.verified.linkedin === true && nameOnProfile(p.name, p.verified.linkedinName), website: p.verified.site === true ? p.site : '' };
   if (!out.name && p.google) out.suggest = { name: p.google };
   return out;
 }
@@ -178,7 +190,20 @@ export async function saveRoaster(redis, email, answers, { resolver } = {}) {
       let found = { site: '', known: false };
       try { found = await findSite(c.value, email, resolver); } catch (e) {}
       next.site = found.site;
+      // A site we only guessed from the name says nothing about them, so it is not opened and never counts.
+      const own = found.site && (asDomain(c.value) || found.site === workDomain(email));
+      next.verified = { ...next.verified, site: own ? (await verify(redis, norm(email), 'site', found.site)).ok : null };
       if (!found.site && found.known) soft = asDomain(c.value) ? "We couldn't find that website. Check the spelling, or press Next again if it's right." : "We couldn't find a website for that company. Type it like acme.com, or press Next again if the name is right.";
+    }
+    if (f === 'linkedin') {
+      const known = next.linkedin === c.value && next.verified && next.verified.linkedin === true;
+      if (!known) {
+        const li = await verify(redis, norm(email), 'linkedin', c.value);
+        if (li.ok === false) return { ok: false, field: f, error: "LinkedIn says that profile doesn't exist. Open your profile and copy the address again." };
+        next.verified = { ...next.verified, linkedin: li.ok, linkedinName: li.name || '' };
+      }
+      const seen = next.verified.linkedinName;
+      if (seen && next.name && !nameOnProfile(next.name, seen)) soft = `That profile belongs to ${seen}. Paste your own, or press the button again if it's right.`;
     }
     if (soft && !confirm) return { ok: false, field: f, error: soft, soft: true };
     next[f] = c.value; n++;

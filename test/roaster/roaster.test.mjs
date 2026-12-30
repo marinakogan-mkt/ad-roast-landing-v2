@@ -25,6 +25,7 @@ const MODEL = {
 const roast = (await import('../../api/roast.js')).default;
 const auth = (await import('../../api/auth.js')).default;
 const { cleanRoasterField, moveRoaster, rememberGoogleName, readRoaster } = await import('../../api/_roaster.js');
+const { probes, checkLinkedIn, checkSite, isPublicIp, CAPS } = await import('../../api/_verify.js');
 const { Redis } = await import('./redis-mem.mjs');
 const cookieName = (await import('../../api/auth/_allowlist.js')).buildSessionCookie('T').split('=')[0];
 
@@ -39,7 +40,7 @@ async function call(fn, { body, headers = {}, query = {}, method = 'POST' } = {}
 const asUser = { cookie: `${cookieName}=tok` };
 const save = (body, headers = asUser) => call(auth, { body, headers, query: { action: 'roaster-profile' } });
 
-beforeEach(() => { STORE.clear(); calls.length = 0; ctl.down = false; DNS.timeout = false; STORE.set('auth:session:tok', { email: EMAIL, mode: 'roast' }); STORE.set('roast:apikey:ak_live_1', EMAIL); });
+beforeEach(() => { probes.linkedin = async () => ({ ok: null }); probes.site = async () => ({ ok: null }); STORE.clear(); calls.length = 0; ctl.down = false; DNS.timeout = false; STORE.set('auth:session:tok', { email: EMAIL, mode: 'roast' }); STORE.set('roast:apikey:ak_live_1', EMAIL); });
 
 test('first website roast stops and asks, before any fetch or token spend', async () => {
   const r = await call(roast, { body: PAYLOAD, headers: asUser });
@@ -147,4 +148,55 @@ test('the alert email carries who, every input and the scores, from the payload 
   const board = build(data, { source: 'ad-library', offerType: 'other', platform: 'linkedin' }, '');
   assert.match(board.message, /OFFER: not asked on a board roast/);
   assert.match(build({ overall_score: 5 }, {}, '').message, /ROASTED BY: -\n/); // never throws on a bare result
+});
+
+test('verified: a real profile and website are stored and reach the alert; fakes are refused or marked', async () => {
+  let opened = 0;
+  probes.linkedin = async (u) => { opened++; return u.endsWith('/nobody-here') ? { ok: false } : { ok: true, name: 'Maya R. Lindgren' }; };
+  probes.site = async (d) => ({ ok: d === 'acme.com' });
+  await save({ company: 'acme.com' }); await save({ name: 'Maya Lindgren' });
+  assert.equal((await save({ linkedin: 'linkedin.com/in/nobody-here', confirm: true })).code, 400); // cannot be confirmed through
+  assert.equal((await save({ linkedin: FULL.linkedin })).code, 200);
+  let p = await readRoaster(new Redis(), EMAIL);
+  assert.deepEqual(p.verified, { linkedin: true, website: 'acme.com' });
+  assert.match(p.checks.linkedin, /^verified: the profile exists and the name on it is Maya R\. Lindgren/);
+  await save({ name: 'Bob Stone' });
+  let r = await save({ linkedin: FULL.linkedin });
+  assert.equal(r.body.soft, true); assert.match(r.body.error, /belongs to Maya R\. Lindgren/);
+  assert.equal((await save({ linkedin: FULL.linkedin, confirm: true })).code, 200);
+  assert.equal(opened, 2); // an already verified link is not opened again
+  p = await readRoaster(new Redis(), EMAIL);
+  assert.equal(p.verified.linkedin, false); assert.match(p.checks.linkedin, /not the name they gave/);
+  await save({ company: 'Acme' }); // a guessed site is never "verified"
+  assert.equal((await readRoaster(new Redis(), EMAIL)).verified.website, '');
+});
+
+test('daily caps: over the limit nothing is opened and nobody is blocked', async () => {
+  let opened = 0; probes.linkedin = async () => { opened++; return { ok: true, name: 'Maya Lindgren' }; };
+  for (let i = 0; i < CAPS.user + 3; i++) assert.equal((await save({ linkedin: 'linkedin.com/in/maya-lindgren-' + i })).code, 200);
+  assert.equal(opened, CAPS.user);
+  assert.equal((await readRoaster(new Redis(), EMAIL)).verified.linkedin, false);
+});
+
+test('reading the pages: 999 is unknown, 404 is no, redirects stay on LinkedIn, private addresses are refused', async () => {
+  const page = '<meta property="og:title" content="Maya Lindgren - CMO at Acme | LinkedIn"><link rel="canonical" href="https://www.linkedin.com/in/mayalindgren">';
+  const g = (status, body = '', location = '') => async () => ({ status, body, location });
+  assert.deepEqual(await checkLinkedIn(FULL.linkedin, g(200, page)), { ok: true, name: 'Maya Lindgren' });
+  assert.equal((await checkLinkedIn(FULL.linkedin, g(999))).ok, null);
+  assert.equal((await checkLinkedIn(FULL.linkedin, g(200, 'Sign in'))).ok, null);
+  assert.equal((await checkLinkedIn(FULL.linkedin, g(404))).ok, false);
+  for (const to of ['https://www.linkedin.com/authwall', 'https://evil.com/in/x']) assert.equal((await checkLinkedIn(FULL.linkedin, g(302, '', to))).ok, null);
+  assert.equal((await checkSite('acme.com', g(403))).ok, true);
+  assert.equal((await checkSite('acme.com', g(500))).ok, null);
+  assert.equal((await checkSite('acme.com', g(200, 'This domain is for sale'))).ok, null);
+  assert.equal((await checkSite('acme.com', g(302, '', 'https://169.254.169.254/'))).ok, null);
+  assert.equal((await checkSite('gone.com', async () => { throw Object.assign(new Error('x'), { code: 'ENOTFOUND' }); })).ok, false);
+  for (const ip of ['127.0.0.1', '10.1.1.1', '169.254.169.254', '::1', '::ffff:10.0.0.1', 'fd00::1', '2002:7f00:1::']) assert.equal(isPublicIp(ip), false, ip);
+  for (const ip of ['8.8.8.8', '2606:4700::1111']) assert.equal(isPublicIp(ip), true, ip);
+});
+
+test('the alert says what is verified, and no LinkedIn account or Unipile is used', () => {
+  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  assert.ok(html.includes("VERIFIED: Email ${ent.email ? 'yes' : 'no'} | LinkedIn profile ${seen.linkedin ? 'yes' : 'no'} | Website"));
+  assert.doesNotMatch(readFileSync(new URL('../../api/_verify.js', import.meta.url), 'utf8'), /UNIPILE_|unipile\.com|process\.env/);
 });
