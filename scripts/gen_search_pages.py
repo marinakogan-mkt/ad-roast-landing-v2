@@ -9,7 +9,7 @@ from search_pages_data import PAGES
 BASE = "https://www.adroast.in/"
 TODAY = "2026-12-30"
 tpl = open(os.path.join(R, "tools/adspyder-alternative/index.html")).read()
-STYLE = re.search(r"<style>.*?</style>", tpl, re.S).group(0).replace("</style>", ".prose ul{padding-left:20px;margin:10px 0}.prose li{margin:7px 0}\n</style>")
+STYLE = re.search(r"<style>.*?</style>", tpl, re.S).group(0).replace("</style>", ".prose ul{padding-left:20px;margin:10px 0}.prose li{margin:7px 0;font-size:15px;color:var(--ink-2);line-height:1.6;max-width:66ch}\n</style>")
 ORG = re.search(r'<script type="application/ld\+json">(?=\{"@context":"https://schema.org","@type":"Organization").*?</script>', tpl, re.S).group(0)
 ORG = ORG.replace("live B2B LinkedIn and Google ads", "live B2B LinkedIn, Google and Meta ads")
 FOOT = re.search(r"<footer.*?</footer>", tpl, re.S).group(0)
