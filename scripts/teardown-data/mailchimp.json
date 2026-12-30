@@ -17,7 +17,7 @@
   "meta_desc": "A teardown of Mailchimp’s live Meta ad: it promises to show what drives revenue, and the page opens on a plan and a free trial. Ad 6/10, match 4/10.",
   "og_desc": "The ad sells insight. The page sells a plan.",
   "keywords": "mailchimp ads, mailchimp ad teardown, email marketing ads, landing page message match, meta ads teardown",
-  "card_desc": "The page claims up to 27x ROI. The ad has no number and never says which report you get.",
+  "card_desc": "The ad promises to show what drives revenue. The page opens on a plan, a contact count and a trial button.",
   "related": [
    {
     "slug": "snyk",
@@ -39,10 +39,10 @@
   "ad_detail_url": "https://www.facebook.com/ads/library/?id=1679267310289757"
  },
  "voice": {
-  "hook": ["Mailchimp’s Meta ad promises to show what drives revenue, and the page opens on a pricing plan"],
+  "hook": ["Mailchimp’s page claims up to 27x ROI, and the Meta ad never mentions it"],
   "lede": {
    "works": "One clear idea: see what drives revenue, then do more of it.",
-   "leaks": "The insights the ad sells are one bullet in the page’s feature list."
+   "leaks": "The page opens on a plan and a trial, not on that idea."
   },
   "findings": [
    {
