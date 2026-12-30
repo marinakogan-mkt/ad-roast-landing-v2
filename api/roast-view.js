@@ -20,7 +20,7 @@ import { similar } from './_creative-lazy.js';
 import { owesCreativeHeadlines, generateCreativeHeadlines, danglingFields, repairDangling, titlesToFix, fixTitles, TITLES_FIX_VERSION, owesCreativePass, creativePass, locateTitle, CREATIVE_PASS_VERSION } from './_creative-lazy.js';
 import { fixCaseFrom } from './_fix-case.js';
 import { barTitlesOwed, fixBarTitles } from './_bar-fix.js';
-import { fetchHomeText, ctaLabel } from './_copy-rules.js';
+import { fetchHomeText, fetchLandingText, ctaLabel } from './_copy-rules.js';
 import { metaImgKey, shrinkImg, storeImgObject, imgStoreReady } from './_adlibrary.js';
 import crypto from 'crypto';
 import { refillCopy } from './_refill-copy.js';
@@ -810,7 +810,9 @@ export default async function handler(req, res) {
       let _cp = { ran: false, ok: null, err: null };
       try {
         const _pv = process.env.VERCEL_ENV !== 'production' && String(req.query && req.query.creativepass) === '1';
-        if ((process.env.FIXKIT_LAZY === '1' || _pv) && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])
+        /* a preview shares the database with production: there the pass runs only with ?creativepass=1, in memory, so a new
+           CREATIVE_PASS_VERSION never rewrites a live roast before it is published */
+        if (((process.env.FIXKIT_LAZY === '1' && process.env.VERCEL_ENV === 'production') || _pv) && process.env.ANTHROPIC_API_KEY && !isBotUA(req.headers['user-agent'])
           && rec.result && owesCreativePass(rec)) {
           // Own daily counter and cap (the shared lazy counter was exhausted on 23 Dec 2026).
           const dk = 'usage:creativepass:' + new Date().toISOString().slice(0, 10);
@@ -824,7 +826,8 @@ export default async function handler(req, res) {
               if (!b64 && rec.adCreativeKey) {
                 try { const craw = await redis.get(`roast:creative:${id}`); const cc = craw ? (typeof craw === 'string' ? JSON.parse(craw) : craw) : null; if (cc && cc.b64) { b64 = cc.b64; mime = cc.type || mime; } } catch (e) {}
               }
-              const out = await creativePass(rec, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
+              const landingText = await fetchLandingText(rec.landingUrl, rec.website); // saved roasts do not keep it; the headline claims rest on it
+              const out = await creativePass({ ...rec, landingText }, { apiKey: process.env.ANTHROPIC_API_KEY, b64, mime });
               _cp = { ran: true, ok: out.ok, err: out.err || null };
               if (!_pv) { try { await redis.incr(dk); await redis.expire(dk, 60 * 60 * 48); } catch (e) {} }
               if (out.ok) {
