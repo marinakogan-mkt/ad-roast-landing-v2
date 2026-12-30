@@ -14,6 +14,8 @@
     try { opened = w.performance.getEntriesByType('navigation')[0].name; } catch (e) {}
     if (/[?&]verifyge=true(&|#|$)/.test(location.search) || /[?&]verifyge=true(&|#|$)/.test(opened)) {
       if (n.webdriver || /bot|crawl|spider|headless|Claude\/|Electron\/|gtm-flywheel/i.test(n.userAgent || '')) return;
+      // RB2B's script reads its test parameters from the address bar, so put them back.
+      try { if (opened && location.search.indexOf('verifyge') < 0) { var o = new URL(opened); w.history.replaceState(w.history.state, '', o.pathname + o.search); } } catch (e) {}
       var v = d.createElement('script');
       v.async = true;
       v.src = 'https://ddwl4m2hdecbv.cloudfront.net/b/' + ID + '/' + ID + '.js.gz';
