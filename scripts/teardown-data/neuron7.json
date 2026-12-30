@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "slug": "neuron7",
+  "name": "Neuron7.ai",
+  "domain": "neuron7.ai",
+  "initial": "N",
+  "badge_color": "#0a66c2",
+  "platform": "linkedin",
+  "platform_label": "LinkedIn",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "a4864c28",
+  "ad_img": "roast",
+  "lp_url": "https://www.neuron7.ai/",
+  "logo_url": "https://www.adroast.in/api/icp?logo=neuron7.ai",
+  "title": "Neuron7.ai ad teardown: a live LinkedIn ad and its landing page",
+  "meta_desc": "A teardown of a Neuron7.ai LinkedIn ad and the page behind it. Ad 3/10, landing page 7/10. Weakest point: visual-copy match.",
+  "og_desc": "Weakest point: visual-copy match.",
+  "keywords": "neuron7.ai ads, neuron7.ai ad teardown, linkedin ads teardown, landing page message match",
+  "card_desc": "Creative headline is 'data quality metrics' content; written copy is about case notes like 'Fixed issue.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": [
+   "What Neuron7.ai’s LinkedIn ad",
+   "loses on visual-copy match"
+  ],
+  "lede": {
+   "works": "Strongest: benefit specificity, 4/10.",
+   "leaks": "Weakest: visual-copy match, 1/10."
+  },
+  "faq": [
+   {
+    "q": "How did Neuron7.ai’s ad score?",
+    "a": "AdRoast scores the ad 3/10 and the landing page 7/10."
+   },
+   {
+    "q": "What is the weakest point of the Neuron7.ai ad?",
+    "a": "Creative headline is 'data quality metrics' content; written copy is about case notes like 'Fixed issue. Replaced part, resolved.' Total mismatch."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 3,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 2,
+    "explanation": "The creative image reads '5 key metrics to measure data quality' while the ad copy talks about technician case notes. Two different ads stapled together."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 3,
+    "explanation": "No visible CTA in the copy shown, and the creative shows none either. Reader cannot tell what clicking does next."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 1,
+    "explanation": "Creative headline is 'data quality metrics' content; written copy is about case notes like 'Fixed issue. Replaced part, resolved.' Total mismatch."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 4,
+    "explanation": "The case-notes hook is specific and relatable to field service leaders, but it trails off mid-thought ('they aren't giving future technicians, or...') with no payoff."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 3,
+    "explanation": "No named customer, number or proof point in the ad itself. LinkedIn supports logos and stats in-creative but none appear here."
+   }
+  ],
+  "landing_page_score": 7
+ }
+}

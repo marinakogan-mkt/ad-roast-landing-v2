@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "slug": "shopify",
+  "name": "Shopify",
+  "domain": "shopify.com",
+  "initial": "S",
+  "badge_color": "#0a66c2",
+  "platform": "meta",
+  "platform_label": "Meta",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "4b743dec",
+  "ad_img": "roast",
+  "lp_url": "https://www.shopify.com/",
+  "logo_url": "https://www.adroast.in/api/icp?logo=shopify.com",
+  "title": "Shopify ad teardown: a live Meta ad and its landing page",
+  "meta_desc": "A teardown of a Shopify Meta ad and the page behind it. Ad 4/10, landing page 6/10. Weakest point: benefit specificity.",
+  "og_desc": "Weakest point: benefit specificity.",
+  "keywords": "shopify ads, shopify ad teardown, meta ads teardown, landing page message match",
+  "card_desc": "Zero concrete benefit: no mention of payments, inventory, checkout conversion, or multichannel, just 'start' and 'grow' as generic verbs.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": [
+   "What Shopify’s Meta ad",
+   "loses on benefit specificity"
+  ],
+  "lede": {
+   "works": "Strongest: cta friction, 7/10.",
+   "leaks": "Weakest: benefit specificity, 2/10."
+  },
+  "faq": [
+   {
+    "q": "How did Shopify’s ad score?",
+    "a": "AdRoast scores the ad 4/10 and the landing page 6/10."
+   },
+   {
+    "q": "What is the weakest point of the Shopify ad?",
+    "a": "Zero concrete benefit: no mention of payments, inventory, checkout conversion, or multichannel, just 'start' and 'grow' as generic verbs."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 4,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 5,
+    "explanation": "'Get going and keep growing' is a rhyme, not a message. 'Kickstart your business' on the creative is clearer but still says nothing about what Shopify does."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 7,
+    "explanation": "Sign Up is the right low-friction button for a self-serve free-trial offer, which matches 'Start for free' on the landing page."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 5,
+    "explanation": "Image shows two people at a laptop near sewing supplies, a plausible small-business scene, but nothing ties it to commerce software, checkout, or multichannel selling."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 2,
+    "explanation": "Zero concrete benefit: no mention of payments, inventory, checkout conversion, or multichannel, just 'start' and 'grow' as generic verbs."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 3,
+    "explanation": "Meta supports logos and proof in-creative, but this ad shows none, no customer name, no number, nothing beyond the Shopify wordmark."
+   }
+  ],
+  "landing_page_score": 6
+ }
+}

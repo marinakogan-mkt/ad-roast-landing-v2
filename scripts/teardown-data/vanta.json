@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "slug": "vanta",
+  "name": "Vanta",
+  "domain": "vanta.com",
+  "initial": "V",
+  "badge_color": "#0a66c2",
+  "platform": "google",
+  "platform_label": "Google",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "a1a5ec37",
+  "ad_img": "roast",
+  "lp_url": "https://www.vanta.com/products/soc-2",
+  "logo_url": "https://www.adroast.in/api/icp?logo=vanta.com",
+  "title": "Vanta ad teardown: a live Google ad and its landing page",
+  "meta_desc": "A teardown of a Vanta Google ad and the page behind it. Ad 7/10, landing page 7/10. Weakest point: visual-copy match.",
+  "og_desc": "Weakest point: visual-copy match.",
+  "keywords": "vanta ads, vanta ad teardown, google ads teardown, landing page message match",
+  "card_desc": "Rocket ship icon with sparkles reads like generic startup clip art, doesn't reinforce compliance, audit, or trust themes at all.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": [
+   "What Vanta’s Google ad",
+   "loses on visual-copy match"
+  ],
+  "lede": {
+   "works": "Strongest: headline clarity, 8/10.",
+   "leaks": "Weakest: visual-copy match, 5/10."
+  },
+  "faq": [
+   {
+    "q": "How did Vanta’s ad score?",
+    "a": "AdRoast scores the ad 7/10 and the landing page 7/10."
+   },
+   {
+    "q": "What is the weakest point of the Vanta ad?",
+    "a": "Rocket ship icon with sparkles reads like generic startup clip art, doesn't reinforce compliance, audit, or trust themes at all."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 7,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 8,
+    "explanation": "\"SOC 2 Compliance Made Easy\" directly matches the query intent of a buyer searching for SOC 2 help. Simple, no ambiguity."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 6,
+    "explanation": "No written CTA in the ad text itself, just descriptive copy ending on \"get audit-ready.\" Fine for search but leaves no explicit next step signaled."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 5,
+    "explanation": "Rocket ship icon with sparkles reads like generic startup clip art, doesn't reinforce compliance, audit, or trust themes at all."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 6,
+    "explanation": "\"Automate evidence collection\" is concrete, but \"Fast & Easy\" and \"Made Easy\" are vague filler repeated twice in one headline."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 7,
+    "explanation": "\"Trusted by 16,000+ customers\" is solid numeric proof in copy, exactly the text-native trust signal that works on Google Search."
+   }
+  ],
+  "landing_page_score": 7
+ }
+}

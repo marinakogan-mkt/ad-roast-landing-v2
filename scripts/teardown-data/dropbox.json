@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "domain": "dropbox.com",
+  "initial": "D",
+  "badge_color": "#0a66c2",
+  "platform": "meta",
+  "platform_label": "Meta",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "2597ba0b",
+  "ad_img": "/private/tmp/claude-501/s/983304075772/scratchpad/r/2597ba0b.img",
+  "lp_url": "https://www.dropbox.com/campaigns/ai-integrations",
+  "logo_url": "https://www.adroast.in/api/icp?logo=dropbox.com",
+  "title": "Dropbox ad teardown: a live Meta ad and its landing page",
+  "meta_desc": "A teardown of a Dropbox Meta ad and the page behind it. Ad 6/10, landing page 6/10. Weakest point: cta friction.",
+  "og_desc": "Weakest point: cta friction.",
+  "keywords": "dropbox ads, dropbox ad teardown, meta ads teardown, landing page message match",
+  "card_desc": "Learn More fits a launch announcement, but the LP immediately pushes pricing and Try Free, a bigger ask than the ad implied.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": [
+   "What Dropbox’s Meta ad",
+   "loses on cta friction"
+  ],
+  "lede": {
+   "works": "Strongest: visual-copy match, 8/10.",
+   "leaks": "Weakest: cta friction, 5/10."
+  },
+  "faq": [
+   {
+    "q": "How did Dropbox’s ad score?",
+    "a": "AdRoast scores the ad 6/10 and the landing page 6/10."
+   },
+   {
+    "q": "What is the weakest point of the Dropbox ad?",
+    "a": "Learn More fits a launch announcement, but the LP immediately pushes pricing and Try Free, a bigger ask than the ad implied."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 6,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 6,
+    "explanation": "\"Power your AI with Dropbox\" is clear on the what but vague on the why: nobody at a BBQ says \"I need to power my AI.\""
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 5,
+    "explanation": "Learn More fits a launch announcement, but the LP immediately pushes pricing and Try Free, a bigger ask than the ad implied."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 8,
+    "explanation": "The chat UI mockup (\"@dropbox compare feedback across each design review\") is the strongest asset here: concrete, specific, shows the feature in action."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 5,
+    "explanation": "\"Real intelligence comes with your context\" is a nice line but abstract; it never says what task gets faster or easier."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 6,
+    "explanation": "Showing named AI tools (ChatGPT, Claude, Gemini) as integration partners does real trust work by association, even with no customer proof."
+   }
+  ],
+  "landing_page_score": 6
+ }
+}

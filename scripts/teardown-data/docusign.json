@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "slug": "docusign",
+  "name": "Docusign",
+  "domain": "docusign.com",
+  "initial": "D",
+  "badge_color": "#0a66c2",
+  "platform": "meta",
+  "platform_label": "Meta",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "f8af27d0",
+  "ad_img": "roast",
+  "lp_url": "https://events.docusign.com/go-beyond-eSignature-with-IAM",
+  "logo_url": "https://www.adroast.in/api/icp?logo=docusign.com",
+  "title": "Docusign ad teardown: a live Meta ad and its landing page",
+  "meta_desc": "A teardown of a Docusign Meta ad and the page behind it. Ad 6/10, landing page 7/10. Weakest point: benefit specificity.",
+  "og_desc": "Weakest point: benefit specificity.",
+  "keywords": "docusign ads, docusign ad teardown, meta ads teardown, landing page message match",
+  "card_desc": "'A vault of customer value' is vague poetry.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": [
+   "What Docusign’s Meta ad",
+   "loses on benefit specificity"
+  ],
+  "lede": {
+   "works": "Strongest: cta friction, 7/10.",
+   "leaks": "Weakest: benefit specificity, 4/10."
+  },
+  "faq": [
+   {
+    "q": "How did Docusign’s ad score?",
+    "a": "AdRoast scores the ad 6/10 and the landing page 7/10."
+   },
+   {
+    "q": "What is the weakest point of the Docusign ad?",
+    "a": "'A vault of customer value' is vague poetry. No mention of what you'll actually see or learn in-session, no speaker name, no agenda teaser."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 6,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 5,
+    "explanation": "'Sessions Offered Every Other Tuesday' tells cadence, not content. Buyer learns nothing about the talk topic or who's speaking until the page."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 7,
+    "explanation": "'Save My Seat' and 'Sign up' button are low-friction and appropriate for a free webinar ask, clear and consistent across creative and button."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 6,
+    "explanation": "Image text 'There's a world beyond the signature' matches primary text's 'just the beginning' metaphor, but the smiling-guy-in-coat stock shot adds nothing about contracts or AI."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 4,
+    "explanation": "'A vault of customer value' is vague poetry. No mention of what you'll actually see or learn in-session, no speaker name, no agenda teaser."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 6,
+    "explanation": "Docusign's own logo and brand recognition carry weight here, but the ad itself cites no customer name, stat, or analyst proof to back the 'vault of value' claim."
+   }
+  ],
+  "landing_page_score": 7
+ }
+}
