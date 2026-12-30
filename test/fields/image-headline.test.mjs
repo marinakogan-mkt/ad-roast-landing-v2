@@ -81,5 +81,5 @@ test('the same ad on the same page is reused, another ad or page is not', () => 
 });
 test('headlines are paid for only when the Fixes tab asks', () => {
   const v = fs.readFileSync(new URL('../../api/roast-view.js', import.meta.url), 'utf8'); assert.match(v, /if \(String\(req\.query && req\.query\.headlines\) === '1' && \(\(process\.env\.FIXKIT_LAZY/);
-  const h = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8'); assert.equal((h.match(/headlines=1/g) || []).length, 1); assert.match(h, /activeTab !== 'fixes' \|\| !showFull/);
+  const h = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8'); assert.equal((h.match(/headlines=1/g) || []).length, 1); assert.match(h, /activeTab !== 'fixes' \|\| !showFull/); assert.match(h, /\}, 2500\);\n\s+return \(\) => clearTimeout\(tm\)/); // the auto-tour stays 1.4 s
 });
