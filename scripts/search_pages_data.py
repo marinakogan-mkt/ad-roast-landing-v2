@@ -27,7 +27,7 @@ PAGES = [
  "form": ("yourcompany.com", "Roast my ads", "No card. Works on a competitor's website too."),
  "sections": [
   ("The short answer", """<div class="prose"><p>Use AdRoast.in if you sell to businesses and want to know whether your ads speak to the person who signs. Paste a website and you get your live ads scored from 0 to 10 against that buyer. Open one and you get the full roast: the weak spots, the landing page check and the rewritten copy.</p>
-<p><strong>AdRoast.in is not adroast.ai.</strong> The names are close and the companies are unrelated. AdRoast.ai generates Meta ads. AdRoast.in judges the B2B ads you already run.</p></div>"""),
+<p><strong>AdRoast.in is not adroast.ai.</strong> The names are close and the companies are unrelated. AdRoast.ai makes image and video ads, mostly for online stores, and scores ads you upload. AdRoast.in reads the B2B ads you already run and the landing page behind each one.</p></div>"""),
   ("What a real roast sounds like", """<div class="prose"><p>These lines come from our published roasts. Each links to the full one.</p></div>
 <div class="fixes">
 <div class="fix"><div class="n">6</div><p><strong><a href="/teardowns/cycode">Cycode</a>, on the headline.</strong> "Reads like a garbled Yoda quote." The fix: name the category the four analysts rank them in.</p></div>
@@ -50,7 +50,7 @@ PAGES = [
  "faq": [
   ("What is an ad roast?", "An ad roast is direct, specific criticism of a real ad, with the fix for each problem. A useful one judges the ad against the buyer it is meant for, not against the reviewer's taste."),
   ("Can I roast my LinkedIn ads for free?", "Yes. The first audit on AdRoast.in is free and needs no card. It covers LinkedIn, Google and Meta ads."),
-  ("Is AdRoast.in the same as adroast.ai?", "No. They are unrelated. AdRoast.in audits live B2B ads and landing pages against the buyer. AdRoast.ai generates Meta ads."),
+  ("Is AdRoast.in the same as adroast.ai?", "No. They are unrelated. AdRoast.in audits live B2B ads and landing pages against the buyer. AdRoast.ai makes image and video ads, mostly for online stores, and scores ads you upload."),
   ("Does the roast include a rewrite?", "Yes. A full roast includes replacement copy for the ad or for the landing page, depending on which side needs it."),
   ("How much does it cost after the first one?", PRICE),
  ],

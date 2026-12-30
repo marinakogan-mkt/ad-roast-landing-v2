@@ -9,6 +9,8 @@ import html as html_mod, os, base64, io, json, math, sys, urllib.request, time
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
+OUR_UA = "gtm-flywheel/1"  # our own site answers 429 to plain scripts (Bot Protection, 7 Dec 2026)
+
 def fetch(url, tries=4, min_bytes=1500):
     if url.startswith("data:"):
         return base64.b64decode(url.split(",", 1)[1])
@@ -17,7 +19,7 @@ def fetch(url, tries=4, min_bytes=1500):
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/*,*/*"})
+            req = urllib.request.Request(url, headers={"User-Agent": OUR_UA if "//www.adroast.in/" in url else UA, "Accept": "image/*,*/*"})
             data = urllib.request.urlopen(req, timeout=45).read()
             if len(data) >= min_bytes:
                 return data
@@ -35,6 +37,7 @@ def datauri(url, mime=None, min_bytes=1500):
         if data[:3] == b"\xff\xd8\xff": mime = "image/jpeg"
         elif data[:8] == b"\x89PNG\r\n\x1a\n": mime = "image/png"
         elif data[:4] == b"RIFF" and data[8:12] == b"WEBP": mime = "image/webp"
+        elif data[4:12] == b"ftypavif": mime = "image/avif"
         elif data.lstrip()[:5] in (b"<svg ", b"<?xml"): mime = "image/svg+xml"
         else: mime = "image/jpeg"
     return "data:%s;base64,%s" % (mime, base64.b64encode(data).decode()), len(data)
@@ -230,22 +233,24 @@ def build(d):
         for r in d["related"] if r["slug"] not in NO_LINK)
     h1 = "<br>".join(typo(l) for l in d["hook"])
     full_ba = bool(d.get("ad") and d.get("fix"))
-    lede_block = lede_html(d["lede"]) if full_ba else '<p class="lede">%s</p>' % typo(d["lede"])
+    lede_block = lede_html(d["lede"]) if isinstance(d["lede"], dict) else '<p class="lede">%s</p>' % typo(d["lede"])
     ba_block = ba_html(d) if full_ba else ""
+    plat = d.get("platform_label", "LinkedIn")
+    note = '<p class="fixnote">%s</p>' % typo(d["stage_note"]) if d.get("stage_note") else ""
     legacy_stage = f'''  <div class="sec">
     <p class="stitle">The ad and the page it lands on</p>
     <div class="twostage">
-      <a class="win ad" href="{d.get("ad_detail_url") or ("https://www.adroast.in/?id=" + d["roast_id"])}" target="_blank" rel="noopener" title="See the ad"><div class="wl">The ad</div><div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>LinkedIn &middot; sponsored</span></div><div class="shot"><img src="{ad_uri}" alt="{esc(d["name"])} LinkedIn ad"></div></a>
+      <a class="win ad" href="{d.get("ad_detail_url") or ("https://www.adroast.in/?id=" + d["roast_id"])}" target="_blank" rel="noopener" title="See the ad"><div class="wl">The ad</div><div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>{plat} &middot; sponsored</span></div><div class="shot"><img src="{ad_uri}" alt="{esc(d["name"])} {plat} ad"></div></a>
       <div class="arr">&rarr;</div>
       <a class="win lp" href="{d.get("lp_url") or ("https://%s/" % d["domain"])}" target="_blank" rel="noopener" title="Open {d["domain"]}"><div class="wl">The landing page</div><div class="wh"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>{d["domain"]}/</span></div><div class="shot"><img src="{lp_uri}" alt="{esc(d["name"])} landing page screenshot"></div></a>
-    </div>
+    </div>{note}
   </div>'''
     stage_block = ba_block if full_ba else legacy_stage
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(d["title"])} | AdRoast</title>
 <meta name="description" content="{esc(d["meta_desc"])}">
 <link rel="canonical" href="https://www.adroast.in/teardowns/{d["slug"]}">
-<meta property="og:title" content="{esc(d["name"])} LinkedIn ads teardown | AdRoast">
+<meta property="og:title" content="{esc(d["name"])} {plat} ads teardown | AdRoast">
 <meta property="og:description" content="{esc(d["og_desc"])}">
 <script type="application/ld+json">{json.dumps(ld_article, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(ld_faq, ensure_ascii=False)}</script>
@@ -259,7 +264,7 @@ def build(d):
   <h1>{h1}</h1>
   {lede_block}
   <div class="meta">
-    <div class="co"><div class="co-badge"><img src="{logo_uri}" alt="{esc(d["name"])}"></div><div><div class="co-name">{d["name"]}</div><div class="co-dom">{d["domain"]} &middot; LinkedIn</div></div></div>
+    <div class="co"><div class="co-badge"><img src="{logo_uri}" alt="{esc(d["name"])}"></div><div><div class="co-name">{d["name"]}</div><div class="co-dom">{d["domain"]} &middot; {plat}</div></div></div>
     <div class="score">{ring(d["score"])}<span class="cap">Ad-to-page<br>score</span></div>
   </div>
 
@@ -336,7 +341,7 @@ def from_roast(cfg):
     # "ad_img": "roast" uses the creative the roast saved, the image that was judged
     if d.get("ad_img") == "roast":
         rep = json.load(urllib.request.urlopen(urllib.request.Request(
-            "https://www.adroast.in/api/roast-view?id=" + rid, headers={"User-Agent": UA}), timeout=45))
+            "https://www.adroast.in/api/roast-view?id=" + rid, headers={"User-Agent": OUR_UA}), timeout=45))
         d["ad_img"] = "data:image/jpeg;base64," + rep["adScreenshot"]
     d.setdefault("logo_url", logo_for(meta["domain"]))
     d.setdefault("lp_shot", lp_for(meta.get("lp_url", "https://%s/" % meta["domain"])))
@@ -570,7 +575,7 @@ if __name__ == "__main__":
         d.setdefault("logo_url", logo_for(d["domain"]))
         if d.get("ad_roast_id"):  # the creative saved with that roast
             rep = json.load(urllib.request.urlopen(urllib.request.Request(
-                "https://www.adroast.in/api/roast-view?id=" + d["ad_roast_id"], headers={"User-Agent": UA}), timeout=45))
+                "https://www.adroast.in/api/roast-view?id=" + d["ad_roast_id"], headers={"User-Agent": OUR_UA}), timeout=45))
             d["ad_img"] = "data:image/jpeg;base64," + rep["adScreenshot"]
         if d.get("lp_url"):
             d.setdefault("lp_shot", lp_for(d["lp_url"]))

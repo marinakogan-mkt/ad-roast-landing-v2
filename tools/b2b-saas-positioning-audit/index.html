@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B SaaS positioning audit, starting from your live ads | AdRoast</title>
+<meta name="description" content="Check whether your live ads name a buyer, a problem and a difference, and whether your site says the same. A free first check for B2B SaaS teams.">
+<link rel="canonical" href="https://www.adroast.in/tools/b2b-saas-positioning-audit">
+<meta name="author" content="Marina Kogan">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdRoast">
+<meta property="og:title" content="B2B SaaS positioning audit, starting from your live ads">
+<meta property="og:description" content="Check whether your live ads name a buyer, a problem and a difference, and whether your site says the same. A free first check for B2B SaaS teams.">
+<meta property="og:url" content="https://www.adroast.in/tools/b2b-saas-positioning-audit">
+<meta property="og:image" content="https://www.adroast.in/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/teardowns/roast.css">
+<style>
+.audit-form{display:flex;gap:10px;margin-top:22px;max-width:560px}
+.audit-form input[type=text]{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.audit-form input[type=text]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.audit-form .btn{border:none;cursor:pointer;font:inherit;font-weight:700;white-space:nowrap}
+.audit-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.logos{display:flex;flex-wrap:wrap;gap:10px}
+.logo-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 9px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.logo-chip:hover{text-decoration:none;border-color:var(--blue-line);color:var(--blue-ink)}
+.logo-chip img{width:24px;height:24px;object-fit:contain;border-radius:6px;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.stat span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:5px}
+.stats-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top}
+.tbl th{font-weight:700}
+.tblwrap{overflow-x:auto}
+.note-q{display:block;margin-top:5px;font-size:13.5px;color:var(--muted);font-style:italic}
+@media (max-width:640px){.audit-form{flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1010px){.wrap.hero,.wrap.section{padding-left:22px;padding-right:22px}}
+</style>
+<style>.h2s{margin:0 0 12px}@media (max-width:1010px){.wrap.hero,.wrap.section{padding-left:22px;padding-right:22px}}@media (max-width:640px){.tbl{min-width:560px}.audit-form .btn{justify-content:center;padding:14px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AdRoast", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://www.adroast.in/tools/b2b-saas-positioning-audit", "description": "Check whether your live ads name a buyer, a problem and a difference, and whether your site says the same. A free first check for B2B SaaS teams.", "offers": {"@type": "Offer", "name": "First roast free", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "name": "Marina Kogan", "url": "https://www.adroast.in/about"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a B2B SaaS positioning audit?", "acceptedAnswer": {"@type": "Answer", "text": "A check of whether your public message names a buyer, a problem that buyer already has, and a reason to choose you, and whether your ads and site agree on all three."}}, {"@type": "Question", "name": "Why start from ads?", "acceptedAnswer": {"@type": "Answer", "text": "An ad has room for one idea, so it shows which idea the company leads with."}}, {"@type": "Question", "name": "Does AdRoast replace a positioning consultant?", "acceptedAnswer": {"@type": "Answer", "text": "No. It finds where the message breaks in public. Deciding what the position should be takes customer and sales evidence it does not have."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "The first roast is free with a free account and needs no card. After that, Starter is $29 a month for one company and Pro is $79 a month for up to five companies."}}]}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt="AdRoast" width="24" height="24">AdRoast<span class="slash">/</span><span class="sub">Positioning audit</span></a><a class="btn btn-primary cta" href="/?library=1">Roast your ads free</a></div></header>
+<main>
+<div class="wrap hero">
+<span class="eyebrow">Free first check</span>
+<h1>B2B SaaS positioning audit</h1>
+<p class="lede">Your positioning document says one thing. Your live ads are what the market hears. AdRoast reads your site, writes down who you seem to sell to, and scores your live ads against that buyer. The gap between the two is where to look first.</p>
+<form class="audit-form" action="/board" method="get">
+<input type="text" name="site" placeholder="yourcompany.com" aria-label="Company website" autocomplete="url" inputmode="url" required>
+<button class="btn btn-primary" type="submit">Check my positioning</button>
+</form>
+<p class="audit-note">First roast free. No card, nothing to connect.</p>
+</div>
+<div class="wrap section">
+<h2 class="h2s">Four questions a positioning audit has to answer</h2>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Question</th><th>Sign it is broken</th></tr></thead><tbody><tr><td>Who is it for?</td><td>The buyer AdRoast reads from your site is not the one you would name.</td></tr><tr><td>What problem do they already have?</td><td>The ad opens with your category instead of their problem.</td></tr><tr><td>Why you and not the alternative?</td><td>A competitor could run the ad with their logo on it.</td></tr><tr><td>Do the ad and the site agree?</td><td>The ad sells one product and the page sells a platform.</td></tr></tbody></table></div>
+</div>
+<div class="wrap section">
+<h2 class="h2s">What it looks like from outside</h2>
+<div class="prose"><p><a href="/teardowns/monday">monday.com</a> ran an ad about one fear: a project slipping without leadership knowing. The page it led to sold a workspace for seven departments. The match scored 4/10.</p><p><a href="/teardowns/klaviyo">Klaviyo</a> had a similar split. The ad sold a CRM worth switching to. The page introduced an AI marketing and service platform. The match scored 5/10.</p></div>
+</div>
+<div class="wrap section">
+<h2 class="h2s">Run a first pass this week</h2>
+<div class="fixes"><div class="fix"><div class="n">1</div><p><strong>Read your ads in a row.</strong> Look at the board as a stranger would. Count how many different companies you seem to be.</p></div><div class="fix"><div class="n">2</div><p><strong>Compare the buyer.</strong> Check the buyer AdRoast inferred against the one in your sales deck.</p></div><div class="fix"><div class="n">3</div><p><strong>Mark the lines anyone could say.</strong> Those are category claims, not positioning.</p></div><div class="fix"><div class="n">4</div><p><strong>Ask sales one question.</strong> Which sentence makes a prospect lean in? Then look for it in the ads.</p></div></div>
+</div>
+<div class="wrap section">
+<h2 class="h2s">What a free check does not cover</h2>
+<div class="prose"><p>Ads and pages show the symptoms. A full positioning project also needs win and loss reasons, sales calls and customer interviews. If you want a person on it, see <a href="/work-with-us">how Marina works with teams</a>.</p></div>
+</div>
+<div class="wrap section"><h2 class="h2s">Questions</h2><div class="prose"><p><strong>What is a B2B SaaS positioning audit?</strong> A check of whether your public message names a buyer, a problem that buyer already has, and a reason to choose you, and whether your ads and site agree on all three.</p><p><strong>Why start from ads?</strong> An ad has room for one idea, so it shows which idea the company leads with.</p><p><strong>Does AdRoast replace a positioning consultant?</strong> No. It finds where the message breaks in public. Deciding what the position should be takes customer and sales evidence it does not have.</p><p><strong>Is it free?</strong> The first roast is free with a free account and needs no card. After that, Starter is $29 a month for one company and Pro is $79 a month for up to five companies.</p></div></div>
+<div class="wrap section"><h2 class="h2s">Keep going</h2><div class="grid"><a class="tcard" href="/tools/linkedin-ad-copy-analyzer"><h3 style="margin-top:20px">LinkedIn ad copy analyzer</h3><p>See which line of your LinkedIn ad copy loses the buyer, why, and what to write instead. Real B2B examples with scores. First roast free, no card.</p><div class="foot">Open<span class="go">&rarr;</span></div></a><a class="tcard" href="/guides/audit-linkedin-ads-icp"><h3 style="margin-top:20px">How to audit your LinkedIn ads against your ICP</h3><p>A 5-step method you can run by hand.</p><div class="foot">Open<span class="go">&rarr;</span></div></a></div></div>
+<div class="wrap"><div class="band"><h2>See where your own ads lose the buyer</h2><p>Paste your website and get your live ads scored, with the landing page checked.</p><a class="btn btn-red" href="/?library=1">Roast your ads free &rarr;</a></div></div>
+</main>
+<footer class="foot-bar"><div class="wrap"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)"><img src="/apple-touch-icon.png" alt="AdRoast" width="18" height="18" style="border-radius:5px;display:block">AdRoast</span><span class="sep">/</span><span>Ad audits for B2B teams by Marina Kogan</span><span class="foot-links"><a href="/guides">All guides</a><a href="/teardowns">Teardowns</a><a href="/boards">Live ad boards</a><a href="/?library=1">Roast your ads</a></span></div></footer>
+</body>
+</html>

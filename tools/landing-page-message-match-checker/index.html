@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing page message match checker for B2B ads | AdRoast</title>
+<meta name="description" content="Check whether your landing page keeps the promise your ad made. AdRoast scores ad-to-landing-page consistency from 0 to 10. First roast free, no card.">
+<link rel="canonical" href="https://www.adroast.in/tools/landing-page-message-match-checker">
+<meta name="author" content="Marina Kogan">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdRoast">
+<meta property="og:title" content="Landing page message match checker for B2B ads">
+<meta property="og:description" content="Check whether your landing page keeps the promise your ad made. AdRoast scores ad-to-landing-page consistency from 0 to 10. First roast free, no card.">
+<meta property="og:url" content="https://www.adroast.in/tools/landing-page-message-match-checker">
+<meta property="og:image" content="https://www.adroast.in/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/teardowns/roast.css">
+<style>
+.audit-form{display:flex;gap:10px;margin-top:22px;max-width:560px}
+.audit-form input[type=text]{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.audit-form input[type=text]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.audit-form .btn{border:none;cursor:pointer;font:inherit;font-weight:700;white-space:nowrap}
+.audit-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.logos{display:flex;flex-wrap:wrap;gap:10px}
+.logo-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 9px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.logo-chip:hover{text-decoration:none;border-color:var(--blue-line);color:var(--blue-ink)}
+.logo-chip img{width:24px;height:24px;object-fit:contain;border-radius:6px;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.stat span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:5px}
+.stats-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top}
+.tbl th{font-weight:700}
+.tblwrap{overflow-x:auto}
+.note-q{display:block;margin-top:5px;font-size:13.5px;color:var(--muted);font-style:italic}
+@media (max-width:640px){.audit-form{flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1010px){.wrap.hero,.wrap.section{padding-left:22px;padding-right:22px}}
+</style>
+<style>.h2s{margin:0 0 12px}@media (max-width:1010px){.wrap.hero,.wrap.section{padding-left:22px;padding-right:22px}}@media (max-width:640px){.tbl{min-width:560px}.audit-form .btn{justify-content:center;padding:14px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AdRoast", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://www.adroast.in/tools/landing-page-message-match-checker", "description": "Check whether your landing page keeps the promise your ad made. AdRoast scores ad-to-landing-page consistency from 0 to 10. First roast free, no card.", "offers": {"@type": "Offer", "name": "First roast free", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "name": "Marina Kogan", "url": "https://www.adroast.in/about"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is message match?", "acceptedAnswer": {"@type": "Answer", "text": "How closely a landing page repeats the promise of the ad that sent the visitor there: same words, same offer, same size of ask, on the first screen."}}, {"@type": "Question", "name": "Is this the same as an ad-to-landing-page consistency check?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both names describe the same thing: whether the ad and the page tell one story."}}, {"@type": "Question", "name": "Can I check a competitor’s ads and pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The ads are public, so it works the same on any company’s website."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "The first roast is free with a free account and needs no card. After that, Starter is $29 a month for one company and Pro is $79 a month for up to five companies."}}]}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt="AdRoast" width="24" height="24">AdRoast<span class="slash">/</span><span class="sub">Message match</span></a><a class="btn btn-primary cta" href="/?library=1">Roast your ads free</a></div></header>
+<main>
+<div class="wrap hero">
+<span class="eyebrow">Free tool</span>
+<h1>Landing page message match checker</h1>
+<p class="lede">Message match is whether the first screen of the page repeats the promise the ad just made. AdRoast reads the ad and its landing page together and scores the consistency between them from 0 to 10.</p>
+<form class="audit-form" action="/board" method="get">
+<input type="text" name="site" placeholder="yourcompany.com" aria-label="Company website" autocomplete="url" inputmode="url" required>
+<button class="btn btn-primary" type="submit">Check my match</button>
+</form>
+<p class="audit-note">First roast free. No card, nothing to connect.</p>
+</div>
+<div class="wrap section">
+<h2 class="h2s">Message match in 11 real ads</h2>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Company</th><th>Ad</th><th>Ad-to-page match</th><th>What happens after the click</th><th>Source</th></tr></thead><tbody><tr><td><a href="/teardowns/databricks">Databricks</a></td><td>7/10</td><td><strong>9/10</strong></td><td>The ad, the creative and the page repeat the same four levers and the same savings figures.</td><td><a href="/report/fead4f6a">report</a></td></tr><tr><td><a href="/teardowns/cato-networks">Cato Networks</a></td><td>6/10</td><td><strong>7/10</strong></td><td>The page delivers the read the ad promised. Neither ties it back to the product.</td><td><a href="/report/01d8e670">report</a></td></tr><tr><td><a href="/teardowns/cyberhaven">Cyberhaven</a></td><td>6/10</td><td><strong>7/10</strong></td><td>Ad and page share one topic. The article has no next step.</td><td><a href="/report/d5b697e5">report</a></td></tr><tr><td><a href="/teardowns/orca-security">Orca Security</a></td><td>7/10</td><td><strong>6/10</strong></td><td>The 99.9% stat that earns the click never appears on the page.</td><td><a href="/report/19f62f50">report</a></td></tr><tr><td><a href="/teardowns/webflow">Webflow</a></td><td>7/10</td><td><strong>6/10</strong></td><td>A bottleneck story in the ad, a generic greeting on the page.</td><td><a href="/report/9656f2c8">report</a></td></tr><tr><td><a href="/teardowns/klaviyo">Klaviyo</a></td><td>6/10</td><td><strong>5/10</strong></td><td>The ad sells a CRM switch. The page reframes it as an AI marketing and service platform.</td><td><a href="/report/be382b2b">report</a></td></tr><tr><td><a href="/teardowns/snyk">Snyk</a></td><td>6/10</td><td><strong>4/10</strong></td><td>The ad offers a 6-step guide. The page is the homepage, pushing a demo.</td><td><a href="/report/e635ac16">report</a></td></tr><tr><td><a href="/teardowns/monday">monday.com</a></td><td>6/10</td><td><strong>4/10</strong></td><td>The ad is about project risk. The page sells a workspace for seven departments.</td><td><a href="/report/d11a1844">report</a></td></tr><tr><td><a href="/teardowns/clickup">ClickUp</a></td><td>6/10</td><td><strong>4/10</strong></td><td>Knowledge stuck in one head in the ad, a generic “replace all software” pitch on the page.</td><td><a href="/report/445928fa">report</a></td></tr><tr><td><a href="/teardowns/typeform">Typeform</a></td><td>5/10</td><td><strong>4/10</strong></td><td>A personal story about messy leads lands on a polished platform pitch.</td><td><a href="/report/1cde5a2b">report</a></td></tr><tr><td><a href="/teardowns/ox-security">OX Security</a></td><td>6/10</td><td><strong>3/10</strong></td><td>A runtime-incident ad opens on a Halloween apology and a swag box.</td><td><a href="/report/e3b27876">report</a></td></tr></tbody></table></div><p class="stats-note">Counted from 11 saved AdRoast roasts behind our public teardowns. A small sample of known brands, not a benchmark. Scores measure message, not spend or results.</p>
+</div>
+<div class="wrap section">
+<h2 class="h2s">What a 9 looks like, and what a 3 looks like</h2>
+<div class="prose"><p><a href="/teardowns/databricks">Databricks</a> scores 9. The ad promises four ways to cut AI coding costs. The page is about those four ways, with the same figures.</p><p><a href="/teardowns/ox-security">OX Security</a> scores 3. The ad asks how long until your team knows what happened in a 2 a.m. runtime incident. The page opened on a Halloween joke and a giveaway box, and the reader had to scroll to find the word incident.</p></div>
+</div>
+<div class="wrap section">
+<h2 class="h2s">Check it by hand in four questions</h2>
+<div class="fixes"><div class="fix"><div class="n">1</div><p><strong>Same words?</strong> Take the noun the ad leans on. Is it in the page’s headline?</p></div><div class="fix"><div class="n">2</div><p><strong>Same offer?</strong> A guide in the ad should be a guide on the page, not a demo form.</p></div><div class="fix"><div class="n">3</div><p><strong>Same size of ask?</strong> “Learn more” that opens on “Book a demo” asks for more than the reader agreed to.</p></div><div class="fix"><div class="n">4</div><p><strong>Same proof?</strong> If a number or a customer earned the click, it belongs on the first screen.</p></div></div>
+</div>
+<div class="wrap section">
+<h2 class="h2s">One page for many ads</h2>
+<div class="prose"><p><a href="/teardowns/typeform">Typeform</a> ran several stories, told by different people, and sent three of them to one page. A single headline cannot keep three promises. Build a page for the ads you spend most on, or cut the ads that have no page.</p></div>
+</div>
+<div class="wrap section"><h2 class="h2s">Questions</h2><div class="prose"><p><strong>What is message match?</strong> How closely a landing page repeats the promise of the ad that sent the visitor there: same words, same offer, same size of ask, on the first screen.</p><p><strong>Is this the same as an ad-to-landing-page consistency check?</strong> Yes. Both names describe the same thing: whether the ad and the page tell one story.</p><p><strong>Can I check a competitor’s ads and pages?</strong> Yes. The ads are public, so it works the same on any company’s website.</p><p><strong>Is it free?</strong> The first roast is free with a free account and needs no card. After that, Starter is $29 a month for one company and Pro is $79 a month for up to five companies.</p></div></div>
+<div class="wrap section"><h2 class="h2s">Keep going</h2><div class="grid"><a class="tcard" href="/tools/b2b-ad-performance-audit"><h3 style="margin-top:20px">B2B ad performance audit</h3><p>Your dashboard shows which B2B ads underperform. This audit looks for why: buyer fit, message, proof and landing page, read from your live ads.</p><div class="foot">Open<span class="go">&rarr;</span></div></a><a class="tcard" href="/guides/clicks-no-pipeline"><h3 style="margin-top:20px">Clicks but no pipeline</h3><p>The four places a paid funnel leaks between the ad and the form.</p><div class="foot">Open<span class="go">&rarr;</span></div></a></div></div>
+<div class="wrap"><div class="band"><h2>See where your own ads lose the buyer</h2><p>Paste your website and get your live ads scored, with the landing page checked.</p><a class="btn btn-red" href="/?library=1">Roast your ads free &rarr;</a></div></div>
+</main>
+<footer class="foot-bar"><div class="wrap"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)"><img src="/apple-touch-icon.png" alt="AdRoast" width="18" height="18" style="border-radius:5px;display:block">AdRoast</span><span class="sep">/</span><span>Ad audits for B2B teams by Marina Kogan</span><span class="foot-links"><a href="/guides">All guides</a><a href="/teardowns">Teardowns</a><a href="/boards">Live ad boards</a><a href="/?library=1">Roast your ads</a></span></div></footer>
+</body>
+</html>

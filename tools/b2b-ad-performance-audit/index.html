@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B ad performance audit: find why ads underperform | AdRoast</title>
+<meta name="description" content="Your dashboard shows which B2B ads underperform. This audit looks for why: buyer fit, message, proof and landing page, read from your live ads.">
+<link rel="canonical" href="https://www.adroast.in/tools/b2b-ad-performance-audit">
+<meta name="author" content="Marina Kogan">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdRoast">
+<meta property="og:title" content="B2B ad performance audit: find why ads underperform">
+<meta property="og:description" content="Your dashboard shows which B2B ads underperform. This audit looks for why: buyer fit, message, proof and landing page, read from your live ads.">
+<meta property="og:url" content="https://www.adroast.in/tools/b2b-ad-performance-audit">
+<meta property="og:image" content="https://www.adroast.in/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/teardowns/roast.css">
+<style>
+.audit-form{display:flex;gap:10px;margin-top:22px;max-width:560px}
+.audit-form input[type=text]{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.audit-form input[type=text]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.audit-form .btn{border:none;cursor:pointer;font:inherit;font-weight:700;white-space:nowrap}
+.audit-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.logos{display:flex;flex-wrap:wrap;gap:10px}
+.logo-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 9px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.logo-chip:hover{text-decoration:none;border-color:var(--blue-line);color:var(--blue-ink)}
+.logo-chip img{width:24px;height:24px;object-fit:contain;border-radius:6px;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.stat span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:5px}
+.stats-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(127,127,127,.25);vertical-align:top}
+.tbl th{font-weight:700}
+.tblwrap{overflow-x:auto}
+.note-q{display:block;margin-top:5px;font-size:13.5px;color:var(--muted);font-style:italic}
+@media (max-width:640px){.audit-form{flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1010px){.wrap.hero,.wrap.section{padding-left:22px;padding-right:22px}}
+</style>
+<style>.h2s{margin:0 0 12px}@media (max-width:1010px){.wrap.hero,.wrap.section{padding-left:22px;padding-right:22px}}@media (max-width:640px){.tbl{min-width:560px}.audit-form .btn{justify-content:center;padding:14px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AdRoast", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://www.adroast.in/tools/b2b-ad-performance-audit", "description": "Your dashboard shows which B2B ads underperform. This audit looks for why: buyer fit, message, proof and landing page, read from your live ads.", "offers": {"@type": "Offer", "name": "First roast free", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Person", "name": "Marina Kogan", "url": "https://www.adroast.in/about"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a B2B ad performance audit?", "acceptedAnswer": {"@type": "Answer", "text": "A review of which ads underperform and why. The first part comes from your ad account and CRM. The second comes from reading the ad and its landing page as the buyer would."}}, {"@type": "Question", "name": "Can AdRoast see my click-through rate or cost per lead?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reads public ads and landing pages only. Use it next to your ad account, not instead of it."}}, {"@type": "Question", "name": "Which ads should I audit first?", "acceptedAnswer": {"@type": "Answer", "text": "The ones that spend the most. Inside that list, start with the lowest message scores."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "The first roast is free with a free account and needs no card. After that, Starter is $29 a month for one company and Pro is $79 a month for up to five companies."}}]}</script>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="/"><img src="/apple-touch-icon.png" alt="AdRoast" width="24" height="24">AdRoast<span class="slash">/</span><span class="sub">Performance audit</span></a><a class="btn btn-primary cta" href="/?library=1">Roast your ads free</a></div></header>
+<main>
+<div class="wrap hero">
+<span class="eyebrow">Free tool</span>
+<h1>B2B ad performance audit</h1>
+<p class="lede">A B2B ad performance audit has two halves. Your dashboard says which ads are weak. It does not say why. AdRoast covers the second half: it scores the message against your buyer and follows the click to the page.</p>
+<form class="audit-form" action="/board" method="get">
+<input type="text" name="site" placeholder="yourcompany.com" aria-label="Company website" autocomplete="url" inputmode="url" required>
+<button class="btn btn-primary" type="submit">Audit my ads</button>
+</form>
+<p class="audit-note">First roast free. No card, nothing to connect.</p>
+</div>
+<div class="wrap section">
+<h2 class="h2s">Two halves, two sources</h2>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>Question</th><th>Where the answer is</th></tr></thead><tbody><tr><td>Which ads spend the most?</td><td>Campaign Manager or Google Ads</td></tr><tr><td>Which ads create pipeline?</td><td>Your CRM, joined to campaign data</td></tr><tr><td>Is the ad written for the person who signs?</td><td>AdRoast</td></tr><tr><td>Does it give proof or a reason to click?</td><td>AdRoast</td></tr><tr><td>Does the page keep the promise the ad made?</td><td>AdRoast</td></tr></tbody></table></div><div class="prose"><p>AdRoast does not read spend, click-through rate or cost per lead. Bring those from your own account.</p></div>
+</div>
+<div class="wrap section">
+<h2 class="h2s">Run the audit in this order</h2>
+<div class="fixes"><div class="fix"><div class="n">1</div><p><strong>Export your top ten ads by spend.</strong> A weak message costs most where the budget is.</p></div><div class="fix"><div class="n">2</div><p><strong>Score those ads.</strong> Paste your website and find the same ads on the board.</p></div><div class="fix"><div class="n">3</div><p><strong>Put the two lists side by side.</strong> High spend with a low score is the first thing to rewrite.</p></div><div class="fix"><div class="n">4</div><p><strong>Check the page before you touch the bid.</strong> If the ad scores well and the match is low, start with the page.</p></div><div class="fix"><div class="n">5</div><p><strong>Change one part at a time.</strong> Then the next export can tell you what moved.</p></div></div>
+</div>
+<div class="wrap section">
+<h2 class="h2s">What the second half finds</h2>
+<div class="prose"><p>In 8 of the 11 roasts behind our teardowns, the match between ad and page scores lower than the ad itself.</p></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Company</th><th>Ad</th><th>Ad-to-page match</th><th>What happens after the click</th><th>Source</th></tr></thead><tbody><tr><td><a href="/teardowns/orca-security">Orca Security</a></td><td>7/10</td><td><strong>6/10</strong></td><td>The 99.9% stat that earns the click never appears on the page.</td><td><a href="/report/19f62f50">report</a></td></tr><tr><td><a href="/teardowns/snyk">Snyk</a></td><td>6/10</td><td><strong>4/10</strong></td><td>The ad offers a 6-step guide. The page is the homepage, pushing a demo.</td><td><a href="/report/e635ac16">report</a></td></tr><tr><td><a href="/teardowns/monday">monday.com</a></td><td>6/10</td><td><strong>4/10</strong></td><td>The ad is about project risk. The page sells a workspace for seven departments.</td><td><a href="/report/d11a1844">report</a></td></tr><tr><td><a href="/teardowns/ox-security">OX Security</a></td><td>6/10</td><td><strong>3/10</strong></td><td>A runtime-incident ad opens on a Halloween apology and a swag box.</td><td><a href="/report/e3b27876">report</a></td></tr><tr><td><a href="/teardowns/databricks">Databricks</a></td><td>7/10</td><td><strong>9/10</strong></td><td>The ad, the creative and the page repeat the same four levers and the same savings figures.</td><td><a href="/report/fead4f6a">report</a></td></tr></tbody></table></div><p class="stats-note">Counted from 11 saved AdRoast roasts behind our public teardowns. A small sample of known brands, not a benchmark. Scores measure message, not spend or results.</p>
+</div>
+<div class="wrap section"><h2 class="h2s">Questions</h2><div class="prose"><p><strong>What is a B2B ad performance audit?</strong> A review of which ads underperform and why. The first part comes from your ad account and CRM. The second comes from reading the ad and its landing page as the buyer would.</p><p><strong>Can AdRoast see my click-through rate or cost per lead?</strong> No. It reads public ads and landing pages only. Use it next to your ad account, not instead of it.</p><p><strong>Which ads should I audit first?</strong> The ones that spend the most. Inside that list, start with the lowest message scores.</p><p><strong>Is it free?</strong> The first roast is free with a free account and needs no card. After that, Starter is $29 a month for one company and Pro is $79 a month for up to five companies.</p></div></div>
+<div class="wrap section"><h2 class="h2s">Keep going</h2><div class="grid"><a class="tcard" href="/tools/landing-page-message-match-checker"><h3 style="margin-top:20px">Landing page message match checker</h3><p>Check whether your landing page keeps the promise your ad made. AdRoast scores ad-to-landing-page consistency from 0 to 10. First roast free, no card.</p><div class="foot">Open<span class="go">&rarr;</span></div></a><a class="tcard" href="/guides/why-linkedin-ads-are-not-converting"><h3 style="margin-top:20px">Why your LinkedIn ads are not converting</h3><p>Six common reasons B2B LinkedIn ads do not convert, the symptom each one leaves, and real examples from scored ads and landing pages.</p><div class="foot">Open<span class="go">&rarr;</span></div></a></div></div>
+<div class="wrap"><div class="band"><h2>See where your own ads lose the buyer</h2><p>Paste your website and get your live ads scored, with the landing page checked.</p><a class="btn btn-red" href="/?library=1">Roast your ads free &rarr;</a></div></div>
+</main>
+<footer class="foot-bar"><div class="wrap"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)"><img src="/apple-touch-icon.png" alt="AdRoast" width="18" height="18" style="border-radius:5px;display:block">AdRoast</span><span class="sep">/</span><span>Ad audits for B2B teams by Marina Kogan</span><span class="foot-links"><a href="/guides">All guides</a><a href="/teardowns">Teardowns</a><a href="/boards">Live ad boards</a><a href="/?library=1">Roast your ads</a></span></div></footer>
+</body>
+</html>
