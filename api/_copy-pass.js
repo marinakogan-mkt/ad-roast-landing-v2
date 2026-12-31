@@ -286,12 +286,14 @@ export async function copyPass(rec, { apiKey, model, withCreative = null, call =
    lower case or Title case that is a known acronym, or that appears in capitals (2 to 5 letters) in the roast's own
    text (ad copy, landing, earlier headline), is written the way the source writes it. */
 const KNOWN_ACR = { ai: 'AI', api: 'API', apis: 'APIs', saas: 'SaaS', ciso: 'CISO', cisos: 'CISOs', cve: 'CVE', cves: 'CVEs', sdk: 'SDK', sdks: 'SDKs', roi: 'ROI', pdf: 'PDF', pdfs: 'PDFs', sso: 'SSO', mfa: 'MFA', iam: 'IAM', crm: 'CRM', b2b: 'B2B', b2c: 'B2C', llm: 'LLM', llms: 'LLMs', siem: 'SIEM', edr: 'EDR', xdr: 'XDR', sast: 'SAST', dast: 'DAST', sbom: 'SBOM', devsecops: 'DevSecOps', appsec: 'AppSec', mitre: 'MITRE', gdpr: 'GDPR', soc2: 'SOC 2' };
+/* Everyday words that are also acronyms: an ad that mentions IT must not turn "put it in Jira" into "put IT in Jira" (30 Dec 2026). */
+const COMMON_WORDS = new Set(['it', 'us', 'or', 'in', 'on', 'as', 'so', 'am', 'pm', 'an', 'at', 'be', 'by', 'do', 'go', 'if', 'is', 'me', 'my', 'no', 'of', 'to', 'up', 'we', 'all', 'and', 'are', 'for', 'get', 'new', 'not', 'now', 'the', 'who', 'you', 'your', 'free', 'more', 'with']);
 export function fixAcronyms(text, ctx = '') {
   const t = String(text || ''); if (!t) return t;
   const fromCtx = {};
   for (const m of String(ctx || '').matchAll(/\b[A-Z][A-Za-z]?[A-Z]{1,4}s?\b|\b[A-Z]{2,5}s?\b/g)) fromCtx[m[0].toLowerCase()] = m[0];
   return t.replace(/\b[A-Za-z][A-Za-z0-9]{1,8}\b/g, (w) => {
-    const k = w.toLowerCase(); const want = fromCtx[k] || KNOWN_ACR[k];
+    const k = w.toLowerCase(); if (COMMON_WORDS.has(k)) return w; const want = fromCtx[k] || KNOWN_ACR[k];
     return want && w !== want && (w === k || w === k.charAt(0).toUpperCase() + k.slice(1)) ? want : w;
   });
 }

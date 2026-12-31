@@ -4657,6 +4657,28 @@
          the report was already generated, so the premium blur must never appear
          on an opened link. Gating only applies to a freshly-run, out-of-token roast. */
       const showFull = isPortalView || isUnlocked || isSharedView;
+      /* The image headlines are written only when someone stays 2.5 s on the Fixes tab (30 Dec 2026; the auto-tour shows it 1.4 s, which must not pay): asked once per report, the lines
+         the roast was created with stay visible meanwhile and if anything fails. */
+      const imgHlAsked = React.useRef(''); const imgHlMerged = React.useRef(false);
+      React.useEffect(() => {
+        if (activeTab !== 'fixes' || !showFull || !result || !result.fix_kit || (fixCaseUi(result) || {}).keepAd || /google_search|^google$/i.test(platform || '')) return;
+        const rid = ((window.location.pathname.match(/\/report\/([^\/?#]+)/) || [])[1]) || result._reportId || new URLSearchParams(window.location.search).get('id') || '';
+        if (!rid || imgHlAsked.current === rid) return;
+        const tm = setTimeout(() => {
+        imgHlAsked.current = rid;
+        const baseKit = result.fix_kit;
+        fetch('/api/roast-view?headlines=1&id=' + encodeURIComponent(rid) + (/[?&]creativepass=1/.test(window.location.search) ? '&creativepass=1' : ''), { credentials: 'same-origin' })
+          .then(r => r.ok ? r.json() : null)
+          .then(d => {
+            const nk = d && d.creative_pass_dbg && d.creative_pass_dbg.ok && d.result && d.result.fix_kit;
+            if (!nk || !Array.isArray(nk.creative_headlines) || !nk.creative_headlines.length) return;
+            imgHlMerged.current = true; // same report: the auto-tour must not start again and move the reader
+            setResult(p => (p && p.fix_kit === baseKit ? { ...p, fix_kit: { ...p.fix_kit, creative_headlines: nk.creative_headlines, creative_fix: { ...(p.fix_kit.creative_fix || {}), headline_before: ((nk.creative_fix || {}).headline_before) || ((p.fix_kit.creative_fix || {}).headline_before) || '' } } } : p));
+          })
+          .catch(() => { /* keep the saved lines */ });
+        }, 2500);
+        return () => clearTimeout(tm);
+      }, [activeTab, showFull, result, platform]);
       /* TEMP DEMO - remove before deploy: ?demo=roast renders the results page with sample data */
       React.useEffect(() => {
         if (typeof window !== 'undefined' && window.location.search.includes('demo=roast')) {
@@ -5205,6 +5227,7 @@
          settles back on Scores. Skipped under reduced-motion. */
       React.useEffect(() => {
         if (view !== 'results' || !result) return;
+        if (imgHlMerged.current) { imgHlMerged.current = false; return; }
         // A ?section deep link (an embed) wants that exact section, so don't auto-cycle back to Scores.
         try { if (new URLSearchParams(window.location.search).get('section')) return; } catch (e) {}
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

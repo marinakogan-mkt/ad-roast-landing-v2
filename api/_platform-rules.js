@@ -184,8 +184,11 @@ export function seeMore(platform, format) {
 }
 
 /* Words of an image headline (Marina 24 Dec 2026: the 2nd and 3rd were short slogans, "too reductionist"): each option is a
-   full claim that names the ad's concrete pain, result or mechanism, 8 to 14 words, 76 characters at most (3 lines on a phone). */
-export const CREATIVE_WORDS = { min: 8, max: 14 };
+   full claim that names the ad's concrete pain, result or mechanism, 6 to 12 words, 76 characters at most (3 lines on a phone). */
+/* 30 Dec 2026 (Marina: write them in the style of the ticket before/afters). The approved ticket headlines run 5 to 12 words;
+   a floor of 8 made the model pad. The bar is the content (IMAGE_HEADLINE_STYLE), 6 only rejects bare slogans.
+   Writers aim for 6 to 12; the check still accepts 14. */
+export const CREATIVE_WORDS = { min: 6, max: 14 };
 export const creativeWordCount = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length;
 
 export function fixKitLimits(platform, format) {

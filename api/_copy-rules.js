@@ -37,7 +37,27 @@ export const CLAIM_CRITERIA = `SHARED CRITERION for every title, image headline 
 
 export const TITLE_RULE = `titles: 3 options. On LinkedIn and Meta this is the line under the image that sits right next to the BUTTON given in the inputs: the buyer reads the title and then the button as ONE line, so every title is the promise that button delivers, never an isolated slogan. Each title says what the click gets the buyer (what they will see in the demo, what the guide or report contains, what they can do once signed up) or the concrete mechanism that click shows, in this product's own terms from the landing. Test each one by reading "<title>" then "<button>": if the two do not sound like one offer, or the title would work just as well with no button, rewrite it. Match the button's stage: Learn More / Download / Register promise content or an event, Request Demo promises what the demo shows for this buyer, Sign Up / Start Now promise what they can do right away. Use the room the limit gives (on LinkedIn a full line of 7 to 11 words, like the good examples; on Meta a COMPLETE short phrase with a verb inside 27 characters, 4 words or more, like "See every team's plan live", never a fragment, a label or a comma list). No final period. No questions, no pain-only statements, never the button's own words. Each option takes a different angle (mechanism, what you get, proof, objection, offer). On Google it is a text headline: lead with the buyer's specific pain or a concrete outcome. A title never repeats the headline on the image (today's or the new ones), the titles already proposed or the landing headline: no two shared content words.`;
 
-export const CREATIVE_RULE = `creative_headlines: 3 options for the words ON the image, readable at thumbnail size: the ad's pain in the buyer's words, the mechanism or the proof, built with the SHARED CRITERION. Different from every title and from today's image headline. EACH one is a full claim of 8 to 14 words that names this ad's concrete pain, result or mechanism (a subject and a consequence), never a short slogan or motto: option 2 and option 3 are exactly as specific as option 1. No final period. No invented numbers.`;
+/* THE STYLE OF THE TICKET BEFORE/AFTERS (Marina, voice 30 Dec 2026 15:54: "the ones you were building inside our tickets, those
+   were good ... follow the same style of creative headlines that you were using for the tickets"). Examples are the image
+   headlines of the before/afters she approved on 27 Dec, product names removed. One text, read by every writer of image headlines. */
+export const IMAGE_HEADLINE_EXAMPLES = [
+  ['Built for business-critical communications', 'Keep account opening moving without verification friction'],
+  ['Unified visibility across ecosystems', 'Vulnerabilities hide between your tools. [Product] puts them in one view'],
+  ['The Ultimate Audiobook for AI in Accounting', 'Audiobook: how AI agents close the books faster'],
+  ['Agentic recruiting platform', 'More qualified applicants. Faster hires.'],
+];
+export const IMAGE_HEADLINE_STYLE = (angles = []) => `HOW AN IMAGE HEADLINE IS WRITTEN HERE. Before and after, from fixes that worked (shape only, never copy the words):
+${IMAGE_HEADLINE_EXAMPLES.map(([a, b]) => `- "${a}" became "${b}"`).join('\n')}
+What they share:
+1. ONE idea the buyer gets in a second: the job they want done, the thing that goes wrong today, or what the offer contains. Plain spoken words, active verbs, "you" and "your" when it fits.
+2. Concrete nouns from the buyer's day and the landing page (tickets, invoices, account opening), not abstractions (scattered or siloed data, efficiency, growth, solutions, "one more thing").
+3. When it names a pain, it names the exact moment it hurts and, if there is room, what the product does about it. Two short sentences are fine: the problem, then the mechanism.
+4. It keeps the ad's own subject and offer. An ad about switching stays about switching; a guide says it is a guide and what is inside. When the picture carries an idea (a pun, an object, a scene), the headline still makes sense next to that picture. The other lines printed on the image (tagline, sub-line, button) stay as they are and are read right after the headline: never repeat their words.
+5. Every claim is on the landing page, in the ad or in the roast. One customer's number is told as that one customer's result ("One brand..."), never as what every buyer gets, and it is never the first option. No invented numbers, customers, speed or "your competitors already did". Never name another company.
+What fails: a list of nouns with no verb ("Siloed data, generic blasts, one more thing to fix"); a sentence explaining the category ("Marketing and service share one platform so each message fits the shopper"); a slogan any rival could print; a line that only repeats today's headline, the post text or the title under the image; a question or teaser that withholds the point; cliches (unlock, supercharge, seamless, playbook, next level, "from X to Y", "stop X, start Y").
+FORM: ${CREATIVE_WORDS.min} to 12 words, at most 76 characters, readable at thumbnail size; short beats long. Look at the room today's headline has on the image: the new one takes its place at nearly the same size, so when today's is two short lines, or the image is a narrow story, keep it to 45 characters. Sentence case. No final period on a single sentence, no dashes, no emoji.${angles.length ? ` The 3 options carry 3 different angles from ${angles.join(', ')} and are three different ads, not one line reworded; "Offer" only when the ad names a concrete offer, "Proof" only with a number or result printed in the inputs, copied exactly.` : ''}`;
+
+export const CREATIVE_RULE = `creative_headlines: 3 options for the words ON the image. Different from every title and from today's image headline. ${IMAGE_HEADLINE_STYLE()}`;
 
 /* The body Marina chose (24 Dec 2026 ~18:20, version A written with Max for Neuron7 a4864c28): "for tomorrow or for now, make
    sure that's applied in the product feature". Shape only, never copied. */
@@ -179,4 +199,29 @@ export async function fetchHomeText(site, { timeoutMs = 4000 } = {}) {
     h = h.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;|&rsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/&#x27;/g, "'");
     return landingExcerpt(h, 6000);
   } catch (e) { return ''; } finally { clearTimeout(tm); }
+}
+
+/* The page the AD sends to, as plain text: title, meta description, then the body without its menus and footer (they filled
+   the excerpt with nav labels). Falls back to the home page. Only public http(s) hosts; 5 s timeout; '' on any failure. */
+export async function fetchLandingText(landingUrl, site, { timeoutMs = 5000 } = {}) {
+  let u; try { u = new URL(/^https?:/i.test(String(landingUrl || '')) ? landingUrl : 'https://' + String(landingUrl || site || '')); } catch (e) { return fetchHomeText(site); }
+  const h = u.hostname.toLowerCase();
+  if (!/^https?:$/.test(u.protocol) || !/\.[a-z]{2,}$/.test(h) || /\.(local|internal|localhost)$/.test(h)) return '';
+  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetch(u.href, { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36', Accept: 'text/html' }, redirect: 'follow', signal: ctrl.signal });
+    if (!r.ok) throw new Error(String(r.status));
+    const t = landingPlain((await r.text()).slice(0, 1500000));
+    if (t.length > 300) return t;
+  } catch (e) { /* fall through to the home page */ } finally { clearTimeout(tm); }
+  const home = await fetchHomeText(site || u.origin);
+  return home.length > 300 ? home : ''; // a bot wall answers with a one-line error, never a source of claims
+}
+export function landingPlain(html) {
+  const pick = (re) => { const m = html.match(re); return m ? m[1] : ''; };
+  const title = pick(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const meta = pick(/<meta[^>]+name=["']description["'][^>]+content="([^"]*)"/i);
+  const body = html.replace(/<(head|script|style|noscript|svg|template|nav|footer)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
+  const t = `${title}. ${meta}. ${body}`.replace(/&nbsp;/g, ' ').replace(/&amp;|&#0?38;/g, '&').replace(/&#39;|&apos;|&rsquo;|&lsquo;|&#x27;|&#8217;/gi, "'").replace(/&quot;|&ldquo;|&rdquo;|&#822[01];/g, '"');
+  return landingExcerpt(t, 6000);
 }
