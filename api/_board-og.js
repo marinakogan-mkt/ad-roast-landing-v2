@@ -484,7 +484,7 @@ export async function servicesOgHandler(req, res) {
     const h2 = 'font-size:18px;font-weight:600;margin-top:26px';
     const content = '<main style="max-width:720px;margin:0 auto;padding:40px 20px;font-family:system-ui,-apple-system,sans-serif;color:#1f2937;line-height:1.65">'
       + '<h1 style="font-size:26px;font-weight:600;letter-spacing:-.3px">Paid campaign rebuilds for B2B software</h1>'
-      + '<p>I find where the right buyer drops off, then reposition the campaign around them.</p>'
+      + '<p>Positioning for paid media. A hands-on service from AdRoast.</p>'
       + `<h2 style="${h2}">Message Drift: why the click never becomes a booked demo</h2>`
       + '<p>In B2B campaigns the ad creates one expectation while the landing page introduces another. That is a positioning problem, not a copy problem: I fix the positioning the ad and the landing page both have to carry.</p>'
       + `<h2 style="${h2}">What you get</h2>`
