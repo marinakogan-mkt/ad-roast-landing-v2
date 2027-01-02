@@ -246,11 +246,11 @@ def build(d):
     </div>{note}
   </div>'''
     stage_block = ba_block if full_ba else legacy_stage
-    # Every case study uses the shared before/after block (Marina, 2 Jan 2027 11:08): whole ad + tall landing page.
+    # Every case study uses the shared before/after block (Marina, 2 Jan 2027 11:08): whole ad + landing page hero only.
     import ba_component
     _ba = json.load(open(ba_component.DATA, encoding="utf-8")).get(d["slug"])
     if not _ba:
-        raise SystemExit("add %s to scripts/teardown-data/before-after.json first (whole ad and tall landing, before and after, and a title from the marina-titles-openings skill)" % d["slug"])
+        raise SystemExit("add %s to scripts/teardown-data/before-after.json first (whole ad and landing hero only, before and after, and a title from the marina-titles-openings skill)" % d["slug"])
     stage_block, h1, full_ba = ba_component.render(d["slug"], _ba), ba_component.e(_ba["title"]), True
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(d["title"])} | AdRoast</title>

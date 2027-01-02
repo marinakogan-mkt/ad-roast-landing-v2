@@ -4,9 +4,10 @@ creative but the whole ad, with the copy, the title, the CTA, and then the landi
 landing page, which is not square. Apply that for all of the case studies").
 
   Row 1  the whole ad, before and after, as its platform shows it (LinkedIn, Meta or Google), narrow card.
-  Row 2  the landing page, before and after, in a tall page window (10:19), wider and longer than the ad.
+  Row 2  the landing page, before and after, in a browser window: ONLY the first screen, the hero (Marina, 2 Jan 2027 19:47:
+         "you should show just the first screen, like the hero, nothing else"). Before and after share one size, wider than tall.
 
-Data: scripts/teardown-data/before-after.json, one entry per slug. Images: teardowns/<slug>/ba-{ad,lp}-{before,after}.webp
+Data: scripts/teardown-data/before-after.json, one entry per slug. Images: teardowns/<slug>/ba-{ad,hero}-{before,after}.webp
 A piece that does not exist is declared in the data ("gaps") and shown as a grey note. Never fill it with invented copy.
 Usage: python3 scripts/ba_component.py [slug ...]   rewrites the block, the title and the hub card of each page.
 gen_teardown.build() calls render() for any slug that has an entry."""
@@ -48,10 +49,11 @@ CSS = """<style>
 .ba2 .win.lp{border-radius:10px}
 .ba2 .win.lp .wh{margin:0;display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#f1f3f6;border:0;border-bottom:1px solid #e3e6ea}
 .ba2 .win.lp .wh i{width:8px;height:8px;border-radius:50%;background:#cfd5dc}.ba2 .win.lp .wh span{margin-left:6px;font-size:11px;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ba2 .win.lp .shot{aspect-ratio:10/19;max-height:none;overflow:hidden;line-height:0;position:static;background:#fff}
+.ba2 .win.lp .shot{aspect-ratio:auto;max-height:none;overflow:hidden;line-height:0;position:static;background:#fff}
 .ba2 .win.lp .shot img{width:100%;height:auto;display:block}
 .ba2 .win.lp .shot.part{background:#eef1f5;aspect-ratio:10/13}.ba2 .win.lp .shot.part .miss{padding:22px 18px;text-align:center;line-height:1.5}
 .ba2 .gapbox{border:1px dashed #cbd5e1;border-radius:10px;padding:18px;font-size:13.5px;line-height:1.5;color:#64748b;margin:0}
+@media(min-width:721px){.ba2 .bagrid{align-items:stretch}.ba2 .win.ad{flex:1 0 auto;display:flex;flex-direction:column}.ba2 .win.ad>*{flex:none}.ba2 .win.ad>.adcopy{flex:1 0 auto}}
 @media(max-width:720px){.ba2 .bagrid{grid-template-columns:1fr}}
 </style>"""
 
@@ -83,7 +85,7 @@ def _lp(d, side):
     w, h = l["size"]
     note = '<span class="miss">%s</span>' % e(l["partial"]) if l.get("partial") else ""
     return ('<div class="col %s"><span class="pill">%s</span><div class="win lp %s"><div class="wh"><i></i><i></i><i></i><span>%s</span></div>'
-            '<div class="shot%s"><img src="/teardowns/%s/ba-lp-%s.webp" width="%d" height="%d" loading="lazy" alt="%s">%s</div></div></div>') % (
+            '<div class="shot%s"><img src="/teardowns/%s/ba-hero-%s.webp" width="%d" height="%d" loading="lazy" alt="%s">%s</div></div></div>') % (
             cls, pill, cls, e(l["host"]) if side == "before" else "Mockup, not their real page", " part" if note else "", d["slug"], side, w, h,
             e("%s landing page" % d["name"] if side == "before" else "Illustrative mockup, not a real %s page" % d["name"]), note)
 

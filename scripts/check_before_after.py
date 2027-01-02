@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Automatic test of every case study page (Marina, 2 Jan 2027 11:08). Fails unless each page has:
   ad before + after as a whole ad (copy, creative, title, CTA; Google: headline + description) or a note when the real ad never had that piece;
-  landing before + after in a tall window; images on disk; the title from the data file; the same title on the hub card;
+  landing before + after showing only the first screen (hero), same size, browser shaped; images on disk; the title from the data file; the same title on the hub card;
   no long dash in our own text.
 With --render (needs playwright) it also opens each page at 1000 and 375 px: nothing clipped, every image loaded, the
-landing window taller in shape than 1.25, no sideways scroll.
+landing window wider than tall, before/after blocks equally long, no sideways scroll.
 Usage: python3 scripts/check_before_after.py [--render] [slug ...]   Exit 1 on any failure."""
 import html, json, os, re, sys
 from PIL import Image
@@ -43,18 +43,21 @@ def check(s):
         if not E and d["platform"] != "google" and rd(T + "/ba-ad-before.webp") == rd(T + "/ba-ad-after.webp"): E.append("ad image after equals before")
     else: E.append("no ad before/after: find the real ad (Ad Library); a page without it does not pass")
     for side in ("before", "after"):
-        for k in (["ad"] if d.get("ad") and d["platform"] != "google" else []) + ["lp"]:
+        for k in (["ad"] if d.get("ad") and d["platform"] != "google" else []) + ["hero"]:
             p = os.path.join(T, "ba-%s-%s.webp" % (k, side))
             if not os.path.exists(p): E.append("missing " + p); continue
             w, hh = Image.open(p).size
-            if k == "lp" and hh / w < 1.8: E.append("landing %s is not tall (%dx%d)" % (side, w, hh))
-        if "ba-lp-%s.webp" % side not in b: E.append("landing %s not on the page" % side)
-    if not E and rd(T + "/ba-lp-before.webp") == rd(T + "/ba-lp-after.webp"): E.append("landing after equals before")
+            if k == "hero" and not .35 <= hh / w <= .8: E.append("landing %s is not just the first screen (%dx%d)" % (side, w, hh))
+            if k == "hero" and [w, hh] != d["lp"]["size"]: E.append("landing %s size differs from the data" % side)
+        if "ba-hero-%s.webp" % side not in b: E.append("landing %s not on the page" % side)
+    if not E and rd(T + "/ba-hero-before.webp") == rd(T + "/ba-hero-after.webp"): E.append("landing after equals before")
     return E
 
 JS = """async()=>{const E=[];for(const i of document.querySelectorAll('.ba2 img')){i.loading='eager';try{await i.decode()}catch(e){E.push('image not loaded '+(i.getAttribute('src')||'').slice(0,60))}}
 for(const e of document.querySelectorAll('.ba2 .adcopy,.ba2 .adfoot,.ba2 .adtop,.ba2 .gh'))if(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2)E.push('clipped '+e.className+' '+e.innerText.slice(0,30));
-for(const e of document.querySelectorAll('.ba2 .win.lp')){const r=e.getBoundingClientRect();if(r.height/r.width<1.25)E.push('landing not tall on screen')}
+for(const e of document.querySelectorAll('.ba2 .win .shot')){const i=e.querySelector('img');if(i&&i.getBoundingClientRect().height>e.getBoundingClientRect().height+2)E.push('image cut by its window '+i.getAttribute('src'))}
+for(const e of document.querySelectorAll('.ba2 .win.lp')){const r=e.getBoundingClientRect();const q=(r.height-28)/r.width;if(q>.85||q<.33)E.push('landing is not one browser-shaped screen '+q.toFixed(2))}
+if(innerWidth>720)for(const g of document.querySelectorAll('.ba2 .bagrid')){const t=[...g.querySelectorAll('.win')].map(x=>x.getBoundingClientRect().height);if(Math.abs(t[0]-t[1])>2)E.push('before and after have different lengths '+t.map(Math.round))}
 if(document.documentElement.scrollWidth>innerWidth+1)E.push('sideways scroll');return E}"""
 
 def render(L):
