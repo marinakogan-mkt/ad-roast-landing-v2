@@ -6583,10 +6583,11 @@
               except the input invites a competitor's site too. */}
           <section className="flex-shrink-0 px-4 sm:px-8 lg:px-10 pt-2 sm:pt-[24px] pb-5 sm:pb-6 lg:pt-0 lg:pb-0 lg:min-h-[calc(100vh-56px)] lg:flex lg:flex-col lg:justify-center" style={{ position: 'relative', overflow: 'hidden' }}>
             <div className="hero-wash" />
-            <div className="max-w-[1360px] w-full mx-auto reveal" style={{ position: 'relative', zIndex: 1 }}>
+            {/* On phones the order is copy, website bar, video, so the bar is on the first screen (Marina, 2 Jan 2027) */}
+            <div className="max-w-[1360px] w-full mx-auto reveal flex flex-col sm:block" style={{ position: 'relative', zIndex: 1 }}>
               {/* TOP ROW: headline on the left, demo video on the right, on the same line */}
               {/* Video about 730 px wide on desktop: 695 was small, 791 too big (Marina, 2 Jan 2027) */}
-              <div className="grid lg:grid-cols-[min(41vw,590px)_minmax(0,1fr)] gap-8 lg:gap-10 items-center">
+              <div className="contents sm:grid lg:grid-cols-[min(41vw,590px)_minmax(0,1fr)] gap-8 lg:gap-10 items-center">
                 {/* LEFT: eyebrow + headline + subhead (the website bar lives below, full width) */}
                 <div className="text-center lg:text-left">
                   <p className="mb-3.5 sm:mb-3" style={{ color: '#0a66c2' }}>
@@ -6612,10 +6613,10 @@
                   </div>
                 </div>
                 {/* RIGHT: demo video, on the same line as the main headline */}
-                <div className="-mx-1.5 sm:mx-0 mt-4 sm:mt-6 lg:mt-0"><DemoVideo /></div>
+                <div className="order-3 sm:order-none -mx-1.5 sm:mx-0 mt-8 sm:mt-6 lg:mt-0"><DemoVideo /></div>
               </div>
               {/* CENTER: the website bar and its supporting lines, large and centered below both columns */}
-              <div className="max-w-4xl w-full mx-auto mt-10 lg:mt-[72px] text-center sm:text-left">
+              <div className="order-2 sm:order-none max-w-4xl w-full mx-auto mt-8 sm:mt-10 lg:mt-[72px] text-center sm:text-left">
                 <div className="flex flex-col sm:flex-row gap-2.5 items-stretch">
                   <input
                     id="hero-site"
