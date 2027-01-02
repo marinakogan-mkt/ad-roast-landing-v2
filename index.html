@@ -659,14 +659,14 @@
        AdRoast branding (blue + the severity palette). Replaces the old flat accordion. */
       const RealCaseView = ({ compact }) => {
         const [after, setAfter] = useState(false);
-        const adW = compact ? 250 : 330;
+        const adW = compact ? 200 : 330;
         return (
           <div className="w-full" data-real-case>
-            <div className="mb-3">
+            <div className="mb-1.5">
               <span className="inline-block text-[11px] font-bold uppercase tracking-wide rounded-full px-2.5 py-1 mb-2" style={{ background: '#eef2ff', color: '#0a66c2' }}>A real example of Message Drift</span>
               <p className="font-semibold text-gray-900" style={{ fontSize: 17, lineHeight: 1.3 }}>Webflow&rsquo;s live LinkedIn ad promises one thing. The page it leads to says another.</p>
             </div>
-            <div className="flex justify-end mb-3">
+            <div className="flex justify-end mb-2">
               <span className="inline-flex rounded-full p-0.5" style={{ background: '#f1f5f9' }}>
                 {[[false, 'Before'], [true, 'After']].map(([v, l]) => (
                   <button key={l} onClick={() => setAfter(v)} className="text-xs font-semibold rounded-full px-3 py-1 border-none cursor-pointer" style={{ background: after === v ? '#fff' : 'transparent', color: after === v ? (v ? '#047857' : '#b91c1c') : '#64748b', boxShadow: after === v ? '0 1px 2px rgba(0,0,0,.12)' : 'none' }}>{l}</button>
@@ -674,28 +674,28 @@
               </span>
             </div>
             {!after ? (
-              <div className="step-in">
+              <div className="step-in wwu-case">
                 <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
                   <div className="px-3 pt-2.5 pb-2 text-[11px] text-gray-500 flex justify-between"><span><b className="text-gray-800">Webflow</b> · Promoted on LinkedIn</span><span>AD</span></div>
                   <img src="/wwu-case-ad.jpg" alt="Webflow live LinkedIn ad: An audit is a one-time invoice. A loop is a retainer. Learn more" width="640" height="640" style={{ width: '100%', maxWidth: adW, margin: '0 auto', display: 'block' }} />
                 </div>
-                <div className="flex items-center justify-center gap-2 py-2.5 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;Learn more&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#fef2f2', color: '#b91c1c' }}>Different promise</span></div>
+                <div><div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;Learn more&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#fef2f2', color: '#b91c1c' }}>Different promise</span></div>
                 <div className="rounded-xl overflow-hidden bg-white" style={{ border: '2px solid #fecaca' }}>
                   <img src="/wwu-case-page.jpg" alt="webflow.com home page today: Build for what's next" width="960" height="439" style={{ width: '100%', display: 'block' }} />
                   <div className="px-3 py-2 text-[12px] font-semibold text-center" style={{ background: '#fef2f2', color: '#b91c1c' }}>An agency buyer lands on a page about in-house marketing teams.</div>
-                </div>
+                </div></div>
               </div>
             ) : (
-              <div className="step-in">
+              <div className="step-in wwu-case">
                 <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
                   <div className="px-3 pt-2.5 pb-2 text-[11px] text-gray-500 flex justify-between"><span><b className="text-gray-800">Webflow</b> · Promoted on LinkedIn</span><span>AD</span></div>
                   <img src="/wwu-case-ad-fix.jpg" alt="Suggested fix, illustrative: Turn one-time audits into agency retainers. See agency workflow" width="640" height="640" style={{ width: '100%', maxWidth: adW, margin: '0 auto', display: 'block' }} />
                 </div>
-                <div className="flex items-center justify-center gap-2 py-2.5 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;See agency workflow&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#ecfdf5', color: '#047857' }}>&#10003; Same promise</span></div>
+                <div><div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2 text-[12px] font-semibold"><span style={{ color: '#64748b' }}>&darr; The buyer clicks &ldquo;See agency workflow&rdquo;</span><span className="rounded-full px-2 py-0.5" style={{ background: '#ecfdf5', color: '#047857' }}>&#10003; Same promise</span></div>
                 <div className="rounded-xl overflow-hidden bg-white" style={{ border: '2px solid #a7f3d0' }}>
                   <img src="/wwu-case-page-fix.jpg" alt="webflow.com with the fix applied, illustrative: Turn one-off audits into retainers your agency keeps" width="960" height="439" style={{ width: '100%', display: 'block' }} />
                   <div className="px-3 py-2 text-[12px] font-semibold text-center" style={{ background: '#ecfdf5', color: '#047857' }}>The agency buyer sees their own promise on the page.</div>
-                </div>
+                </div></div>
               </div>
             )}
             <p className="text-[11px] text-gray-400 mt-3" style={{ lineHeight: 1.5 }}>{after ? 'After: the roast\u2019s fix, illustrative. A mockup made by AdRoast from the analysis. Not a real Webflow ad or page, and Webflow did not make or approve it.' : 'Before: Webflow\u2019s live LinkedIn ad and webflow.com as seen on 20 Dec 2026. Their work, not ours. Ad-to-page score 4/10, landing 2/10.'}</p>
@@ -2030,7 +2030,7 @@
        line below that explains the step under the cursor (tap on touch). Step 1 is the default. The three
        lines share one grid cell, so changing the text never moves the page. The three pills are the same
        width and only Ads carries a logo (Marina, 2 Jan 11:13). The Ads step has ONE logo
-       slot that slowly crossfades Meta, LinkedIn, Google. It is opacity only, so it also runs with
+       slot that crossfades Meta, LinkedIn, Google, 2 s each (Marina, 2 Jan 11:27). It is opacity only, so it also runs with
        reduced motion on: the three logos are never shown side by side. */
     const WWU_STEPS = [
       ['Positioning', 'Who you want to win and why they should pick you.'],
@@ -2041,7 +2041,7 @@
       const [on, setOn] = React.useState(0);
       return (
         <div data-wwu-steps="1">
-          <style>{`.wwu-steps{display:flex;align-items:center;gap:12px;margin-bottom:12px}.wwu-step{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:172px;height:50px;padding:0 12px;border:1px solid #dbe6f3;border-radius:12px;background:#fff;color:#374151;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s}.wwu-step em{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8f1fc;color:#0a66c2;font-style:normal;font-size:12px;font-weight:700}.wwu-step.on{background:#e8f1fc;border-color:#0a66c2}.wwu-step.on em{background:#0a66c2;color:#fff}.wwu-step:focus-visible{outline:2px solid #0a66c2;outline-offset:2px}.wwu-says{display:grid;margin-bottom:26px}.wwu-says p{grid-area:1/1;font-size:14px;line-height:1.5;color:#6b7280;opacity:0;visibility:hidden;transition:opacity .2s}.wwu-says p.on{opacity:1;visibility:visible}.wwu-rot{display:grid;grid-template-columns:22px;width:22px;height:18px;flex:none}.wwu-rot>span{grid-area:1/1;display:grid;place-items:center;opacity:0;animation:wwuRot 12s ease-in-out infinite}.wwu-rot>span:first-child{justify-items:start;margin-left:-1px}.wwu-rot>span:nth-child(2){animation-delay:-8s}.wwu-rot>span:nth-child(3){animation-delay:-4s}@keyframes wwuRot{0%,21.33%{opacity:1}33.33%,88%{opacity:0}100%{opacity:1}}@media(max-width:700px){.wwu-steps{flex-direction:column;align-items:stretch;gap:6px}.wwu-step{width:100%;height:46px;justify-content:flex-start}.wwu-steps .wwu-step-arrow{align-self:center;transform:rotate(90deg)}.wwu-says p{font-size:13px;letter-spacing:-.1px}}`}</style>
+          <style>{`.wwu-steps{display:flex;align-items:center;gap:12px;margin-bottom:12px}.wwu-step{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:172px;height:50px;padding:0 12px;border:1px solid #dbe6f3;border-radius:12px;background:#fff;color:#374151;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s}.wwu-step em{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8f1fc;color:#0a66c2;font-style:normal;font-size:12px;font-weight:700}.wwu-step.on{background:#e8f1fc;border-color:#0a66c2}.wwu-step.on em{background:#0a66c2;color:#fff}.wwu-step:focus-visible{outline:2px solid #0a66c2;outline-offset:2px}.wwu-says{display:grid;margin-bottom:26px}.wwu-says p{grid-area:1/1;font-size:14px;line-height:1.5;color:#6b7280;opacity:0;visibility:hidden;transition:opacity .2s}.wwu-says p.on{opacity:1;visibility:visible}.wwu-rot{display:grid;grid-template-columns:22px;width:22px;height:18px;flex:none}.wwu-rot>span{grid-area:1/1;display:grid;place-items:center;opacity:0;animation:wwuRot 6s ease-in-out infinite}.wwu-rot>span:first-child{justify-items:start;margin-left:-1px}.wwu-rot>span:nth-child(2){animation-delay:-4s}.wwu-rot>span:nth-child(3){animation-delay:-2s}@keyframes wwuRot{0%,21.33%{opacity:1}33.33%,88%{opacity:0}100%{opacity:1}}@media(max-width:700px){.wwu-steps{flex-direction:column;align-items:stretch;gap:6px}.wwu-step{width:100%;height:46px;justify-content:flex-start}.wwu-steps .wwu-step-arrow{align-self:center;transform:rotate(90deg)}.wwu-says p{font-size:13px;letter-spacing:-.1px}}`}</style>
           <div className="wwu-steps">
             {WWU_STEPS.map(([name], i) => (
               <React.Fragment key={name}>
@@ -6058,6 +6058,7 @@
         );
       };
 
+      const closeOpenRows = () => { setOpenDeliv([]); setOpenSprint(null); setFaqOpen(null); };
       const ServiceDeliverables = () => {
         const toggle = (i) => setOpenDeliv(prev => prev.includes(i) ? prev.filter(x => x !== i) : [...prev, i]);
         const items = [
@@ -6068,22 +6069,22 @@
           { icon: 'check', title: 'A ranked action plan', line: 'Every fix ordered by revenue impact, so the biggest win ships first.', more: 'A prioritized rollout: what to change, in what order, and the expected impact of each move, so your team knows exactly what to ship first and what can wait.' }
         ];
         return (
-          <section id="deliverables" className="mb-0 scroll-mt-20">
-            <div className="mb-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What you get</div>
-              <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(28px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px' }}>Five things you get on day 10.</h2>
-              <p className="text-gray-400 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>The deliverables of the project. Tap any one to open what's inside.</p>
+          <section id="deliverables" className="mb-0 scroll-mt-20 wwu-fill">
+            <div className="mb-3">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What you get</div>
+              <h2 className="text-gray-900 mb-1" style={{ fontSize: 'clamp(24px, 6.4vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Five things you get on day 10.</h2>
+              <p className="text-gray-400 max-w-xl" style={{ fontSize: '16px', lineHeight: 1.5 }}>The deliverables of the project. Tap any one to open what's inside.</p>
             </div>
-            <div className="space-y-2">
+            <div className="wwu-rows" style={{ gap: 6 }}>
               {items.map((it, i) => {
                 const open = openDeliv.includes(i);
                 return (
                   <div key={i} className="rounded-2xl border border-gray-200 bg-white hover:border-blue-200 transition-colors reveal wwu-row-hover">
-                    <button onClick={() => toggle(i)} className="w-full flex items-center gap-3.5 p-3.5 text-left bg-transparent border-none cursor-pointer">
+                    <button onClick={() => toggle(i)} className="w-full flex items-center gap-3.5 px-3.5 py-2 text-left bg-transparent border-none cursor-pointer">
                       <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: '#eff5fc' }}><Icon name={it.icon} className="w-5 h-5" style={{ color: '#0a66c2' }} /></div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="text-gray-900 font-semibold" style={{ fontSize: 'clamp(17px, 4.6vw, 18px)', letterSpacing: '-0.2px' }}>{it.title}</h3>
-                        <p className="text-[13px] text-gray-500 mt-0.5" style={{ lineHeight: 1.5 }}>{it.line}</p>
+                        <h3 className="text-gray-900 font-semibold" style={{ fontSize: 'clamp(16px, 4.3vw, 17px)', letterSpacing: '-0.2px', lineHeight: 1.3 }}>{it.title}</h3>
+                        <p className="text-[13px] text-gray-500" style={{ lineHeight: 1.45 }}>{it.line}</p>
                       </div>
                       <Icon name="chevronRight" className="w-4 h-4 flex-shrink-0 transition-transform" style={{ color: '#0a66c2', transform: open ? 'rotate(270deg)' : 'rotate(90deg)' }} />
                     </button>
@@ -6097,9 +6098,9 @@
       };
 
       const ServiceOffer = () => (
-            <div className="mt-2">
-              <p className="text-sm font-semibold text-gray-500 mb-3">Pick how we work together</p>
-              <div className="flex mb-5">
+            <div className="wwu-fill">
+              <p className="text-sm font-semibold text-gray-500 mb-2">Pick how we work together</p>
+              <div className="flex mb-3">
                 <span className="inline-flex rounded-full p-1" style={{ background: '#f1f5f9' }}>
                   {[['roadmap', 'Conversion Roadmap'], ['dfy', 'Done-For-You Rebuild']].map(([k, l]) => (
                     <button key={k} onClick={() => setTier(k)} className="text-[13.5px] sm:text-[14px] font-semibold rounded-full px-4 sm:px-5 py-2 border-none cursor-pointer" style={{ background: tier === k ? '#0a66c2' : 'transparent', color: tier === k ? '#fff' : '#475569', transition: 'all .25s' }}>{l}</button>
@@ -6111,16 +6112,16 @@
                   ? { tag: 'Audit + plan', sub: 'One time \u00b7 10 days', who: 'We put it live for you', cta: 'Book a call', items: ['Where demos leak', 'One message for the right buyer', '3-5 angles, ranked by upside', 'Messaging put live on your current ads and pages', 'A fix list ranked by revenue impact'] }
                   : { tag: 'End-to-end', sub: '3-month sprint', who: 'We implement it', cta: 'Talk to us', items: ['Everything in the Conversion Roadmap', 'New ad creatives built and shipped', 'Landing page rebuilt to match the ad', 'Campaign launch and ad management', 'Weekly optimization and testing'] };
                 return (
-                  <div key={tier} className="step-in max-w-2xl rounded-2xl border-2 bg-white p-6 sm:p-7" style={{ borderColor: '#0a66c2' }}>
-                    <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <div key={tier} className="step-in max-w-2xl w-full rounded-2xl border-2 bg-white px-5 py-4 sm:px-7 sm:py-5 wwu-fill" style={{ borderColor: '#0a66c2' }}>
+                    <div className="flex flex-wrap items-center gap-2 mb-3">
                       <span className="text-[11px] font-bold uppercase tracking-wider rounded-full px-2.5 py-1" style={{ background: '#eaf1fb', color: '#0a66c2' }}>{T.tag}</span>
                       <span className="text-[13px] font-medium text-gray-500">{T.sub}</span>
                       <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide rounded-full px-2.5 py-1" style={{ background: '#eff5fc', color: '#0a66c2' }}><Icon name="arrowRight" className="w-3.5 h-3.5" />{T.who}</span>
                     </div>
-                    <ul className="list-none p-0 m-0 mb-5" style={{ display: 'grid', gap: 10 }}>
+                    <ul className="list-none p-0 m-0 mb-4 flex-1" style={{ display: 'grid', gap: 8, alignContent: 'space-evenly' }}>
                       {T.items.map((t) => <li key={t} className="flex items-start gap-2.5 text-gray-800" style={{ fontSize: 15.5, lineHeight: 1.4 }}><span className="flex-shrink-0 inline-flex items-center justify-center rounded-full text-white font-bold" style={{ width: 20, height: 20, fontSize: 12, background: '#0a66c2', marginTop: 1 }}>{'\u2713'}</span>{t}</li>)}
                     </ul>
-                    <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-block px-6 py-2.5 rounded-full font-semibold text-sm no-underline" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>{T.cta} &rarr;</a>
+                    <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-block self-start px-6 py-2.5 rounded-full font-semibold text-sm no-underline" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>{T.cta} &rarr;</a>
                   </div>
                 );
               })()}
@@ -6137,13 +6138,13 @@
           { icon: 'arrowRight', day: 'Days 9-10', label: 'Deliver', sub: 'live on your ads', more: 'Your new positioning is live on your existing ads and landing pages, plus the full package: teardown, direction, ranked angles, campaign messaging, and action plan.' }
         ];
         return (
-          <section className="mb-16">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>The Conversion Roadmap</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(32px, 8vw, 36px)', fontWeight: 300, letterSpacing: '-0.3px' }}>Ten days to one clear message.</h2>
-            <p className="text-gray-400 mb-8 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>Start to shipped in ten business days. Your time: about 3 hours. Tap any day to open it.</p>
+          <section>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>The Conversion Roadmap</div>
+            <h2 className="text-gray-900 mb-1" style={{ fontSize: 'clamp(23px, 6.2vw, 28px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Ten days to one clear message.</h2>
+            <p className="text-gray-400 mb-4 max-w-lg" style={{ fontSize: '15px', lineHeight: 1.5 }}>Start to shipped in ten business days. Your time: about 3 hours. Tap any day to open it.</p>
             <div className="relative">
               <div className="hidden md:block absolute left-[8%] right-[8%] top-6 h-0.5" style={{ background: '#dbeafe' }} />
-              <div className="grid grid-cols-3 md:grid-cols-6 gap-y-6 gap-x-2 reveal">
+              <div className="grid grid-cols-3 md:grid-cols-6 gap-y-9 gap-x-2 reveal">
                 {steps.map((s, i) => {
                   const active = openSprint === i;
                   return (
@@ -6157,7 +6158,7 @@
                 })}
               </div>
               {openSprint !== null && (
-                <div className="mt-6 rounded-2xl border border-gray-200 p-5 step-in" style={{ background: '#f8fbff' }}>
+                <div className="mt-4 rounded-2xl border border-gray-200 p-4 step-in" style={{ background: '#f8fbff' }}>
                   <div className="flex items-center gap-2 mb-1.5"><span className="text-[11px] font-bold" style={{ color: '#0a66c2' }}>{steps[openSprint].day}</span><span className="text-sm font-semibold text-gray-900">{steps[openSprint].label}</span></div>
                   <p className="text-sm text-gray-600" style={{ lineHeight: 1.65 }}>{steps[openSprint].more}</p>
                 </div>
@@ -6669,36 +6670,39 @@
           </section>
 
           {/* TABS: one screen at a time, like the entry page */}
-          <section id="wwu-tabs" className="max-w-5xl mx-auto px-4 pb-8 w-full scroll-mt-20">
-            <div className="grid grid-cols-3 md:flex md:flex-nowrap md:justify-start gap-0 md:gap-2 border-b border-gray-200" role="tablist">
+          <section id="wwu-tabs" className="max-w-5xl mx-auto px-4 pb-5 w-full scroll-mt-20">
+            <div className="grid grid-cols-3 md:grid-cols-6 gap-0 border-b border-gray-200" role="tablist">
               {[['offer', 'What we offer'], ['deliverables', 'Deliverables'], ['examples', 'Examples'], ['how', 'How it works'], ['faq', 'FAQs'], ['fit', 'Is it for you?']].map(([k, l]) => (
-                <button key={k} role="tab" aria-selected={wwuTab === k} data-wwu-tab={k} onClick={() => { setWwuTab(k); try { history.replaceState(null, '', '#' + k); } catch (e) {} }}
-                  className="bg-transparent border-none cursor-pointer font-semibold px-1 sm:px-4 py-3 whitespace-nowrap" style={{ fontSize: "clamp(10.5px, 3vw, 15.5px)", color: wwuTab === k ? '#0a66c2' : '#64748b', borderBottom: wwuTab === k ? '3px solid #0a66c2' : '3px solid transparent', marginBottom: -1 }}>{l}</button>
+                <button key={k} role="tab" aria-selected={wwuTab === k} data-wwu-tab={k} onClick={() => { closeOpenRows(); setWwuTab(k); try { history.replaceState(null, '', '#' + k); } catch (e) {} }}
+                  className="bg-transparent border-none cursor-pointer font-semibold px-1 py-3 text-center whitespace-nowrap" style={{ fontSize: "clamp(10.5px, 3vw, 15.5px)", color: wwuTab === k ? '#0a66c2' : '#64748b', borderBottom: wwuTab === k ? '3px solid #0a66c2' : '3px solid transparent', marginBottom: -1 }}>{l}</button>
               ))}
             </div>
           </section>
 
           {/* THE PROBLEM: Message Drift, shown as a real ad next to its landing page */}
-          {/* PANELS: all four share one grid cell, so every tab has the same height and the page never jumps */}
-          <div style={{ display: 'grid' }}>
+          {/* PANELS: all six share one grid cell, so every tab has the same height and the page never jumps.
+              Each one is laid out to need about the same height and its cards stretch to fill it, so no tab
+              ends in blank space and "Next" sits right below (Marina, 2 Jan 11:15). On phone the long rows
+              swipe sideways with the next card peeking. */}
+          <style>{`.wwu-panels{display:grid;grid-template-columns:minmax(0,1fr)}.wwu-panels>[data-wwu-panel]{display:flex;flex-direction:column;min-width:0}.wwu-fill{flex:1 1 auto;display:flex;flex-direction:column}.wwu-rows{flex:1 1 auto;display:flex;flex-direction:column}.wwu-rows>*{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}.wwu-case{display:grid;grid-template-columns:1fr}@media(min-width:640px){.wwu-case{grid-template-columns:200px minmax(0,1fr);gap:0 14px;align-items:center}}@media(max-width:1023px){.wwu-swipe-lg{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none}.wwu-swipe-lg::-webkit-scrollbar{display:none}.wwu-swipe-lg>*{flex:0 0 88%;scroll-snap-align:start;min-width:0}}@media(min-width:640px) and (max-width:1023px){.wwu-quotes>*{flex-basis:44%}}@media(max-width:639px){.wwu-quotes>*>p:first-child{font-size:17px}.wwu-case img[width="640"]{max-width:150px!important}}`}</style>
+          <div className="wwu-panels">
           <div key="offer" data-wwu-panel="offer" aria-hidden={wwuTab !== 'offer'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'offer' ? 1 : 0, visibility: wwuTab === 'offer' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'offer' ? 'auto' : 'none' }}>
-<section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
-            <div><div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(28px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Two ways to work together.</h2>
-            <p className="text-gray-400 mb-6 max-w-lg" style={{ fontSize: '17px', lineHeight: 1.6 }}>Same positioning first. You choose who ships it.</p>{ServiceOffer()}</div>
+<section className="max-w-5xl mx-auto px-4 w-full step-in wwu-fill">
+            <div className="wwu-fill"><div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2 self-start" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What we offer</div>
+            <h2 className="text-gray-900 mb-1" style={{ fontSize: 'clamp(28px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Two ways to work together.</h2>
+            <p className="text-gray-400 mb-3 max-w-lg" style={{ fontSize: '16px', lineHeight: 1.5 }}>Same positioning first. You choose who ships it.</p>{ServiceOffer()}</div>
           </section>
           </div>
           <div key="deliverables" data-wwu-panel="deliverables" aria-hidden={wwuTab !== 'deliverables'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'deliverables' ? 1 : 0, visibility: wwuTab === 'deliverables' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'deliverables' ? 'auto' : 'none' }}>
-<section className="max-w-5xl mx-auto px-4 pb-6 w-full step-in">
-            <div className="max-w-3xl">{ServiceDeliverables()}</div>
+<section className="max-w-5xl mx-auto px-4 w-full step-in wwu-fill">
+            <div className="max-w-3xl w-full wwu-fill">{ServiceDeliverables()}</div>
           </section>
           </div>
 <div key="examples" data-wwu-panel="examples" aria-hidden={wwuTab !== 'examples'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'examples' ? 1 : 0, visibility: wwuTab === 'examples' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'examples' ? 'auto' : 'none' }}>
-          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-16 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-4" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 6vw, 38px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Their ads look great. Their buyers still leave.</h2>
-            <div className="mb-7" />
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <section className="max-w-5xl mx-auto px-4 w-full">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Public teardowns of SaaS you know</div>
+            <h2 className="text-gray-900 mb-4" style={{ fontSize: 'clamp(26px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Their ads look great. Their buyers still leave.</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
               {[
                 { slug: 'monday', name: 'monday.com', domain: 'monday.com', color: '#ff3d57', initial: 'm', fit: 6.2, hook: 'The ad promised a demo. The page opened a signup.' },
                 { slug: 'klaviyo', name: 'Klaviyo', domain: 'klaviyo.com', color: '#1a1a1a', initial: 'K', fit: null, hook: 'The pun landed. The reason to switch did not.' },
@@ -6707,11 +6711,11 @@
               ].map((t) => {
                 const fc = t.fit == null ? '#94a3b8' : t.fit <= 3 ? '#dc2626' : t.fit <= 6 ? '#d97706' : '#0a66c2';
                 return (
-                  <a key={t.slug} href={"/teardowns/" + t.slug} className="group relative block rounded-2xl border bg-white no-underline p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg" style={{ borderColor: '#e8ecf3' }}>
-                    <div className="flex flex-col items-center text-center gap-2.5 py-1">
-                      <BrandLogo domain={t.domain} name={t.name} initial={t.initial} color={t.color} size={48} radius={12} />
-                      <span className="font-bold text-gray-900" style={{ fontSize: 16 }}>{t.name}</span>
-                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: '#0a66c2', fontSize: 13 }}>Read it <span className="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span></span>
+                  <a key={t.slug} href={"/teardowns/" + t.slug} className="group relative block rounded-2xl border bg-white no-underline p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg" style={{ borderColor: '#e8ecf3' }}>
+                    <div className="flex items-center gap-3">
+                      <BrandLogo domain={t.domain} name={t.name} initial={t.initial} color={t.color} size={40} radius={10} />
+                      <span className="flex flex-col min-w-0"><span className="font-bold text-gray-900" style={{ fontSize: 15, lineHeight: 1.3 }}>{t.name}</span>
+                      <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: '#0a66c2', fontSize: 13 }}>Read it <span className="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span></span></span>
                     </div>
                     {t.fit != null && (
                       <span className="absolute inline-flex items-center gap-1 rounded-full bg-white transition-all duration-200 opacity-0 -translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0" style={{ top: -10, right: -8, padding: '3px 5px 3px 8px', border: '1px solid ' + fc + '55', boxShadow: '0 5px 14px -4px rgba(11,15,26,.3)', pointerEvents: 'none' }}>
@@ -6723,13 +6727,13 @@
                 );
               })}
             </div>
-            <div className="mt-6">
+            <div className="mt-3">
               <a href="/teardowns" className="inline-flex items-center gap-1.5 font-semibold no-underline" style={{ color: '#0a66c2', fontSize: 14 }}>See all teardowns <span>&rarr;</span></a>
             </div>
-          </section>          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What Founders Say</div>
-            <h2 className="text-gray-900 mb-8" style={{ fontSize: 'clamp(36px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Words from clients.</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          </section>          <section className="max-w-5xl mx-auto px-4 pt-5 w-full wwu-fill">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2 self-start" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>What Founders Say</div>
+            <h2 className="text-gray-900 mb-4" style={{ fontSize: 'clamp(26px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Words from clients.</h2>
+            <div className="grid lg:grid-cols-4 gap-4 flex-1 wwu-swipe-lg wwu-quotes">
               {CLIENT_QUOTES.map((t, i) => (
                 <div key={i} className="rounded-xl border border-gray-200 bg-white p-4 flex flex-col justify-between">
                   <p className="text-gray-700 text-xs italic mb-3" style={{ lineHeight: 1.6 }}>{`\u201c${t.quote}\u201d`}</p>
@@ -6739,24 +6743,24 @@
             </div>
           </section>          </div>
           <div key="how" data-wwu-panel="how" aria-hidden={wwuTab !== 'how'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'how' ? 1 : 0, visibility: wwuTab === 'how' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'how' ? 'auto' : 'none' }}>
-          <section className="max-w-5xl mx-auto px-4 pb-6 w-full">
-            <div className="grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-12 items-start">
+          <section className="max-w-5xl mx-auto px-4 w-full wwu-fill">
+            <div className="grid lg:grid-cols-[1fr_1.05fr] gap-8 lg:gap-12 items-start wwu-swipe-lg">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Message Drift</div>
-                <h2 className="text-gray-900 mb-4" style={{ fontSize: 'clamp(30px, 5vw, 44px)', fontWeight: 300, letterSpacing: '-0.4px', lineHeight: 1.1, textWrap: 'balance' }}>Your ad says one thing. <span style={{ color: '#0a66c2' }}>Your page says another.</span></h2>
-                <p className="text-gray-500" style={{ fontSize: 18, lineHeight: 1.55, maxWidth: 420 }}>The buyer clicks, doesn&rsquo;t find what the ad promised, and leaves. That gap is Message Drift.</p>
-                <div className="mt-6">{ServiceSprint()}</div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>Message Drift</div>
+                <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(26px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15, textWrap: 'balance' }}>Your ad says one thing. <span style={{ color: '#0a66c2' }}>Your page says another.</span></h2>
+                <p className="text-gray-500" style={{ fontSize: 16, lineHeight: 1.5, maxWidth: 420 }}>The buyer clicks, doesn&rsquo;t find what the ad promised, and leaves. That gap is Message Drift.</p>
+                <div className="mt-8 sm:mt-24 lg:mt-9">{ServiceSprint()}</div>
               </div>
               <RealCaseView compact />
             </div>
           </section>
           </div>
           <div key="faq" data-wwu-panel="faq" aria-hidden={wwuTab !== 'faq'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'faq' ? 1 : 0, visibility: wwuTab === 'faq' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'faq' ? 'auto' : 'none' }}>
-          <section className="max-w-5xl mx-auto px-4 pb-10 sm:pb-20 w-full">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-5" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>FAQs</div>
-            <h2 className="text-gray-900 mb-2" style={{ fontSize: 'clamp(34px, 8vw, 44px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Sound familiar?</h2>
-            <p className="text-gray-400 mb-6" style={{ fontSize: 16 }}>The lines we hear most from B2B teams. Tap one to see the answer.</p>
-            <div className="max-w-3xl border-t border-gray-200">
+          <section className="max-w-5xl mx-auto px-4 w-full wwu-fill">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2 self-start" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>FAQs</div>
+            <h2 className="text-gray-900 mb-1" style={{ fontSize: 'clamp(26px, 7vw, 32px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.15 }}>Sound familiar?</h2>
+            <p className="text-gray-400 mb-3" style={{ fontSize: 16, lineHeight: 1.5 }}>The lines we hear most from B2B teams. Tap one to see the answer.</p>
+            <div className="max-w-3xl border-t border-gray-200 wwu-rows">
               {[
                 ["Good CTR, people even sign up, and still nothing converts.", "That is usually Message Drift: the click is earned, then the page does not repeat the promise. I find where the message breaks and fix it."],
                 ["They get what you do, but not why you over the alternative.", "That is a positioning gap. We settle who you win with and why first, then carry it through your ads and pages."],
@@ -6768,7 +6772,7 @@
                 const open = faqOpen === i;
                 return (
                   <div key={i} className="border-b border-gray-200">
-                    <button onClick={() => setFaqOpen(open ? null : i)} className="w-full flex items-center justify-between gap-4 py-4 text-left bg-transparent border-none cursor-pointer">
+                    <button onClick={() => setFaqOpen(open ? null : i)} className="w-full flex items-center justify-between gap-4 py-3 text-left bg-transparent border-none cursor-pointer">
                       <span className="text-sm sm:text-base font-semibold text-gray-900">{q}</span>
                       <Icon name="chevronRight" className="w-4 h-4 flex-shrink-0 transition-transform" style={{ color: '#0a66c2', transform: open ? 'rotate(270deg)' : 'rotate(90deg)' }} />
                     </button>
@@ -6781,24 +6785,24 @@
           </div>
           {/* IS IT FOR YOU: the two fit cards, a tab since 2 Jan 2027 (Marina). Before, they sat under the hero. */}
           <div key="fit" data-wwu-panel="fit" aria-hidden={wwuTab !== 'fit'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'fit' ? 1 : 0, visibility: wwuTab === 'fit' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'fit' ? 'auto' : 'none' }}>
-          <section className="max-w-5xl mx-auto px-4 pb-6 w-full">
-            <div className="grid md:grid-cols-2 gap-3 max-w-3xl">
+          <section className="max-w-5xl mx-auto px-4 w-full wwu-fill">
+            <div className="grid md:grid-cols-2 gap-4 flex-1">
               {[
                 { yes: true, title: 'This is for you if', items: ['You sell B2B software.', 'You run LinkedIn, Google or Meta ads.', 'You get clicks, but too few demos.'], foot: 'Sounds like you?', link: 'Book a call', href: CALENDLY_URL },
                 { yes: false, title: "It's not for you if", items: ['You sell to consumers.', "You don't run ads yet.", 'You only need a campaign manager.'], foot: 'Not there yet?', link: 'Roast an ad for free', href: 'https://www.adroast.in/' }
               ].map((c) => (
-                <div key={c.title} className="wwu-tile rounded-2xl border bg-white flex flex-col" style={{ borderColor: c.yes ? '#cfe0f5' : '#e8ecf3', background: c.yes ? '#f0f6fd' : '#fff', padding: '12px 18px 10px' }}>
-                  <h3 className="text-gray-900" style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.2px', lineHeight: 1.25, margin: '0 0 4px' }}>{c.title}</h3>
-                  <ul className="flex-1" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                <div key={c.title} className="wwu-tile rounded-2xl border bg-white flex flex-col" style={{ borderColor: c.yes ? '#cfe0f5' : '#e8ecf3', background: c.yes ? '#f0f6fd' : '#fff', padding: 'clamp(16px, 2.4vw, 30px)' }}>
+                  <h3 className="text-gray-900" style={{ fontSize: 'clamp(20px, 2.2vw, 26px)', fontWeight: 400, letterSpacing: '-0.3px', lineHeight: 1.25, margin: '0 0 10px' }}>{c.title}</h3>
+                  <ul className="flex-1" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridAutoRows: '1fr' }}>
                     {c.items.map((t, i) => (
-                      <li key={t} tabIndex={0} className={'wwu-line flex items-center gap-2.5' + (c.yes ? '' : ' wwu-no')} style={{ margin: '0 -8px', padding: '5px 8px', borderTop: i ? '1px solid ' + (c.yes ? '#d9e7f7' : '#eef1f6') : 'none', fontSize: 14, lineHeight: 1.4, color: c.yes ? '#111827' : '#4b5563' }}>
-                        <span aria-hidden="true" className="flex-shrink-0 inline-flex items-center justify-center rounded-full" style={{ width: 20, height: 20, background: c.yes ? '#0a66c2' : '#eef1f6' }}>
-                          <svg width="11" height="11" viewBox="0 0 20 20"><path d={c.yes ? 'M4 10.5l4 4 8-9' : 'M5 5l10 10M15 5L5 15'} fill="none" stroke={c.yes ? '#fff' : '#64748b'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <li key={t} tabIndex={0} className={'wwu-line flex items-center gap-2.5' + (c.yes ? '' : ' wwu-no')} style={{ margin: '0 -8px', padding: '8px', borderTop: i ? '1px solid ' + (c.yes ? '#d9e7f7' : '#eef1f6') : 'none', fontSize: 'clamp(15.5px, 1.5vw, 18px)', lineHeight: 1.4, color: c.yes ? '#111827' : '#4b5563' }}>
+                        <span aria-hidden="true" className="flex-shrink-0 inline-flex items-center justify-center rounded-full" style={{ width: 26, height: 26, background: c.yes ? '#0a66c2' : '#eef1f6' }}>
+                          <svg width="14" height="14" viewBox="0 0 20 20"><path d={c.yes ? 'M4 10.5l4 4 8-9' : 'M5 5l10 10M15 5L5 15'} fill="none" stroke={c.yes ? '#fff' : '#64748b'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         </span>
                         <span>{t}</span>
                       </li>))}
                   </ul>
-                  <p style={{ margin: '4px 0 0', paddingTop: 8, borderTop: '1px solid ' + (c.yes ? '#cfe0f5' : '#e8ecf3'), fontSize: 13.5, color: '#4b5563' }}>{c.foot} <a href={c.href} target="_blank" rel="noopener" onClick={c.yes ? bookingClick : undefined} className="font-semibold no-underline hover:underline" style={{ color: '#0a66c2', whiteSpace: 'nowrap' }}>{c.link} <span className="wwu-arrow inline-block" aria-hidden="true">&rarr;</span></a></p>
+                  <p style={{ margin: '8px 0 0', paddingTop: 14, borderTop: '1px solid ' + (c.yes ? '#cfe0f5' : '#e8ecf3'), fontSize: 15, color: '#4b5563' }}>{c.foot} <a href={c.href} target="_blank" rel="noopener" onClick={c.yes ? bookingClick : undefined} className="font-semibold no-underline hover:underline" style={{ color: '#0a66c2', whiteSpace: 'nowrap' }}>{c.link} <span className="wwu-arrow inline-block" aria-hidden="true">&rarr;</span></a></p>
                 </div>))}
             </div>
           </section>
@@ -6823,11 +6827,11 @@
 
 
           {/* NEXT: blue line to the next screen */}
-          <section className="max-w-5xl mx-auto px-4 pb-16 w-full" style={{ minHeight: 100 }}>
+          <section data-wwu-next-row className="max-w-5xl mx-auto px-4 pt-5 pb-14 w-full">
             {(() => {
               const order = ['offer', 'deliverables', 'examples', 'how', 'faq', 'fit']; const names = { offer: 'What we offer', deliverables: 'Deliverables', examples: 'Examples', how: 'How it works', faq: 'FAQs', fit: 'Is it for you?' };
               const i = order.indexOf(wwuTab); const nx = order[i + 1];
-              const go = (k) => { setWwuTab(k); try { history.replaceState(null, '', '#' + k); const el = document.getElementById('wwu-tabs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} };
+              const go = (k) => { closeOpenRows(); setWwuTab(k); try { history.replaceState(null, '', '#' + k); const el = document.getElementById('wwu-tabs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} };
               return nx
                 ? <button data-wwu-next onClick={() => go(nx)} className="inline-flex items-center gap-2 bg-transparent border-none cursor-pointer font-semibold" style={{ color: '#0a66c2', fontSize: 17, borderBottom: '2px solid #0a66c2', paddingBottom: 4 }}>Next: {names[nx]} <span>&rarr;</span></button>
                 : <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} className="inline-block px-7 py-3 rounded-full font-semibold text-base no-underline" style={{ backgroundColor: '#0a66c2', color: '#fff' }}>Book a call</a>;
