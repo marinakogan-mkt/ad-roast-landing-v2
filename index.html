@@ -547,12 +547,8 @@
         try { mq.addEventListener('change', on); } catch (e) { try { mq.addListener(on); } catch (e2) {} }
         return () => { try { mq.removeEventListener('change', on); } catch (e) { try { mq.removeListener(on); } catch (e2) {} } };
       }, []);
-      // One tab over the video: the product walkthrough.
-      const TABS = [
-        { key: 'how', label: 'How it works', silent: true, wide: '/adroast-demo-clickup.mp4', tall: '/adroast-demo-clickup-4x5.mp4', widePoster: '/adroast-demo-clickup-poster.jpg', tallPoster: '/adroast-demo-clickup-4x5-poster.jpg' },
-      ];
-      const [tab, setTab] = useState('how');
-      const active = TABS.find((t) => t.key === tab) || TABS[0];
+      // One video, the product walkthrough, with nothing above it (Marina, 2 Jan 2027).
+      const active = { silent: true, wide: '/adroast-demo-clickup.mp4', tall: '/adroast-demo-clickup-4x5.mp4', widePoster: '/adroast-demo-clickup-poster.jpg', tallPoster: '/adroast-demo-clickup-4x5-poster.jpg' };
       const src = narrow ? active.tall : active.wide;
       const poster = narrow ? active.tallPoster : active.widePoster;
       const vref = React.useRef(null);
@@ -567,7 +563,7 @@
       const manualPaused = React.useRef(false);
       const [playing, setPlaying] = useState(false);
       const togglePlay = () => { const v = vref.current; if (!v) return; if (v.paused) { manualPaused.current = false; v.play().catch(() => {}); } else { manualPaused.current = true; v.pause(); } };
-      // Switching tabs (src changes) clears a sticky manual pause so the newly selected video can play.
+      // A new file (src changes at the breakpoint) clears a sticky manual pause so it can play.
       useEffect(() => { manualPaused.current = false; }, [src]);
       // Play the demo when it scrolls into view, not on page load: a little scroll and it starts,
       // and it pauses when it leaves the viewport. (The Browser pane blocks IntersectionObserver, so
@@ -592,21 +588,6 @@
       }, [src]);
       return (
         <div className="w-full">
-          {/* Tab switcher over the video: a neutral segmented control that reads as part of the video
-              module (not a blue CTA). */}
-          <div className="flex justify-center lg:justify-start mb-3">
-            <div className="inline-flex gap-1 p-1 rounded-full" style={{ background: '#f1f5f9', border: '1px solid #e9eef5' }} role="tablist" aria-label="Demo videos">
-              {TABS.map((t) => (
-                <button
-                  key={t.key}
-                  role="tab"
-                  aria-selected={t.key === tab}
-                  onClick={() => setTab(t.key)}
-                  style={{ padding: '5px 14px', fontSize: 13, fontWeight: 600, borderRadius: 9999, border: 'none', cursor: 'pointer', color: t.key === tab ? '#0f172a' : '#64748b', background: t.key === tab ? '#fff' : 'transparent', boxShadow: t.key === tab ? '0 1px 2px rgba(11,15,26,.14)' : 'none', transition: 'color .15s ease, background .15s ease' }}
-                >{t.label}</button>
-              ))}
-            </div>
-          </div>
           <div className="rounded-2xl overflow-hidden border border-gray-200 bg-black mx-auto" style={{ position: 'relative', boxShadow: '0 20px 60px -20px rgba(11,15,26,.35)', aspectRatio: narrow ? '4 / 5' : '16 / 9', maxWidth: narrow ? 430 : '100%' }}>
           <video ref={vref} key={src} src={src} poster={poster} muted loop playsInline preload="metadata" onClick={togglePlay} aria-label="AdRoast demo: a live ad scored against its ICP, with the fixes" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', cursor: 'pointer' }} />
           {!playing && (
