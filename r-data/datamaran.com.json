@@ -3,38 +3,10 @@
  "company": "Datamaran",
  "domain": "datamaran.com",
  "buyer": "Chief Sustainability Officers, Chief Legal Officers, Chief Risk Officers, VP or Head of Compliance, Head of ESG, and Corporate Affairs leaders inside large global enterprises, typically operating across multiple jurisdictions with complex m",
- "to_fix": 8,
- "scored": 14,
- "avg": 6.1,
+ "to_fix": 6,
+ "scored": 17,
+ "avg": 6.6,
  "shown": [
-  {
-   "plat": "LinkedIn",
-   "title": "Just 24% Ready for Reporting",
-   "head": "Find clarity in the noise with Datamaran",
-   "score": 6,
-   "verdict": "Punchy stat creates urgency but 'Are you?' leads nowhere without a CTA or offer to act on.",
-   "tags": [
-    "Sharp Stat",
-    "Weak CTA",
-    "No Offer"
-   ],
-   "fix": "",
-   "img": "https://media.licdn.com/dms/image/v2/D4D10AQFNSNkfloOvzA/image-shrink_1280/B4DaB7HdLXHUAc-/0/1788771947454/DemGen12jpg?e=2147483647&v=beta&t=mcwBc0vhSKiKtSrrDHH36IZ1GBldsOJGjDByhi1w4-k"
-  },
-  {
-   "plat": "Google",
-   "title": "ESG Intelligence Platform",
-   "head": "ESG Intelligence Platform",
-   "score": 4,
-   "verdict": "Category label headline with a generic body delivers no specific outcome or reason to click.",
-   "tags": [
-    "Generic Hook",
-    "Vague Offer",
-    "Thin Outcome"
-   ],
-   "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/6601703066106978302"
-  },
   {
    "plat": "Google",
    "title": "ESG Management Software",
@@ -75,7 +47,36 @@
     "Weak Sitelinks"
    ],
    "fix": "",
-   "img": "https://tpc.googlesyndication.com/archive/simgad/15244268690886700513"
+   "img": "https://tpc.googlesyndication.com/archive/simgad/13319789840528908353"
+  },
+  {
+   "plat": "Google",
+   "title": "Datamaran Monitoring Book a Demo",
+   "head": "Datamaran Monitoring Book a Demo",
+   "score": 6,
+   "verdict": "Platform breadth stated but no specific outcome or proof to earn the demo click.",
+   "tags": [
+    "Clear CTA",
+    "Vague Value",
+    "No Proof"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/8070112016946831622",
+   "fresh": true
+  },
+  {
+   "plat": "Google",
+   "title": "ESG Intelligence Not Just Data",
+   "head": "ESG Intelligence Not Just Data",
+   "score": 6,
+   "verdict": "Differentiator line is sharp but body stays generic, no outcome or proof to close the gap.",
+   "tags": [
+    "Sharp Hook",
+    "Vague Offer",
+    "Thin Outcome"
+   ],
+   "fix": "",
+   "img": "https://tpc.googlesyndication.com/archive/simgad/17337837553481152707"
   },
   {
    "plat": "Google",
@@ -92,28 +93,19 @@
    "img": "https://tpc.googlesyndication.com/archive/simgad/3835444551144412438"
   }
  ],
- "hidden": [
-  {
-   "plat": "Google",
-   "score": 6
-  },
-  {
-   "plat": "Google",
-   "score": 6
-  }
- ],
+ "hidden": [],
  "platforms": [
   {
    "plat": "LinkedIn",
-   "scored": 4,
-   "fix": 1,
-   "best": 7
+   "scored": 6,
+   "fix": 0,
+   "best": 8
   },
   {
    "plat": "Google",
-   "scored": 10,
-   "fix": 7,
-   "best": 7
+   "scored": 11,
+   "fix": 6,
+   "best": 8
   },
   {
    "plat": "Meta",
@@ -124,47 +116,50 @@
  ],
  "tags": [
   {
-   "t": "Vague Offer",
-   "n": 5
-  },
-  {
    "t": "Generic Hook",
    "n": 4
   },
   {
    "t": "Thin Outcome",
-   "n": 4
+   "n": 3
+  },
+  {
+   "t": "Vague Offer",
+   "n": 3
   },
   {
    "t": "Weak CTA",
-   "n": 3
+   "n": 2
   },
   {
    "t": "Feature List",
    "n": 1
   },
   {
-   "t": "Sharp Stat",
+   "t": "Right Buyer",
    "n": 1
   }
  ],
- "board_created": "2026-12-01T11:02:51",
+ "board_created": "2027-01-01T11:01:18",
  "known": [
-  "04ec9827",
-  "314c6471",
-  "39f41420",
+  "30164a73",
+  "4668f49e",
   "4789a537",
+  "52684704",
   "55a07955",
-  "9a9d13cc",
-  "9f2bcbbd",
-  "b31f1001",
+  "69ddb3a1",
+  "6baf7738",
+  "a6862e7b",
+  "a9c126ba",
+  "aa0c811b",
+  "ab597997",
+  "c3eb567e",
   "cca5fcfe",
   "cde05c9d",
   "cef65572",
   "ded06e28",
-  "e2d5de32",
   "ff332608"
  ],
- "sig": "9a7ebbee8ea85b7e",
- "gen": "2026-12-19T09:26:16Z"
+ "sig": "51a751c2d7c9381f",
+ "gen": "2027-01-02T02:00:34Z"
 }
