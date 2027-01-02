@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "slug": "jira",
+  "name": "Jira",
+  "domain": "atlassian.com",
+  "initial": "J",
+  "badge_color": "#0a66c2",
+  "platform": "meta",
+  "platform_label": "Meta",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "9d0a5825",
+  "ad_img": "roast",
+  "lp_url": "https://www.atlassian.com/software/jira",
+  "logo_url": "https://www.adroast.in/api/icp?logo=atlassian.com",
+  "title": "Jira ad teardown: the old Jira in the ad, the new one on the page",
+  "meta_desc": "A teardown of a Jira Meta ad and the page behind it. Ad 4/10, landing page 7/10. Weakest point: benefit specificity.",
+  "og_desc": "Weakest point: benefit specificity.",
+  "keywords": "jira ads, jira ad teardown, meta ads teardown, landing page message match",
+  "card_desc": "'Seamless collaboration and true alignment' is filler any PM tool claims.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": ["The Jira ad on Meta sells the old Jira, and the landing page sells the new one"],
+  "lede": {
+   "works": "Strongest: cta friction, 6/10.",
+   "leaks": "Weakest: benefit specificity, 3/10."
+  },
+  "faq": [
+   {
+    "q": "How did Jira’s ad score?",
+    "a": "AdRoast scores the ad 4/10 and the landing page 7/10."
+   },
+   {
+    "q": "What is the weakest point of the Jira ad?",
+    "a": "'Seamless collaboration and true alignment' is filler any PM tool claims. No number, workflow, or named outcome anywhere in the creative."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 4,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 4,
+    "explanation": "'The #1 project collaboration tool' is a category claim, not a reason. Nothing names siloed teams, AI agents, or orchestration pain."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 6,
+    "explanation": "Sign Up fits a self-serve signup flow and matches the landing page's email field, low friction, but the ad gives no reason to click now."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 5,
+    "explanation": "Venn diagram with lightning bolt and idea icons looks like generic stock iconography, not a specific product moment or workflow."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 3,
+    "explanation": "'Seamless collaboration and true alignment' is filler any PM tool claims. No number, workflow, or named outcome anywhere in the creative."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 3,
+    "explanation": "No logos, customer names, or stats in the creative despite Jira having '85% of Fortune 500' and '300,000+ companies' proof available on the LP."
+   }
+  ],
+  "landing_page_score": 7
+ }
+}

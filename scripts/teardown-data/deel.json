@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "slug": "deel",
+  "name": "Deel",
+  "domain": "deel.com",
+  "initial": "D",
+  "badge_color": "#0a66c2",
+  "platform": "meta",
+  "platform_label": "Meta",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "9499064f",
+  "ad_img": "roast",
+  "lp_url": "https://www.deel.com/",
+  "logo_url": "https://www.adroast.in/api/icp?logo=deel.com",
+  "title": "Deel ad teardown: strong proof the ad leaves out",
+  "meta_desc": "A teardown of a Deel Meta ad and the page behind it. Ad 6/10, landing page 7/10. Weakest point: trust signals.",
+  "og_desc": "Weakest point: trust signals.",
+  "keywords": "deel ads, deel ad teardown, meta ads teardown, landing page message match",
+  "card_desc": "No logo, number, or review stat anywhere in the creative or copy, pure assertion with zero in-ad proof.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": ["Deel’s page shows 40,000+ companies and a 4.7 rating. The Meta ad shows a woman by a pool"],
+  "lede": {
+   "works": "Strongest: headline clarity, 6/10.",
+   "leaks": "Weakest: trust signals, 3/10."
+  },
+  "faq": [
+   {
+    "q": "How did Deel’s ad score?",
+    "a": "AdRoast scores the ad 6/10 and the landing page 7/10."
+   },
+   {
+    "q": "What is the weakest point of the Deel ad?",
+    "a": "No logo, number, or review stat anywhere in the creative or copy, pure assertion with zero in-ad proof."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 6,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 6,
+    "explanation": "'People operations feel... operational' is a pun, not a benefit. Creative line 'Running a global company shouldn't feel like chaos' is clearer but still vague on how."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 5,
+    "explanation": "Learn More is soft for a buyer this warmed-up; the ad names real pain but asks for the lowest-commitment click instead of pointing at a demo."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 5,
+    "explanation": "A woman lounging poolside with a laptop undercuts 'duct tape and spreadsheets' chaos messaging, calm visual fights the stressed-ops copy."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 4,
+    "explanation": "'Takes off your plate' names no specific task (payroll, visas, contracts); nothing concrete like 150 countries or compliance risk shows up in-ad."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 3,
+    "explanation": "No logo, number, or review stat anywhere in the creative or copy, pure assertion with zero in-ad proof."
+   }
+  ],
+  "landing_page_score": 7
+ }
+}

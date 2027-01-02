@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "slug": "attribuly",
+  "name": "Attribuly",
+  "domain": "attribuly.com",
+  "initial": "A",
+  "badge_color": "#0a66c2",
+  "platform": "linkedin",
+  "platform_label": "LinkedIn",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "614a71e9",
+  "ad_img": "roast",
+  "lp_url": "https://attribuly.com/",
+  "logo_url": "https://www.adroast.in/api/icp?logo=attribuly.com",
+  "title": "Attribuly ad teardown: a cart recovery tool, no cart in the ad",
+  "meta_desc": "A teardown of a Attribuly LinkedIn ad and the page behind it. Ad 3/10, landing page 7/10. Weakest point: cta friction.",
+  "og_desc": "Weakest point: cta friction.",
+  "keywords": "attribuly ads, attribuly ad teardown, linkedin ads teardown, landing page message match",
+  "card_desc": "No written CTA in the copy at all, and the thumbnail shows a journey map, not a next step, leaving the viewer nothing to click toward.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": ["Attribuly helps stores recover abandoned carts. Its LinkedIn ad copy never mentions a cart"],
+  "lede": {
+   "works": "Strongest: headline clarity, 4/10.",
+   "leaks": "Weakest: cta friction, 3/10."
+  },
+  "faq": [
+   {
+    "q": "How did Attribuly’s ad score?",
+    "a": "AdRoast scores the ad 3/10 and the landing page 7/10."
+   },
+   {
+    "q": "What is the weakest point of the Attribuly ad?",
+    "a": "No written CTA in the copy at all, and the thumbnail shows a journey map, not a next step, leaving the viewer nothing to click toward."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 3,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 4,
+    "explanation": "'See Every Step Before Purchase' sounds like attribution software, not the anonymous-visitor-ID and Klaviyo cart recovery pitch the ICP actually needs."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 3,
+    "explanation": "No written CTA in the copy at all, and the thumbnail shows a journey map, not a next step, leaving the viewer nothing to click toward."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 3,
+    "explanation": "No number, no mention of abandoned carts, Klaviyo, or revenue recovered, just a vague journey-visibility promise with no stakes attached."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 3,
+    "explanation": "No named customer, stat, or proof point in the ad copy or visible frame; LinkedIn supports logos/testimonials in-creative but none appear here."
+   }
+  ],
+  "landing_page_score": 7
+ }
+}

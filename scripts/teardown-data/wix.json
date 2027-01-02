@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "slug": "wix",
+  "name": "Wix",
+  "domain": "wix.com",
+  "initial": "W",
+  "badge_color": "#0a66c2",
+  "platform": "linkedin",
+  "platform_label": "LinkedIn",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "7f9e889a",
+  "ad_img": "roast",
+  "lp_url": "https://www.wix.com/",
+  "logo_url": "https://www.adroast.in/api/icp?logo=wix.com",
+  "title": "Wix ad teardown: global rollouts the page never mentions",
+  "meta_desc": "A teardown of a Wix LinkedIn ad and the page behind it. Ad 3/10, landing page 5/10. Weakest point: headline clarity.",
+  "og_desc": "Weakest point: headline clarity.",
+  "keywords": "wix ads, wix ad teardown, linkedin ads teardown, landing page message match",
+  "card_desc": "\"More Websites.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": ["The Wix ad on LinkedIn promises 100+ global rollouts, and the page never mentions one"],
+  "lede": {
+   "works": "Strongest: trust signals, 4/10.",
+   "leaks": "Weakest: headline clarity, 2/10."
+  },
+  "faq": [
+   {
+    "q": "How did Wix’s ad score?",
+    "a": "AdRoast scores the ad 3/10 and the landing page 5/10."
+   },
+   {
+    "q": "What is the weakest point of the Wix ad?",
+    "a": "\"More Websites. Less Complexity. 100+ global rollouts.\" sounds like a corporate ops update, not something a photographer or salon owner would click on."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 3,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 2,
+    "explanation": "\"More Websites. Less Complexity. 100+ global rollouts.\" sounds like a corporate ops update, not something a photographer or salon owner would click on."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 3,
+    "explanation": "There is no written CTA on the creative at all, just a map and a logo, leaving a cold LinkedIn scroller nothing to act on."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 2,
+    "explanation": "A glowing world map with dots screams enterprise infrastructure rollout, not 'build my salon's booking page this weekend.'"
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 2,
+    "explanation": "'Less Complexity' and '100+ global rollouts' are abstractions with zero mention of websites, booking, payments, or selling online."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 4,
+    "explanation": "The map visual implies scale but gives no named customers or concrete numbers a solo operator would trust over Wix's own homepage stats."
+   }
+  ],
+  "landing_page_score": 5
+ }
+}

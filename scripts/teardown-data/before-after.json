@@ -1,0 +1,1635 @@
+{
+ "apiiro": {
+  "name": "Apiiro",
+  "title": "How to introduce your product before the reader scrolls away (real Apiiro audit)",
+  "title_before": "Apiiro has a sharp LinkedIn hook, and the product shows up in paragraph seven of a CEO blog post",
+  "platform": "linkedin",
+  "roast": "f12f4e60",
+  "brand": "Apiiro",
+  "domain": "apiiro.com",
+  "ad": {
+   "before": {
+    "copy": "Shift-left promised prevention, but delivered bottlenecks, blind spots, and outdated diagrams. Meanwhile, AI-generated code is increasing complexity, not just volume. 🔥 Apiiro’s AI Threat Modeling changes the… see more",
+    "title": "Shift left is dead. 👉 Meet continuous AI Threat Modeling",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     800,
+     800
+    ]
+   },
+   "after": {
+    "copy": "Your AI coding agents ship features in minutes. Your threat model still sits in stale diagrams. AppSec leaders, review that gap before release.",
+    "title": "Threat modeling is falling behind AI-generated code",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "apiiro.com/blog/introducing-apiiro-ai-threat-modeling",
+   "captured": "22 May 2026, from the Wayback Machine",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Introducing AI Threat Modeling: Preventing Risks Before Code Exists",
+   "after": "Threat modeling can't keep up with AI-generated code"
+  }
+ },
+ "attribuly": {
+  "name": "Attribuly",
+  "title": "How to put your best selling point in the LinkedIn copy itself (real Attribuly audit)",
+  "title_before": "Attribuly helps stores recover abandoned carts. Its LinkedIn ad copy never mentions a cart",
+  "platform": "linkedin",
+  "roast": "614a71e9",
+  "brand": "Attribuly",
+  "domain": "attribuly.com",
+  "ad": {
+   "before": {
+    "copy": "Customers interact with your brand across multiple channels before they buy. Attribuly brings every touchpoint together, giving you a complete view of the customer journey—from first interaction to purchase.",
+    "title": "See Every Step Before Purchase",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "When you cannot see the steps before an order, ad budget can go to the wrong channels. Attribuly tracks each journey from ad to order, so you see which channels drive real sales.",
+    "title": "Track each shopper's full journey from ad to order in a free trial",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "attribuly.com",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Growth agents for e-commerce",
+   "after": "Trace each order back through its steps to the ad"
+  }
+ },
+ "bamboohr": {
+  "name": "BambooHR",
+  "title": "How to make HR buyers feel understood with a friendly Meta ad (real BambooHR audit)",
+  "title_before": "BambooHR has one of the warmest brands in HR, and its ads leave the pain unnamed",
+  "platform": "meta",
+  "roast": "62f566ac",
+  "brand": "BambooHR",
+  "domain": "bamboohr.com",
+  "ad": {
+   "before": {
+    "copy": "Work should flow as smoothly as a Utah trail. One platform for HR, payroll, and benefits.",
+    "title": "One Platform for Your Workforce",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     600,
+     600
+    ]
+   },
+   "after": {
+    "copy": "Stop juggling HR tasks. BambooHR puts HR, payroll, and benefits on one platform. That means less admin for your team.",
+    "title": "Track hours and run pay",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "bamboohr.com/pl-pages/powerfully-easy-hr",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "That’s bambooable",
+   "after": "Move HR and payroll off spreadsheets and onto one platform"
+  }
+ },
+ "cato-networks": {
+  "name": "Cato Networks",
+  "title": "How to tell security buyers what you sell on the first click (real Cato Networks audit)",
+  "title_before": "Cato Networks has a real point of view on AI agents, and neither the ad nor the blog says what Cato sells",
+  "platform": "linkedin",
+  "roast": "01d8e670",
+  "brand": "Cato Networks",
+  "domain": "catonetworks.com",
+  "ad": {
+   "before": {
+    "copy": "AI agents are becoming part of everyday operations. As they access data, use applications, and automate tasks, authentication alone can't govern every action. Runtime context provides continuous enforcement, helping keep AI productive without compromising security. Learn how Zero Trust adapts to AI. Read the blog.",
+    "title": "Control AI Actions",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "A login cannot govern every action an AI agent takes. Runtime context keeps enforcing policy as agents access data and use apps. Read how.",
+    "title": "See how continuous enforcement governs each automated task",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "catonetworks.com/blog/zero-trust-for-ai-agents-starts-after-login",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Zero Trust for AI Agents Starts After Login",
+   "after": "Scope what each AI agent can reach before it reaches it"
+  }
+ },
+ "clickup": {
+  "name": "ClickUp",
+  "title": "How to get your ad's screenshot to back up the copy (real ClickUp audit)",
+  "title_before": "The ClickUp ad on LinkedIn names a real fear for ops teams, then the screenshot changes the subject",
+  "platform": "linkedin",
+  "roast": "445928fa",
+  "brand": "ClickUp",
+  "domain": "clickup.com",
+  "ad": {
+   "before": {
+    "copy": "Your team's best AI workflows live in one person's head. And there's never been a way to change that… until now.",
+    "title": "",
+    "cta": "",
+    "gaps": {
+     "title": "This ad runs without a headline or button."
+    },
+    "size": [
+     400,
+     278
+    ]
+   },
+   "after": {
+    "copy": "60% of work is lost in context, and AI is lost without it. ClickUp Brain² sees your team's tasks and docs, so each use by one teammate makes it more useful for everyone.",
+    "title": "Turn your prompting know-how into an agent colleagues can use",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     695
+    ]
+   }
+  },
+  "lp": {
+   "host": "clickup.com",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "One Workspace built to think and work",
+   "after": "Turn one person's AI shortcut into a playbook the whole team can run"
+  }
+ },
+ "cyberhaven": {
+  "name": "Cyberhaven",
+  "title": "Where should a LinkedIn ad send security leaders after a long article? (real Cyberhaven audit)",
+  "title_before": "Cyberhaven’s LinkedIn ad leads to a 1,000-word article that gives you no next step",
+  "platform": "linkedin",
+  "roast": "d5b697e5",
+  "brand": "Cyberhaven",
+  "domain": "cyberhaven.com",
+  "ad": {
+   "before": {
+    "copy": "Your AI agents can now plan, act, and move data on their own. Most security tools were never built to see that.",
+    "title": "Data Security for the Agentic Enterprise. What your DLP can't see.",
+    "cta": "",
+    "gaps": {
+     "cta": "No button"
+    },
+    "size": [
+     1000,
+     522
+    ]
+   },
+   "after": {
+    "copy": "Your AI agents move data on their own. Most security tools were never built to see it. Cyberhaven is data security for the agentic enterprise.",
+    "title": "How Cyberhaven gives visibility into agent actions and access",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     522
+    ]
+   }
+  },
+  "lp": {
+   "host": "cyberhaven.com/blog/securing-agentic-enterprise",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Securing the Agentic Enterprise",
+   "after": "Your DLP can't see what your AI agents are doing with your data."
+  }
+ },
+ "cycode": {
+  "name": "Cycode",
+  "title": "What to do with analyst badges so buyers notice them on your page (real Cycode audit)",
+  "title_before": "Four analyst firms back Cycode in the LinkedIn ad, and none of them are at the top of the page",
+  "platform": "linkedin",
+  "roast": "2bd01467",
+  "brand": "Cycode",
+  "domain": "cycode.com",
+  "ad": {
+   "before": {
+    "copy": "The tools that worked five years ago cannot keep pace with the risk agentic development creates. Gartner®, IDC, GigaOm and Frost & Sullivan have independently named Cycode a leader across Software Supply Chain Security and Application Security Posture Management.\n\nSee the platform four analysts agree can secure agentic development. Request a demo today.",
+    "title": "Analysts Agree: Cycode Leads Agentic Development Security",
+    "cta": "Request Demo",
+    "gaps": {},
+    "size": [
+     800,
+     800
+    ]
+   },
+   "after": {
+    "copy": "AI coding tools cut the time from discovery to exploit to minutes. Point tools add noise without context. Cycode unifies application security testing.",
+    "title": "One platform replaces your AST, SSCS and ASPM stack.",
+    "cta": "Request Demo",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "cycode.com/get-a-demo",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1688
+   ]
+  },
+  "lp_text": {
+   "before": "See the Agentic Development Security Platform in action",
+   "after": "Gartner, IDC, GigaOm and Frost & Sullivan all rank Cycode a leader"
+  }
+ },
+ "databricks": {
+  "name": "Databricks",
+  "title": "How to keep a buyer engaged after they click your ad (real Databricks audit)",
+  "title_before": "The Databricks ad and page match almost perfectly, and then the article gives you nowhere to go",
+  "platform": "linkedin",
+  "roast": "fead4f6a",
+  "brand": "Databricks",
+  "domain": "databricks.com",
+  "ad": {
+   "before": {
+    "copy": "AI coding tools deliver immense value but deploying them at scale has led to a major challenge: exponentially growing costs. Databricks co-founder and VP of Engineering at Databricks, Patrick Wendell, outlines… see more",
+    "title": "",
+    "cta": "",
+    "gaps": {
+     "title": "This ad runs without a headline or button."
+    },
+    "size": [
+     1000,
+     522
+    ]
+   },
+   "after": {
+    "copy": "AI coding costs can grow exponentially at scale. Dynamic model routing is one way to bring them down. See the full playbook Databricks uses.",
+    "title": "Get the playbook on context management and efficient OSS options",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     522
+    ]
+   }
+  },
+  "lp": {
+   "host": "databricks.com/blog/managing-ai-coding-costs-scale",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Managing AI Coding Costs at Scale",
+   "after": "Four techniques that keep AI coding spend flat as usage grows"
+  }
+ },
+ "deel": {
+  "name": "Deel",
+  "title": "The proof your Meta ad could borrow from its own landing page (real Deel audit)",
+  "title_before": "Deel’s page shows 40,000+ companies and a 4.7 rating. The Meta ad shows a woman by a pool",
+  "platform": "meta",
+  "roast": "9499064f",
+  "brand": "Deel",
+  "domain": "deel.com",
+  "ad": {
+   "before": {
+    "copy": "If global team management feels like it's held together by duct tape and spreadsheets… you're not alone. Here's what Deel takes off your plate.",
+    "title": "Deel makes people operations feel...operational.",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     338,
+     600
+    ]
+   },
+   "after": {
+    "copy": "Cross-border payroll, visas and contractor rules break in spreadsheets. Deel handles them for 40,000+ companies.",
+    "title": "See one HR system in action",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     1775
+    ]
+   }
+  },
+  "lp": {
+   "host": "deel.com",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Hire, manage, pay, & equip anyone, anywhere.",
+   "after": "Hire, pay and equip your global team without the spreadsheets"
+  }
+ },
+ "descope": {
+  "name": "Descope",
+  "title": "How to get engineers to download your security checklist (real Descope audit)",
+  "title_before": "Descope promises a score on six pillars, and never names them in the ad or on the page",
+  "platform": "linkedin",
+  "roast": "697b3e7e",
+  "brand": "Descope",
+  "domain": "descope.com",
+  "ad": {
+   "before": {
+    "copy": "Enterprise deals stall when identity gaps surface too late. Score your readiness across six foundational pillars before your next enterprise deal.",
+    "title": "A Practical Checklist for B2B Enterprise Readiness",
+    "cta": "",
+    "gaps": {
+     "cta": "Document ad, no button"
+    },
+    "size": [
+     374,
+     484
+    ]
+   },
+   "after": {
+    "copy": "Identity gaps that surface late can stall your enterprise deal. Score your readiness across six foundational pillars before the next one starts.",
+    "title": "Get a self-assessment of your app's auth for business customers",
+    "cta": "Download",
+    "gaps": {},
+    "size": [
+     1000,
+     1294
+    ]
+   }
+  },
+  "lp": {
+   "host": "hello.descope.com/b2b-enterprise-readiness-checklist",
+   "captured": "2 Jan 2027",
+   "size": [
+    640,
+    1216
+   ]
+  },
+  "lp_text": {
+   "before": "A Practical Checklist for B2B Enterprise Readiness",
+   "after": "Six enterprise identity requirements your engineering team will hit next"
+  },
+  "notes": [
+   "This is a LinkedIn document ad. It shows the document title and has no separate button. The title shown is the one on the same checklist ad in LinkedIn’s Ad Library."
+  ]
+ },
+ "docusign": {
+  "name": "Docusign",
+  "title": "What to say in a webinar ad besides the date (real Docusign audit)",
+  "title_before": "The Docusign ad on Meta tells you the webinar runs every other Tuesday, but never what you’ll learn",
+  "platform": "meta",
+  "roast": "f8af27d0",
+  "brand": "Docusign",
+  "domain": "docusign.com",
+  "ad": {
+   "before": {
+    "copy": "While most people see a signature as an end. We're here to show you that it's just the beginning of a vault of customer value.",
+    "title": "Sessions Offered Every Other Tuesday",
+    "cta": "Sign up",
+    "gaps": {},
+    "size": [
+     600,
+     600
+    ]
+   },
+   "after": {
+    "copy": "Your signed agreements still hold value. Join Docusign's virtual sessions, offered every other Tuesday.",
+    "title": "Pick your Tuesday session",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "events.docusign.com/go-beyond-eSignature-with-IAM",
+   "captured": "2 Jan 2027",
+   "size": [
+    800,
+    1516
+   ]
+  },
+  "lp_text": {
+   "before": "Go Beyond eSignature and Transform Your Agreements with Docusign IAM",
+   "after": "Go beyond eSignature: turn contracts into a revenue source"
+  }
+ },
+ "drata": {
+  "name": "Drata",
+  "title": "How many form fields should an on-demand webinar ask for? (real Drata audit)",
+  "title_before": "Drata’s webinar is on demand, and the page still asks for six fields before you can watch",
+  "platform": "linkedin",
+  "roast": "d346cea8",
+  "brand": "Drata",
+  "domain": "drata.com",
+  "ad": {
+   "before": {
+    "copy": "AI regulations, ISO standards, governance requirements. How do you keep up without doubling your compliance workload? Join experts from A-LIGN, AWS, and Drata for an on-demand webinar covering: Where the EU AI Act and ISO standards overlap. How to build a scalable AI governance framework. How to prepare for high-risk AI requirements. Watch the webinar on demand.",
+    "title": "Simplify Your AI Compliance Strategy",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "Keeping up with AI rules can double your compliance workload. Watch our on-demand webinar to see where the EU AI Act and ISO standards overlap.",
+    "title": "See where ISO standards and Europe's AI law overlap",
+    "cta": "Download",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "drata.com/resources/webinars/eu-ai-act-iso-42001-ai-governance",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Best Practices: Aligning EU AI Act, ISO Standards & AI Governance for Scalable Compliance",
+   "after": "A practical framework for using ISO 42001 to support EU AI Act compliance"
+  }
+ },
+ "dropbox": {
+  "name": "Dropbox",
+  "title": "How to explain an AI feature before showing the price (real Dropbox audit)",
+  "title_before": "Dropbox shows its AI feature at work in the Meta ad, then the page gets to pricing before explaining it",
+  "platform": "meta",
+  "roast": "2597ba0b",
+  "brand": "Dropbox",
+  "domain": "dropbox.com",
+  "ad": {
+   "before": {
+    "copy": "Bring your team's Dropbox files into your AI tools.",
+    "title": "Power your AI with Dropbox",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     297,
+     522
+    ]
+   },
+   "after": {
+    "copy": "Stop digging through folders. Connect Dropbox to your AI tools and ask it to compare feedback across each design review.",
+    "title": "See AI compare your reviews",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     891,
+     1566
+    ]
+   }
+  },
+  "lp": {
+   "host": "dropbox.com/campaigns/ai-integrations",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Make AI more useful with more context",
+   "after": "Your Dropbox files, now searchable inside ChatGPT, Claude, and Gemini"
+  }
+ },
+ "endor-labs": {
+  "name": "Endor Labs",
+  "title": "How to turn a customer story into a LinkedIn ad AppSec teams stop for (real Endor Labs audit)",
+  "title_before": "Rubrik cleared 187 compromised packages in 30 minutes, and Endor Labs left that out of the ad",
+  "platform": "linkedin",
+  "roast": "75f30329",
+  "brand": "Endor Labs",
+  "domain": "endorlabs.com",
+  "ad": {
+   "before": {
+    "copy": "With the latest in reachability analysis, Rubrik was able to implement their “one ticket, one fix” dream (all while shifting security left without creating a nightmare for developers). All their AppSec scanners are consolidated to a single pane of glass, and they achieved FedRAMP authorization - while nailing tight SLAs.",
+    "title": "See how Rubrik achieved its “one ticket, one fix” dream",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "Drowning in AppSec tickets? Rubrik used reachability analysis to deliver one ticket, one fix. It unified its scanners and won FedRAMP authorization.",
+    "title": "Rubrik cut triage time and met FedRAMP's zero-tolerance bar",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "endorlabs.com/learn/rubrik-hits-aggressive-slas-via-endor-labs",
+   "captured": "24 Oct 2026, from the Wayback Machine",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Rubrik Hits Aggressive SLAs via Endor Labs",
+   "after": "Rubrik cut duplicate findings and hit FedRAMP's zero-tolerance bar with Endor Labs"
+  }
+ },
+ "grammarly": {
+  "name": "Grammarly",
+  "title": "Why a famous brand still needs proof in its Meta ads (real Grammarly audit)",
+  "title_before": "40 million people use Grammarly, and the ad on Meta never says so",
+  "platform": "meta",
+  "roast": "f53692a0",
+  "brand": "Grammarly",
+  "domain": "grammarly.com",
+  "ad": {
+   "before": {
+    "copy": "Grammarly's writing assistance helps you sound clear, convincing, and professional in all your communications. Try it today.",
+    "title": "Be a better writer, starting today",
+    "cta": "Sign up",
+    "gaps": {},
+    "size": [
+     400,
+     600
+    ]
+   },
+   "after": {
+    "copy": "Grammarly checks tone, grammar and clarity as you type in emails, docs and applications. Stop second-guessing. Sign up free.",
+    "title": "Fix paragraphs in one click",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1500
+    ]
+   }
+  },
+  "lp": {
+   "host": "grammarly.com",
+   "captured": "15 Nov 2026, from the Wayback Machine",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Think big. We’ll take care of the details.",
+   "after": "Writing that sounds like you, minus the mistakes"
+  }
+ },
+ "hyperproof": {
+  "name": "Hyperproof",
+  "title": "How to get CISOs to try your interactive game from LinkedIn (real Hyperproof audit)",
+  "title_before": "Hyperproof built a game for CISOs, and the LinkedIn image leads with a slogan about the platform",
+  "platform": "linkedin",
+  "roast": "26d09a2e",
+  "brand": "Hyperproof",
+  "domain": "hyperproof.io",
+  "ad": {
+   "before": {
+    "copy": "You already know the 15-question GRC maturity quiz. This time, live it instead.",
+    "title": "CISO for a Day: Play the Scenarios, Get Your Score",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "Your GRC instincts get tested under pressure. Play CISO for a Day through 9 scenarios. Get your maturity score without a 15-question quiz.",
+    "title": "See where you stand after working through 9 CISO situations",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "hyperproof.io/ciso-for-a-day-overview",
+   "captured": "14 Dec 2026, from the Wayback Machine",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Your Mission: Level Up Your GRC Maturity",
+   "after": "Test Your GRC Instincts Against Real CISO Pressure"
+  }
+ },
+ "intercom": {
+  "name": "Intercom",
+  "title": "Is your Google ad hiding the number buyers care about most? (real Intercom audit)",
+  "title_before": "Intercom’s page says its AI resolves 76% of chats. The Google ad never mentions AI",
+  "platform": "google",
+  "roast": "1a914f21",
+  "brand": "Intercom",
+  "domain": "intercom.com",
+  "ad": {
+   "before": {
+    "copy": "Easy to integrate live chat for your website.",
+    "title": "Live Chat for Websites",
+    "cta": "",
+    "gaps": {}
+   },
+   "after": {
+    "title": "Resolves 76% of tickets - Fewer tickets reach agents",
+    "copy": "Repeat questions bury your team. Intercom AI resolves 76% of conversations on its own.",
+    "gaps": {}
+   }
+  },
+  "lp": {
+   "host": "intercom.com/live-chat",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "AI Live Chat for Your Website and App",
+   "after": "AI live chat that resolves 76% of tickets before an agent touches them"
+  },
+  "notes": [
+   "Google search ads have no image or button, so the whole ad is the headline and the description."
+  ]
+ },
+ "jira": {
+  "name": "Jira",
+  "title": "How to make your ad and landing page describe the same product (real Jira audit)",
+  "title_before": "The Jira ad on Meta sells the old Jira, and the landing page sells the new one",
+  "platform": "meta",
+  "roast": "9d0a5825",
+  "brand": "Jira",
+  "domain": "atlassian.com",
+  "ad": {
+   "before": {
+    "copy": "Jira helps teams stay in sync with seamless collaboration and true alignment.",
+    "title": "The #1 project collaboration tool",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     338,
+     600
+    ]
+   },
+   "after": {
+    "copy": "Silos across engineering, marketing and IT mean manual handoffs. Jira lets you orchestrate work and AI agents in one place.",
+    "title": "Orchestrate AI in one place",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1775
+    ]
+   }
+  },
+  "lp": {
+   "host": "atlassian.com/software/jira",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Turn plans into agent-ready tasks",
+   "after": "Less manual handoff between teams"
+  }
+ },
+ "kanopy-security": {
+  "name": "Kanopy Security",
+  "title": "How to carry a free offer from LinkedIn to your landing page (real Kanopy Security audit)",
+  "title_before": "The Kanopy Security ad on LinkedIn offers a free assessment, and the page only offers a demo",
+  "platform": "linkedin",
+  "roast": "0da0296e",
+  "brand": "Kanopy Security",
+  "domain": "kanopysecurity.com",
+  "ad": {
+   "before": {
+    "copy": "Overprivileged Agents Are Your Next Breach Detect over-permissioned agents, embedded business data, and public exposure, automatically.",
+    "title": "Get a free 90-day Shadow AI assessment.",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "An agent built only to summarize may also send email with your enterprise data. Kanopy shows what each agent can reach, watches what it does and stops what it shouldn't.",
+    "title": "See where citizen-built agents connect to more than tasks need",
+    "cta": "Request Demo",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "kanopysecurity.com/shadow-ai-governance",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Smart AI Governance. Zero Friction.",
+   "after": "Find every overprivileged AI agent before it becomes a breach."
+  },
+  "notes": [
+   "The first screen of the before was captured on the day of the roast. Kanopy has since changed that button to “Request free assessment”, and the after keeps it."
+  ]
+ },
+ "klaviyo": {
+  "name": "Klaviyo",
+  "title": "When your ad wins the scroll but can't survive the switch (real Klaviyo audit)",
+  "title_before": "Klaviyo asks brands to switch CRMs, and the only reason in the LinkedIn image is a banana pun",
+  "platform": "linkedin",
+  "roast": "be382b2b",
+  "brand": "Klaviyo",
+  "domain": "klaviyo.com",
+  "ad": {
+   "before": {
+    "copy": "One platform. Every channel. No agencies needed. See why brands move to Klaviyo.",
+    "title": "A more a-peeling CRM has arrived",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "Siloed customer data can stall repeat purchases. Klaviyo puts marketing and service on one platform so every message fits the shopper.",
+    "title": "See your campaigns and helpdesk run on the same customer profile",
+    "cta": "Request Demo",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "klaviyo.com",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Your AI marketing agent, always a step ahead",
+   "after": "Switching CRMs is easier than you think"
+  }
+ },
+ "mailchimp": {
+  "name": "Mailchimp",
+  "title": "Mailchimp’s page claims up to 27x ROI, and the Meta ad never mentions it",
+  "title_before": "Mailchimp’s page claims up to 27x ROI, and the Meta ad never mentions it",
+  "platform": "meta",
+  "roast": "170f6a07",
+  "brand": "Mailchimp",
+  "domain": "mailchimp.com",
+  "ad": {
+   "before": {
+    "copy": "",
+    "title": "",
+    "cta": "Sign Up",
+    "gaps": {
+     "copy": "This ad runs without intro copy.",
+     "title": "This ad runs without a headline."
+    },
+    "size": [
+     338,
+     600
+    ]
+   },
+   "after": {
+    "copy": "Most small teams can't tell which message brought in sales. Mailchimp reports show what paid off, so you repeat it.",
+    "title": "Try analytics free 14 days",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1775
+    ]
+   }
+  },
+  "lp": {
+   "host": "mailchimp.com/landers/omnichannel-marketing-platform",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Try our Standard plan for free!",
+   "after": "Find out which campaign actually drove your last sale"
+  }
+ },
+ "mailchimp-google": {
+  "name": "Mailchimp",
+  "title": "How to open a landing page with what the searcher came for (real Mailchimp audit)",
+  "title_before": "The Mailchimp ad on Google promises five color tools, and the page opens with a lesson on color",
+  "platform": "google",
+  "roast": "116d46f0",
+  "brand": "Mailchimp",
+  "domain": "mailchimp.com",
+  "ad": {
+   "before": {
+    "copy": "A color palette generator will help you pick the right colors for your brand, but there are a lot of online options to choose from. Here are 5 of the best.",
+    "title": "Best Color Palette Generator Tools Online | Mailchimp",
+    "cta": "",
+    "gaps": {}
+   },
+   "after": {
+    "title": "5 palette generators compared - Pick brand colors in minutes",
+    "copy": "Stop guessing hex codes. Look through the example palettes from all 5 generators and find the one whose color combinations suit your brand.",
+    "gaps": {}
+   }
+  },
+  "lp": {
+   "host": "mailchimp.com/resources/best-color-palette-generator-tools-online",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Best Color Palette Generator Tools Online",
+   "after": "5 color palette generators compared (with examples)"
+  },
+  "notes": [
+   "Google search ads have no image or button, so the whole ad is the headline and the description."
+  ]
+ },
+ "monday": {
+  "name": "monday.com",
+  "title": "What to do when your ad offers a demo and the page opens a free signup (real monday.com audit)",
+  "title_before": "The monday.com ad on LinkedIn says “Book a demo”, and the page opens a free signup",
+  "platform": "linkedin",
+  "roast": "d11a1844",
+  "brand": "monday.com",
+  "domain": "monday.com",
+  "ad": {
+   "before": {
+    "copy": "Your PMO shouldn't discover a slipping project in the board meeting. monday gives leaders a live view of risk across every programme and team.",
+    "title": "Spot programme risk before it escalates",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "Programme risk often surfaces too late. monday.com shows every team's deadlines in one place. Automated follow ups help you act before it escalates.",
+    "title": "Watch an AI agent monitor your programme and flag trouble",
+    "cta": "Request Demo",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "monday.com",
+   "captured": "21 Nov 2026, from the Wayback Machine",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "The AI workspace for people and agents",
+   "after": "See every at-risk project before your next status meeting"
+  }
+ },
+ "monday-crm": {
+  "name": "monday CRM",
+  "title": "Could a competitor use your first headline without anyone noticing? (real monday CRM audit)",
+  "title_before": "monday CRM opens its page with “The Best AI CRM”, a label any competitor could use",
+  "platform": "linkedin",
+  "roast": "4084971c",
+  "brand": "monday.com",
+  "domain": "monday.com",
+  "ad": {
+   "before": {
+    "copy": "Did you know that your org already runs on monday.com?\nWhether it's finance tracking budgets, ops managing projects, or marketing running campaigns, there's a good chance your colleagues are already getting value out of it. Now it's time to bring sales to the party 🎉 …see more",
+    "title": "Your org is already on monday.com. Is your sales team missing out?",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "Is your team chasing updates across scattered tools? monday.com brings cross functional work into one place. Each team can see who owns what.",
+    "title": "See who owns what across every department, on the Free plan",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "monday.com/crm",
+   "captured": "10 Nov 2026, from the Wayback Machine",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "AI revenue execution,\nlive in minutes",
+   "after": "One CRM, zero manual handoffs between marketing, sales, and delivery"
+  },
+  "notes": [
+   "The roast covered the page only. This ad is from LinkedIn’s Ad Library: it ran from 9 Jul to 3 Aug 2026 and its click goes to this page."
+  ]
+ },
+ "neuron7": {
+  "name": "Neuron7.ai",
+  "title": "The simple test to spot a LinkedIn ad with two ideas in it (real Neuron7.ai audit)",
+  "title_before": "The Neuron7.ai ad on LinkedIn talks about case notes, and its image talks about data quality metrics",
+  "platform": "linkedin",
+  "roast": "a4864c28",
+  "brand": "Neuron7.ai",
+  "domain": "neuron7.ai",
+  "ad": {
+   "before": {
+    "copy": "\"Fixed issue.\" \"Replaced part, resolved.\"\n\nIf your case notes look like this, they aren't giving future technicians, or your AI, enough detail to learn from or improve service quality. …see more",
+    "title": "",
+    "cta": "",
+    "gaps": {
+     "title": "This ad runs without a headline or button."
+    },
+    "size": [
+     1000,
+     562
+    ]
+   },
+   "after": {
+    "copy": "When a case note only says the part was replaced, the next technician starts over. Neuron7 captures what worked and why on every service interaction, so your team can reuse it.",
+    "title": "See Neuron7 guide your team and record what worked and why",
+    "cta": "Request Demo",
+    "gaps": {},
+    "size": [
+     1000,
+     562
+    ]
+   }
+  },
+  "lp": {
+   "host": "neuron7.ai",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Other AI agents suggest a fix. Neuron7 prevents the break.",
+   "after": "Your best technician's knowledge shouldn't retire with them"
+  }
+ },
+ "orca-security": {
+  "name": "Orca Security",
+  "title": "Where to put your best stat so cybersecurity buyers see it twice (real Orca Security audit)",
+  "title_before": "Orca Security’s LinkedIn ad has a 99.9% stat, and the page opens on the report title",
+  "platform": "linkedin",
+  "roast": "19f62f50",
+  "brand": "Orca Security",
+  "domain": "orca.security",
+  "ad": {
+   "before": {
+    "copy": "AI risk moves fast. See where vulnerabilities persist, why they remain unpatched, and what security teams should prioritize next.",
+    "title": "Orca's 2026 State of AI Security Report",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     800,
+     419
+    ]
+   },
+   "after": {
+    "copy": "AI risk moves fast, and unpatched vulnerabilities stay open to attack in your cloud. Orca's 2026 State of AI Security Report shows why they persist, so you know what to fix first.",
+    "title": "See where software flaws persist in AI apps and why fixes stall",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     524
+    ]
+   }
+  },
+  "lp": {
+   "host": "orca.security/lp/sp/ty-content-download-2026-state-of-ai-security-report",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "2026 State of AI Security Report",
+   "after": "99.9% of fixable AI vulnerabilities remain unpatched"
+  }
+ },
+ "ox-security": {
+  "name": "OX Security",
+  "title": "How to run a seasonal giveaway and still keep your cybersecurity buyer (real OX Security audit)",
+  "title_before": "The OX Security ad on LinkedIn promises a 2 a.m. incident, and the page opens on a Halloween giveaway",
+  "platform": "linkedin",
+  "roast": "e3b27876",
+  "brand": "OX Security",
+  "domain": "ox.security",
+  "ad": {
+   "before": {
+    "copy": "When a runtime incident hits you at 2 a.m., how long until your team knows what happened? OX Cloud gives you the full story in one view.",
+    "title": "See a runtime incident →",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "A runtime incident hits at 2 a.m. and your team needs answers. OX Cloud shows the process, network activity and attack tactic in one view.",
+    "title": "See OX Cloud link an attack to its process and connections",
+    "cta": "Request Demo",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "ox.security/halloween-vip",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Traditionalrncloud security",
+   "after": "You've got a runtime incident. Here's the full story, in one view."
+  }
+ },
+ "semgrep": {
+  "name": "Semgrep",
+  "title": "How to get AppSec teams to sign up for your webinar (real Semgrep audit)",
+  "title_before": "Semgrep asks the question AppSec teams worry about, and the LinkedIn image only answers “Learn how”",
+  "platform": "linkedin",
+  "roast": "2bdb0add",
+  "brand": "Semgrep",
+  "domain": "semgrep.dev",
+  "ad": {
+   "before": {
+    "copy": "AI is changing the SDLC. Is your AppSec program ready? Join Semgrep + BridgeIT for practical ways to secure AI-assisted development without adding more noise.",
+    "title": "Join our free webinar on securing the AI-native SDLC",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "AI assistants write code faster than AppSec teams can review it. Join our free Semgrep webinar on Sept 24 about securing the AI-native SDLC.",
+    "title": "Secure AI-generated code before it ships, live with Semgrep & BridgeIT",
+    "cta": "Register",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "semgrep.dev/events/securing-the-ai-native-sdlc",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Securing the AI-Native SDLC",
+   "after": "Catch AI-generated vulnerabilities before they reach main"
+  }
+ },
+ "semrush": {
+  "name": "Semrush",
+  "title": "How to match your ad to the buyer's search (real Semrush audit)",
+  "title_before": "The Semrush ad on Google sells keyword data, and the click opens a long article on buyer personas",
+  "platform": "google",
+  "roast": "83944f0f",
+  "brand": "Semrush",
+  "domain": "semrush.com",
+  "ad": {
+   "before": {
+    "copy": "Friendly interface, live data, millions of keywords to track. Powered by one of the world's largest AI-driven marketing databases. Get started.",
+    "title": "How to Create Your Buyer Personas: the What, the Why, and the How",
+    "cta": "",
+    "gaps": {}
+   },
+   "after": {
+    "title": "Personas from real search data - Stop guessing buyer personas",
+    "copy": "Guessed personas miss real searches. Semrush finds your customers' keywords and prompts.",
+    "gaps": {}
+   }
+  },
+  "lp": {
+   "host": "semrush.com/blog/buyer-persona",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "How to Create Your Buyer Personas: the What, the Why, and the How",
+   "after": "Build buyer personas backed by real search data, not guesswork"
+  },
+  "notes": [
+   "Google search ads have no image or button, so the whole ad is the headline and the description."
+  ]
+ },
+ "shopify": {
+  "name": "Shopify",
+  "title": "What happens to Shopify's landing page when you change only the headline and the subhead?",
+  "title_before": "Shopify’s page claims 15% higher checkout conversion. The Meta ad says “Get going and keep growing”",
+  "platform": "meta",
+  "roast": "4b743dec",
+  "brand": "Shopify",
+  "domain": "shopify.com",
+  "ad": {
+   "before": {
+    "copy": "When it's time to start your business, it's time for Shopify.",
+    "title": "Get going and keep growing",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     338,
+     600
+    ]
+   },
+   "after": {
+    "copy": "Separate apps for checkout, payments and stock cost you sales. Shopify runs all three and lifts checkout conversion 15%.",
+    "title": "Build your store with AI",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1775
+    ]
+   }
+  },
+  "lp": {
+   "host": "shopify.com",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Be the next\nAI all-star",
+   "after": "The commerce platform that scales with you"
+  }
+ },
+ "silverfort": {
+  "name": "Silverfort",
+  "title": "How to answer your buyer's biggest worry higher on the page (real Silverfort audit)",
+  "title_before": "Security buyers worry about rip-and-replace, and Silverfort answers it in an FAQ far down the page",
+  "platform": "linkedin",
+  "roast": "5066dd77",
+  "brand": "Silverfort",
+  "domain": "silverfort.com",
+  "ad": {
+   "before": {
+    "copy": "New AI models like Anthropic’s Mythos are breaking down defenses at amazing speed. Silverfort enforces identity controls at runtime—the only point in the chain where AI-speed attacks can still be stopped.",
+    "title": "Get ahead of AI-powered attacks",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     800,
+     418
+    ]
+   },
+   "after": {
+    "copy": "An autonomous AI attacker can reroute, adapt and chain its way to full compromise. Silverfort enforces identity controls at runtime, so the attack chain breaks inline.",
+    "title": "Watch an autonomous attacker reroute and get stopped at runtime",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     522
+    ]
+   }
+  },
+  "lp": {
+   "host": "silverfort.com/use-cases/stop-ai-attacks",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "AI attacks move fast. Runtime control moves faster.",
+   "after": "Lateral movement through service accounts ends at the identity layer"
+  }
+ },
+ "snyk": {
+  "name": "Snyk",
+  "title": "How to make sure a useful cybersecurity guide actually gets downloaded (real Snyk audit)",
+  "title_before": "The Snyk ad on LinkedIn offers a six-step guide, and the click opens a homepage without it",
+  "platform": "linkedin",
+  "roast": "e635ac16",
+  "brand": "Snyk",
+  "domain": "snyk.io",
+  "ad": {
+   "before": {
+    "copy": "Your developers ship code faster than your security team can review it. This 6-step guide introduces methods that close that gap, from foundational visibility to automated governance that scales.",
+    "title": "Follow these steps toward effective AI code governance",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     800,
+     800
+    ]
+   },
+   "after": {
+    "copy": "Code that ships faster than security can review it can carry flaws into your apps. Snyk independently checks the code from your coding agents and fixes the issues in it.",
+    "title": "Get the guide to governing what your coding agents produce",
+    "cta": "Learn More",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "snyk.io",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Build with AI. Secure with Snyk.",
+   "after": "Your developers outpace your security review, here's the fix"
+  }
+ },
+ "typeform": {
+  "name": "Typeform",
+  "title": "Can three LinkedIn ads share one landing page? (real Typeform audit)",
+  "title_before": "Typeform’s LinkedIn ads tell three different stories, and all three land on the same page",
+  "platform": "linkedin",
+  "roast": "1cde5a2b",
+  "brand": "Alex Lieberman",
+  "domain": "typeform.com",
+  "promo": "Cofounder @ Morning Brew, Tenex. Promoted by Typeform",
+  "person": true,
+  "ad": {
+   "before": {
+    "copy": "Handling inbound leads is an absolute nightmare at Tenex right now.\n\nThere's insane AI demand hitting our site, but it also means a lot of different asks and a lot of noise. …see more",
+    "title": "",
+    "cta": "",
+    "gaps": {
+     "title": "This ad runs without a headline or button."
+    },
+    "size": [
+     1000,
+     1333
+    ]
+   },
+   "after": {
+    "copy": "Mixed inbound requests can bury your best leads. Typeform asks qualifying questions up front, so your team can see who needs what before replying.",
+    "title": "Ask each prospect AI questions that adapt to their answers",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1333
+    ]
+   }
+  },
+  "lp": {
+   "host": "typeform.com/growth",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Boost revenue with conversations that convert",
+   "after": "Stop losing leads to noise, route and follow up automatically"
+  },
+  "notes": [
+   "The original photo carries no headline. The after adds the one the roast wrote."
+  ]
+ },
+ "vanta": {
+  "name": "Vanta",
+  "title": "How to prove \"fast and easy\" in a Google ad (real Vanta audit)",
+  "title_before": "Vanta’s Google ad says “Fast & Easy” SOC 2, and the 50% cut in audit time stays on the page",
+  "platform": "google",
+  "roast": "a1a5ec37",
+  "brand": "Vanta",
+  "domain": "vanta.com",
+  "ad": {
+   "before": {
+    "copy": "Fast & Easy SOC 2 Prep. Trusted by 16,000+ customers. Automate evidence collection and get audit-ready.",
+    "title": "SOC 2 Compliance Made Easy - Need to Be SOC 2 Compliant?",
+    "cta": "",
+    "gaps": {}
+   },
+   "after": {
+    "title": "SOC 2 audit-ready in weeks - Trusted by 16,000+ teams",
+    "copy": "Vanta collects SOC 2 evidence for you and cuts audit time in half. Request a demo.",
+    "gaps": {}
+   }
+  },
+  "lp": {
+   "host": "vanta.com/products/soc-2",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "The fast, trusted way to earn your SOC 2®",
+   "after": "Get SOC 2 audit-ready in weeks, not months"
+  },
+  "notes": [
+   "Google search ads have no image or button, so the whole ad is the headline and the description."
+  ]
+ },
+ "webflow": {
+  "name": "Webflow",
+  "title": "Why a strong customer result deserves a better button than \"Learn more\" (real Webflow audit)",
+  "title_before": "Webflow’s LinkedIn ad shows a customer launching pages 2x faster, then the button says “Learn more”",
+  "platform": "linkedin",
+  "roast": "9656f2c8",
+  "brand": "Webflow",
+  "domain": "webflow.com",
+  "ad": {
+   "before": {
+    "copy": "When every website change joins a developer queue, growth slows down. See how Greenhouse doubled execution speed and improved conversion.",
+    "title": "From developer bottleneck to marketing-owned growth",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   },
+   "after": {
+    "copy": "When every site change waits on a developer, campaigns slip. Webflow lets your marketing team build and publish pages without joining that queue.",
+    "title": "Edit web content yourself in a visual canvas, starting free",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "lp": {
+   "host": "webflow.com",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Build for what’s next",
+   "after": "Launch pages without filing a dev ticket"
+  }
+ },
+ "wix": {
+  "name": "Wix",
+  "title": "How to back up a big claim after someone clicks (real Wix audit)",
+  "title_before": "The Wix ad on LinkedIn promises 100+ global rollouts, and the page never mentions one",
+  "platform": "linkedin",
+  "roast": "7f9e889a",
+  "brand": "Wix Studio",
+  "domain": "wix.com",
+  "ad": {
+   "before": {
+    "copy": "One website? Easy. A hundred websites across different brands, markets, and teams? That's a different story.\n\nWix Enterprise gives complex organizations a way to launch and manage websites globally, without reinventing the process every time.",
+    "title": "More Websites. Less Complexity.",
+    "cta": "Learn more",
+    "gaps": {},
+    "size": [
+     1000,
+     522
+    ]
+   },
+   "after": {
+    "copy": "Each new website you launch can add another layer of complexity to manage. Wix gives your business a platform for its websites, so you can grow them with less complexity.",
+    "title": "Start growing your sites on a platform millions of businesses trust",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     522
+    ]
+   }
+  },
+  "lp": {
+   "host": "wix.com",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "A website for the future you’re building",
+   "after": "Your website, booking system, and store, all in one place"
+  }
+ },
+ "zapier": {
+  "name": "Zapier",
+  "title": "How to keep plain language from the Meta ad to the landing page (real Zapier audit)",
+  "title_before": "The Zapier ad on Meta promises less busywork, and the page welcomes you to “the agentic era”",
+  "platform": "meta",
+  "roast": "7ca8ba11",
+  "brand": "Zapier",
+  "domain": "zapier.com",
+  "ad": {
+   "before": {
+    "copy": "Efficient teams use Zapier to make time for work that matters. Try it free.",
+    "title": "Start automating your work today",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     600,
+     314
+    ]
+   },
+   "after": {
+    "copy": "Retyping the same updates across apps eats your week. Zapier agents run those steps for you, with SOC 2 and GDPR controls.",
+    "title": "Let Zaps handle the updates",
+    "cta": "Sign Up",
+    "gaps": {},
+    "size": [
+     1000,
+     523
+    ]
+   }
+  },
+  "lp": {
+   "host": "zapier.com",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Build automations with your AI agent.\nRun them on Zapier.",
+   "after": "Connect your apps. Let AI run the busywork."
+  }
+ },
+ "zendesk": {
+  "name": "Zendesk",
+  "title": "What could replace the words \"Official Site\" in your Google ad? (real Zendesk audit)",
+  "title_before": "Zendesk spends its Google ad headline on the words “Official Site”",
+  "platform": "google",
+  "roast": "43f1d455",
+  "brand": "Zendesk",
+  "domain": "zendesk.com",
+  "ad": {
+   "before": {
+    "copy": "Create meaningful customer connections with the leader in AI-powered CX support.",
+    "title": "Zendesk® Official Site",
+    "cta": "",
+    "gaps": {}
+   },
+   "after": {
+    "title": "AI agents that resolve tickets - Deflected tickets aren't fixed",
+    "copy": "Ticket volume outpacing your team? Zendesk AI agents resolve issues across every channel.",
+    "gaps": {}
+   }
+  },
+  "lp": {
+   "host": "zendesk.com",
+   "captured": "2 Jan 2027",
+   "size": [
+    900,
+    1710
+   ]
+  },
+  "lp_text": {
+   "before": "Build for better outcomes",
+   "after": "AI agents that resolve your customers' issues on every channel"
+  },
+  "notes": [
+   "Google search ads have no image or button, so the whole ad is the headline and the description."
+  ]
+ }
+}

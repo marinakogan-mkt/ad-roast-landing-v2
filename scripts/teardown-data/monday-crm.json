@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "slug": "monday-crm",
+  "name": "monday CRM",
+  "domain": "monday.com",
+  "initial": "m",
+  "badge_color": "#00a0a0",
+  "platform": "landing",
+  "platform_label": "Landing page",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "4084971c",
+  "lp_url": "https://monday.com/crm",
+  "logo_url": "https://www.adroast.in/api/icp?logo=monday.com",
+  "title": "monday CRM landing page teardown: a label any competitor could use",
+  "meta_desc": "A teardown of the monday CRM landing page: it opens on “The Best AI CRM”, and the first screen shows no customer names or logos. Landing page 5/10, with a before and after.",
+  "og_desc": "The page opens on “The Best AI CRM”. Here is the first screen, before and after.",
+  "keywords": "monday crm landing page, monday crm teardown, landing page teardown, saas landing page headline",
+  "card_desc": "The first screen before and after, with a headline that says which work goes away.",
+  "related": [
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   },
+   {
+    "slug": "mailchimp",
+    "name": "Mailchimp",
+    "q": "A Meta ad about revenue. A page about pricing plans."
+   },
+   {
+    "slug": "semrush",
+    "name": "Semrush",
+    "q": "Keyword data in the ad. An article after the click."
+   }
+  ]
+ },
+ "voice": {
+  "hook": [
+   "monday CRM opens its page with “The Best AI CRM”, a label any competitor could use"
+  ],
+  "lede": {
+   "works": "“Less admin. More revenue.” is short and clear.",
+   "leaks": "It comes after three other pitches for the same product."
+  },
+  "findings": [
+   {
+    "tag": "page",
+    "good": false,
+    "score": 5,
+    "title": "The first line is a category claim",
+    "what": "“The Best AI CRM” gives the visitor no reason to believe it. “AI revenue execution, live in minutes” is stronger and sits second.",
+    "fix": "Open on what changes for the sales team: no more manual handoffs between marketing, sales and delivery."
+   },
+   {
+    "tag": "page",
+    "good": false,
+    "score": 6,
+    "title": "Several pitches before the clear one",
+    "what": "The label, the headline and the “unified CRM platform” subhead each frame the product differently. “Less admin. More revenue.” comes after them.",
+    "fix": "Pick one idea for the first screen and let the subhead explain it."
+   },
+   {
+    "tag": "page",
+    "good": false,
+    "score": 6,
+    "title": "No customer name or logo on the first screen",
+    "what": "“Trusted by 35,000+ customers” is solid. There is no customer name or logo next to it.",
+    "fix": "Put two or three customer logos beside the number."
+   }
+  ],
+  "scorecard": [
+   {
+    "label": "Headline",
+    "score": 5,
+    "note": "“The Best AI CRM” is a category claim. The stronger line, “AI revenue execution, live in minutes”, comes second."
+   },
+   {
+    "label": "Value prop",
+    "score": 6,
+    "note": "“Less admin. More revenue.” is sharp and clear, and other framings compete with it."
+   },
+   {
+    "label": "Trust",
+    "score": 6,
+    "note": "“Trusted by 35,000+ customers” is solid. There is no customer name or logo next to it."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How did the monday CRM page score?",
+    "a": "AdRoast scores the landing page 5/10. This roast covers the page only, with no ad."
+   },
+   {
+    "q": "What would you change first?",
+    "a": "The first line. Replace the category label with the work that goes away for a sales team."
+   },
+   {
+    "q": "Is this the page today?",
+    "a": "No. This is the version captured on December 11, 2026. By December 29 the headline read “The AI CRM that simply works”, and “The Best AI CRM” was still above it."
+   }
+  ]
+ },
+ "roast": {
+  "report_id": "4084971c",
+  "overall_score": 5,
+  "landing_page_score": 5,
+  "issues": []
+ }
+}

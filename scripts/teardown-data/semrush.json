@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "slug": "semrush",
+  "name": "Semrush",
+  "domain": "semrush.com",
+  "initial": "S",
+  "badge_color": "#0a66c2",
+  "platform": "google",
+  "platform_label": "Google",
+  "date": "2026-12-30",
+  "human_date": "December 30, 2026",
+  "roast_id": "83944f0f",
+  "ad_img": "roast",
+  "lp_url": "https://www.semrush.com/blog/buyer-persona/",
+  "logo_url": "https://www.adroast.in/api/icp?logo=semrush.com",
+  "title": "Semrush ad teardown: keyword data in the ad, an article after the click",
+  "meta_desc": "A teardown of a Semrush Google ad and the page behind it. Ad 4/10, landing page 4/10. Weakest point: benefit specificity.",
+  "og_desc": "Weakest point: benefit specificity.",
+  "keywords": "semrush ads, semrush ad teardown, google ads teardown, landing page message match",
+  "card_desc": "'Millions of keywords to track' and 'one of the world's largest AI-driven marketing databases' are vague scale claims, not outcomes tied to persona creation.",
+  "related": [
+   {
+    "slug": "klaviyo",
+    "name": "Klaviyo",
+    "q": "A clever pun with no case behind it."
+   },
+   {
+    "slug": "snyk",
+    "name": "Snyk",
+    "q": "A six-step guide in the ad. A homepage after the click."
+   },
+   {
+    "slug": "monday",
+    "name": "monday.com",
+    "q": "A sharp PMO hook, a demo the page never delivers."
+   }
+  ],
+  "stage_note": "The page shown is the one saved with this roast. Scores are from that saved report."
+ },
+ "voice": {
+  "hook": ["The Semrush ad on Google sells keyword data, and the click opens a long article on buyer personas"],
+  "lede": {
+   "works": "Strongest: headline clarity, 6/10.",
+   "leaks": "Weakest: benefit specificity, 4/10."
+  },
+  "faq": [
+   {
+    "q": "How did Semrush’s ad score?",
+    "a": "AdRoast scores the ad 4/10 and the landing page 4/10."
+   },
+   {
+    "q": "What is the weakest point of the Semrush ad?",
+    "a": "'Millions of keywords to track' and 'one of the world's largest AI-driven marketing databases' are vague scale claims, not outcomes tied to persona creation."
+   }
+  ]
+ },
+ "roast": {
+  "overall_score": 4,
+  "issues": [
+   {
+    "category": "headline_clarity",
+    "title": "Headline Clarity",
+    "score": 6,
+    "explanation": "Headline promises a buyer persona guide, but description pivots hard to keyword tracking and an AI database, muddying search intent."
+   },
+   {
+    "category": "cta_friction",
+    "title": "CTA Friction",
+    "score": 5,
+    "explanation": "'Get started' implies signup, but the landing page is a blog article with no persona tool, trial, or obvious next action."
+   },
+   {
+    "category": "visual_copy_match",
+    "title": "Visual-Copy Match",
+    "score": 5,
+    "explanation": "No creative beyond text, so the mismatch is entirely in copy: the headline is editorial, the body is product pitch."
+   },
+   {
+    "category": "benefit_specificity",
+    "title": "Benefit Specificity",
+    "score": 4,
+    "explanation": "'Millions of keywords to track' and 'one of the world's largest AI-driven marketing databases' are vague scale claims, not outcomes tied to persona creation."
+   },
+   {
+    "category": "trust_signals",
+    "title": "Trust Signals",
+    "score": 4,
+    "explanation": "No named customers, numeric proof, or certifications in the ad text itself; 'one of the world's largest' is an unverified superlative, not a text-native trust signal."
+   }
+  ],
+  "landing_page_score": 4
+ }
+}
