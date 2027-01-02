@@ -548,7 +548,7 @@
         return () => { try { mq.removeEventListener('change', on); } catch (e) { try { mq.removeListener(on); } catch (e2) {} } };
       }, []);
       // One video, the product walkthrough, with nothing above it (Marina, 2 Jan 2027).
-      const active = { silent: true, wide: '/adroast-demo-clickup.mp4', tall: '/adroast-demo-clickup-4x5.mp4', widePoster: '/adroast-demo-clickup-poster.jpg', tallPoster: '/adroast-demo-clickup-4x5-poster.jpg' };
+      const active = { wide: '/adroast-demo-clickup-sound.mp4', tall: '/adroast-demo-clickup-4x5-sound.mp4', widePoster: '/adroast-demo-clickup-poster.jpg', tallPoster: '/adroast-demo-clickup-4x5-poster.jpg' };
       const src = narrow ? active.tall : active.wide;
       const poster = narrow ? active.tallPoster : active.widePoster;
       const vref = React.useRef(null);
@@ -561,21 +561,22 @@
       // Click the video to play/pause. A manual pause sticks: the scroll-sync below won't auto-resume
       // it until the viewer presses play again. `playing` drives the center play button overlay.
       const manualPaused = React.useRef(false);
-      const [playing, setPlaying] = useState(false);
+      const [playing, setPlaying] = useState(true); // it starts by itself, so no play button unless it is paused or blocked
       const togglePlay = () => { const v = vref.current; if (!v) return; if (v.paused) { manualPaused.current = false; v.play().catch(() => {}); } else { manualPaused.current = true; v.pause(); } };
       // A new file (src changes at the breakpoint) clears a sticky manual pause so it can play.
       useEffect(() => { manualPaused.current = false; }, [src]);
-      // Play the demo when it scrolls into view, not on page load: a little scroll and it starts,
-      // and it pauses when it leaves the viewport. (The Browser pane blocks IntersectionObserver, so
-      // there it just plays; real browsers get the scroll-triggered start.)
+      // The demo starts by itself, muted, as soon as it is in view: no click, no scroll (Marina, 2 Jan
+      // 2027). It pauses when it leaves the viewport. If a browser blocks autoplay (iPhone low power
+      // mode), the play button shows and we try again on the next scroll.
       useEffect(() => {
         const v = vref.current; if (!v) return;
-        // Do NOT play on page load, even though the demo is visible: wait for the first bit of
-        // scroll, then play while it is in view and pause when it leaves. (The Browser pane blocks
-        // IntersectionObserver, so there we just treat it as in view once scrolled.)
-        let inView = (typeof IntersectionObserver === 'undefined'), scrolled = false;
-        const sync = () => { if (inView && scrolled && !manualPaused.current) { v.play().catch(() => {}); } else { try { v.pause(); } catch (_) {} } };
-        const onScroll = () => { if (!scrolled && window.scrollY > 24) { scrolled = true; sync(); } };
+        v.muted = true; v.defaultMuted = true;
+        let inView = true;
+        const sync = () => {
+          if (inView && !manualPaused.current) { const p = v.play(); if (p && p.catch) p.catch(() => { if (v.paused) setPlaying(false); }); }
+          else { try { v.pause(); } catch (_) {} }
+        };
+        const onScroll = () => { if (v.paused && inView && !manualPaused.current) sync(); };
         window.addEventListener('scroll', onScroll, { passive: true });
         const onPlay = () => setPlaying(true), onPause = () => setPlaying(false);
         v.addEventListener('play', onPlay); v.addEventListener('pause', onPause);
@@ -584,12 +585,13 @@
           io = new IntersectionObserver((entries) => { entries.forEach((e) => { inView = e.intersectionRatio >= 0.3; }); sync(); }, { threshold: [0, 0.3, 0.6] });
           io.observe(v);
         }
+        sync();
         return () => { window.removeEventListener('scroll', onScroll); v.removeEventListener('play', onPlay); v.removeEventListener('pause', onPause); try { io && io.disconnect(); } catch (_) {} };
       }, [src]);
       return (
         <div className="w-full">
           <div className="rounded-2xl overflow-hidden border border-gray-200 bg-black mx-auto" style={{ position: 'relative', boxShadow: '0 20px 60px -20px rgba(11,15,26,.35)', aspectRatio: narrow ? '4 / 5' : '16 / 9', maxWidth: narrow ? 430 : '100%' }}>
-          <video ref={vref} key={src} src={src} poster={poster} muted loop playsInline preload="metadata" onClick={togglePlay} aria-label="AdRoast demo: a live ad scored against its ICP, with the fixes" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', cursor: 'pointer' }} />
+          <video ref={vref} key={src} src={src} poster={poster} autoPlay muted loop playsInline preload="auto" onClick={togglePlay} aria-label="AdRoast demo: a live ad scored against its ICP, with the fixes" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', cursor: 'pointer' }} />
           {!playing && (
             <button onClick={togglePlay} aria-label="Play demo" className="absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(11,15,26,.16)', border: 'none', cursor: 'pointer' }}>
               <span className="flex items-center justify-center rounded-full" style={{ width: 64, height: 64, background: 'rgba(11,15,26,.62)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', border: '1px solid rgba(255,255,255,.25)' }}>
@@ -6581,10 +6583,10 @@
               except the input invites a competitor's site too. */}
           <section className="flex-shrink-0 px-4 sm:px-8 lg:px-10 pt-2 sm:pt-[24px] pb-5 sm:pb-6 lg:pt-0 lg:pb-0 lg:min-h-[calc(100vh-56px)] lg:flex lg:flex-col lg:justify-center" style={{ position: 'relative', overflow: 'hidden' }}>
             <div className="hero-wash" />
-            <div className="max-w-[1360px] 2xl:max-w-[1480px] w-full mx-auto reveal" style={{ position: 'relative', zIndex: 1 }}>
+            <div className="max-w-[1360px] w-full mx-auto reveal" style={{ position: 'relative', zIndex: 1 }}>
               {/* TOP ROW: headline on the left, demo video on the right, on the same line */}
-              {/* The left column is only as wide as the headline needs; the video takes the rest (Marina, 2 Jan 2027: bigger video) */}
-              <div className="grid lg:grid-cols-[min(36.6vw,562px)_minmax(0,1fr)] gap-8 lg:gap-10 items-center">
+              {/* Video about 730 px wide on desktop: 695 was small, 791 too big (Marina, 2 Jan 2027) */}
+              <div className="grid lg:grid-cols-[min(41vw,590px)_minmax(0,1fr)] gap-8 lg:gap-10 items-center">
                 {/* LEFT: eyebrow + headline + subhead (the website bar lives below, full width) */}
                 <div className="text-center lg:text-left">
                   <p className="mb-3.5 sm:mb-3" style={{ color: '#0a66c2' }}>
@@ -6610,7 +6612,7 @@
                   </div>
                 </div>
                 {/* RIGHT: demo video, on the same line as the main headline */}
-                <div className="-mx-3 sm:mx-0 mt-4 sm:mt-6 lg:mt-0"><DemoVideo /></div>
+                <div className="-mx-1.5 sm:mx-0 mt-4 sm:mt-6 lg:mt-0"><DemoVideo /></div>
               </div>
               {/* CENTER: the website bar and its supporting lines, large and centered below both columns */}
               <div className="max-w-4xl w-full mx-auto mt-8 lg:mt-10 text-center sm:text-left">
