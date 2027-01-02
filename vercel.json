@@ -35,6 +35,8 @@
     { "source": "/adroast-demo-clickup-4x5.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-demo-clickup-4x5.mp4", "permanent": false },
     { "source": "/adroast-demo-clickup-sound.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-demo-clickup-sound.mp4", "permanent": false },
     { "source": "/adroast-demo-clickup-4x5-sound.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-demo-clickup-4x5-sound.mp4", "permanent": false },
+    { "source": "/adroast-demo-clickup-music.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-demo-clickup-music.mp4", "permanent": false },
+    { "source": "/adroast-demo-clickup-4x5-music.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-demo-clickup-4x5-music.mp4", "permanent": false },
     { "source": "/adroast-case-webflow.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-case-webflow.mp4", "permanent": false },
     { "source": "/adroast-case-webflow-4x5.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-case-webflow-4x5.mp4", "permanent": false },
     { "source": "/guides/webflow-ads-teardown/webflow-roast.mp4", "destination": "https://pub-162ed948a19e4cf4bad729d052e7d6cd.r2.dev/shot/static/adroast-case-webflow.mp4", "permanent": false }
