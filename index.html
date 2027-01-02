@@ -550,7 +550,7 @@
       // Two tabs over the video (arcade.software-style): the product walkthrough (default) and the
       // Webflow case-study cut.
       const TABS = [
-        { key: 'how', label: 'How it works', wide: '/adroast-demo-clickup.mp4', tall: '/adroast-demo-clickup-4x5.mp4', widePoster: '/adroast-demo-clickup-poster.jpg', tallPoster: '/adroast-demo-clickup-4x5-poster.jpg' },
+        { key: 'how', label: 'How it works', silent: true, wide: '/adroast-demo-clickup.mp4', tall: '/adroast-demo-clickup-4x5.mp4', widePoster: '/adroast-demo-clickup-poster.jpg', tallPoster: '/adroast-demo-clickup-4x5-poster.jpg' },
         { key: 'case', label: 'Watch a real roast', wide: '/adroast-case-webflow.mp4', tall: '/adroast-case-webflow-4x5.mp4', widePoster: '/adroast-case-webflow-poster.jpg', tallPoster: '/adroast-case-webflow-4x5-poster.jpg' },
       ];
       const [tab, setTab] = useState('how');
@@ -618,11 +618,11 @@
               </span>
             </button>
           )}
-          <button onClick={toggle} aria-label={muted ? 'Unmute demo' : 'Mute demo'} className="absolute flex items-center gap-1.5 rounded-full" style={{ right: 12, bottom: 12, padding: '7px 12px', fontSize: 12.5, fontWeight: 500, color: '#fff', background: 'rgba(11,15,26,.62)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', border: '1px solid rgba(255,255,255,.25)', cursor: 'pointer' }}>
+          {!active.silent && (<button onClick={toggle} aria-label={muted ? 'Unmute demo' : 'Mute demo'} className="absolute flex items-center gap-1.5 rounded-full" style={{ right: 12, bottom: 12, padding: '7px 12px', fontSize: 12.5, fontWeight: 500, color: '#fff', background: 'rgba(11,15,26,.62)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', border: '1px solid rgba(255,255,255,.25)', cursor: 'pointer' }}>
             {muted
               ? (<><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" /></svg><span>Sound off</span></>)
               : (<><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" /></svg><span>Sound on</span></>)}
-          </button>
+          </button>)}
           </div>
         </div>
       );
