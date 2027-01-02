@@ -4374,7 +4374,7 @@
       const [openOffers, setOpenOffers] = useState([]);
       const [openDeliv, setOpenDeliv] = useState([]);
       const [openSprint, setOpenSprint] = useState(null);
-      const [wwuTab, setWwuTab] = useState(() => { try { const h = (window.location.hash || '').replace('#', ''); return ['offer', 'deliverables', 'examples', 'how', 'faq'].includes(h) ? h : 'offer'; } catch (e) { return 'offer'; } });
+      const [wwuTab, setWwuTab] = useState(() => { try { const h = (window.location.hash || '').replace('#', ''); return ['offer', 'deliverables', 'examples', 'how', 'faq', 'fit'].includes(h) ? h : 'offer'; } catch (e) { return 'offer'; } });
       const [tier, setTier] = useState('roadmap');
       /* Quick "roast another ad" popup shown from the results header. */
       const [showReroast, setShowReroast] = useState(false);
@@ -6648,37 +6648,14 @@
             <div className="mb-2">
               <a href={CALENDLY_URL} target="_blank" rel="noopener" onClick={bookingClick} style={{ backgroundColor: '#0a66c2', color: '#fff' }} className="inline-block px-6 py-2.5 rounded-full font-semibold text-base no-underline hover:opacity-90 transition-opacity">Book a call &rarr;</a>
             </div>
-            <p className="text-gray-500" style={{ fontSize: '14px' }}>I do the work myself. No juniors, no hand-offs.</p>
 
-            {/* IS THIS FOR YOU: fit cards (neg2027-1217-es-para-mi-y-precio, preview v4 of 28 Dec rebuilt on the live page 29 Dec).
-                Three ticks each side, one line each, cards and arrows move with the cursor. No price (Marina 24 Dec). */}
             <style>{`.wwu-tile{transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s,border-color .22s}.wwu-tile:hover{transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(10,102,194,.45)}.wwu-arrow{transition:transform .22s}.wwu-line{transition:background-color .2s,transform .2s cubic-bezier(.2,.75,.25,1),box-shadow .2s;cursor:default;outline:none;-webkit-tap-highlight-color:transparent}.wwu-line>span{transition:transform .2s}.wwu-line:hover,.wwu-line:active,.wwu-line:focus{background:#dbeafc;transform:translateX(5px);box-shadow:inset 3px 0 0 #0a66c2;border-radius:6px}.wwu-no:hover,.wwu-no:active,.wwu-no:focus{background:#eef1f6;box-shadow:inset 3px 0 0 #64748b}.wwu-line:hover>span:first-child,.wwu-line:active>span:first-child,.wwu-line:focus>span:first-child{transform:scale(1.25)}.wwu-tile:hover .wwu-arrow{transform:translateX(5px)}@media(prefers-reduced-motion:reduce){.wwu-tile,.wwu-arrow,.wwu-line,.wwu-line>span{transition:none}.wwu-line:hover,.wwu-line:active,.wwu-line:focus{transform:none}.wwu-line:hover>span:first-child,.wwu-line:active>span:first-child,.wwu-line:focus>span:first-child{transform:none}.wwu-tile:hover{transform:none}.wwu-tile:hover .wwu-arrow{transform:none}}`}</style>
-            <div id="fit" className="grid md:grid-cols-2 gap-3 max-w-3xl" style={{ marginTop: 52, marginBottom: 10 }}>
-              {[
-                { yes: true, title: 'This is for you if', items: ['You sell B2B software.', 'You run LinkedIn, Google or Meta ads.', 'You get clicks, but too few demos.'], foot: 'Sounds like you?', link: 'Book a call', href: CALENDLY_URL },
-                { yes: false, title: "It's not for you if", items: ['You sell to consumers.', "You don't run ads yet.", 'You only need a campaign manager.'], foot: 'Not there yet?', link: 'Roast an ad for free', href: 'https://www.adroast.in/' }
-              ].map((c) => (
-                <div key={c.title} className="wwu-tile rounded-2xl border bg-white flex flex-col" style={{ borderColor: c.yes ? '#cfe0f5' : '#e8ecf3', background: c.yes ? '#f0f6fd' : '#fff', padding: '12px 18px 10px' }}>
-                  <h3 className="text-gray-900" style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.2px', lineHeight: 1.25, margin: '0 0 4px' }}>{c.title}</h3>
-                  <ul className="flex-1" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                    {c.items.map((t, i) => (
-                      <li key={t} tabIndex={0} className={'wwu-line flex items-center gap-2.5' + (c.yes ? '' : ' wwu-no')} style={{ margin: '0 -8px', padding: '5px 8px', borderTop: i ? '1px solid ' + (c.yes ? '#d9e7f7' : '#eef1f6') : 'none', fontSize: 14, lineHeight: 1.4, color: c.yes ? '#111827' : '#4b5563' }}>
-                        <span aria-hidden="true" className="flex-shrink-0 inline-flex items-center justify-center rounded-full" style={{ width: 20, height: 20, background: c.yes ? '#0a66c2' : '#eef1f6' }}>
-                          <svg width="11" height="11" viewBox="0 0 20 20"><path d={c.yes ? 'M4 10.5l4 4 8-9' : 'M5 5l10 10M15 5L5 15'} fill="none" stroke={c.yes ? '#fff' : '#64748b'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                        </span>
-                        <span>{t}</span>
-                      </li>))}
-                  </ul>
-                  <p style={{ margin: '4px 0 0', paddingTop: 8, borderTop: '1px solid ' + (c.yes ? '#cfe0f5' : '#e8ecf3'), fontSize: 13.5, color: '#4b5563' }}>{c.foot} <a href={c.href} target="_blank" rel="noopener" onClick={c.yes ? bookingClick : undefined} className="font-semibold no-underline hover:underline" style={{ color: '#0a66c2', whiteSpace: 'nowrap' }}>{c.link} <span className="wwu-arrow inline-block" aria-hidden="true">&rarr;</span></a></p>
-                </div>))}
-            </div>
-
           </section>
 
           {/* TABS: one screen at a time, like the entry page */}
           <section id="wwu-tabs" className="max-w-5xl mx-auto px-4 pb-8 w-full scroll-mt-20">
-            <div className="flex flex-nowrap justify-between sm:justify-start gap-0 sm:gap-2 border-b border-gray-200" role="tablist">
-              {[['offer', 'What we offer'], ['deliverables', 'Deliverables'], ['examples', 'Examples'], ['how', 'How it works'], ['faq', 'FAQs']].map(([k, l]) => (
+            <div className="grid grid-cols-3 md:flex md:flex-nowrap md:justify-start gap-0 md:gap-2 border-b border-gray-200" role="tablist">
+              {[['offer', 'What we offer'], ['deliverables', 'Deliverables'], ['examples', 'Examples'], ['how', 'How it works'], ['faq', 'FAQs'], ['fit', 'Is it for you?']].map(([k, l]) => (
                 <button key={k} role="tab" aria-selected={wwuTab === k} data-wwu-tab={k} onClick={() => { setWwuTab(k); try { history.replaceState(null, '', '#' + k); } catch (e) {} }}
                   className="bg-transparent border-none cursor-pointer font-semibold px-1 sm:px-4 py-3 whitespace-nowrap" style={{ fontSize: "clamp(10.5px, 3vw, 15.5px)", color: wwuTab === k ? '#0a66c2' : '#64748b', borderBottom: wwuTab === k ? '3px solid #0a66c2' : '3px solid transparent', marginBottom: -1 }}>{l}</button>
               ))}
@@ -6786,6 +6763,30 @@
             </div>
           </section>
           </div>
+          {/* IS IT FOR YOU: the two fit cards, a tab since 2 Jan 2027 (Marina). Before, they sat under the hero. */}
+          <div key="fit" data-wwu-panel="fit" aria-hidden={wwuTab !== 'fit'} style={{ gridArea: '1 / 1', opacity: wwuTab === 'fit' ? 1 : 0, visibility: wwuTab === 'fit' ? 'visible' : 'hidden', pointerEvents: wwuTab === 'fit' ? 'auto' : 'none' }}>
+          <section className="max-w-5xl mx-auto px-4 pb-6 w-full">
+            <div className="grid md:grid-cols-2 gap-3 max-w-3xl">
+              {[
+                { yes: true, title: 'This is for you if', items: ['You sell B2B software.', 'You run LinkedIn, Google or Meta ads.', 'You get clicks, but too few demos.'], foot: 'Sounds like you?', link: 'Book a call', href: CALENDLY_URL },
+                { yes: false, title: "It's not for you if", items: ['You sell to consumers.', "You don't run ads yet.", 'You only need a campaign manager.'], foot: 'Not there yet?', link: 'Roast an ad for free', href: 'https://www.adroast.in/' }
+              ].map((c) => (
+                <div key={c.title} className="wwu-tile rounded-2xl border bg-white flex flex-col" style={{ borderColor: c.yes ? '#cfe0f5' : '#e8ecf3', background: c.yes ? '#f0f6fd' : '#fff', padding: '12px 18px 10px' }}>
+                  <h3 className="text-gray-900" style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.2px', lineHeight: 1.25, margin: '0 0 4px' }}>{c.title}</h3>
+                  <ul className="flex-1" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                    {c.items.map((t, i) => (
+                      <li key={t} tabIndex={0} className={'wwu-line flex items-center gap-2.5' + (c.yes ? '' : ' wwu-no')} style={{ margin: '0 -8px', padding: '5px 8px', borderTop: i ? '1px solid ' + (c.yes ? '#d9e7f7' : '#eef1f6') : 'none', fontSize: 14, lineHeight: 1.4, color: c.yes ? '#111827' : '#4b5563' }}>
+                        <span aria-hidden="true" className="flex-shrink-0 inline-flex items-center justify-center rounded-full" style={{ width: 20, height: 20, background: c.yes ? '#0a66c2' : '#eef1f6' }}>
+                          <svg width="11" height="11" viewBox="0 0 20 20"><path d={c.yes ? 'M4 10.5l4 4 8-9' : 'M5 5l10 10M15 5L5 15'} fill="none" stroke={c.yes ? '#fff' : '#64748b'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        </span>
+                        <span>{t}</span>
+                      </li>))}
+                  </ul>
+                  <p style={{ margin: '4px 0 0', paddingTop: 8, borderTop: '1px solid ' + (c.yes ? '#cfe0f5' : '#e8ecf3'), fontSize: 13.5, color: '#4b5563' }}>{c.foot} <a href={c.href} target="_blank" rel="noopener" onClick={c.yes ? bookingClick : undefined} className="font-semibold no-underline hover:underline" style={{ color: '#0a66c2', whiteSpace: 'nowrap' }}>{c.link} <span className="wwu-arrow inline-block" aria-hidden="true">&rarr;</span></a></p>
+                </div>))}
+            </div>
+          </section>
+          </div>
           </div>
 
 
@@ -6808,7 +6809,7 @@
           {/* NEXT: blue line to the next screen */}
           <section className="max-w-5xl mx-auto px-4 pb-16 w-full" style={{ minHeight: 100 }}>
             {(() => {
-              const order = ['offer', 'deliverables', 'examples', 'how', 'faq']; const names = { offer: 'What we offer', deliverables: 'Deliverables', examples: 'Examples', how: 'How it works', faq: 'FAQs' };
+              const order = ['offer', 'deliverables', 'examples', 'how', 'faq', 'fit']; const names = { offer: 'What we offer', deliverables: 'Deliverables', examples: 'Examples', how: 'How it works', faq: 'FAQs', fit: 'Is it for you?' };
               const i = order.indexOf(wwuTab); const nx = order[i + 1];
               const go = (k) => { setWwuTab(k); try { history.replaceState(null, '', '#' + k); const el = document.getElementById('wwu-tabs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} };
               return nx
