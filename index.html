@@ -2026,28 +2026,27 @@
 
     /* Work with us hero (Marina, 2 Jan 2027): three numbered steps joined by arrows, and one small gray
        line below that explains the step under the cursor (tap on touch). Step 1 is the default. The three
-       lines share one grid cell, so changing the text never moves the page. The Ads step has ONE logo
+       lines share one grid cell, so changing the text never moves the page. The three pills are the same
+       width and only Ads carries a logo (Marina, 2 Jan 11:13). The Ads step has ONE logo
        slot that slowly crossfades Meta, LinkedIn, Google. It is opacity only, so it also runs with
        reduced motion on: the three logos are never shown side by side. */
     const WWU_STEPS = [
-      ['Positioning', 'Who you want to win and why they should pick you.', "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z"],
-      ['Ads', 'The message your buyer sees on Meta, LinkedIn or Google.', null],
-      ['Landing page', 'Where they find the same promise that made them click.', "M4 4h16v16H4zM4 9h16M8 13h8M8 16h5"],
+      ['Positioning', 'Who you want to win and why they should pick you.'],
+      ['Ads', 'The message your buyer sees on Meta, LinkedIn or Google.'],
+      ['Landing page', 'Where they find the same promise that made them click.'],
     ];
     function WwuHeroSteps() {
       const [on, setOn] = React.useState(0);
-      const stroke = { fill: 'none', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
       return (
         <div data-wwu-steps="1">
-          <style>{`.wwu-steps{display:flex;align-items:center;gap:12px;margin-bottom:12px}.wwu-step{display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 16px;border:1px solid #dbe6f3;border-radius:12px;background:#fff;color:#374151;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s}.wwu-step em{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8f1fc;color:#0a66c2;font-style:normal;font-size:12px;font-weight:700}.wwu-step.on{background:#e8f1fc;border-color:#0a66c2}.wwu-step.on em{background:#0a66c2;color:#fff}.wwu-step:focus-visible{outline:2px solid #0a66c2;outline-offset:2px}.wwu-says{display:grid;margin-bottom:26px}.wwu-says p{grid-area:1/1;font-size:14px;line-height:1.5;color:#6b7280;opacity:0;visibility:hidden;transition:opacity .2s}.wwu-says p.on{opacity:1;visibility:visible}.wwu-rot{display:grid;grid-template-columns:22px;width:22px;height:18px;flex:none}.wwu-rot>span{grid-area:1/1;display:grid;place-items:center;opacity:0;animation:wwuRot 12s ease-in-out infinite}.wwu-rot>span:first-child{justify-items:start;margin-left:-1px}.wwu-rot>span:nth-child(2){animation-delay:-8s}.wwu-rot>span:nth-child(3){animation-delay:-4s}@keyframes wwuRot{0%,21.33%{opacity:1}33.33%,88%{opacity:0}100%{opacity:1}}@media(max-width:700px){.wwu-steps{flex-direction:column;align-items:stretch;gap:6px}.wwu-step{height:46px;padding:0 12px}.wwu-steps .wwu-step-arrow{align-self:center;transform:rotate(90deg)}.wwu-says p{font-size:13px;letter-spacing:-.1px}}`}</style>
+          <style>{`.wwu-steps{display:flex;align-items:center;gap:12px;margin-bottom:12px}.wwu-step{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:172px;height:50px;padding:0 12px;border:1px solid #dbe6f3;border-radius:12px;background:#fff;color:#374151;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s}.wwu-step em{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8f1fc;color:#0a66c2;font-style:normal;font-size:12px;font-weight:700}.wwu-step.on{background:#e8f1fc;border-color:#0a66c2}.wwu-step.on em{background:#0a66c2;color:#fff}.wwu-step:focus-visible{outline:2px solid #0a66c2;outline-offset:2px}.wwu-says{display:grid;margin-bottom:26px}.wwu-says p{grid-area:1/1;font-size:14px;line-height:1.5;color:#6b7280;opacity:0;visibility:hidden;transition:opacity .2s}.wwu-says p.on{opacity:1;visibility:visible}.wwu-rot{display:grid;grid-template-columns:22px;width:22px;height:18px;flex:none}.wwu-rot>span{grid-area:1/1;display:grid;place-items:center;opacity:0;animation:wwuRot 12s ease-in-out infinite}.wwu-rot>span:first-child{justify-items:start;margin-left:-1px}.wwu-rot>span:nth-child(2){animation-delay:-8s}.wwu-rot>span:nth-child(3){animation-delay:-4s}@keyframes wwuRot{0%,21.33%{opacity:1}33.33%,88%{opacity:0}100%{opacity:1}}@media(max-width:700px){.wwu-steps{flex-direction:column;align-items:stretch;gap:6px}.wwu-step{width:100%;height:46px;justify-content:flex-start}.wwu-steps .wwu-step-arrow{align-self:center;transform:rotate(90deg)}.wwu-says p{font-size:13px;letter-spacing:-.1px}}`}</style>
           <div className="wwu-steps">
-            {WWU_STEPS.map(([name, , d], i) => (
+            {WWU_STEPS.map(([name], i) => (
               <React.Fragment key={name}>
-                {i > 0 && <svg className="wwu-step-arrow flex-none" width="20" height="20" viewBox="0 0 24 24" stroke="#64748b" {...stroke} aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>}
+                {i > 0 && <svg className="wwu-step-arrow flex-none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>}
                 <button type="button" className={"wwu-step" + (on === i ? " on" : "")} aria-describedby={"wwu-say-" + i} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
                   <em>{i + 1}</em>
-                  {d ? <svg className="flex-none" width="18" height="18" viewBox="0 0 24 24" stroke="#0a66c2" {...stroke} aria-hidden="true"><path d={d} /></svg>
-                    : <span className="wwu-rot" aria-hidden="true">{['Meta', 'LinkedIn', 'Google'].map((p) => <span key={p}><PlatLogo plat={p} size={18} /></span>)}</span>}
+                  {name === 'Ads' && <span className="wwu-rot" aria-hidden="true">{['Meta', 'LinkedIn', 'Google'].map((p) => <span key={p}><PlatLogo plat={p} size={18} /></span>)}</span>}
                   <span>{name}</span>
                 </button>
               </React.Fragment>
