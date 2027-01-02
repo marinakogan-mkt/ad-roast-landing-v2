@@ -26,7 +26,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"How much time should I budget?","acceptedAnswer":{"@type":"Answer","text":"About 3 hours total, a working session and a review call. I do the heavy lifting."}},
-    {"@type":"Question","name":"What if I only want the roadmap, not the build?","acceptedAnswer":{"@type":"Answer","text":"That's the Conversion Roadmap. It already includes putting the new positioning live on the ads and landing pages you have today. Done-For-You adds new creatives, a new landing page, launch and ongoing management."}},
+    {"@type":"Question","name":"What if I only want the roadmap, not the build?","acceptedAnswer":{"@type":"Answer","text":"That's the Conversion Roadmap. It already includes implementing the new positioning on the ads and landing pages you have today. Done-For-You adds new creatives, a new landing page, launch and ongoing management."}},
     {"@type":"Question","name":"Do you interview my customers?","acceptedAnswer":{"@type":"Answer","text":"Optional. I can mine your call recordings, reviews, and won/lost notes instead."}},
     {"@type":"Question","name":"Who is this for?","acceptedAnswer":{"@type":"Answer","text":"B2B teams spending $20K+/mo on ads whose demos aren't converting."}},
     {"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Book a 30-minute call. I'll tell you straight if it's a fit."}}
@@ -6025,7 +6025,7 @@
       const ServiceOffers = () => {
         const toggle = (k) => setOpenOffers(prev => prev.includes(k) ? prev.filter(x => x !== k) : [...prev, k]);
         const offers = [
-          { key: 'roadmap', popular: true, primary: true, tag: 'Reposition', name: 'Conversion Roadmap', sub: 'one-time · 10 days', desc: 'I find where your campaign loses the buyer, reposition it around the right message, and carry it through your ads and landing page in 10 business days.', who: 'We put it live for you', cta: 'Book a Call', fit: "Find out if it's a fit", bullets: ["Pinpoint exactly where you're losing qualified demos", "The one message that makes the right buyer recognize themselves", "3-5 positioning angles to test, ranked by upside", "Ad and landing-page messaging, put live on your current ads and pages", "A fix-list ranked by revenue impact, so the biggest win ships first"] },
+          { key: 'roadmap', popular: true, primary: true, tag: 'Reposition', name: 'Conversion Roadmap', sub: 'one-time · 10 days', desc: 'I find where your campaign loses the buyer, reposition it around the right message, and carry it through your ads and landing page in 10 business days.', who: 'We implement it for you', cta: 'Book a Call', fit: "Find out if it's a fit", bullets: ["Pinpoint exactly where you're losing qualified demos", "The one message that makes the right buyer recognize themselves", "3-5 positioning angles to test, ranked by upside", "Ad and landing-page messaging, implemented on your current ads and pages", "A fix-list ranked by revenue impact, so the biggest win comes first"] },
           { key: 'dfy', popular: false, primary: false, tag: 'End-to-End Campaign', name: 'Done-For-You Rebuild', sub: '3-month sprint', desc: 'Same diagnosis. Then our team builds it, launches it, and optimizes it live.', who: 'We implement it', cta: 'Talk to Us ↗', fit: "Casual chat to see if there's a fit", bullets: ["Everything in the Conversion Roadmap", "New ad creatives built and shipped", "Landing page rebuilt to match the ad narrative", "Campaign launch and ongoing ad management", "Weekly optimization and testing"] }
         ];
         return (
@@ -6066,7 +6066,7 @@
           { icon: 'sparkles', title: 'A new positioning direction', line: 'Not tweaks to your words, a clear answer on who you win with and why.', more: 'The strategic core the whole campaign is built on: the segment to lead with, the category you compete in, the core message, and the narrative that ties it together. This is direction, not a copy pass.' },
           { icon: 'zap', title: 'Positioning angles, ranked by upside', line: 'The messaging directions worth testing, ranked so you know where to start.', more: 'Three to five distinct angles to take to market, each with its hook, the buyer it targets, and why it could work, ranked by upside so you test the highest-leverage message first instead of guessing.' },
           { icon: 'copy', title: 'Your campaign, carried through', line: 'Ad and landing-page messaging built on the new positioning, ready to ship.', more: 'The whole campaign carried through the new direction: ad hooks and body, landing-page headline and sections, so your ad, page, and demo tell the same story. Ready to paste in.' },
-          { icon: 'check', title: 'A ranked action plan', line: 'Every fix ordered by revenue impact, so the biggest win ships first.', more: 'A prioritized rollout: what to change, in what order, and the expected impact of each move, so your team knows exactly what to ship first and what can wait.' }
+          { icon: 'check', title: 'A ranked action plan', line: 'Every fix ordered by revenue impact, so the biggest win comes first.', more: 'A prioritized rollout: what to change, in what order, and the expected impact of each move, so your team knows exactly what to ship first and what can wait.' }
         ];
         return (
           <section id="deliverables" className="mb-0 scroll-mt-20 wwu-fill">
@@ -6109,7 +6109,7 @@
               </div>
               {(() => {
                 const T = tier === 'roadmap'
-                  ? { tag: 'Audit + plan', sub: 'One time \u00b7 10 days', who: 'We put it live for you', cta: 'Book a call', items: ['Where demos leak', 'One message for the right buyer', '3-5 angles, ranked by upside', 'Messaging put live on your current ads and pages', 'A fix list ranked by revenue impact'] }
+                  ? { tag: 'Audit + plan', sub: 'One time \u00b7 10 days', who: 'We implement it for you', cta: 'Book a call', items: ['Where demos leak', 'One message for the right buyer', '3-5 angles, ranked by upside', 'Messaging implemented on your current ads and pages', 'A fix list ranked by revenue impact'] }
                   : { tag: 'End-to-end', sub: '3-month sprint', who: 'We implement it', cta: 'Talk to us', items: ['Everything in the Conversion Roadmap', 'New ad creatives built and shipped', 'Landing page rebuilt to match the ad', 'Campaign launch and ad management', 'Weekly optimization and testing'] };
                 return (
                   <div key={tier} className="step-in max-w-2xl w-full rounded-2xl border-2 bg-white px-5 py-4 sm:px-7 sm:py-5 wwu-fill" style={{ borderColor: '#0a66c2' }}>
@@ -6132,7 +6132,7 @@
         const steps = [
           { icon: 'alertCircle', day: 'Days 1-2', label: 'Diagnose', sub: 'where demos leak', more: 'I pull apart your live ads, landing pages, and demo flow and pinpoint exactly where the wrong buyers opt in and the right ones drop off.' },
           { icon: 'sparkles', day: 'Day 3', label: 'Reposition', sub: 'the new angle', more: 'In a working session we lock the new direction: the segment to lead with, the category you compete in, and the core message your buyer recognizes.' },
-          { icon: 'zap', day: 'Days 4-5', label: 'Carry it through', sub: 'ads + landing page', more: 'I carry the whole campaign through the new direction, ad hooks and body, landing-page headline and sections, then put it live on the ads and pages you already run, so every touchpoint tells one story.' },
+          { icon: 'zap', day: 'Days 4-5', label: 'Carry it through', sub: 'ads + landing page', more: 'I carry the whole campaign through the new direction, ad hooks and body, landing-page headline and sections, then implement it on the ads and pages you already run, so every touchpoint tells one story.' },
           { icon: 'check', day: 'Days 6-7', label: 'Build roadmap', sub: 'ranked fixes', more: 'I turn the fixes into a ranked rollout plan, ordered by revenue impact, so you know exactly what to ship first and what can wait.' },
           { icon: 'rotateCcw', day: 'Day 8', label: 'Review call', sub: 'align + refine', more: 'I walk you through everything on a call, refine whatever needs it, and make sure your team is aligned on the new direction.' },
           { icon: 'arrowRight', day: 'Days 9-10', label: 'Deliver', sub: 'live on your ads', more: 'Your new positioning is live on your existing ads and landing pages, plus the full package: teardown, direction, ranked angles, campaign messaging, and action plan.' }
@@ -6141,7 +6141,7 @@
           <section>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-2" style={{ backgroundColor: '#eef2ff', color: '#0a66c2' }}>The Conversion Roadmap</div>
             <h2 className="text-gray-900 mb-1" style={{ fontSize: 'clamp(23px, 6.2vw, 28px)', fontWeight: 300, letterSpacing: '-0.3px', lineHeight: 1.2 }}>Ten days to one clear message.</h2>
-            <p className="text-gray-400 mb-4 max-w-lg" style={{ fontSize: '15px', lineHeight: 1.5 }}>Start to shipped in ten business days. Your time: about 3 hours. Tap any day to open it.</p>
+            <p className="text-gray-400 mb-4 max-w-lg" style={{ fontSize: '15px', lineHeight: 1.5 }}>Start to implementation in ten business days. Your time: about 3 hours. Tap any day to open it.</p>
             <div className="relative">
               <div className="hidden md:block absolute left-[8%] right-[8%] top-6 h-0.5" style={{ background: '#dbeafe' }} />
               <div className="grid grid-cols-3 md:grid-cols-6 gap-y-9 gap-x-2 reveal">
@@ -6766,9 +6766,9 @@
               {[
                 ["Good CTR, people even sign up, and still nothing converts.", "That is usually Message Drift: the click is earned, then the page does not repeat the promise. I find where the message breaks and fix it."],
                 ["They get what you do, but not why you over the alternative.", "That is a positioning gap. We settle who you win with and why first, then carry it through your ads and pages."],
-                ["The ad promises one thing, the landing page says another.", "I read the ad and the page as one journey and align them. The biggest fix ships first."],
+                ["The ad promises one thing, the landing page says another.", "I read the ad and the page as one journey and align them. The biggest fix comes first."],
                 ["Demos that book, then go quiet.", "Often the wrong buyer is clicking. We reposition so the right buyer recognizes themselves before they book."],
-                ["I only want the plan, not the build.", "That is the Conversion Roadmap. Ship it yourself, or move to Done-For-You later. Your time: about 3 hours."],
+                ["I only want the plan, not the build.", "That is the Conversion Roadmap, implementation included. You can move to Done-For-You later. Your time: about 3 hours."],
                 ["I am not sure it is a fit.", "Book a 30-minute call. I will tell you straight if it is."]
               ].map(([q, a], i) => {
                 const open = faqOpen === i;
@@ -6855,7 +6855,7 @@
               {/* Route 2 - the B2B-software human service */}
               <div className="rounded-2xl border-2 p-6 flex flex-col" style={{ borderColor: '#0a66c2', background: '#f7f9fc' }}>
                 <h3 className="font-semibold text-gray-900 mb-2" style={{ fontSize: 18 }}>Real ad spend, flat pipeline?</h3>
-                <p className="text-gray-500 mb-5 flex-1" style={{ fontSize: 14.5, lineHeight: 1.6 }}>Want the full ad-to-page journey repositioned and put live on your current ads and pages? That's the Conversion Roadmap.</p>
+                <p className="text-gray-500 mb-5 flex-1" style={{ fontSize: 14.5, lineHeight: 1.6 }}>Want the full ad-to-page journey repositioned and implemented on your current ads and pages? That's the Conversion Roadmap.</p>
                 <a href="/services" className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full font-semibold text-sm no-underline self-start border-2 bg-white transition-colors hover:bg-blue-50" style={{ borderColor: '#0a66c2', color: '#0a66c2' }}>Explore the Conversion Roadmap <Icon name="arrowRight" className="w-4 h-4" /></a>
               </div>
             </div>
@@ -8366,7 +8366,7 @@
                 if (mismatch.alignment_score > 0) areas.push({ k: 'ad-to-page match', s: mismatch.alignment_score });
                 const weakest = areas.slice().sort((a, b) => a.s - b.s)[0];
                 const OPTIONS = {
-                  book:       { tag: 'Book a call', color: '#0a66c2', title: 'Talk it through with Marina', q: 'Want it put live on your current ads and pages?', cta: 'Book a call', href: 'https://calendly.com/marina-kogan-adroast/30min?utm_source=roast&utm_medium=report&utm_campaign=next-steps', meta: '30 min' },
+                  book:       { tag: 'Book a call', color: '#0a66c2', title: 'Talk it through with Marina', q: 'Want it implemented on your current ads and pages?', cta: 'Book a call', href: 'https://calendly.com/marina-kogan-adroast/30min?utm_source=roast&utm_medium=report&utm_campaign=next-steps', meta: '30 min' },
                 };
                 let key, reason;
                 if (sev <= 3) { key = 'book'; reason = `At ${sev}/10 this isn't a copy tweak. Your weakest link is your ${weakest.k} (${weakest.s}/10), and the ad and page pull in different directions. The honest, fastest path is a call to scope a rebuild.`; }

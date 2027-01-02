@@ -469,7 +469,7 @@ export async function servicesOgHandler(req, res) {
     if (!html && !bot) { res.setHeader('Location', '/'); res.status(302).end(); return; }
     const url = 'https://www.adroast.in/services';
     const docTitle = 'Paid campaign rebuilds for B2B software | AdRoast';
-    const desc = 'For B2B software teams running paid campaigns: I find where your campaign loses the right buyer and reposition it around them, and put it live on your existing ads and landing pages. 10-business-day Conversion Roadmap.';
+    const desc = 'For B2B software teams running paid campaigns: I find where your campaign loses the right buyer and reposition it around them, and implement it on your existing ads and landing pages. 10-business-day Conversion Roadmap.';
     const ogTitle = 'Paid campaign rebuilds for B2B software';
 
     html = replaceTag(html, /<title>[^<]*<\/title>/, `<title>${attr(docTitle)}</title>`);
@@ -489,7 +489,7 @@ export async function servicesOgHandler(req, res) {
       + '<p>In B2B campaigns the ad creates one expectation while the landing page introduces another. That is a positioning problem, not a copy problem: I fix the positioning the ad and the landing page both have to carry.</p>'
       + `<h2 style="${h2}">What you get</h2>`
       + '<ul>'
-      + '<li><strong>Conversion Roadmap</strong> (10 business days): a campaign teardown, a new positioning direction, messaging angles ranked by upside, ad and landing-page messaging built on the new positioning, put live on your existing ads and landing pages, and a ranked action plan. About 3 hours of your time.</li>'
+      + '<li><strong>Conversion Roadmap</strong> (10 business days): a campaign teardown, a new positioning direction, messaging angles ranked by upside, ad and landing-page messaging built on the new positioning, implemented on your existing ads and landing pages, and a ranked action plan. About 3 hours of your time.</li>'
       + '<li><strong>Done-For-You Rebuild</strong> (3-month): the same diagnosis, then our team builds it, launches it and optimizes it live.</li>'
       + '</ul>'
       + `<h2 style="${h2}">Proof: public ad teardowns of SaaS you know</h2>`
