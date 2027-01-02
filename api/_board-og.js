@@ -468,9 +468,9 @@ export async function servicesOgHandler(req, res) {
   try {
     if (!html && !bot) { res.setHeader('Location', '/'); res.status(302).end(); return; }
     const url = 'https://www.adroast.in/services';
-    const docTitle = 'Reposition your paid campaigns around the buyer | AdRoast';
+    const docTitle = 'Paid campaign rebuilds for B2B software | AdRoast';
     const desc = 'For B2B software teams running paid campaigns: I find where your campaign loses the right buyer and reposition it around them, and put it live on your existing ads and landing pages. 10-business-day Conversion Roadmap.';
-    const ogTitle = "Your ads get clicks. The right buyers aren't booking.";
+    const ogTitle = 'Paid campaign rebuilds for B2B software';
 
     html = replaceTag(html, /<title>[^<]*<\/title>/, `<title>${attr(docTitle)}</title>`);
     html = replaceTag(html, /(<meta name="description" content=")[^"]*(">)/, `$1${attr(desc)}$2`);
